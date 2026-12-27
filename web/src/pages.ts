@@ -11,6 +11,7 @@ export interface ReadPage {
 
 const LONG_SIDE = 1700;
 const PDF_PAGES = 6;
+const PATIENCE = 20_000;
 
 function toJpeg(source: CanvasImageSource, width: number, height: number): string {
   const scale = Math.min(1, LONG_SIDE / Math.max(width, height));
@@ -44,8 +45,15 @@ async function pdfPages(file: File): Promise<string[]> {
   return pictures;
 }
 
+/** A file that cannot be opened in a reasonable time counts as one that cannot be opened. */
+const inTime = <T>(work: Promise<T>): Promise<T> =>
+  Promise.race([
+    work,
+    new Promise<never>((_, reject) => setTimeout(() => reject(new Error('the file took too long to open')), PATIENCE)),
+  ]);
+
 export async function picturesOf(file: File): Promise<string[]> {
-  if (file.type === 'application/pdf') return pdfPages(file);
+  if (file.type === 'application/pdf') return inTime(pdfPages(file));
   const bitmap = await createImageBitmap(file);
   return [toJpeg(bitmap, bitmap.width, bitmap.height)];
 }

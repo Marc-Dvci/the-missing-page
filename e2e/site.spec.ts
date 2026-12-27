@@ -115,6 +115,33 @@ test.describe('your own denial', () => {
     await expect(page.locator('.live')).toContainText('the match is now high');
   });
 
+  test('opens a PDF and a photo, and reads each page as a picture', async ({ page, browser }) => {
+    const maker = await browser.newPage({ viewport: { width: 600, height: 800 } });
+    await maker.setContent(
+      '<p>We have denied Genotropin.</p><div style="break-before:page"></div><p>Height 119.5 cm</p>',
+    );
+    const pdf = await maker.pdf();
+    const photo = await maker.screenshot({ type: 'jpeg' });
+    await maker.close();
+    const images: string[] = [];
+    await page.route('**/api/read', async (route) => {
+      images.push(route.request().postDataJSON().image);
+      await route.fulfill({ json: recorded.read[0] });
+    });
+    await page.locator('input[type=file]').setInputFiles([
+      { name: 'denial.pdf', mimeType: 'application/pdf', buffer: pdf },
+      { name: 'page.jpg', mimeType: 'image/jpeg', buffer: photo },
+    ]);
+    await expect(page.locator('.sheet')).toHaveCount(3);
+    expect(images.every((image) => image.startsWith('data:image/jpeg;base64,'))).toBe(true);
+  });
+
+  test('says so when a file cannot be opened', async ({ page }) => {
+    const buffer = Buffer.from('not a picture');
+    await page.locator('input[type=file]').setInputFiles({ name: 'x.png', mimeType: 'image/png', buffer });
+    await expect(page.getByRole('alert')).toHaveText('That file could not be opened. Add a photo or a PDF.');
+  });
+
   test('says what went wrong when a page cannot be read, and keeps the list', async ({ page }) => {
     await page.getByLabel('Text of the page').fill('Some letter that the recordings do not contain at all.');
     await page.getByRole('button', { name: 'Read this page' }).click();
