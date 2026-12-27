@@ -69,7 +69,7 @@ describe('configFromEnv', () => {
 });
 
 describe('modelsFrom', () => {
-  const env = { MODEL_API_KEY: 'k', MODEL_BASE_URL: 'https://x', MODEL_NAME: 'reader', LETTER_MODEL: 'writer' };
+  const env = { MODEL_API_KEY: 'k', MODEL_BASE_URL: 'https://x', MODEL_NAME: 'reader', AGENT_MODEL: 'writer' };
 
   it('treats the pasted letter as data, in the user’s turn', async () => {
     const bodies = network(says('{"treatment":"repatha","proves":[]}'));
@@ -91,12 +91,23 @@ describe('modelsFrom', () => {
 
   it('writes letters with their own model, and sends back what the check refused', async () => {
     const bodies = network(
-      says('{"sentences":[{"text":"My LDL was 190.","sources":["p1"]}]}'),
-      says('{"sentences":[{"text":"My LDL was 128.","sources":["p1"]}]}'),
+      says('{"sentences":[{"text":"My LDL was 190.","sources":["p1"],"words":["LDL was 128 mg"]}]}'),
+      says('{"sentences":[{"text":"My LDL was 128.","sources":["p1"],"words":["LDL was 128 mg"]}]}'),
+      says('{"sentences":[{"n":1,"ok":true}]}'),
     );
-    const { letter, refused } = await modelsFrom(env).write('Treatment: Repatha.', [{ id: 'p1', text: 'LDL 128' }]);
-    expect(bodies.map((body) => body.model)).toEqual(['writer', 'writer']);
+    const { letter, refused } = await modelsFrom(env).write('Treatment: Repatha.', [
+      { id: 'p1', text: 'LDL was 128 mg/dL' },
+    ]);
+    expect(bodies.map((body) => body.model)).toEqual(['writer', 'writer', 'writer']);
     expect(JSON.stringify(bodies[1].messages)).toContain('number not in the source: 190');
     expect([letter.length, refused.length]).toEqual([1, 1]);
+  });
+
+  it('looks twice at a lesson before a visitor may share it', async () => {
+    const page = { title: 'Fill history', text: 'Ezetimibe stopped after 16 weeks.' };
+    network(says('{"lesson":"Ask the pharmacy for its record."}'), says('{"ok":true}'));
+    expect((await modelsFrom(env).teach('tried_failed', page, [])).text).toBe('Ask the pharmacy for its record.');
+    network(says('{"lesson":"Ask for this wonderful cure."}'), says('{"ok":false}'));
+    expect((await modelsFrom(env).teach('tried_failed', page, [])).text).toBe('');
   });
 });

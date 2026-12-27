@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { PGlite } from '@electric-sql/pglite';
 import { type Archive, buildArchive } from '../src/core/archive.ts';
-import type { Decision, EvidenceKind, GapReason, Outcome } from '../src/core/evidence.ts';
+import type { Decision, EvidenceKind, Fix, GapReason, Outcome } from '../src/core/evidence.ts';
 import { Ledger, type Query, type Row } from '../src/db/ledger.ts';
 import { loadArchive } from '../src/db/load.ts';
 
@@ -16,6 +16,7 @@ export function decision(
     year = 2024,
     present = [] as EvidenceKind[],
     missing = [] as (EvidenceKind | [EvidenceKind, GapReason])[],
+    fix = undefined as Fix | undefined,
     condition = 'high cholesterol',
   } = {},
 ): Decision {
@@ -41,6 +42,7 @@ export function decision(
         detail: `${kind} missing`,
         quote: `there is no documentation of ${kind} in the record submitted for this review`,
         page: `a note on ${kind}`,
+        ...(fix ? { fix } : {}),
       };
     }),
   };

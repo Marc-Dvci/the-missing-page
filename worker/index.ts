@@ -44,7 +44,7 @@ export default {
     const counter: Counter = {
       add: (name, seconds) => env.COUNTS.get(env.COUNTS.idFromName('all')).add(name, seconds),
     };
-    const limits = { turns: 0, memoryAdds: 0, contextSearches: 3, memorySearches: 0, knowledgeSearches: 0 };
+    const limits = { turns: 1, memoryAdds: 1, contextSearches: 4, memorySearches: 0, knowledgeSearches: 10 };
     const app = createApp({
       counter,
       archive: () => {
@@ -55,12 +55,13 @@ export default {
       },
       topic: async (id) =>
         (await env.ASSETS.fetch(new URL(`/data/topics/${id}.json`, request.url))).json<TopicSummary>(),
-      ...(env.MODEL_API_KEY ? modelsFrom({ ...env }) : {}),
+      ...(env.MODEL_API_KEY ? { models: modelsFrom({ ...env }) } : {}),
       ...(env.MEKO_API_KEY && env.MEKO_DECISIONS
         ? {
             meko: {
               client: new Meko({ apiKey: env.MEKO_API_KEY, budget: new Budget(limits) }),
               decisions: env.MEKO_DECISIONS,
+              secret: env.MEKO_API_KEY,
             },
           }
         : {}),

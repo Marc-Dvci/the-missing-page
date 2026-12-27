@@ -1,0 +1,1154 @@
+{
+ "c1": [
+  {
+   "id": "c1-report-from-her-school",
+   "title": "Report from her school, Maya Lindqvist",
+   "text": "Lindqvist, Maya — Grade 3\n\nTo Whom It May Concern:\n\nMaya's speech has changed a lot this year. When she talks to classmates, they understand about a third of what she says. She has stopped answering aloud in class and now writes or points instead. At lunch she eats alone, and she asks an adult to repeat her words for her. This is affecting her school day and friendships.\n\nPlease contact me with any questions.\n\nSincerely,\nE. Norén, Class Teacher"
+  },
+  {
+   "id": "c1-visit-note",
+   "title": "Visit note, Maya Lindqvist",
+   "text": "Pediatric clinic — visit note\n\nMaya Lindqvist, 9. Mother present. Concerns about speech and communication. Symptoms significant and affecting daily life. Several treatments tried at home without lasting benefit. Discussed options; family would like speech therapy. Plan: referral and school information requested. Return if symptoms worsen."
+  },
+  {
+   "id": "c1-earlier-visit-note",
+   "title": "Earlier visit note, Maya Lindqvist",
+   "text": "Pediatric clinic — earlier visit note\n\nMaya Lindqvist, 9. Mother reports ongoing speech concerns. Symptoms significant. Has done exercises at home. No acute illness today. Plan: monitor, follow up as needed."
+  },
+  {
+   "id": "c1-referral-letter",
+   "title": "Referral letter, Maya Lindqvist",
+   "text": "Dear Colleague,\n\nWe are referring Maya Lindqvist, 9, for speech therapy. She has had significant communication difficulties affecting daily life. Several treatments have been tried. School information is enclosed. Please assess and advise.\n\nKind regards,\nPediatric Clinic"
+  },
+  {
+   "id": "c1-phone-message",
+   "title": "Phone message, Maya Lindqvist",
+   "text": "Phone message — pediatric clinic\n\nCaller: Maya's mother. Request: speech therapy. Reports symptoms significant and affecting daily life. Several treatments tried. Asked for referral. Message passed to team."
+  },
+  {
+   "id": "c1-new-patient-form",
+   "title": "New patient form, Maya Lindqvist",
+   "text": "New patient form\n\nName: Maya Lindqvist. Age: 9. Reason for visit: speech concerns. Parent reports difficulties affecting daily life. Previous treatments tried. No known allergies. Consent to treat signed."
+  },
+  {
+   "id": "c1-medication-list",
+   "title": "Medication list, Maya Lindqvist",
+   "text": "Medication list — Maya Lindqvist\n\nNo regular medications. No known drug allergies. Family reports no changes recently."
+  },
+  {
+   "id": "c1-laboratory-report",
+   "title": "Laboratory report, Maya Lindqvist",
+   "text": "Laboratory report — Maya Lindqvist\n\nRoutine bloods within normal limits. No abnormalities noted. No action required."
+  },
+  {
+   "id": "c1-billing-sheet",
+   "title": "Billing sheet, Maya Lindqvist",
+   "text": "Billing sheet — pediatric clinic\n\nPatient: Maya Lindqvist. Visit and referral services billed. Insurance on file. Balance pending. No billing concerns noted."
+  },
+  {
+   "id": "c1-prior-authorization-form",
+   "title": "Prior authorization form, Maya Lindqvist",
+   "text": "Prior authorization request\n\nPatient: Maya Lindqvist, 9. Service: speech therapy. Symptoms significant and affecting daily life. Several treatments tried. Supporting documents enclosed. Requesting approval."
+  },
+  {
+   "id": "c1-consent-form",
+   "title": "Consent form, Maya Lindqvist",
+   "text": "Consent form\n\nI consent to assessment and treatment for Maya Lindqvist. I understand records may be shared for care coordination. Signed by parent/guardian."
+  },
+  {
+   "id": "c1-appointment-history",
+   "title": "Appointment history, Maya Lindqvist",
+   "text": "Appointment history — Maya Lindqvist\n\nMultiple pediatric visits for speech concerns. Follow-up arranged. Attendance consistent. No missed appointments noted."
+  },
+  {
+   "id": "c1-letter-to-another-doctor",
+   "title": "Letter to another doctor, Maya Lindqvist",
+   "text": "Dear Doctor,\n\nMaya Lindqvist, 9, continues to have significant speech difficulties affecting daily life. Several treatments tried. We have requested speech therapy and enclosed school information. Please share your thoughts.\n\nRegards,\nPediatric Clinic"
+  },
+  {
+   "id": "c1-specialist-consultation",
+   "title": "Specialist consultation, Maya Lindqvist",
+   "text": "Specialist consultation note\n\nMaya Lindqvist, 9. Reviewed history of speech concerns. Symptoms significant and affecting daily life. Several treatments tried. Agree with speech therapy referral. Awaiting school report."
+  }
+ ],
+ "c2": [
+  {
+   "id": "c2-report-from-his-school",
+   "title": "Report from his school, Omar Reyes",
+   "text": "Riverside Elementary School\nSupport Services\nDate: 12 March 2025\nRe: Omar Reyes, Grade 5\nOmar's fine motor difficulties are now affecting his participation across the school day. He cannot fasten his coat buttons or open his lunch box without help. In written work, he produces about three words in the time peers write a full page, so he rarely finishes tasks. He sits out gym because he cannot manage the equipment safely. These difficulties are consistent and have worsened this term. Please contact me if further information is needed.\nMs. J. Patel, Support Teacher"
+  },
+  {
+   "id": "c2-visit-note",
+   "title": "Visit note, Omar Reyes",
+   "text": "Pediatric Clinic\nDate: 20 March 2025\nOmar Reyes, 11\nPresent with mother. Concerns about school performance and daily activities. Several treatments tried with limited benefit. Symptoms significant and affect daily life. Discussed options; referral to occupational therapy requested. Plan: OT referral, follow up in 6 weeks.\nDr. A. Chen"
+  },
+  {
+   "id": "c2-earlier-visit-note",
+   "title": "Earlier visit note, Omar Reyes",
+   "text": "Pediatric Clinic\nDate: 15 January 2025\nOmar Reyes, 11\nFollow-up. Mother reports ongoing difficulties with daily tasks. Has done exercises as advised. Symptoms significant. Continue current plan; consider further referral if no improvement.\nDr. A. Chen"
+  },
+  {
+   "id": "c2-referral-letter",
+   "title": "Referral letter, Omar Reyes",
+   "text": "Pediatric Clinic\nDate: 20 March 2025\nTo: Occupational Therapy Department\nRe: Omar Reyes, 11\nPlease assess and manage this patient for fine motor and daily living difficulties. Several treatments tried; symptoms significant and affect daily life. Request OT evaluation and intervention.\nDr. A. Chen"
+  },
+  {
+   "id": "c2-phone-message",
+   "title": "Phone message, Omar Reyes",
+   "text": "Date: 18 March 2025\nCaller: Omar's mother\nMessage: Requests update on OT referral. Reports ongoing difficulties at school and home. Please call back.\nStaff: L. Nguyen"
+  },
+  {
+   "id": "c2-new-patient-form",
+   "title": "New patient form, Omar Reyes",
+   "text": "Pediatric Clinic\nDate: 10 January 2025\nPatient: Omar Reyes, 11\nParent: Maria Reyes\nReason for visit: School and daily difficulties. Has tried several treatments. Symptoms significant.\nCompleted by: Maria Reyes"
+  },
+  {
+   "id": "c2-medication-list",
+   "title": "Medication list, Omar Reyes",
+   "text": "Pediatric Clinic\nDate: 20 March 2025\nPatient: Omar Reyes, 11\nCurrent medications: None.\nAllergies: None known.\nDr. A. Chen"
+  },
+  {
+   "id": "c2-laboratory-report",
+   "title": "Laboratory report, Omar Reyes",
+   "text": "Pediatric Clinic\nDate: 12 February 2025\nPatient: Omar Reyes, 11\nTests ordered to rule out medical causes. Results within normal limits. No action required.\nDr. A. Chen"
+  },
+  {
+   "id": "c2-billing-sheet",
+   "title": "Billing sheet, Omar Reyes",
+   "text": "Pediatric Clinic\nDate: 20 March 2025\nPatient: Omar Reyes, 11\nServices: Office visit, referral processing.\nInsurance: Active.\nAmount due: $0.\nBilling Office"
+  },
+  {
+   "id": "c2-prior-authorization-form",
+   "title": "Prior authorization form, Omar Reyes",
+   "text": "Pediatric Clinic\nDate: 21 March 2025\nPatient: Omar Reyes, 11\nRequesting authorization for occupational therapy evaluation and treatment. Symptoms significant and affect daily life. Several treatments tried.\nDr. A. Chen"
+  },
+  {
+   "id": "c2-consent-form",
+   "title": "Consent form, Omar Reyes",
+   "text": "Pediatric Clinic\nDate: 20 March 2025\nPatient: Omar Reyes, 11\nI consent to referral for occupational therapy evaluation and treatment.\nSigned: Maria Reyes (parent)"
+  },
+  {
+   "id": "c2-appointment-history",
+   "title": "Appointment history, Omar Reyes",
+   "text": "Pediatric Clinic\nPatient: Omar Reyes, 11\n10 Jan 2025 – New patient visit\n15 Jan 2025 – Follow-up\n12 Feb 2025 – Lab review\n20 Mar 2025 – Follow-up, OT referral\nNext: 1 May 2025 – Follow-up"
+  },
+  {
+   "id": "c2-letter-to-another-doctor",
+   "title": "Letter to another doctor, Omar Reyes",
+   "text": "Pediatric Clinic\nDate: 22 March 2025\nTo: Dr. S. Kim\nRe: Omar Reyes, 11\nThank you for seeing this patient. He has ongoing difficulties affecting daily life. Several treatments tried. Referred to OT. Please share your assessment.\nDr. A. Chen"
+  },
+  {
+   "id": "c2-specialist-consultation",
+   "title": "Specialist consultation, Omar Reyes",
+   "text": "Pediatric Clinic\nDate: 25 March 2025\nPatient: Omar Reyes, 11\nConsultation requested for further evaluation. Symptoms significant. Several treatments tried. Awaiting appointment.\nDr. A. Chen"
+  }
+ ],
+ "c4": [
+  {
+   "id": "c4-report-of-a-home-visit",
+   "title": "Report of a home visit, Peter Vance",
+   "text": "COUNTY OCCUPATIONAL THERAPY SERVICES\nHome Visit Report\n\nPatient: Peter Vance\nDate of Visit: 03/12/2025\n\nReason for Visit: Assess ADL function and safety at home.\n\nFindings: Mr. Vance requires assistance to wash and dress. He cannot hold a frying pan due to weakness. He leaves the stove on after cooking. His daughter cuts his food for him. He is unable to perform meal preparation safely. He needs help with bathing and dressing. Home environment: stove left on, food not cut. Recommendations: home health aide for ADLs and safety supervision.\n\nOT: Jane Smith, OTR/L"
+  },
+  {
+   "id": "c4-visit-note",
+   "title": "Visit note, Peter Vance",
+   "text": "Neurology Clinic\nDate: 03/15/2025\nProvider: Dr. A. Lee\n\nSubjective: Patient reports ongoing difficulties with daily activities. Symptoms have been significant. Several treatments tried with limited benefit. Affects daily life.\n\nObjective: Vitals stable. Neuro exam: no acute changes.\n\nAssessment: Chronic condition, functional decline.\n\nPlan: Continue current management. Discussed home health aide request. Will review OT report."
+  },
+  {
+   "id": "c4-earlier-visit-note",
+   "title": "Earlier visit note, Peter Vance",
+   "text": "Neurology Clinic\nDate: 01/10/2025\nProvider: Dr. A. Lee\n\nSubjective: Patient reports worsening function over time. Has done exercises. Symptoms significant. Affects daily life.\n\nObjective: Vitals stable. Neuro exam: stable.\n\nAssessment: Chronic condition, gradual decline.\n\nPlan: Continue current therapies. Consider home health aide in future."
+  },
+  {
+   "id": "c4-referral-letter",
+   "title": "Referral letter, Peter Vance",
+   "text": "To: Home Health Agency\nFrom: Dr. A. Lee\nDate: 03/20/2025\n\nRe: Peter Vance\n\nDear Colleagues,\n\nI am referring Mr. Vance for home health aide services. He has a chronic condition with functional decline. Several treatments tried. He has done exercises. Symptoms significant and affect daily life. He requires assistance with daily activities. Please evaluate for home health aide.\n\nSincerely,\nDr. A. Lee"
+  },
+  {
+   "id": "c4-phone-message",
+   "title": "Phone message, Peter Vance",
+   "text": "Phone Message\nDate: 03/18/2025\nTime: 10:30 AM\n\nCaller: Daughter of Peter Vance\nMessage: Called to check on home health aide request. Says father is having more trouble at home. Needs help. Please call back.\n\nTaken by: Receptionist"
+  },
+  {
+   "id": "c4-new-patient-form",
+   "title": "New patient form, Peter Vance",
+   "text": "New Patient Information\nDate: 01/05/2025\n\nName: Peter Vance\nAge: 58\n\nChief Complaint: Difficulty with daily activities.\n\nHistory: Chronic condition. Symptoms significant. Affects daily life. Several treatments tried. Has done exercises.\n\nMedications: See medication list.\n\nAllergies: None known."
+  },
+  {
+   "id": "c4-medication-list",
+   "title": "Medication list, Peter Vance",
+   "text": "Medication List\nPatient: Peter Vance\nDate: 03/15/2025\n\n1. Medication A – dose as prescribed\n2. Medication B – dose as prescribed\n3. Medication C – dose as prescribed\n\nAll medications reviewed. No changes.\n\nProvider: Dr. A. Lee"
+  },
+  {
+   "id": "c4-laboratory-report",
+   "title": "Laboratory report, Peter Vance",
+   "text": "Laboratory Report\nPatient: Peter Vance\nDate: 03/14/2025\n\nTests ordered: Routine labs.\nResults: Within normal limits.\n\nNo acute findings.\n\nLab Director: Dr. B. Patel"
+  },
+  {
+   "id": "c4-billing-sheet",
+   "title": "Billing sheet, Peter Vance",
+   "text": "Billing Sheet\nPatient: Peter Vance\nDate: 03/15/2025\n\nServices: Neurology visit, level 4.\n\nInsurance: Submitted.\n\nPatient responsibility: As per plan.\n\nNote: Home health aide request pending."
+  },
+  {
+   "id": "c4-prior-authorization-form",
+   "title": "Prior authorization form, Peter Vance",
+   "text": "Prior Authorization Request\nPatient: Peter Vance\nDate: 03/20/2025\n\nService: Home health aide.\n\nDiagnosis: Chronic condition with functional decline.\n\nJustification: Patient requires assistance with daily activities. Symptoms significant. Several treatments tried. Has done exercises. Affects daily life.\n\nRequesting provider: Dr. A. Lee"
+  },
+  {
+   "id": "c4-consent-form",
+   "title": "Consent form, Peter Vance",
+   "text": "Consent for Services\nPatient: Peter Vance\nDate: 03/15/2025\n\nI consent to evaluation and treatment. I understand the risks and benefits. I authorize release of information as needed.\n\nSigned: Peter Vance\nWitness: M. Jones"
+  },
+  {
+   "id": "c4-appointment-history",
+   "title": "Appointment history, Peter Vance",
+   "text": "Appointment History\nPatient: Peter Vance\n\n01/05/2025 – New patient visit\n01/10/2025 – Follow-up\n02/07/2025 – Follow-up\n03/15/2025 – Follow-up\n\nAttended all appointments. No cancellations."
+  },
+  {
+   "id": "c4-letter-to-another-doctor",
+   "title": "Letter to another doctor, Peter Vance",
+   "text": "To: Dr. C. Gomez\nFrom: Dr. A. Lee\nDate: 03/21/2025\n\nRe: Peter Vance\n\nDear Dr. Gomez,\n\nThank you for seeing Mr. Vance. He has a chronic condition with functional decline. Several treatments tried. He has done exercises. Symptoms significant and affect daily life. He is being evaluated for home health aide. Please continue management.\n\nSincerely,\nDr. A. Lee"
+  },
+  {
+   "id": "c4-specialist-consultation",
+   "title": "Specialist consultation, Peter Vance",
+   "text": "Consultation Report\nSpecialist: Dr. D. Kim\nDate: 02/20/2025\n\nPatient: Peter Vance\n\nReason: Evaluation of chronic condition.\n\nHistory: Symptoms significant. Affects daily life. Several treatments tried. Has done exercises.\n\nExam: Stable.\n\nImpression: Chronic condition, no new findings.\n\nRecommendations: Continue current care. Consider home health aide."
+  }
+ ],
+ "b2": [
+  {
+   "id": "b2-attendance-sheet",
+   "title": "Attendance sheet, Aisha Grant",
+   "text": "RIVERSIDE PHYSIOTHERAPY & REHAB\nAttendance Record\nPatient: Aisha Grant\nDOB: 12/03/1982\nReferral: Orthopedic clinic – right knee\nProgramme: Quadriceps strengthening, home exercise programme\n\nSession 1: 06/05/2026 – attended, signed\nSession 2: 13/05/2026 – attended, signed\nSession 3: 20/05/2026 – attended, signed\nSession 4: 27/05/2026 – attended, signed\nSession 5: 03/06/2026 – attended, signed\nSession 6: 10/06/2026 – attended, signed\nSession 7: 17/06/2026 – attended, signed\nSession 8: 24/06/2026 – attended, signed\nSession 9: 01/07/2026 – attended, signed\nSession 10: 08/07/2026 – attended, signed\nSession 11: 15/07/2026 – attended, signed\nSession 12: 22/07/2026 – attended, signed\n\nTotal signed sessions: 12\nNote at final session: Patient reports still unable to take stairs without significant pain and difficulty. Therapist: J. Okafor, PT."
+  },
+  {
+   "id": "b2-visit-note",
+   "title": "Visit note, Aisha Grant",
+   "text": "ORTHOPEDIC CLINIC\nDate: 29/07/2026\nPatient: Aisha Grant, 44\nProvider: Dr. M. Chen\n\nSubjective: Patient returns with ongoing right knee pain. Reports difficulty with daily activities. Has tried conservative measures.\nObjective: Right knee examination shows some tenderness. Range of motion limited.\nAssessment: Right knee pain, likely degenerative.\nPlan: Discussed options. Patient requests arthroscopy. Will proceed with paperwork."
+  },
+  {
+   "id": "b2-earlier-visit-note",
+   "title": "Earlier visit note, Aisha Grant",
+   "text": "ORTHOPEDIC CLINIC\nDate: 15/04/2026\nPatient: Aisha Grant, 44\nProvider: Dr. M. Chen\n\nSubjective: New patient with right knee pain. Symptoms affecting daily life.\nObjective: Mild swelling noted. Gait antalgic.\nAssessment: Right knee pain.\nPlan: Recommend physical therapy and home exercises. Follow up as needed."
+  },
+  {
+   "id": "b2-referral-letter",
+   "title": "Referral letter, Aisha Grant",
+   "text": "ORTHOPEDIC CLINIC\nDate: 10/03/2026\nTo: Riverside Physiotherapy & Rehab\nRe: Aisha Grant, 44\n\nDear Colleagues,\nThank you for seeing this patient for right knee pain. She would benefit from quadriceps strengthening and a home exercise programme. Please assess and treat as appropriate. We will review her progress after a course of therapy.\nYours sincerely,\nDr. M. Chen"
+  },
+  {
+   "id": "b2-phone-message",
+   "title": "Phone message, Aisha Grant",
+   "text": "ORTHOPEDIC CLINIC\nDate: 22/07/2026\nTime: 10:15 AM\nPatient: Aisha Grant\nMessage: Patient called to say she has finished therapy but still has pain. She wants to know about surgery options. Asked for an appointment.\nAction: Appointment scheduled for 29/07/2026. Message passed to Dr. Chen."
+  },
+  {
+   "id": "b2-new-patient-form",
+   "title": "New patient form, Aisha Grant",
+   "text": "ORTHOPEDIC CLINIC\nNew Patient Registration\nDate: 15/04/2026\nName: Aisha Grant\nAge: 44\nChief complaint: Right knee pain\nAllergies: None known\nCurrent medications: See medication list\nPast medical history: Otherwise healthy\nSocial history: Non-smoker\nInsurance: Provided\nEmergency contact: On file"
+  },
+  {
+   "id": "b2-medication-list",
+   "title": "Medication list, Aisha Grant",
+   "text": "ORTHOPEDIC CLINIC\nMedication List\nPatient: Aisha Grant\nDate: 29/07/2026\n\nIbuprofen 400 mg – as needed for pain\nParacetamol 500 mg – as needed\nMultivitamin – daily\n\nNo known drug allergies.\nReviewed with patient."
+  },
+  {
+   "id": "b2-laboratory-report",
+   "title": "Laboratory report, Aisha Grant",
+   "text": "ORTHOPEDIC CLINIC\nLaboratory Report\nPatient: Aisha Grant\nDate: 20/04/2026\n\nComplete blood count: Within normal limits\nESR: Normal\nCRP: Normal\n\nNo evidence of systemic inflammation.\nReported by: Lab Services"
+  },
+  {
+   "id": "b2-billing-sheet",
+   "title": "Billing sheet, Aisha Grant",
+   "text": "ORTHOPEDIC CLINIC\nBilling Summary\nPatient: Aisha Grant\nDate: 29/07/2026\n\nOffice visit – 29/07/2026\nX-ray – right knee\nPhysical therapy referral – prior\n\nInsurance claim submitted.\nPatient balance: $0.00"
+  },
+  {
+   "id": "b2-prior-authorization-form",
+   "title": "Prior authorization form, Aisha Grant",
+   "text": "ORTHOPEDIC CLINIC\nPrior Authorization Request\nPatient: Aisha Grant\nDate: 30/07/2026\n\nProcedure requested: Right knee arthroscopy\nDiagnosis: Right knee pain\nConservative care: Physical therapy completed\nSupporting documents attached.\n\nRequesting provider: Dr. M. Chen\nAuthorization pending."
+  },
+  {
+   "id": "b2-consent-form",
+   "title": "Consent form, Aisha Grant",
+   "text": "ORTHOPEDIC CLINIC\nConsent for Procedure\nPatient: Aisha Grant\nDate: 30/07/2026\n\nProcedure: Right knee arthroscopy\nRisks and benefits discussed. Patient understands and consents.\nSigned: Aisha Grant\nWitness: Dr. M. Chen"
+  },
+  {
+   "id": "b2-appointment-history",
+   "title": "Appointment history, Aisha Grant",
+   "text": "ORTHOPEDIC CLINIC\nAppointment History\nPatient: Aisha Grant\n\n15/04/2026 – Initial consultation\n29/07/2026 – Follow-up\n30/07/2026 – Pre-procedure visit\n\nAll appointments attended. No cancellations."
+  },
+  {
+   "id": "b2-letter-to-another-doctor",
+   "title": "Letter to another doctor, Aisha Grant",
+   "text": "ORTHOPEDIC CLINIC\nDate: 30/07/2026\nTo: Dr. S. Patel, Primary Care\nRe: Aisha Grant, 44\n\nDear Dr. Patel,\nI am writing regarding this patient's right knee pain. She has completed a course of conservative therapy and continues to have symptoms. We are proceeding with arthroscopy. I will keep you updated.\nYours sincerely,\nDr. M. Chen"
+  },
+  {
+   "id": "b2-specialist-consultation",
+   "title": "Specialist consultation, Aisha Grant",
+   "text": "ORTHOPEDIC CLINIC\nSpecialist Consultation\nDate: 29/07/2026\nPatient: Aisha Grant\nConsultant: Dr. M. Chen\n\nReason for consultation: Right knee pain\nHistory: Symptoms persistent despite conservative measures.\nExamination: Right knee tender, limited range of motion.\nImpression: Right knee pain, likely degenerative.\nRecommendation: Knee arthroscopy. Patient agrees."
+  }
+ ],
+ "b1": [
+  {
+   "id": "b1-attendance-sheet",
+   "title": "Attendance sheet, Tom Bauer",
+   "text": "PhysioCare Therapy Centre\nAttendance Record\nPatient: Tom Bauer\nDOB: 14/03/1974\nProgram: Lumbar stabilisation\n\nSession 1: 04/08/2026 – Pain 7/10\nSession 2: 11/08/2026 – Pain 7/10\nSession 3: 18/08/2026 – Pain 7/10\nSession 4: 25/08/2026 – Pain 7/10\nSession 5: 01/09/2026 – Pain 7/10\nSession 6: 08/09/2026 – Pain 7/10\nSession 7: 15/09/2026 – Pain 7/10\nSession 8: 22/09/2026 – Pain 7/10\nSession 9: 29/09/2026 – Pain 7/10\n\nTotal signed sessions: 14 (including two per week)\nPain at first session: 7/10\nPain at last session: 7/10\n\nTherapist signature: L. Chen, PT\nDate: 30/09/2026"
+  },
+  {
+   "id": "b1-visit-note",
+   "title": "Visit note, Tom Bauer",
+   "text": "Family Practice\nDate: 05/10/2026\nPatient: Tom Bauer\n\nSubjective: Reports ongoing low back pain, affects daily life. Has tried several treatments. Pain significant.\nObjective: Examination consistent with lumbar strain. No red flags.\nAssessment: Chronic low back pain.\nPlan: Consider further imaging. Discussed options. Patient agrees to MRI referral.\n\nDr. A. Patel"
+  },
+  {
+   "id": "b1-earlier-visit-note",
+   "title": "Earlier visit note, Tom Bauer",
+   "text": "Family Practice\nDate: 12/07/2026\nPatient: Tom Bauer\n\nSubjective: Low back pain for some time. Has done exercises. Pain affects daily activities.\nObjective: Mild tenderness lumbar region. No neurological deficits.\nAssessment: Mechanical low back pain.\nPlan: Continue conservative management. Refer to physiotherapy.\n\nDr. A. Patel"
+  },
+  {
+   "id": "b1-referral-letter",
+   "title": "Referral letter, Tom Bauer",
+   "text": "To: Radiology Department\nDate: 05/10/2026\nPatient: Tom Bauer\n\nDear Colleagues,\nI am referring Mr Bauer for MRI of the lumbar spine. He has chronic low back pain that affects daily life. Several treatments have been tried. Symptoms are significant. Please assess.\n\nYours sincerely,\nDr. A. Patel"
+  },
+  {
+   "id": "b1-phone-message",
+   "title": "Phone message, Tom Bauer",
+   "text": "Date: 01/10/2026\nTime: 10:15\nPatient: Tom Bauer\nMessage: Called to ask about MRI. Says pain still bothers him. Has done exercises. Wants to know if scan is needed.\nAction: Dr. Patel to review.\nTaken by: Reception"
+  },
+  {
+   "id": "b1-new-patient-form",
+   "title": "New patient form, Tom Bauer",
+   "text": "New Patient Registration\nDate: 10/01/2026\nName: Tom Bauer\nDOB: 14/03/1974\nAddress: 12 Oak Street\nPhone: 555-1234\nReason for visit: Back pain\nAllergies: None known\nMedications: See list\nPast medical history: None significant\nFamily history: Not reported\nSocial: Works full-time\n\nSigned: T. Bauer"
+  },
+  {
+   "id": "b1-medication-list",
+   "title": "Medication list, Tom Bauer",
+   "text": "Medication List\nPatient: Tom Bauer\nDate: 05/10/2026\n\n1. Ibuprofen 400 mg – as needed for pain\n2. Paracetamol 500 mg – as needed\n3. Omeprazole 20 mg – daily\n\nNo other regular medications.\n\nReviewed by: Dr. A. Patel"
+  },
+  {
+   "id": "b1-laboratory-report",
+   "title": "Laboratory report, Tom Bauer",
+   "text": "Laboratory Report\nPatient: Tom Bauer\nDate: 20/09/2026\n\nTest: Full blood count, CRP\nResults: Within normal limits.\nNo evidence of infection or inflammation.\n\nReported by: LabCorp"
+  },
+  {
+   "id": "b1-billing-sheet",
+   "title": "Billing sheet, Tom Bauer",
+   "text": "Billing Summary\nPatient: Tom Bauer\nDate: 05/10/2026\n\nServices:\n- Office visit: $100\n- Physiotherapy referral: $50\n- MRI referral: $75\n\nTotal: $225\nInsurance: Pending\n\nPayment due: 30 days"
+  },
+  {
+   "id": "b1-prior-authorization-form",
+   "title": "Prior authorization form, Tom Bauer",
+   "text": "Prior Authorization Request\nPatient: Tom Bauer\nDate: 05/10/2026\n\nRequested service: MRI lumbar spine\nDiagnosis: Chronic low back pain\nJustification: Persistent pain despite conservative care. Affects daily life.\n\nRequesting physician: Dr. A. Patel\n\nInsurance: HealthPlus\nPolicy: 123456"
+  },
+  {
+   "id": "b1-consent-form",
+   "title": "Consent form, Tom Bauer",
+   "text": "Consent for MRI\nPatient: Tom Bauer\nDate: 05/10/2026\n\nI consent to MRI of the lumbar spine. I understand the procedure and risks.\n\nSigned: T. Bauer\nWitness: Dr. A. Patel"
+  },
+  {
+   "id": "b1-appointment-history",
+   "title": "Appointment history, Tom Bauer",
+   "text": "Appointment History\nPatient: Tom Bauer\n\n10/01/2026 – New patient visit\n12/07/2026 – Follow-up\n05/10/2026 – Follow-up\n\nMissed appointments: None\n\nScheduled: MRI pending"
+  },
+  {
+   "id": "b1-letter-to-another-doctor",
+   "title": "Letter to another doctor, Tom Bauer",
+   "text": "To: Dr. S. Jones\nDate: 05/10/2026\nPatient: Tom Bauer\n\nDear Dr. Jones,\nMr Bauer has chronic low back pain. He has tried several treatments. Pain affects daily life. I am referring him for MRI. Please see him if needed.\n\nRegards,\nDr. A. Patel"
+  },
+  {
+   "id": "b1-specialist-consultation",
+   "title": "Specialist consultation, Tom Bauer",
+   "text": "Orthopaedic Consultation\nDate: 15/09/2026\nPatient: Tom Bauer\n\nSubjective: Low back pain, significant. Has done exercises. Several treatments tried.\nObjective: No neurological deficits. Range of motion mildly reduced.\nAssessment: Mechanical low back pain.\nPlan: Continue conservative care. Consider MRI if no improvement.\n\nDr. M. Lee"
+  }
+ ],
+ "d4": [
+  {
+   "id": "d4-waiting-room-questionnaire",
+   "title": "Waiting room questionnaire, Carl Jensen",
+   "text": "SLEEP CLINIC — WAITING ROOM QUESTIONNAIRE\nPatient: Carl Jensen   DOB: 14/03/1964   Date: 27/10/2026\nCompleted by patient while waiting; ticked 8 situations, total 17 of 24. Initialled by front desk: J.M.\n\nSituation — ticked?\nReading in chair — yes\nWatching TV — yes\nSitting, inactive in public — yes\nPassenger in car — yes\nLying down to rest — yes\nSitting and talking — no\nDriving — no\nIn car stopped in traffic — no\n\nTotal score 17/24. Front desk initials: J.M. 27/10/2026\nFiled to chart."
+  },
+  {
+   "id": "d4-visit-note",
+   "title": "Visit note, Carl Jensen",
+   "text": "SLEEP CLINIC — VISIT NOTE\nPatient: Carl Jensen   Date: 27/10/2026\nSeen today re: sleep problems and request for CPAP.\nReports symptoms significant and affecting daily life. Several treatments tried without lasting benefit. Has done exercises and tried positional measures. Discussed options; patient keen to proceed with CPAP. Questionnaire completed in waiting room, filed. Plan: request CPAP, complete paperwork. Review after trial.\nSigned: Dr A. Patel"
+  },
+  {
+   "id": "d4-earlier-visit-note",
+   "title": "Earlier visit note, Carl Jensen",
+   "text": "SLEEP CLINIC — EARLIER VISIT NOTE\nPatient: Carl Jensen   Date: 12/08/2026\nInitial assessment. Reports long-standing sleep difficulties affecting daily life. Symptoms significant. Discussed general measures; advised exercises and sleep hygiene. Patient to return. No equipment issued at this visit.\nSigned: Dr A. Patel"
+  },
+  {
+   "id": "d4-referral-letter",
+   "title": "Referral letter, Carl Jensen",
+   "text": "REFERRAL LETTER\nTo: Sleep Clinic\nRe: Carl Jensen, 62\nDear Colleague,\nThank you for seeing this gentleman, who has had sleep problems for some time. Symptoms significant and affecting daily life. Several treatments tried in primary care. He has done exercises and would like consideration of CPAP. Please assess and manage as appropriate.\nYours sincerely,\nDr R. Holm"
+  },
+  {
+   "id": "d4-phone-message",
+   "title": "Phone message, Carl Jensen",
+   "text": "PHONE MESSAGE\nDate: 20/10/2026\nPatient: Carl Jensen\nCaller: patient\nMessage: Called to ask about progress of CPAP request. Says symptoms still significant and affecting daily life. Advised appointment booked and questionnaire to be completed on arrival. Message passed to Dr Patel.\nTaken by: L. Sørensen"
+  },
+  {
+   "id": "d4-new-patient-form",
+   "title": "New patient form, Carl Jensen",
+   "text": "NEW PATIENT FORM\nName: Carl Jensen   Age: 62\nAddress: on file\nGP: Dr R. Holm\nReason for attendance: sleep problems; requesting CPAP.\nSymptoms significant, affecting daily life. Several treatments tried. Has done exercises.\nConsent to share information: yes\nSigned: C. Jensen   Date: 12/08/2026"
+  },
+  {
+   "id": "d4-medication-list",
+   "title": "Medication list, Carl Jensen",
+   "text": "MEDICATION LIST\nPatient: Carl Jensen   Date: 27/10/2026\nCurrent medications: as recorded, reviewed today.\nAllergies: none known.\nNo changes made at this visit. Patient reports adherence to current list. Discussed that some medications may affect sleep; no alterations today.\nSigned: Dr A. Patel"
+  },
+  {
+   "id": "d4-laboratory-report",
+   "title": "Laboratory report, Carl Jensen",
+   "text": "LABORATORY REPORT\nPatient: Carl Jensen   Date: 27/10/2026\nRoutine bloods taken. Results within normal limits as reported. No action required. Copy filed to chart.\nReported by: Laboratory"
+  },
+  {
+   "id": "d4-billing-sheet",
+   "title": "Billing sheet, Carl Jensen",
+   "text": "BILLING SHEET\nPatient: Carl Jensen   Date: 27/10/2026\nConsultation — sleep clinic.\nQuestionnaire completed in waiting room.\nCPAP request paperwork initiated.\nInvoice to be sent. Signed: Admin."
+  },
+  {
+   "id": "d4-prior-authorization-form",
+   "title": "Prior authorization form, Carl Jensen",
+   "text": "PRIOR AUTHORIZATION FORM\nPatient: Carl Jensen   Date: 27/10/2026\nRequested item: CPAP machine.\nReason: sleep problems, symptoms significant, affecting daily life. Several treatments tried; exercises done.\nSupporting documents attached: visit note, questionnaire.\nRequested by: Dr A. Patel"
+  },
+  {
+   "id": "d4-consent-form",
+   "title": "Consent form, Carl Jensen",
+   "text": "CONSENT FORM\nPatient: Carl Jensen   Date: 27/10/2026\nConsent given for assessment, questionnaire, and request for CPAP. Patient understands purpose and alternatives. Questions answered.\nSigned: C. Jensen"
+  },
+  {
+   "id": "d4-appointment-history",
+   "title": "Appointment history, Carl Jensen",
+   "text": "APPOINTMENT HISTORY\nPatient: Carl Jensen\n12/08/2026 — Initial assessment, sleep clinic.\n20/10/2026 — Phone call from patient.\n27/10/2026 — Follow-up visit, sleep clinic.\nFuture: review after CPAP trial."
+  },
+  {
+   "id": "d4-letter-to-another-doctor",
+   "title": "Letter to another doctor, Carl Jensen",
+   "text": "LETTER TO ANOTHER DOCTOR\nTo: Dr R. Holm\nRe: Carl Jensen\nDear Dr Holm,\nThank you for referring this gentleman. He attended clinic; symptoms significant and affecting daily life. Several treatments tried; he has done exercises. We have initiated a request for CPAP and will review after trial. Questionnaire completed and filed.\nYours sincerely,\nDr A. Patel"
+  },
+  {
+   "id": "d4-specialist-consultation",
+   "title": "Specialist consultation, Carl Jensen",
+   "text": "SPECIALIST CONSULTATION\nPatient: Carl Jensen   Date: 27/10/2026\nSeen by Dr A. Patel. History of sleep problems, symptoms significant, affecting daily life. Several treatments tried; exercises done. Assessment: suitable to trial CPAP. Plan: request machine, review after trial. Questionnaire completed in waiting room and filed.\nSigned: Dr A. Patel"
+  }
+ ],
+ "a2": [
+  {
+   "id": "a2-pharmacy-fill-history",
+   "title": "Pharmacy fill history, Victor Osei",
+   "text": "Riverside Neurology Clinic\nPharmacy Fill History – Victor Osei (DOB 12/03/1970)\nDate: 15 April 2026\n\nPropranolol 80 mg: filled 6 times in 2025 (Jan, Mar, May, Jul, Sep, Nov).\nTopiramate 100 mg: filled 5 times (Oct 2025 – Feb 2026); stopped March 2026.\nPharmacist remark: patient reports word-finding trouble on topiramate; still 12 migraine days a month.\n\nNo other migraine preventives on file. Records obtained from community pharmacy. Reviewed by Dr. A. Patel."
+  },
+  {
+   "id": "a2-visit-note",
+   "title": "Visit note, Victor Osei",
+   "text": "Riverside Neurology Clinic\nDate: 15 April 2026\nPatient: Victor Osei, 55\n\nCC: Migraine follow-up; requests Aimovig.\n\nHx: Chronic migraine, frequent disabling attacks. Several preventive treatments tried over the past year without adequate control. Reports ongoing significant symptoms affecting daily life and work. Discussed treatment options; patient keen to try Aimovig. Prior therapies reviewed with patient.\n\nPlan: Request prior authorization for Aimovig. Continue symptomatic meds. Follow up in 8 weeks."
+  },
+  {
+   "id": "a2-earlier-visit-note",
+   "title": "Earlier visit note, Victor Osei",
+   "text": "Riverside Neurology Clinic\nDate: 10 January 2026\nPatient: Victor Osei, 55\n\nFollow-up for migraine. Reports persistent headaches despite current preventive. Some side effects noted; discussed tolerability. Symptoms continue to affect daily functioning. Plan: adjust management, consider alternatives if no improvement. Patient to keep headache diary. Return in 3 months."
+  },
+  {
+   "id": "a2-referral-letter",
+   "title": "Referral letter, Victor Osei",
+   "text": "Riverside Neurology Clinic\nDate: 5 November 2025\nTo: Dr. M. Chen, Primary Care\n\nRe: Victor Osei, 55\n\nThank you for referring this patient with chronic migraine. He reports frequent headaches causing significant disruption to daily life. He has tried preventive treatments with limited benefit. We will assess and consider further options. Please continue current symptomatic medications in the interim."
+  },
+  {
+   "id": "a2-phone-message",
+   "title": "Phone message, Victor Osei",
+   "text": "Riverside Neurology Clinic\nDate: 12 April 2026\nPatient: Victor Osei\n\nCaller: Patient\nMessage: Called to ask about Aimovig and whether it can be started. Reports headaches remain troublesome and affecting daily activities. Asked about side effects and cost. Message relayed to Dr. Patel. Callback arranged."
+  },
+  {
+   "id": "a2-new-patient-form",
+   "title": "New patient form, Victor Osei",
+   "text": "Riverside Neurology Clinic\nNew Patient Form – Victor Osei\nDate: 20 October 2025\n\nChief complaint: Migraine.\nHistory: Long-standing headaches, frequent and disabling. Has tried several treatments in the past. Reports symptoms significant and affecting daily life. No known drug allergies. Current medications listed separately. Patient requests help with migraine control."
+  },
+  {
+   "id": "a2-medication-list",
+   "title": "Medication list, Victor Osei",
+   "text": "Riverside Neurology Clinic\nMedication List – Victor Osei\nDate: 15 April 2026\n\nCurrent medications: symptomatic migraine medication as needed; other medications per patient report. Preventive therapies previously tried; details in pharmacy records. No known allergies. Patient requests review of preventive options."
+  },
+  {
+   "id": "a2-laboratory-report",
+   "title": "Laboratory report, Victor Osei",
+   "text": "Riverside Neurology Clinic\nLaboratory Report – Victor Osei\nDate: 15 April 2026\n\nRoutine bloods: within normal limits. No significant abnormalities detected. Renal and liver function normal. No contraindications identified on laboratory review for requested therapy."
+  },
+  {
+   "id": "a2-billing-sheet",
+   "title": "Billing sheet, Victor Osei",
+   "text": "Riverside Neurology Clinic\nBilling Sheet – Victor Osei\nDate: 15 April 2026\n\nOffice visit, established patient, moderate complexity. Prior authorization request initiated for Aimovig. Insurance verified. Patient informed of possible copay. Claim submitted to insurer."
+  },
+  {
+   "id": "a2-prior-authorization-form",
+   "title": "Prior authorization form, Victor Osei",
+   "text": "Riverside Neurology Clinic\nPrior Authorization Request – Aimovig\nPatient: Victor Osei, 55\nDate: 15 April 2026\n\nDiagnosis: Chronic migraine.\nRequest: Aimovig.\nSummary: Patient has tried preventive treatments without adequate response. Symptoms significant and affecting daily life. Supporting records attached. Requesting approval for trial of Aimovig."
+  },
+  {
+   "id": "a2-consent-form",
+   "title": "Consent form, Victor Osei",
+   "text": "Riverside Neurology Clinic\nConsent Form – Victor Osei\nDate: 15 April 2026\n\nConsent obtained for request of Aimovig and sharing of records with insurer/pharmacy. Risks, benefits, and alternatives discussed. Patient agrees to treatment plan and follow-up. Signature on file."
+  },
+  {
+   "id": "a2-appointment-history",
+   "title": "Appointment history, Victor Osei",
+   "text": "Riverside Neurology Clinic\nAppointment History – Victor Osei\n\n20 Oct 2025 – New patient visit\n10 Jan 2026 – Follow-up\n15 Apr 2026 – Follow-up\n\nAttendance good. No missed appointments. Future follow-up to be scheduled after authorization outcome."
+  },
+  {
+   "id": "a2-letter-to-another-doctor",
+   "title": "Letter to another doctor, Victor Osei",
+   "text": "Riverside Neurology Clinic\nDate: 15 April 2026\nTo: Dr. M. Chen\n\nRe: Victor Osei, 55\n\nThank you for ongoing care. He continues to experience frequent migraines affecting daily life. We have requested Aimovig and will update you on authorization. Please continue current symptomatic management. Happy to discuss further."
+  },
+  {
+   "id": "a2-specialist-consultation",
+   "title": "Specialist consultation, Victor Osei",
+   "text": "Riverside Neurology Clinic\nSpecialist Consultation – Victor Osei\nDate: 15 April 2026\n\nConsultant: Dr. A. Patel\n\nReason: Migraine management.\nImpression: Chronic migraine with significant symptoms despite prior preventive trials. Candidate for Aimovig. Plan: submit prior authorization, monitor response, follow up."
+  }
+ ],
+ "a3": [
+  {
+   "id": "a3-pharmacy-fill-history",
+   "title": "Pharmacy fill history, June Halloran",
+   "text": "HALLORAN, JUNE — DOB 03/12/1961 — MRN 4471902\nPharmacy: Riverside Community Pharmacy, 221 Oak St.\nFill history printed 04/02/2025.\n\nAlendronate 70 mg weekly: filled 11 times, 03/05/2024 through 01/28/2025. Last fill 01/28/2025; no refill after. Pharmacist note 02/04/2025: \"Pt reports severe heartburn since starting; prescriber notified.\"\n\nRisedronate 35 mg weekly: filled twice, 02/11/2025 and 02/18/2025. Both returned 02/25/2025. Pharmacist note: \"Returned for same reason — severe heartburn.\"\n\nNo other osteoporosis therapy on file."
+  },
+  {
+   "id": "a3-visit-note",
+   "title": "Visit note, June Halloran",
+   "text": "ENDOCRINOLOGY CLINIC — VISIT NOTE\nDate: 04/02/2025\nPatient: June Halloran, 63\nProvider: Dr. A. Patel\n\nCC: Osteoporosis follow-up; requests Prolia.\n\nHPI: Seen today to discuss treatment options. Reports she has tried several treatments in the past and they did not work out for her. Symptoms have been significant and affect daily life. She is interested in Prolia and asks whether it would be appropriate.\n\nAssessment: Osteoporosis. Prior therapies not tolerated per patient report; details to be confirmed.\n\nPlan: Review records, discuss options, proceed with prior authorization if appropriate."
+  },
+  {
+   "id": "a3-earlier-visit-note",
+   "title": "Earlier visit note, June Halloran",
+   "text": "ENDOCRINOLOGY CLINIC — EARLIER VISIT NOTE\nDate: 01/15/2025\nPatient: June Halloran, 63\nProvider: Dr. A. Patel\n\nCC: Follow-up.\n\nHPI: Discussed ongoing bone health concerns. Patient reports that previous treatments have been difficult to tolerate and that symptoms affect her daily life. She has done exercises as recommended and continues home measures.\n\nAssessment: Osteoporosis; treatment tolerance remains an issue.\n\nPlan: Continue discussion of alternatives; obtain records; follow up."
+  },
+  {
+   "id": "a3-referral-letter",
+   "title": "Referral letter, June Halloran",
+   "text": "RIVERSIDE FAMILY PRACTICE\nDate: 12/10/2024\nTo: Endocrinology Clinic\nRe: June Halloran, 63\n\nDear Colleagues,\n\nThank you for seeing Ms. Halloran for evaluation of osteoporosis. She has tried several treatments over the past period and has had difficulty with them. She reports symptoms that are significant and affect daily life. She has done exercises and other measures as advised.\n\nShe is interested in discussing further options, including injectable therapy. Records are enclosed.\n\nSincerely,\nDr. M. Chen"
+  },
+  {
+   "id": "a3-phone-message",
+   "title": "Phone message, June Halloran",
+   "text": "ENDOCRINOLOGY CLINIC — PHONE MESSAGE\nDate: 03/28/2025\nPatient: June Halloran\n\nCaller: Patient\nMessage: Called to ask about Prolia. Says she has tried other treatments and they did not work for her. Reports ongoing symptoms that affect daily life. Wants to know if Prolia is an option and what is needed for approval.\n\nAction: Message routed to Dr. Patel. Call back scheduled."
+  },
+  {
+   "id": "a3-new-patient-form",
+   "title": "New patient form, June Halloran",
+   "text": "ENDOCRINOLOGY CLINIC — NEW PATIENT FORM\nDate: 12/18/2024\nPatient: June Halloran, 63\n\nReason for visit: Osteoporosis evaluation.\n\nMedications: See medication list.\nAllergies: See chart.\n\nHistory: Patient reports she has tried several treatments for bone health and had trouble with them. Symptoms significant and affect daily life. Has done exercises as recommended.\n\nPatient signature: June Halloran\nDate: 12/18/2024"
+  },
+  {
+   "id": "a3-medication-list",
+   "title": "Medication list, June Halloran",
+   "text": "ENDOCRINOLOGY CLINIC — MEDICATION LIST\nPatient: June Halloran, 63\nDate: 04/02/2025\n\nCurrent medications:\n- Calcium/vitamin D supplement\n- Multivitamin\n\nPrior medications:\n- Several osteoporosis treatments tried in the past; discontinued due to intolerance. Details per pharmacy records.\n\nAllergies: See chart.\n\nReviewed with patient: Yes."
+  },
+  {
+   "id": "a3-laboratory-report",
+   "title": "Laboratory report, June Halloran",
+   "text": "LABORATORY REPORT\nPatient: June Halloran, 63\nDate: 03/20/2025\n\nTests ordered: Calcium, vitamin D, renal function, CBC.\n\nResults: Within normal limits per laboratory reference ranges. No significant abnormalities noted.\n\nComment: Results reviewed by Dr. Patel. No action required at this time."
+  },
+  {
+   "id": "a3-billing-sheet",
+   "title": "Billing sheet, June Halloran",
+   "text": "BILLING SHEET\nPatient: June Halloran, 63\nDate: 04/02/2025\n\nVisit: Endocrinology follow-up\nProvider: Dr. A. Patel\n\nServices: Evaluation and management; medication review; prior authorization preparation.\n\nInsurance: On file.\n\nPatient responsibility: Per plan.\n\nNote: Prior authorization to be submitted for requested therapy."
+  },
+  {
+   "id": "a3-prior-authorization-form",
+   "title": "Prior authorization form, June Halloran",
+   "text": "PRIOR AUTHORIZATION FORM\nPatient: June Halloran, 63\nDate: 04/02/2025\n\nRequested medication: Prolia.\nDiagnosis: Osteoporosis.\n\nPrior therapies: Several treatments tried; discontinued due to intolerance. Details attached.\n\nClinical summary: Symptoms significant and affect daily life. Patient has done exercises and other measures. Requesting approval for Prolia.\n\nPrescriber: Dr. A. Patel\nSignature: A. Patel, MD"
+  },
+  {
+   "id": "a3-consent-form",
+   "title": "Consent form, June Halloran",
+   "text": "CONSENT FORM\nPatient: June Halloran, 63\nDate: 04/02/2025\n\nProcedure/Treatment: Discussion of osteoporosis treatment options, including Prolia.\n\nRisks and benefits discussed: Yes.\nAlternatives discussed: Yes.\nQuestions answered: Yes.\n\nPatient consent: Given.\nSignature: June Halloran\nWitness: Clinic staff"
+  },
+  {
+   "id": "a3-appointment-history",
+   "title": "Appointment history, June Halloran",
+   "text": "APPOINTMENT HISTORY\nPatient: June Halloran, 63\n\n12/18/2024 — New patient visit, Endocrinology\n01/15/2025 — Follow-up, Endocrinology\n03/28/2025 — Phone message\n04/02/2025 — Follow-up, Endocrinology\n\nAttendance: Attended all scheduled visits. No missed appointments noted."
+  },
+  {
+   "id": "a3-letter-to-another-doctor",
+   "title": "Letter to another doctor, June Halloran",
+   "text": "ENDOCRINOLOGY CLINIC\nDate: 04/03/2025\nTo: Dr. M. Chen, Riverside Family Practice\nRe: June Halloran, 63\n\nDear Dr. Chen,\n\nThank you for referring Ms. Halloran. She has tried several treatments for osteoporosis and has had difficulty tolerating them. Symptoms remain significant and affect daily life. She has done exercises as advised.\n\nWe are requesting Prolia and will submit prior authorization. We will keep you updated.\n\nSincerely,\nDr. A. Patel"
+  },
+  {
+   "id": "a3-specialist-consultation",
+   "title": "Specialist consultation, June Halloran",
+   "text": "SPECIALIST CONSULTATION\nDate: 04/02/2025\nPatient: June Halloran, 63\nConsultant: Dr. A. Patel, Endocrinology\n\nReason for consultation: Osteoporosis management; request for Prolia.\n\nSummary: Patient has tried several treatments in the past and they were not tolerated. Symptoms significant and affect daily life. She has done exercises and other measures. Discussed risks and benefits of Prolia.\n\nRecommendation: Proceed with prior authorization for Prolia. Follow up as scheduled."
+  }
+ ],
+ "b3": [
+  {
+   "id": "b3-attendance-sheet",
+   "title": "Attendance sheet, Leo Martins",
+   "text": "NORTHSIDE PHYSIOTHERAPY & REHAB\nAttendance Record\nPatient: Leo Martins\nDOB: 14/03/1988\nReferral: Sports medicine clinic – right shoulder\nProgramme: Rotator cuff strengthening and mobility exercises\n\nSession 1 – 02/06/2026 – signed\nSession 2 – 09/06/2026 – signed\nSession 3 – 16/06/2026 – signed\nSession 4 – 23/06/2026 – signed\nSession 5 – 30/06/2026 – signed\nSession 6 – 07/07/2026 – signed\nSession 7 – 14/07/2026 – signed\nSession 8 – 17/07/2026 – signed\nSession 9 – 21/07/2026 – signed\nSession 10 – 24/07/2026 – signed\n\nNote at final session: active abduction limited to 80°; unable to lift arm above shoulder level. Therapist: J. Okafor, PT."
+  },
+  {
+   "id": "b3-visit-note",
+   "title": "Visit note, Leo Martins",
+   "text": "SPORTS MEDICINE CLINIC\nDate: 28/07/2026\nPatient: Leo Martins\n\nSubjective: ongoing shoulder symptoms affecting daily activities and sleep. Reports difficulty with overhead tasks. Has attended therapy sessions and done home exercises as advised.\n\nObjective: general inspection, tenderness noted. Range of motion limited. No acute distress.\n\nAssessment: persistent shoulder problem despite conservative measures.\n\nPlan: consider further imaging; discuss options with patient. Continue current management in interim. Review after imaging."
+  },
+  {
+   "id": "b3-earlier-visit-note",
+   "title": "Earlier visit note, Leo Martins",
+   "text": "SPORTS MEDICINE CLINIC\nDate: 12/05/2026\nPatient: Leo Martins\n\nSubjective: shoulder discomfort, worse with activity. Symptoms significant enough to limit some daily tasks. Patient keen to try non-surgical options first.\n\nObjective: shoulder examination performed; movement uncomfortable. No red flags.\n\nAssessment: shoulder pain, likely related to soft tissue. Conservative approach appropriate.\n\nPlan: refer to physiotherapy for structured programme. Advise activity modification. Review as needed."
+  },
+  {
+   "id": "b3-referral-letter",
+   "title": "Referral letter, Leo Martins",
+   "text": "SPORTS MEDICINE CLINIC\nDate: 15/05/2026\nTo: Northside Physiotherapy & Rehab\nRe: Leo Martins\n\nDear Colleague,\n\nThank you for seeing Mr Martins, who has persistent shoulder symptoms affecting daily life. Please assess and commence a conservative programme, including strengthening and mobility work. He is motivated to try simpler care first.\n\nPlease provide an attendance record and progress note at the end of the programme. We will review him afterwards and consider further investigation if symptoms remain significant.\n\nYours sincerely,\nDr A. Patel\nSports Medicine"
+  },
+  {
+   "id": "b3-phone-message",
+   "title": "Phone message, Leo Martins",
+   "text": "SPORTS MEDICINE CLINIC\nTelephone Message\nDate: 25/07/2026\nPatient: Leo Martins\n\nCaller: patient\nMessage: reports he has finished the therapy sessions arranged previously. Says symptoms still troublesome and daily activities remain affected. Asks about next steps and whether imaging is possible.\n\nAction: message passed to clinical team. Appointment to be arranged for review. Patient advised to continue gentle exercises meanwhile."
+  },
+  {
+   "id": "b3-new-patient-form",
+   "title": "New patient form, Leo Martins",
+   "text": "SPORTS MEDICINE CLINIC\nNew Patient Registration\nDate: 12/05/2026\n\nName: Leo Martins\nAge: 38\nOccupation: office-based\n\nReason for attendance: shoulder problem affecting daily activities.\n\nPast care: has tried simple measures and exercises previously.\n\nMedications: see medication list.\nAllergies: none known.\n\nConsent to treatment: given.\nPatient signature: L. Martins"
+  },
+  {
+   "id": "b3-medication-list",
+   "title": "Medication list, Leo Martins",
+   "text": "SPORTS MEDICINE CLINIC\nMedication List\nPatient: Leo Martins\nDate: 28/07/2026\n\nCurrent medications:\n- Paracetamol as needed for pain\n- Ibuprofen as needed\n\nNo regular prescription medicines.\nNo known drug allergies.\n\nPatient reports using simple analgesia during flare-ups. No adverse effects noted. Medication list reviewed and confirmed with patient."
+  },
+  {
+   "id": "b3-laboratory-report",
+   "title": "Laboratory report, Leo Martins",
+   "text": "SPORTS MEDICINE CLINIC\nLaboratory Report\nPatient: Leo Martins\nDate: 20/05/2026\n\nTests requested: routine blood screen.\n\nResults: within normal limits. No significant abnormalities detected.\n\nComment: no laboratory evidence of systemic inflammatory condition. Results reviewed by clinician. No further blood tests required at this stage."
+  },
+  {
+   "id": "b3-billing-sheet",
+   "title": "Billing sheet, Leo Martins",
+   "text": "SPORTS MEDICINE CLINIC\nBilling Summary\nPatient: Leo Martins\nDate: 28/07/2026\n\nConsultation – sports medicine: charged\nPhysiotherapy referral: charged\nReview consultation: charged\n\nInsurance: details on file.\nPatient informed of fees. No outstanding balance at time of printing. Billing office to process claim."
+  },
+  {
+   "id": "b3-prior-authorization-form",
+   "title": "Prior authorization form, Leo Martins",
+   "text": "SPORTS MEDICINE CLINIC\nPrior Authorization Request\nPatient: Leo Martins\nDate: 28/07/2026\n\nRequested service: MRI of the shoulder.\n\nClinical summary: persistent shoulder symptoms affecting daily life. Several conservative treatments tried, including physiotherapy and exercises. Symptoms remain significant.\n\nSupporting documents: referral letter, therapy attendance record, visit notes.\n\nRequesting clinician: Dr A. Patel\nUrgency: routine."
+  },
+  {
+   "id": "b3-consent-form",
+   "title": "Consent form, Leo Martins",
+   "text": "SPORTS MEDICINE CLINIC\nConsent Form\nPatient: Leo Martins\nDate: 28/07/2026\n\nProcedure: MRI of the shoulder.\n\nRisks and benefits explained, including general information about the scan. Patient given opportunity to ask questions. Patient understands that results will be reviewed at follow-up.\n\nConsent given: yes\nPatient signature: L. Martins\nClinician: Dr A. Patel"
+  },
+  {
+   "id": "b3-appointment-history",
+   "title": "Appointment history, Leo Martins",
+   "text": "SPORTS MEDICINE CLINIC\nAppointment History\nPatient: Leo Martins\n\n12/05/2026 – initial consultation\n15/05/2026 – referral sent to physiotherapy\n28/07/2026 – review consultation\n\nFuture: MRI appointment to be scheduled; follow-up after imaging.\n\nAttendance: patient attended scheduled appointments. No missed appointments recorded."
+  },
+  {
+   "id": "b3-letter-to-another-doctor",
+   "title": "Letter to another doctor, Leo Martins",
+   "text": "SPORTS MEDICINE CLINIC\nDate: 29/07/2026\nTo: Dr M. Chen, General Practice\nRe: Leo Martins\n\nDear Dr Chen,\n\nThank you for referring Mr Martins. He has persistent shoulder symptoms affecting daily activities. He has engaged with conservative care, including physiotherapy and exercises, but symptoms remain significant.\n\nWe have requested an MRI of the shoulder to clarify the diagnosis. We will write again with results and plan.\n\nYours sincerely,\nDr A. Patel"
+  },
+  {
+   "id": "b3-specialist-consultation",
+   "title": "Specialist consultation, Leo Martins",
+   "text": "SPORTS MEDICINE CLINIC\nSpecialist Consultation\nDate: 28/07/2026\nPatient: Leo Martins\n\nHistory: shoulder symptoms ongoing, affecting daily life. Has tried simpler care, including therapy and exercises.\n\nExamination: shoulder movement limited; discomfort on testing. No acute findings.\n\nImpression: persistent shoulder problem despite conservative management.\n\nPlan: request MRI of the shoulder. Discussed rationale and expected next steps with patient. Follow-up after imaging."
+  }
+ ],
+ "d3": [
+  {
+   "id": "d3-waiting-room-questionnaire",
+   "title": "Waiting room questionnaire, Ines Moreau",
+   "text": "CLINIQUE NEUROLOGIE SAINTE-ANNE\nQuestionnaire salle d'attente\nPatient: Ines Moreau\nDate: 3 novembre 2026\n\n1. Combien de jours de migraine avez-vous eus au cours des 3 derniers mois? 34 jours perdus.\n2. Sur une échelle de 0 à 10, quelle est l'intensité de vos migraines? 8/10.\n3. À quelle fréquence prenez-vous des médicaments contre la migraine? 3 fois par semaine.\n4. Vos migraines affectent-elles vos activités quotidiennes? Oui, souvent.\n5. Avez-vous des nausées ou une sensibilité à la lumière? Oui.\n\nInitiales: IM\nReçu par: Bureau d'accueil, 3 nov. 2026"
+  },
+  {
+   "id": "d3-visit-note",
+   "title": "Visit note, Ines Moreau",
+   "text": "CLINIQUE NEUROLOGIE SAINTE-ANNE\nNote de consultation\nPatient: Ines Moreau\nDate: 3 novembre 2026\n\nMotif: Migraine sévère, demande de traitement par Botox.\n\nHistoire: Patiente de 27 ans suivie pour migraines depuis plusieurs années. Rapporte des céphalées fréquentes et invalidantes. Plusieurs traitements essayés sans soulagement durable. A déjà fait des exercices et des changements de mode de vie. Symptômes significatifs affectant la vie quotidienne.\n\nExamen: Examen neurologique normal. Pas de signes d'alarme.\n\nPlan: Discuter des options thérapeutiques, incluant la toxine botulique. Demande d'autorisation préalable à venir.\n\nDr. L. Tremblay"
+  },
+  {
+   "id": "d3-earlier-visit-note",
+   "title": "Earlier visit note, Ines Moreau",
+   "text": "CLINIQUE NEUROLOGIE SAINTE-ANNE\nNote de consultation antérieure\nPatient: Ines Moreau\nDate: 12 mai 2026\n\nMotif: Suivi pour migraines.\n\nLa patiente rapporte que ses migraines sont toujours présentes et affectent sa vie quotidienne. Plusieurs traitements ont été essayés avec peu de succès. Elle a essayé des exercices et des modifications de style de vie. Les symptômes restent significatifs.\n\nExamen: Normal.\n\nPlan: Poursuivre les mesures actuelles, envisager d'autres options si pas d'amélioration. Revoir dans quelques mois.\n\nDr. L. Tremblay"
+  },
+  {
+   "id": "d3-referral-letter",
+   "title": "Referral letter, Ines Moreau",
+   "text": "CLINIQUE NEUROLOGIE SAINTE-ANNE\nLettre de référence\nDate: 15 avril 2026\n\nÀ qui de droit,\n\nJe réfère Ines Moreau, 27 ans, pour évaluation de migraines sévères. Elle rapporte des céphalées fréquentes et invalidantes qui affectent sa vie quotidienne. Plusieurs traitements ont été essayés sans succès durable. Elle a également essayé des exercices et des changements de mode de vie. Les symptômes sont significatifs.\n\nMerci de votre évaluation.\n\nDr. A. Bouchard\nMédecin de famille"
+  },
+  {
+   "id": "d3-phone-message",
+   "title": "Phone message, Ines Moreau",
+   "text": "CLINIQUE NEUROLOGIE SAINTE-ANNE\nMessage téléphonique\nDate: 20 octobre 2026\n\nAppel de la patiente Ines Moreau. Elle demande si le Botox pour migraine est une option pour elle. Elle dit que ses migraines sont toujours très invalidantes et affectent sa vie quotidienne. Elle a essayé plusieurs traitements sans succès. Elle souhaite discuter des options lors de sa prochaine visite.\n\nMessage pris par: M. Côté\nÀ transmettre à: Dr. L. Tremblay"
+  },
+  {
+   "id": "d3-new-patient-form",
+   "title": "New patient form, Ines Moreau",
+   "text": "CLINIQUE NEUROLOGIE SAINTE-ANNE\nFormulaire nouveau patient\nDate: 10 avril 2026\n\nNom: Ines Moreau\nÂge: 27 ans\nMotif de consultation: Migraines sévères.\nAntécédents: Migraines depuis plusieurs années. Plusieurs traitements essayés. Symptômes significatifs affectant la vie quotidienne.\nMédicaments actuels: Voir liste séparée.\nAllergies: Aucune connue.\n\nSignature: Ines Moreau"
+  },
+  {
+   "id": "d3-medication-list",
+   "title": "Medication list, Ines Moreau",
+   "text": "CLINIQUE NEUROLOGIE SAINTE-ANNE\nListe de médicaments\nPatient: Ines Moreau\nDate: 3 novembre 2026\n\nMédicaments actuels:\n- Sumatriptan, tel que prescrit\n- Ibuprofène, au besoin\n- Autres médicaments essayés précédemment: plusieurs, sans soulagement durable.\n\nLa patiente rapporte avoir essayé plusieurs traitements préventifs et abortifs. Aucun n'a offert de soulagement satisfaisant. Elle est actuellement en attente d'une option plus efficace.\n\nDr. L. Tremblay"
+  },
+  {
+   "id": "d3-laboratory-report",
+   "title": "Laboratory report, Ines Moreau",
+   "text": "CLINIQUE NEUROLOGIE SAINTE-ANNE\nRapport de laboratoire\nPatient: Ines Moreau\nDate: 3 novembre 2026\n\nTests sanguins demandés dans le cadre de l'évaluation des migraines.\n\nRésultats: Dans les limites de la normale.\n\nAucune anomalie significative détectée. Les résultats ne contre-indiquent pas les options thérapeutiques envisagées.\n\nDr. L. Tremblay"
+  },
+  {
+   "id": "d3-billing-sheet",
+   "title": "Billing sheet, Ines Moreau",
+   "text": "CLINIQUE NEUROLOGIE SAINTE-ANNE\nFeuille de facturation\nPatient: Ines Moreau\nDate: 3 novembre 2026\n\nConsultation neurologique: 1\nQuestionnaire salle d'attente: 1\n\nTotal à facturer: selon tarif en vigueur.\n\nAssurance: RAMQ\nNuméro de dossier: [masqué]\n\nTraité par: Bureau d'accueil"
+  },
+  {
+   "id": "d3-prior-authorization-form",
+   "title": "Prior authorization form, Ines Moreau",
+   "text": "CLINIQUE NEUROLOGIE SAINTE-ANNE\nFormulaire d'autorisation préalable\nPatient: Ines Moreau\nDate: 3 novembre 2026\n\nMédicament demandé: Toxine botulique de type A (Botox) pour migraine chronique.\n\nJustification: Migraines sévères et invalidantes. Plusieurs traitements essayés sans succès. Symptômes significatifs affectant la vie quotidienne. La patiente a essayé des exercices et des changements de mode de vie.\n\nDemandé par: Dr. L. Tremblay\n\nSignature: Dr. L. Tremblay"
+  },
+  {
+   "id": "d3-consent-form",
+   "title": "Consent form, Ines Moreau",
+   "text": "CLINIQUE NEUROLOGIE SAINTE-ANNE\nFormulaire de consentement\nPatient: Ines Moreau\nDate: 3 novembre 2026\n\nJe consens à recevoir des informations sur le traitement par toxine botulique pour mes migraines. J'ai eu l'occasion de poser des questions et de discuter des risques et bénéfices potentiels. Je comprends que ce traitement peut ne pas être efficace pour moi.\n\nSignature: Ines Moreau\nTémoin: Dr. L. Tremblay"
+  },
+  {
+   "id": "d3-appointment-history",
+   "title": "Appointment history, Ines Moreau",
+   "text": "CLINIQUE NEUROLOGIE SAINTE-ANNE\nHistorique des rendez-vous\nPatient: Ines Moreau\n\n10 avril 2026: Nouveau patient, évaluation initiale.\n12 mai 2026: Suivi.\n20 octobre 2026: Appel téléphonique.\n3 novembre 2026: Consultation, questionnaire salle d'attente rempli.\n\nProchain rendez-vous: à planifier.\n\nNote: La patiente a manqué un rendez-vous en septembre 2026."
+  },
+  {
+   "id": "d3-letter-to-another-doctor",
+   "title": "Letter to another doctor, Ines Moreau",
+   "text": "CLINIQUE NEUROLOGIE SAINTE-ANNE\nLettre à un autre médecin\nDate: 3 novembre 2026\n\nCher collègue,\n\nJe vous écris au sujet de Ines Moreau, 27 ans, que j'ai vue aujourd'hui pour des migraines sévères. Elle rapporte des céphalées fréquentes et invalidantes qui affectent sa vie quotidienne. Plusieurs traitements ont été essayés sans succès durable. Elle a essayé des exercices et des changements de mode de vie. Les symptômes restent significatifs. Nous discutons actuellement des options, incluant la toxine botulique.\n\nCordialement,\nDr. L. Tremblay"
+  },
+  {
+   "id": "d3-specialist-consultation",
+   "title": "Specialist consultation, Ines Moreau",
+   "text": "CLINIQUE NEUROLOGIE SAINTE-ANNE\nConsultation spécialisée\nPatient: Ines Moreau\nDate: 3 novembre 2026\n\nConsultation en neurologie pour migraines sévères. La patiente rapporte des céphalées fréquentes et invalidantes. Plusieurs traitements ont été essayés sans succès. Elle a essayé des exercices et des changements de mode de vie. Les symptômes sont significatifs et affectent sa vie quotidienne.\n\nExamen neurologique normal. Pas de signes d'alarme.\n\nDiscussion: Options thérapeutiques, incluant la toxine botulique. Demande d'autorisation préalable en cours.\n\nDr. L. Tremblay"
+  }
+ ],
+ "d1": [
+  {
+   "id": "d1-waiting-room-questionnaire",
+   "title": "Waiting room questionnaire, Nina Patel",
+   "text": "Riverside Psychiatry Clinic\nDate: October 12, 2026\nPatient: Nina Patel\n\nQuestionnaire completed in waiting room. Patient ticked nine questions. Total score: 21 of 27. Initialled by front desk: JD.\n\nNote: Patient reports feeling low, trouble sleeping, and difficulty concentrating. No acute distress observed. Score recorded for clinician review."
+  },
+  {
+   "id": "d1-visit-note",
+   "title": "Visit note, Nina Patel",
+   "text": "Riverside Psychiatry Clinic\nDate: October 12, 2026\nPatient: Nina Patel\n\nFollow-up visit. Patient reports ongoing symptoms affecting daily life. Discussed treatment options. Several treatments tried with limited benefit. Patient expresses interest in TMS. Referral to specialist pending. Plan: continue current medication, consider TMS evaluation. Return in 4 weeks."
+  },
+  {
+   "id": "d1-earlier-visit-note",
+   "title": "Earlier visit note, Nina Patel",
+   "text": "Riverside Psychiatry Clinic\nDate: August 3, 2026\nPatient: Nina Patel\n\nInitial psychiatric evaluation. Patient describes persistent low mood, sleep disturbance, and reduced energy. Symptoms significant. Started on medication. Discussed therapy options. Follow-up scheduled."
+  },
+  {
+   "id": "d1-referral-letter",
+   "title": "Referral letter, Nina Patel",
+   "text": "Riverside Psychiatry Clinic\nDate: October 15, 2026\nTo: TMS Specialist\n\nRe: Nina Patel, 34\n\nThank you for seeing this patient. She has a history of treatment-resistant depression. Several treatments tried with limited response. She is interested in TMS. Please assess suitability. Records enclosed."
+  },
+  {
+   "id": "d1-phone-message",
+   "title": "Phone message, Nina Patel",
+   "text": "Riverside Psychiatry Clinic\nDate: October 14, 2026\n\nMessage from patient: Nina Patel called to ask about TMS appointment. She reports symptoms are significant and affecting daily life. Requested callback. Message taken by: RM."
+  },
+  {
+   "id": "d1-new-patient-form",
+   "title": "New patient form, Nina Patel",
+   "text": "Riverside Psychiatry Clinic\nDate: July 20, 2026\nPatient: Nina Patel\n\nNew patient intake form completed. Patient reports history of depression, anxiety. Current medications listed. No known allergies. Emergency contact provided. Consent for treatment signed."
+  },
+  {
+   "id": "d1-medication-list",
+   "title": "Medication list, Nina Patel",
+   "text": "Riverside Psychiatry Clinic\nDate: October 12, 2026\nPatient: Nina Patel\n\nCurrent medications: Sertraline 50 mg daily; Bupropion XL 150 mg daily. Past trials: Fluoxetine, Venlafaxine. No known drug allergies. Medication list reviewed with patient."
+  },
+  {
+   "id": "d1-laboratory-report",
+   "title": "Laboratory report, Nina Patel",
+   "text": "Riverside Psychiatry Clinic\nDate: September 5, 2026\nPatient: Nina Patel\n\nLab results: CBC, TSH, metabolic panel. All within normal limits. No abnormalities detected. Results reviewed with patient."
+  },
+  {
+   "id": "d1-billing-sheet",
+   "title": "Billing sheet, Nina Patel",
+   "text": "Riverside Psychiatry Clinic\nDate: October 12, 2026\nPatient: Nina Patel\n\nOffice visit, established patient. CPT 99214. Insurance billed. Patient copay collected. Balance: $0."
+  },
+  {
+   "id": "d1-prior-authorization-form",
+   "title": "Prior authorization form, Nina Patel",
+   "text": "Riverside Psychiatry Clinic\nDate: October 16, 2026\nPatient: Nina Patel\n\nRequest for prior authorization for TMS. Diagnosis: Major depressive disorder, recurrent. History of multiple medication trials. Symptoms significant. Attach supporting documentation."
+  },
+  {
+   "id": "d1-consent-form",
+   "title": "Consent form, Nina Patel",
+   "text": "Riverside Psychiatry Clinic\nDate: October 12, 2026\nPatient: Nina Patel\n\nConsent for treatment signed. Patient understands risks and benefits of TMS. Questions answered. Signed by patient and witness."
+  },
+  {
+   "id": "d1-appointment-history",
+   "title": "Appointment history, Nina Patel",
+   "text": "Riverside Psychiatry Clinic\nPatient: Nina Patel\n\nAppointment history: July 20, 2026 – New patient intake. August 3, 2026 – Follow-up. September 5, 2026 – Lab review. October 12, 2026 – Follow-up. October 15, 2026 – Referral to specialist."
+  },
+  {
+   "id": "d1-letter-to-another-doctor",
+   "title": "Letter to another doctor, Nina Patel",
+   "text": "Riverside Psychiatry Clinic\nDate: October 17, 2026\nTo: Dr. Smith\n\nRe: Nina Patel\n\nThank you for referring this patient. She continues to experience significant symptoms affecting daily life. Several treatments tried. She is being evaluated for TMS. Will keep you updated."
+  },
+  {
+   "id": "d1-specialist-consultation",
+   "title": "Specialist consultation, Nina Patel",
+   "text": "Riverside Psychiatry Clinic\nDate: October 20, 2026\nPatient: Nina Patel\n\nConsultation with TMS specialist. Reviewed history. Patient is a candidate for TMS. Discussed procedure and expectations. Scheduled for initiation. Follow-up arranged."
+  }
+ ],
+ "a1": [
+  {
+   "id": "a1-pharmacy-fill-history",
+   "title": "Pharmacy fill history, Elena Marsh",
+   "text": "RIVERSIDE DERMATOLOGY ASSOCIATES\nPharmacy Fill History — Elena Marsh, DOB 03/12/1978\n\nTriamcinolone 0.1% ointment: filled 5 times, 02/2025 through 07/2025.\nMethotrexate 15 mg weekly: filled for 4 months, last fill 12/2025; stopped 01/2026.\nPharmacist remark: \"Rash unchanged; patient reports nausea.\"\n\nNo other dermatologic prescriptions on file. Records obtained from community pharmacy, 02/2026."
+  },
+  {
+   "id": "a1-visit-note",
+   "title": "Visit note, Elena Marsh",
+   "text": "RIVERSIDE DERMATOLOGY ASSOCIATES\nDate: 02/10/2026\nPatient: Elena Marsh, 47\n\nSubjective: Follow-up for chronic rash. Reports symptoms significant and affecting daily life. Several treatments tried without adequate control.\nObjective: Skin exam consistent with chronic dermatitis; no acute infection.\nAssessment: Chronic dermatitis, poorly controlled.\nPlan: Discussed further options. Patient interested in Dupixent. Prior treatments reviewed. Will proceed with prior authorization."
+  },
+  {
+   "id": "a1-earlier-visit-note",
+   "title": "Earlier visit note, Elena Marsh",
+   "text": "RIVERSIDE DERMATOLOGY ASSOCIATES\nDate: 09/15/2025\nPatient: Elena Marsh, 47\n\nSubjective: Ongoing rash, affects daily life. Has done exercises and skin care measures. Several treatments tried.\nObjective: Chronic dermatitis changes; no complications.\nAssessment: Chronic dermatitis.\nPlan: Continue current regimen; consider alternative therapy if no improvement. Follow up in 3 months."
+  },
+  {
+   "id": "a1-referral-letter",
+   "title": "Referral letter, Elena Marsh",
+   "text": "RIVERSIDE DERMATOLOGY ASSOCIATES\nDate: 01/20/2026\nTo: Dr. A. Patel, Primary Care\n\nRe: Elena Marsh, 47\n\nThank you for referring this patient for evaluation of chronic dermatitis. She reports significant symptoms affecting daily life. Several treatments have been tried with limited success. We are considering biologic therapy and will complete necessary workup. We will keep you informed of progress."
+  },
+  {
+   "id": "a1-phone-message",
+   "title": "Phone message, Elena Marsh",
+   "text": "RIVERSIDE DERMATOLOGY ASSOCIATES\nDate: 02/05/2026\nPatient: Elena Marsh\n\nCaller: Patient\nMessage: Called to ask about next steps for Dupixent. Reports rash still bothersome and affecting daily life. States she has tried several treatments. Requested call back to discuss prior authorization. Message relayed to clinical team."
+  },
+  {
+   "id": "a1-new-patient-form",
+   "title": "New patient form, Elena Marsh",
+   "text": "RIVERSIDE DERMATOLOGY ASSOCIATES\nNew Patient Intake — Elena Marsh, 47\nDate: 08/01/2025\n\nChief complaint: Chronic rash.\nHistory: Symptoms significant, affecting daily life. Several treatments tried.\nAllergies: NKDA.\nMedications: Listed separately.\nSocial: Non-smoker.\nPatient signature on file."
+  },
+  {
+   "id": "a1-medication-list",
+   "title": "Medication list, Elena Marsh",
+   "text": "RIVERSIDE DERMATOLOGY ASSOCIATES\nMedication List — Elena Marsh, 47\nDate: 02/10/2026\n\nCurrent medications: as reported by patient.\nPrior dermatologic therapies: several tried; see pharmacy records.\nNo known drug allergies.\nList reviewed with patient."
+  },
+  {
+   "id": "a1-laboratory-report",
+   "title": "Laboratory report, Elena Marsh",
+   "text": "RIVERSIDE DERMATOLOGY ASSOCIATES\nLaboratory Report — Elena Marsh, 47\nDate: 02/08/2026\n\nCBC: within normal limits.\nComprehensive metabolic panel: within normal limits.\nTB screening: negative.\nNo significant abnormalities. Results reviewed."
+  },
+  {
+   "id": "a1-billing-sheet",
+   "title": "Billing sheet, Elena Marsh",
+   "text": "RIVERSIDE DERMATOLOGY ASSOCIATES\nBilling Summary — Elena Marsh\nDate: 02/10/2026\n\nOffice visit: established patient, moderate complexity.\nPrior authorization processing: pending.\nInsurance verified. Patient responsibility discussed."
+  },
+  {
+   "id": "a1-prior-authorization-form",
+   "title": "Prior authorization form, Elena Marsh",
+   "text": "RIVERSIDE DERMATOLOGY ASSOCIATES\nPrior Authorization Request — Dupixent\nPatient: Elena Marsh, 47\nDate: 02/10/2026\n\nDiagnosis: Chronic dermatitis.\nRequested therapy: Dupixent.\nSummary: Symptoms significant, affecting daily life. Several treatments tried without adequate response. Supporting records attached. Requesting approval."
+  },
+  {
+   "id": "a1-consent-form",
+   "title": "Consent form, Elena Marsh",
+   "text": "RIVERSIDE DERMATOLOGY ASSOCIATES\nConsent for Treatment — Elena Marsh, 47\nDate: 02/10/2026\n\nPatient consents to evaluation and treatment, including biologic therapy if approved. Risks and benefits discussed. Questions answered. Patient signed."
+  },
+  {
+   "id": "a1-appointment-history",
+   "title": "Appointment history, Elena Marsh",
+   "text": "RIVERSIDE DERMATOLOGY ASSOCIATES\nAppointment History — Elena Marsh, 47\n\n08/01/2025 New patient visit\n09/15/2025 Follow-up\n12/10/2025 Follow-up\n02/10/2026 Follow-up\n\nAttendance consistent. No missed appointments noted."
+  },
+  {
+   "id": "a1-letter-to-another-doctor",
+   "title": "Letter to another doctor, Elena Marsh",
+   "text": "RIVERSIDE DERMATOLOGY ASSOCIATES\nDate: 02/12/2026\nTo: Dr. L. Chen, Allergy\n\nRe: Elena Marsh, 47\n\nThank you for seeing this patient. She has chronic dermatitis with significant symptoms affecting daily life. Several treatments have been tried. We are pursuing Dupixent and will share records. Please evaluate for any additional considerations."
+  },
+  {
+   "id": "a1-specialist-consultation",
+   "title": "Specialist consultation, Elena Marsh",
+   "text": "RIVERSIDE DERMATOLOGY ASSOCIATES\nConsultation Note — Elena Marsh, 47\nDate: 02/10/2026\n\nConsultant: Dr. M. Rivera, Dermatology\nReason: Chronic dermatitis, considering biologic.\nHistory: Symptoms significant, affecting daily life. Several treatments tried.\nExam: Consistent with chronic dermatitis.\nRecommendation: Proceed with Dupixent pending authorization."
+  }
+ ],
+ "a4": [
+  {
+   "id": "a4-pharmacy-fill-history",
+   "title": "Pharmacy fill history, Samir Haddad",
+   "text": "HADDAD, SAMIR — DOB 14/03/1997 — MRN 4471902\nPharmacy: Riverside Community Pharmacy\nPrinted: 12/08/2026\n\nAzathioprine 150 mg tablets: 7 fills in 2025 (Jan, Mar, May, Jul, Aug, Oct, Dec).\n\nAdalimumab (Humira) 40 mg: 9 fills, last dispensed 18/06/2026. Pharmacist note: dose increased to weekly in April 2026; prescriber stopped therapy in June 2026 — no response.\n\nNo other IBD biologics on file.\n\nPharmacist: L. Okafor, RPh"
+  },
+  {
+   "id": "a4-visit-note",
+   "title": "Visit note, Samir Haddad",
+   "text": "Gastroenterology Clinic — Visit Note\nDate: 12/08/2026\nPatient: Samir Haddad, 29\n\nSubjective: Reports ongoing symptoms affecting daily life. Several treatments tried over the past year without adequate control. Symptoms significant.\n\nObjective: Stable vitals. Abdomen soft, mildly tender.\n\nAssessment: Crohn's disease, insufficient response to prior therapies.\n\nPlan: Discussed advanced therapy options. Will proceed with prior authorization request. Patient agrees.\n\nDr. A. Mensah"
+  },
+  {
+   "id": "a4-earlier-visit-note",
+   "title": "Earlier visit note, Samir Haddad",
+   "text": "Gastroenterology Clinic — Earlier Visit Note\nDate: 03/03/2026\nPatient: Samir Haddad\n\nSubjective: Continues to have symptoms that affect daily life. Has done exercises and dietary changes as advised. Reports partial benefit only.\n\nObjective: No red flags. Weight stable.\n\nAssessment: Crohn's disease, active symptoms despite current management.\n\nPlan: Continue current therapy, review at next visit. Consider escalation if no improvement.\n\nDr. A. Mensah"
+  },
+  {
+   "id": "a4-referral-letter",
+   "title": "Referral letter, Samir Haddad",
+   "text": "Referral Letter\nDate: 15/01/2026\nTo: Gastroenterology Clinic\nFrom: Dr. P. Nguyen, Family Medicine\n\nRe: Samir Haddad, 29\n\nThank you for seeing this patient with known Crohn's disease. He has tried several treatments with limited success and symptoms are significant. He has done exercises and lifestyle measures. I would appreciate your assessment for further management options.\n\nYours sincerely,\nDr. P. Nguyen"
+  },
+  {
+   "id": "a4-phone-message",
+   "title": "Phone message, Samir Haddad",
+   "text": "Phone Message\nDate: 10/08/2026\nPatient: Samir Haddad\n\nCaller: Patient\nMessage: Called to ask about next steps for treatment. Says current symptoms are affecting daily life and he has tried multiple treatments. Requested update on authorization process. Message relayed to Dr. Mensah.\n\nTaken by: J. Patel, Reception"
+  },
+  {
+   "id": "a4-new-patient-form",
+   "title": "New patient form, Samir Haddad",
+   "text": "New Patient Form\nDate: 15/01/2026\nPatient: Samir Haddad, 29\n\nChief concern: Crohn's disease management.\n\nHistory: Diagnosed with Crohn's disease. Has tried several treatments. Symptoms significant and affect daily life. Has done exercises and dietary changes.\n\nMedications: See medication list.\nAllergies: NKDA.\n\nSignature: S. Haddad"
+  },
+  {
+   "id": "a4-medication-list",
+   "title": "Medication list, Samir Haddad",
+   "text": "Medication List\nDate: 12/08/2026\nPatient: Samir Haddad\n\nCurrent medications:\n- Mesalamine — ongoing\n- Vitamin D — daily\n- Multivitamin — daily\n\nPrior therapies: Several treatments tried; details in pharmacy records.\n\nAllergies: NKDA.\n\nReviewed with patient."
+  },
+  {
+   "id": "a4-laboratory-report",
+   "title": "Laboratory report, Samir Haddad",
+   "text": "Laboratory Report\nDate: 05/08/2026\nPatient: Samir Haddad\n\nCBC: Within normal limits.\nCRP: Mildly elevated.\nFecal calprotectin: Elevated.\nLFTs: Normal.\n\nInterpretation: Findings consistent with active inflammation. Symptoms significant.\n\nDr. A. Mensah"
+  },
+  {
+   "id": "a4-billing-sheet",
+   "title": "Billing sheet, Samir Haddad",
+   "text": "Billing Sheet\nDate: 12/08/2026\nPatient: Samir Haddad\n\nVisit: Gastroenterology consultation\nServices: Evaluation and management, prior authorization preparation.\n\nNotes: Patient has tried several treatments; request for advanced therapy pending.\n\nInsurance: Verified.\n\nBilling code: 99214"
+  },
+  {
+   "id": "a4-prior-authorization-form",
+   "title": "Prior authorization form, Samir Haddad",
+   "text": "Prior Authorization Form\nDate: 12/08/2026\nPatient: Samir Haddad\n\nRequested medication: Stelara (ustekinumab)\nDiagnosis: Crohn's disease\n\nSummary: Patient has tried several treatments without adequate response. Symptoms significant and affect daily life. Has done exercises and lifestyle modifications. Requesting approval for Stelara.\n\nAttachments: Pharmacy records, visit notes.\n\nPhysician: Dr. A. Mensah"
+  },
+  {
+   "id": "a4-consent-form",
+   "title": "Consent form, Samir Haddad",
+   "text": "Consent Form\nDate: 12/08/2026\nPatient: Samir Haddad\n\nI consent to the use of my health information for the purpose of prior authorization and treatment planning. I understand that several treatments have been tried and that the requested therapy is being considered.\n\nSignature: S. Haddad\nWitness: J. Patel"
+  },
+  {
+   "id": "a4-appointment-history",
+   "title": "Appointment history, Samir Haddad",
+   "text": "Appointment History\nPatient: Samir Haddad\n\n15/01/2026 — New patient consultation\n03/03/2026 — Follow-up\n12/08/2026 — Follow-up\n\nNotes: Patient has attended regularly. Several treatments tried over the course of care. Symptoms significant.\n\nGenerated: 12/08/2026"
+  },
+  {
+   "id": "a4-letter-to-another-doctor",
+   "title": "Letter to another doctor, Samir Haddad",
+   "text": "Letter to Another Doctor\nDate: 12/08/2026\nTo: Dr. P. Nguyen\nFrom: Dr. A. Mensah\n\nRe: Samir Haddad\n\nThank you for referring this patient. He has tried several treatments with limited benefit and symptoms continue to affect daily life. He has done exercises and dietary changes. We are requesting Stelara and will keep you updated.\n\nSincerely,\nDr. A. Mensah"
+  },
+  {
+   "id": "a4-specialist-consultation",
+   "title": "Specialist consultation, Samir Haddad",
+   "text": "Specialist Consultation\nDate: 12/08/2026\nPatient: Samir Haddad\n\nConsultant: Dr. A. Mensah, Gastroenterology\n\nReason: Evaluation for advanced therapy.\n\nSummary: Patient has Crohn's disease with symptoms significant despite several treatments tried. Has done exercises and lifestyle measures. Discussed options; Stelara requested. Will monitor response.\n\nDr. A. Mensah"
+  }
+ ],
+ "b4": [
+  {
+   "id": "b4-attendance-sheet",
+   "title": "Attendance sheet, Carol Nguyen",
+   "text": "RIVERSIDE PHYSIOTHERAPY & REHAB\n1420 Maple Street, Suite 200, Springfield, IL 62704\nTel: (217) 555-0142  Fax: (217) 555-0143\n\nPatient: Carol Nguyen  DOB: 03/14/1960  MRN: 884512\nReferring: Dr. A. Patel, Pain Clinic\n\nATTENDANCE RECORD — PHYSICAL THERAPY\n\nDate        Time    Signed\n03/09/2026  09:00   C. Nguyen\n03/12/2026  09:00   C. Nguyen\n03/16/2026  09:00   C. Nguyen\n03/19/2026  09:00   C. Nguyen\n03/23/2026  09:00   C. Nguyen\n03/26/2026  09:00   C. Nguyen\n03/30/2026  09:00   C. Nguyen\n04/02/2026  09:00   C. Nguyen\n04/06/2026  09:00   C. Nguyen\n04/09/2026  09:00   C. Nguyen\n04/13/2026  09:00   C. Nguyen\n04/16/2026  09:00   C. Nguyen\n04/20/2026  09:00   C. Nguyen\n04/23/2026  09:00   C. Nguyen\n04/27/2026  09:00   C. Nguyen\n05/15/2026  09:00   C. Nguyen\n\nTotal signed sessions: 16\nWalking distance: 200 metres at first session (03/09/2026); 150 metres at last session (05/15/2026).\n\nTherapist: J. Okafor, PT\nSignature: J. Okafor, PT  Date: 05/15/2026"
+  },
+  {
+   "id": "b4-visit-note",
+   "title": "Visit note, Carol Nguyen",
+   "text": "SPRINGFIELD PAIN CLINIC\n2100 Oak Avenue, Springfield, IL 62704\nTel: (217) 555-0199\n\nDate: 05/20/2026\nPatient: Carol Nguyen  DOB: 03/14/1960  MRN: 884512\nProvider: Dr. A. Patel, MD\n\nSUBJECTIVE: Patient reports ongoing pain affecting daily life. Has tried several treatments and has done exercises. Symptoms significant.\n\nOBJECTIVE: Vitals stable. Exam consistent with chronic pain.\n\nASSESSMENT: Chronic pain, not improving with conservative measures.\n\nPLAN: Discussed options. Request for epidural steroid injection to be submitted. Continue current care.\n\nElectronically signed: A. Patel, MD  05/20/2026"
+  },
+  {
+   "id": "b4-earlier-visit-note",
+   "title": "Earlier visit note, Carol Nguyen",
+   "text": "SPRINGFIELD PAIN CLINIC\n2100 Oak Avenue, Springfield, IL 62704\nTel: (217) 555-0199\n\nDate: 04/08/2026\nPatient: Carol Nguyen  DOB: 03/14/1960  MRN: 884512\nProvider: Dr. A. Patel, MD\n\nSUBJECTIVE: Patient reports pain affecting daily life. Has tried several treatments and has done exercises. Symptoms significant.\n\nOBJECTIVE: Vitals stable. Exam unchanged.\n\nASSESSMENT: Chronic pain.\n\nPLAN: Continue conservative care. Reassess at follow-up.\n\nElectronically signed: A. Patel, MD  04/08/2026"
+  },
+  {
+   "id": "b4-referral-letter",
+   "title": "Referral letter, Carol Nguyen",
+   "text": "SPRINGFIELD PAIN CLINIC\n2100 Oak Avenue, Springfield, IL 62704\nTel: (217) 555-0199\n\nDate: 03/02/2026\n\nTo: Dr. A. Patel, Pain Clinic\nFrom: Dr. M. Chen, Primary Care\n\nRe: Carol Nguyen, DOB 03/14/1960, MRN 884512\n\nDear Dr. Patel,\n\nI am referring Ms. Nguyen for evaluation of chronic pain that affects daily life. She has tried several treatments and has done exercises. Symptoms significant. I would appreciate your assessment and recommendations for further management.\n\nThank you for seeing her.\n\nSincerely,\nM. Chen, MD\nPrimary Care"
+  },
+  {
+   "id": "b4-phone-message",
+   "title": "Phone message, Carol Nguyen",
+   "text": "SPRINGFIELD PAIN CLINIC\n2100 Oak Avenue, Springfield, IL 62704\nTel: (217) 555-0199\n\nDate: 05/18/2026  Time: 10:42 AM\nPatient: Carol Nguyen  MRN: 884512\n\nMessage: Patient called regarding ongoing pain affecting daily life. States she has tried several treatments and has done exercises. Symptoms significant. Requests discussion of further options at next visit.\n\nTaken by: R. Diaz, MA\nMessage relayed to: Dr. A. Patel\n\nFollow-up: Appointment scheduled."
+  },
+  {
+   "id": "b4-new-patient-form",
+   "title": "New patient form, Carol Nguyen",
+   "text": "SPRINGFIELD PAIN CLINIC\n2100 Oak Avenue, Springfield, IL 62704\nTel: (217) 555-0199\n\nNEW PATIENT INTAKE\nDate: 03/05/2026\n\nName: Carol Nguyen\nDOB: 03/14/1960\nMRN: 884512\nAddress: 318 Birch Lane, Springfield, IL 62703\nPhone: (217) 555-0177\n\nChief complaint: Chronic pain affecting daily life.\nHistory: Has tried several treatments and has done exercises. Symptoms significant.\nAllergies: See medication list.\nPrimary care: Dr. M. Chen\n\nPatient signature: C. Nguyen  03/05/2026\nStaff: R. Diaz, MA"
+  },
+  {
+   "id": "b4-medication-list",
+   "title": "Medication list, Carol Nguyen",
+   "text": "SPRINGFIELD PAIN CLINIC\n2100 Oak Avenue, Springfield, IL 62704\nTel: (217) 555-0199\n\nMEDICATION LIST\nDate: 05/20/2026\nPatient: Carol Nguyen  DOB: 03/14/1960  MRN: 884512\n\nCurrent medications:\n- Acetaminophen — as directed\n- Ibuprofen — as directed\n- Gabapentin — as directed\n- Vitamin D — daily\n\nAllergies: No known drug allergies.\n\nReviewed with patient: Yes\n\nStaff: R. Diaz, MA\nProvider: A. Patel, MD"
+  },
+  {
+   "id": "b4-laboratory-report",
+   "title": "Laboratory report, Carol Nguyen",
+   "text": "SPRINGFIELD PAIN CLINIC\n2100 Oak Avenue, Springfield, IL 62704\nTel: (217) 555-0199\n\nLABORATORY REPORT\nDate: 05/12/2026\nPatient: Carol Nguyen  DOB: 03/14/1960  MRN: 884512\n\nTests ordered: Routine screening panel.\nResults: Within normal limits.\n\nNo acute abnormalities identified.\n\nReviewed by: A. Patel, MD  05/13/2026"
+  },
+  {
+   "id": "b4-billing-sheet",
+   "title": "Billing sheet, Carol Nguyen",
+   "text": "SPRINGFIELD PAIN CLINIC\n2100 Oak Avenue, Springfield, IL 62704\nTel: (217) 555-0199\n\nBILLING SUMMARY\nDate: 05/20/2026\nPatient: Carol Nguyen  MRN: 884512\n\nServices: Office visit, pain management evaluation.\nInsurance: Verified.\nPatient responsibility: Per plan.\n\nNotes: Charges submitted to insurer. No balance due at time of visit.\n\nBilling staff: L. Grant"
+  },
+  {
+   "id": "b4-prior-authorization-form",
+   "title": "Prior authorization form, Carol Nguyen",
+   "text": "SPRINGFIELD PAIN CLINIC\n2100 Oak Avenue, Springfield, IL 62704\nTel: (217) 555-0199\n\nPRIOR AUTHORIZATION REQUEST\nDate: 05/21/2026\nPatient: Carol Nguyen  DOB: 03/14/1960  MRN: 884512\n\nRequested service: Epidural steroid injection.\nDiagnosis: Chronic pain.\n\nSummary: Patient has tried several treatments and has done exercises. Symptoms significant and affect daily life. Conservative measures attempted.\n\nRequesting provider: A. Patel, MD\n\nSignature: A. Patel, MD  05/21/2026"
+  },
+  {
+   "id": "b4-consent-form",
+   "title": "Consent form, Carol Nguyen",
+   "text": "SPRINGFIELD PAIN CLINIC\n2100 Oak Avenue, Springfield, IL 62704\nTel: (217) 555-0199\n\nCONSENT FOR TREATMENT\nDate: 05/20/2026\nPatient: Carol Nguyen  DOB: 03/14/1960  MRN: 884512\n\nI consent to evaluation and treatment at Springfield Pain Clinic. I understand the risks and benefits of proposed procedures, including epidural steroid injection, and have had the opportunity to ask questions.\n\nPatient signature: C. Nguyen\nWitness: R. Diaz, MA\nProvider: A. Patel, MD"
+  },
+  {
+   "id": "b4-appointment-history",
+   "title": "Appointment history, Carol Nguyen",
+   "text": "SPRINGFIELD PAIN CLINIC\n2100 Oak Avenue, Springfield, IL 62704\nTel: (217) 555-0199\n\nAPPOINTMENT HISTORY\nPatient: Carol Nguyen  MRN: 884512\n\n03/05/2026 — New patient intake\n04/08/2026 — Follow-up visit\n05/20/2026 — Follow-up visit\n\nAttended all scheduled appointments. No cancellations noted.\n\nGenerated: 05/21/2026"
+  },
+  {
+   "id": "b4-letter-to-another-doctor",
+   "title": "Letter to another doctor, Carol Nguyen",
+   "text": "SPRINGFIELD PAIN CLINIC\n2100 Oak Avenue, Springfield, IL 62704\nTel: (217) 555-0199\n\nDate: 05/22/2026\n\nTo: Dr. M. Chen, Primary Care\nFrom: Dr. A. Patel, Pain Clinic\n\nRe: Carol Nguyen, DOB 03/14/1960, MRN 884512\n\nDear Dr. Chen,\n\nThank you for referring Ms. Nguyen. She reports chronic pain affecting daily life. She has tried several treatments and has done exercises. Symptoms significant. We are requesting an epidural steroid injection and will keep you informed of her progress.\n\nSincerely,\nA. Patel, MD"
+  },
+  {
+   "id": "b4-specialist-consultation",
+   "title": "Specialist consultation, Carol Nguyen",
+   "text": "SPRINGFIELD PAIN CLINIC\n2100 Oak Avenue, Springfield, IL 62704\nTel: (217) 555-0199\n\nSPECIALIST CONSULTATION\nDate: 05/20/2026\nPatient: Carol Nguyen  DOB: 03/14/1960  MRN: 884512\nConsultant: Dr. A. Patel, MD\n\nReason for consultation: Chronic pain affecting daily life.\n\nHistory: Has tried several treatments and has done exercises. Symptoms significant.\n\nImpression: Chronic pain, conservative measures attempted.\n\nRecommendation: Consider epidural steroid injection. Prior authorization to be submitted.\n\nSigned: A. Patel, MD  05/20/2026"
+  }
+ ],
+ "d2": [
+  {
+   "id": "d2-waiting-room-questionnaire",
+   "title": "Waiting room questionnaire, Hugo Brandt",
+   "text": "Rheinland Rheumatology Clinic\nKönigsallee 42, 40212 Düsseldorf\nTel: 0211 555 0142\n\nPatient: Hugo Brandt\nDOB: 14.03.1981\nDate: 21.09.2026\n\nRAPID3 (Routine Assessment of Patient Index Data 3)\nCompleted by patient in waiting room prior to consultation.\n\nPatient-reported items: physical function, pain, global health.\nTotal score: 19.3 of 30\nInterpretation: High activity (score >12)\n\nQuestionnaire reviewed and initialled by front desk: M.K.\n\nFiled in chart. No assistance required with completion."
+  },
+  {
+   "id": "d2-visit-note",
+   "title": "Visit note, Hugo Brandt",
+   "text": "Rheinland Rheumatology Clinic\nKönigsallee 42, 40212 Düsseldorf\n\nPatient: Hugo Brandt\nDate: 21.09.2026\n\nSubjective: Patient reports ongoing joint symptoms affecting daily life. Several treatments tried with limited benefit. Symptoms significant.\n\nObjective: General appearance stable. Joint examination performed.\n\nAssessment: Active inflammatory arthritis, currently not well controlled.\n\nPlan: Discussed treatment options including targeted therapy. Prior authorization to be initiated. Patient agreeable. Follow-up arranged."
+  },
+  {
+   "id": "d2-earlier-visit-note",
+   "title": "Earlier visit note, Hugo Brandt",
+   "text": "Rheinland Rheumatology Clinic\nKönigsallee 42, 40212 Düsseldorf\n\nPatient: Hugo Brandt\nDate: 12.05.2026\n\nSubjective: Patient reports persistent symptoms. Has done exercises as advised. Affects daily life.\n\nObjective: Examination performed. Findings consistent with active disease.\n\nAssessment: Inflammatory arthritis, suboptimal response to current regimen.\n\nPlan: Continue current management, review at next visit. Consider escalation if symptoms remain significant."
+  },
+  {
+   "id": "d2-referral-letter",
+   "title": "Referral letter, Hugo Brandt",
+   "text": "Rheinland Rheumatology Clinic\nKönigsallee 42, 40212 Düsseldorf\n\nPatient: Hugo Brandt\nDate: 03.02.2026\n\nDear Colleague,\n\nThank you for referring Mr Brandt for rheumatology assessment. He reports joint symptoms that affect daily life. Several treatments have been tried in primary care with limited benefit. Symptoms significant.\n\nWe will assess and initiate appropriate management. Please continue current care in the interim.\n\nYours sincerely,\nDr A. Weber\nRheinland Rheumatology Clinic"
+  },
+  {
+   "id": "d2-phone-message",
+   "title": "Phone message, Hugo Brandt",
+   "text": "Rheinland Rheumatology Clinic\nKönigsallee 42, 40212 Düsseldorf\n\nPatient: Hugo Brandt\nDate: 18.09.2026\n\nCaller: Patient\nMessage: Patient called to confirm appointment. Reports symptoms continue to affect daily life. Asked whether new treatment options are available. Several treatments tried previously.\n\nAction: Appointment confirmed. Message passed to clinician. Front desk to note questionnaire on arrival."
+  },
+  {
+   "id": "d2-new-patient-form",
+   "title": "New patient form, Hugo Brandt",
+   "text": "Rheinland Rheumatology Clinic\nKönigsallee 42, 40212 Düsseldorf\n\nPatient: Hugo Brandt\nDOB: 14.03.1981\nDate: 03.02.2026\n\nReason for visit: Joint symptoms affecting daily life.\nHistory: Symptoms significant. Several treatments tried.\nAllergies: None known.\nCurrent medications: See medication list.\nOccupation: Office-based.\nEmergency contact: Provided.\nConsent to treatment: Signed.\n\nForm completed by patient. Reviewed by front desk."
+  },
+  {
+   "id": "d2-medication-list",
+   "title": "Medication list, Hugo Brandt",
+   "text": "Rheinland Rheumatology Clinic\nKönigsallee 42, 40212 Düsseldorf\n\nPatient: Hugo Brandt\nDate: 21.09.2026\n\nCurrent medications:\n- Analgesic as needed\n- Anti-inflammatory agent, regular use\n- Supplement, daily\n\nPrevious treatments: Several tried, limited benefit.\nAllergies: None known.\n\nMedication list reviewed with patient. No changes made at this visit. Targeted therapy discussed as next option."
+  },
+  {
+   "id": "d2-laboratory-report",
+   "title": "Laboratory report, Hugo Brandt",
+   "text": "Rheinland Rheumatology Clinic\nKönigsallee 42, 40212 Düsseldorf\n\nPatient: Hugo Brandt\nDate: 21.09.2026\n\nSpecimen: Blood\n\nResults: Inflammatory markers elevated. Full blood count within acceptable range. Liver and kidney function acceptable. Screening tests negative.\n\nInterpretation: Findings consistent with active inflammatory disease. No contraindication identified for planned therapy.\n\nReported to clinician. Filed in chart."
+  },
+  {
+   "id": "d2-billing-sheet",
+   "title": "Billing sheet, Hugo Brandt",
+   "text": "Rheinland Rheumatology Clinic\nKönigsallee 42, 40212 Düsseldorf\n\nPatient: Hugo Brandt\nDate: 21.09.2026\n\nServices: Consultation, questionnaire review, laboratory tests.\nInsurance: Statutory.\nAuthorization: Pending for targeted therapy.\n\nBilling submitted. Patient informed of process. No payment due at visit."
+  },
+  {
+   "id": "d2-prior-authorization-form",
+   "title": "Prior authorization form, Hugo Brandt",
+   "text": "Rheinland Rheumatology Clinic\nKönigsallee 42, 40212 Düsseldorf\n\nPatient: Hugo Brandt\nDate: 21.09.2026\n\nRequested therapy: Xeljanz.\nDiagnosis: Inflammatory arthritis.\nJustification: Symptoms significant and affect daily life. Several treatments tried with limited benefit. Questionnaires and laboratory results attached.\n\nSubmitted to insurer. Awaiting decision. Clinic to follow up."
+  },
+  {
+   "id": "d2-consent-form",
+   "title": "Consent form, Hugo Brandt",
+   "text": "Rheinland Rheumatology Clinic\nKönigsallee 42, 40212 Düsseldorf\n\nPatient: Hugo Brandt\nDate: 21.09.2026\n\nConsent for treatment with targeted therapy discussed. Risks, benefits and alternatives explained. Patient questions answered. Patient agrees to proceed pending authorization.\n\nSigned: H. Brandt\nWitness: M. Klein\n\nFiled in chart."
+  },
+  {
+   "id": "d2-appointment-history",
+   "title": "Appointment history, Hugo Brandt",
+   "text": "Rheinland Rheumatology Clinic\nKönigsallee 42, 40212 Düsseldorf\n\nPatient: Hugo Brandt\n\nAppointments:\n03.02.2026 – New patient assessment\n12.05.2026 – Follow-up\n21.09.2026 – Follow-up\n\nAttendance: Regular. Cancellations: None.\n\nNext appointment to be arranged after authorization decision."
+  },
+  {
+   "id": "d2-letter-to-another-doctor",
+   "title": "Letter to another doctor, Hugo Brandt",
+   "text": "Rheinland Rheumatology Clinic\nKönigsallee 42, 40212 Düsseldorf\n\nPatient: Hugo Brandt\nDate: 22.09.2026\n\nDear Colleague,\n\nThank you for your continued involvement in Mr Brandt's care. He remains under our follow-up for inflammatory arthritis. Symptoms continue to affect daily life and several treatments have been tried. We have requested authorization for targeted therapy and will update you once a decision is received.\n\nYours sincerely,\nDr A. Weber"
+  },
+  {
+   "id": "d2-specialist-consultation",
+   "title": "Specialist consultation, Hugo Brandt",
+   "text": "Rheinland Rheumatology Clinic\nKönigsallee 42, 40212 Düsseldorf\n\nPatient: Hugo Brandt\nDate: 21.09.2026\n\nConsultation with rheumatologist. History reviewed. Symptoms significant and affect daily life. Several treatments tried. Examination performed. Assessment: active inflammatory arthritis. Plan: targeted therapy requested, pending authorization. Patient counselled. Follow-up arranged."
+  }
+ ],
+ "c3": [
+  {
+   "id": "c3-report-of-a-home-visit",
+   "title": "Report of a home visit, Grace Obi",
+   "text": "Riverside County Health Department — Occupational Therapy Services\n1420 Maple Avenue, Suite 200, Riverside, CA 92501\nTel: (951) 555-0142 | Fax: (951) 555-0143\n\nPatient: Grace Obi | DOB: 03/14/1953 | MRN: 4471902\nDate of visit: 09/12/2024 | Time: 10:15–11:40\nLocation: Patient's home, 88 Larkspur Lane, Apt 3B\n\nFindings: Pt unable to reach bathroom alone; requires standby assist for all transfers. Sleeps in living room armchair overnight — bed/bath too far. Two falls since 07/2024 between kitchen and hall (no injury reported). Manual wheelchair cannot be pushed over 1.5-inch door sill by pt; caregiver not always present. Recommend power wheelchair with tilt.\n\nOT: D. Reyes, OTR/L"
+  },
+  {
+   "id": "c3-visit-note",
+   "title": "Visit note, Grace Obi",
+   "text": "Riverside Family Practice\n2200 Oak Street, Riverside, CA 92501\nTel: (951) 555-0100\n\nPatient: Grace Obi | DOB: 03/14/1953 | MRN: 4471902\nDate: 09/18/2024\nProvider: Dr. A. Patel, MD\n\nSubjective: Pt reports ongoing mobility difficulties affecting daily life. Symptoms significant. Several treatments tried with limited benefit. Has done exercises as advised.\n\nObjective: Vitals stable. General exam unremarkable. Mobility limited; assistive device in use.\n\nAssessment: Mobility impairment, ongoing.\n\nPlan: Continue current care. Discussed equipment options. Follow up in 4 weeks.\n\nA. Patel, MD"
+  },
+  {
+   "id": "c3-earlier-visit-note",
+   "title": "Earlier visit note, Grace Obi",
+   "text": "Riverside Family Practice\n2200 Oak Street, Riverside, CA 92501\nTel: (951) 555-0100\n\nPatient: Grace Obi | DOB: 03/14/1953 | MRN: 4471902\nDate: 06/05/2024\nProvider: Dr. A. Patel, MD\n\nSubjective: Pt reports worsening mobility over recent months. Affects daily life. Symptoms significant. Has done exercises. Several treatments tried.\n\nObjective: Vitals stable. Exam as before. Mobility reduced.\n\nAssessment: Mobility impairment, progressive.\n\nPlan: Continue exercises. Consider therapy referral. Return as needed.\n\nA. Patel, MD"
+  },
+  {
+   "id": "c3-referral-letter",
+   "title": "Referral letter, Grace Obi",
+   "text": "Riverside Family Practice\n2200 Oak Street, Riverside, CA 92501\nTel: (951) 555-0100\n\nDate: 07/02/2024\n\nTo: Riverside County Occupational Therapy Services\n\nRe: Grace Obi, DOB 03/14/1953, MRN 4471902\n\nDear Colleagues,\n\nI am referring Ms. Obi for an occupational therapy home assessment. She has ongoing mobility difficulties that affect daily life, and symptoms are significant. Several treatments have been tried and she has done exercises as advised. I would appreciate your evaluation of her home environment and equipment needs.\n\nThank you for seeing her.\n\nSincerely,\nA. Patel, MD"
+  },
+  {
+   "id": "c3-phone-message",
+   "title": "Phone message, Grace Obi",
+   "text": "Riverside Family Practice — Telephone Message\n2200 Oak Street, Riverside, CA 92501\nTel: (951) 555-0100\n\nDate: 09/16/2024 | Time: 2:20 PM\nPatient: Grace Obi | MRN: 4471902\nCaller: Patient's daughter, N. Obi\n\nMessage: Daughter called regarding mother's mobility and equipment needs. Reports daily life is affected and symptoms are significant. Asked about options and next steps. Several treatments have been tried; exercises done as advised. Requested callback to discuss.\n\nTaken by: J. Kim, MA\nReturn call: (951) 555-0177"
+  },
+  {
+   "id": "c3-new-patient-form",
+   "title": "New patient form, Grace Obi",
+   "text": "Riverside Family Practice — New Patient Registration\n2200 Oak Street, Riverside, CA 92501\nTel: (951) 555-0100\n\nPatient: Grace Obi\nDOB: 03/14/1953 | Age: 71\nAddress: 88 Larkspur Lane, Apt 3B, Riverside, CA 92501\nPhone: (951) 555-0164\nEmergency contact: N. Obi (daughter), (951) 555-0177\nPreferred language: English\nInsurance: Medicare Part B\nPrimary care provider: Dr. A. Patel, MD\nDate registered: 01/08/2024\n\nReason for visit: Mobility concerns affecting daily life. Symptoms significant.\n\nSignature: G. Obi | Date: 01/08/2024"
+  },
+  {
+   "id": "c3-medication-list",
+   "title": "Medication list, Grace Obi",
+   "text": "Riverside Family Practice — Medication List\n2200 Oak Street, Riverside, CA 92501\nTel: (951) 555-0100\n\nPatient: Grace Obi | DOB: 03/14/1953 | MRN: 4471902\nDate updated: 09/18/2024\n\n1. Lisinopril 10 mg PO daily\n2. Metformin 500 mg PO BID\n3. Atorvastatin 20 mg PO nightly\n4. Acetaminophen 500 mg PO PRN pain\n5. Calcium/vitamin D PO daily\n\nAllergies: NKDA\nReviewed with patient: Yes\n\nA. Patel, MD"
+  },
+  {
+   "id": "c3-laboratory-report",
+   "title": "Laboratory report, Grace Obi",
+   "text": "Riverside Regional Laboratory\n900 Commerce Way, Riverside, CA 92501\nTel: (951) 555-0190\n\nPatient: Grace Obi | DOB: 03/14/1953 | MRN: 4471902\nCollected: 09/10/2024 | Reported: 09/11/2024\nOrdered by: A. Patel, MD\n\nCBC: WBC 6.8, Hgb 12.9, Hct 38.4, Plt 241\nBMP: Na 139, K 4.2, Cr 0.9, eGFR 68, Glucose 118\nHbA1c: 6.9%\nLipids: LDL 92, HDL 48, Trig 140\n\nInterpretation: Results within acceptable range for age. No acute abnormalities.\n\nReviewed: A. Patel, MD 09/12/2024"
+  },
+  {
+   "id": "c3-billing-sheet",
+   "title": "Billing sheet, Grace Obi",
+   "text": "Riverside Family Practice — Billing Summary\n2200 Oak Street, Riverside, CA 92501\nTel: (951) 555-0100\n\nPatient: Grace Obi | MRN: 4471902\nStatement date: 09/20/2024\n\nDate of service: 09/18/2024 — Office visit, established patient — $145.00\nDate of service: 06/05/2024 — Office visit, established patient — $130.00\nDate of service: 01/08/2024 — New patient visit — $175.00\n\nInsurance: Medicare Part B\nPatient responsibility: $40.00\nBalance due: $40.00\n\nQuestions: (951) 555-0101"
+  },
+  {
+   "id": "c3-prior-authorization-form",
+   "title": "Prior authorization form, Grace Obi",
+   "text": "Riverside Family Practice — Prior Authorization Request\n2200 Oak Street, Riverside, CA 92501\nTel: (951) 555-0100\n\nPatient: Grace Obi | DOB: 03/14/1953 | MRN: 4471902\nDate: 09/19/2024\nInsurer: Medicare Part B / DME contractor\n\nItem requested: Power wheelchair\nDiagnosis: Mobility impairment\n\nJustification: Patient has ongoing mobility difficulties affecting daily life. Symptoms significant. Several treatments tried; exercises done as advised. Requesting authorization for equipment to support mobility.\n\nSupporting documents attached: Yes\n\nRequesting provider: A. Patel, MD"
+  },
+  {
+   "id": "c3-consent-form",
+   "title": "Consent form, Grace Obi",
+   "text": "Riverside Family Practice — Consent for Treatment\n2200 Oak Street, Riverside, CA 92501\nTel: (951) 555-0100\n\nPatient: Grace Obi | DOB: 03/14/1953 | MRN: 4471902\n\nI consent to examination, treatment, and sharing of information as needed for my care. I understand I may ask questions at any time and may withdraw consent.\n\nSignature: G. Obi\nDate: 01/08/2024\nWitness: J. Kim, MA\n\nForm reviewed with patient: Yes"
+  },
+  {
+   "id": "c3-appointment-history",
+   "title": "Appointment history, Grace Obi",
+   "text": "Riverside Family Practice — Appointment History\n2200 Oak Street, Riverside, CA 92501\nTel: (951) 555-0100\n\nPatient: Grace Obi | MRN: 4471902\n\n01/08/2024 — New patient visit — Dr. Patel — Completed\n06/05/2024 — Follow-up — Dr. Patel — Completed\n07/02/2024 — Referral placed — Dr. Patel\n09/18/2024 — Follow-up — Dr. Patel — Completed\n10/16/2024 — Follow-up — Dr. Patel — Scheduled\n\nNo-shows: 0\nCancellations: 1 (08/2024, patient request)"
+  },
+  {
+   "id": "c3-letter-to-another-doctor",
+   "title": "Letter to another doctor, Grace Obi",
+   "text": "Riverside Family Practice\n2200 Oak Street, Riverside, CA 92501\nTel: (951) 555-0100\n\nDate: 09/20/2024\n\nTo: Dr. M. Chen, Internal Medicine\n\nRe: Grace Obi, DOB 03/14/1953, MRN 4471902\n\nDear Dr. Chen,\n\nThank you for your continued care of Ms. Obi. She continues to report mobility difficulties that affect daily life, with symptoms significant. Several treatments have been tried and she has done exercises as advised. We are pursuing equipment options and will keep you informed.\n\nPlease contact me with any questions.\n\nSincerely,\nA. Patel, MD"
+  },
+  {
+   "id": "c3-specialist-consultation",
+   "title": "Specialist consultation, Grace Obi",
+   "text": "Riverside Neurology Associates\n3100 River Road, Riverside, CA 92501\nTel: (951) 555-0125\n\nPatient: Grace Obi | DOB: 03/14/1953 | MRN: 4471902\nDate: 08/14/2024\nConsultant: Dr. L. Moreno, MD\n\nReason for consult: Mobility difficulties.\n\nHistory: Symptoms significant and affect daily life. Several treatments tried; exercises done as advised.\n\nExam: General neurologic exam without acute findings.\n\nImpression: Mobility impairment, stable.\n\nRecommendations: Continue current management; consider equipment as needed. Follow up as directed.\n\nL. Moreno, MD"
+  }
+ ]
+}

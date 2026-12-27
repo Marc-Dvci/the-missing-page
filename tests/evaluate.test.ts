@@ -18,7 +18,15 @@ const later = [
 
 describe('the held-out test', () => {
   it('uses only lost appeals where a page could have helped', () => {
-    expect(casesFrom([...past, ...later], 2025)).toHaveLength(1);
+    expect(casesFrom([...past, ...later], { from: 2025 })).toHaveLength(1);
+  });
+
+  it('can keep only what a document could have answered', () => {
+    const read = [
+      decision('lost', { year: 2025, missing: ['lab'], fix: 'document' }),
+      decision('lost', { year: 2025, missing: ['lab'], fix: 'none' }),
+    ];
+    expect(casesFrom(read, { from: 2025, fixable: true }).map((item) => item.decision)).toEqual([read[0]]);
   });
 
   it('builds an archive that has never seen the test years', () => {
@@ -26,14 +34,14 @@ describe('the held-out test', () => {
   });
 
   it('beats habit when treatments differ', () => {
-    const cases = casesFrom(later, 2025);
+    const cases = casesFrom(later, { from: 2025 });
     const archive = archiveUntil(past, 2024);
     expect(score(cases, byCounting(archive))).toEqual({ cases: 1, first: 1, firstThree: 1 });
     expect(score(cases, byHabit(archive)).first).toBe(0);
   });
 
   it('counts an answer in second or third place only in the wider score', () => {
-    const cases = casesFrom(later, 2025);
+    const cases = casesFrom(later, { from: 2025 });
     expect(score(cases, () => ['lab', 'tried_failed'])).toMatchObject({ first: 0, firstThree: 1 });
     expect(score(cases, () => ['lab', 'plan', 'dose', 'tried_failed'])).toMatchObject({ firstThree: 0 });
   });

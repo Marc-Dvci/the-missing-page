@@ -9,7 +9,9 @@ const sources: Source[] = [
     text: '2025. The reviewer wrote: there is no documentation of a trial with ezetimibe',
   },
 ];
-const check = (text: string, ids: string[]) => checkLetter([{ text, sources: ids }], sources)[0];
+const WORDS: Record<string, string> = { p4: 'LDL cholesterol 128 mg/dL', 'MN25-43575': 'no documentation of a trial' };
+const check = (text: string, ids: string[], words = ids.map((id) => WORDS[id] ?? '')) =>
+  checkLetter([{ text, sources: ids, words }], sources)[0];
 
 describe('checkLetter', () => {
   it('keeps a sentence whose numbers are in its source', () => {
@@ -32,6 +34,7 @@ describe('checkLetter', () => {
   it.each([
     'In my appeal MN25-43575 the reviewer found no documentation.',
     'I lost appeal MN25-43575 for want of a trial with ezetimibe.',
+    'My appeal was already won in decision MN25-43575.',
   ])('refuses to turn another patient’s appeal into the patient’s own: %s', (text) =>
     expect(check(text, ['MN25-43575']).problem).toBe('this decision is about another patient'),
   );
@@ -39,7 +42,25 @@ describe('checkLetter', () => {
   it('lets “attached” be said only of the page that was found', () => {
     const text = 'The page that was missing is now attached.';
     expect(check(text, ['p4']).ok).toBe(false);
-    expect(checkLetter([{ text, sources: ['p4'] }], sources, 'p4')[0].ok).toBe(true);
+    expect(checkLetter([{ text, sources: ['p4'], words: [WORDS.p4] }], sources, 'p4')[0].ok).toBe(true);
+  });
+
+  it('refuses a patient’s own result borrowed from another appeal, even beside a page', () => {
+    const text = 'My appeal was already won in decision MN25-43575.';
+    expect(check(text, ['p4', 'MN25-43575']).problem).toBe('this decision is about another patient');
+  });
+
+  it.each([
+    ['no words at all', []],
+    ['words the page does not have', ['she is allergic to every statin']],
+    ['words too short to prove anything', ['LDL cholesterol']],
+  ])('refuses a sentence that quotes %s', (_what, words) =>
+    expect(check('I cannot take statins.', ['p4'], words).problem).toBe('no words quoted from p4'),
+  );
+
+  it('verifies a length of time written in words', () => {
+    expect(check('I took it for twelve weeks.', ['p4']).problem).toBe('number not in the source: 12');
+    expect(check('I took it for twenty-eight days.', ['p4']).ok).toBe(true);
   });
 
   it('does not treat “one injection” as a figure to verify', () => {

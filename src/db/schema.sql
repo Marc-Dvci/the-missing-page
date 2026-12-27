@@ -22,6 +22,8 @@ CREATE TABLE IF NOT EXISTS finding (
   place    integer NOT NULL,
   kind     text    NOT NULL,              -- one of the 24 kinds of evidence
   gap      text CHECK (gap IN ('undocumented', 'not_met', 'not_proven')),  -- null when the file showed it
+  fix      text CHECK (fix IN ('document', 'step', 'none')),  -- what could have answered the reviewer, since 2021
+  detail   text    NOT NULL,              -- what exactly was shown or missing
   quote    text    NOT NULL,              -- the reviewer's own words
   page     text,                          -- the page that would have answered the reviewer
   PRIMARY KEY (decision, place)

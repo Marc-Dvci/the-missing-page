@@ -1,0 +1,62 @@
+/**
+ * The last word belongs to plain code. It sets the Examiner's reading beside the count, puts first what the plan's own
+ * letter asks for, and counts in the archive how many reviewers named the thing before anyone repeats it.
+ */
+import { EVIDENCE, type EvidenceKind } from '../core/evidence.ts';
+import { combine } from '../core/gap.ts';
+import { type Examination, examine } from './examine.ts';
+
+export interface Count {
+  kind: EvidenceKind;
+  share: number;
+  lostWithout: number;
+}
+
+export interface Decided {
+  kind: EvidenceKind;
+  /** The exact document to ask for. */
+  document: string;
+  /** What names it, such as a medicine or a test. Empty when no reviewer named it. */
+  term: string;
+  /** Lost appeals for this treatment where the reviewer named it. */
+  named: number;
+  why: string;
+  /** The next two kinds worth adding. */
+  next: EvidenceKind[];
+  /** Whether the plan's own letter asks for it. */
+  asked: boolean;
+}
+
+export interface Decision extends Examination {
+  /** Every kind the file lacks, by how often it was missing in lost appeals. */
+  counts: readonly Count[];
+  /** Counts the reviewers of lost appeals who named this very thing. */
+  naming: (kind: EvidenceKind, term: string) => Promise<number>;
+}
+
+const withoutStop = (text: string): string => text.replace(/[.;\s]+$/, '');
+
+export async function decide({ counts, naming, ...asked }: Decision): Promise<Decided> {
+  const choices = await examine(asked);
+  const shown = new Set(asked.facts.map((fact) => fact.kind));
+  // What the plan's own letter names comes first. The rest is the Examiner's reading set beside the count.
+  const letter = (asked.asks ?? []).map((item) => item.kind).filter((kind) => !shown.has(kind));
+  const possible = counts.filter((row) => row.lostWithout > 0);
+  const ranked = combine(
+    possible.length > 0 ? possible : counts,
+    choices.map((choice) => choice.kind),
+  );
+  const [kind, ...next] = [...new Set([...letter, ...ranked])];
+  const choice = choices.find((item) => item.kind === kind && item.document !== '');
+  const term = choice?.term ?? '';
+  const named = term.length >= 3 ? await naming(kind, term) : 0;
+  return {
+    kind,
+    document: withoutStop(choice?.document ?? EVIDENCE[kind].ask),
+    term: named > 0 ? term : '',
+    named,
+    why: choice?.why || 'Reviewers missed this most often when appeals like this one were lost.',
+    next: next.slice(0, 2),
+    asked: letter.includes(kind),
+  };
+}

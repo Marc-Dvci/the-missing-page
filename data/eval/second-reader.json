@@ -1,0 +1,2535 @@
+{
+ "MN24-41006": [
+  {
+   "kind": "visit_notes",
+   "also": "diagnosis",
+   "fix": "document",
+   "quote": "there are no medical examinations provided for review to corroborate any objective deficits on examination"
+  },
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "document",
+   "quote": "multiple alternate pain generators plausibly significantly contributing to the clinical condition that has not been fully documented as having been ruled out"
+  }
+ ],
+ "MN24-42117": [
+  {
+   "kind": "lab",
+   "also": "",
+   "fix": "document",
+   "quote": "There is no susceptibility data given"
+  },
+  {
+   "kind": "cannot_take",
+   "also": "",
+   "fix": "document",
+   "quote": "nor documentation that the patient cannot take an oral medication"
+  },
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "document",
+   "quote": "the patient’s records do not document a trial of, or contraindication to treatment with terbinafine or itraconazole"
+  }
+ ],
+ "MN26-46441": [
+  {
+   "kind": "conservative",
+   "also": "",
+   "fix": "document",
+   "quote": "the records do not document completion of four to six weeks of conservative medical management"
+  }
+ ],
+ "MN25-44763": [
+  {
+   "kind": "visit_notes",
+   "also": "",
+   "fix": "document",
+   "quote": "shoulder grooving was not documented on physical examination"
+  },
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "document",
+   "quote": "there was no report or documentation that this was unresponsive to medical management"
+  },
+  {
+   "kind": "severity",
+   "also": "",
+   "fix": "document",
+   "quote": "there are fewer than two documented quality-of-life signs"
+  }
+ ],
+ "MN24-41259": [
+  {
+   "kind": "imaging",
+   "also": "",
+   "fix": "step",
+   "quote": "there is no evidence that the patient’s growth plates are open"
+  }
+ ],
+ "MN25-43967": [
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "document",
+   "quote": "the records lack detailed documentation of the duration and dosages of medication trials"
+  },
+  {
+   "kind": "severity",
+   "also": "",
+   "fix": "none",
+   "quote": "the current documentation does not fully align with the criteria for severe depression due to the patient’s moderate PHQ-9 score of 15"
+  }
+ ],
+ "MN25-45809": [],
+ "MN25-46044": [
+  {
+   "kind": "severity",
+   "also": "",
+   "fix": "none",
+   "quote": "the patient’s pannus does not overhang the pubis"
+  },
+  {
+   "kind": "visit_notes",
+   "also": "",
+   "fix": "none",
+   "quote": "the provider’s physical examination of the patient does not indicate evidence of a rash"
+  },
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "document",
+   "quote": "there is no report of chronic skinfold maceration without response to oral or topical treatment for at least three months"
+  }
+ ],
+ "MN25-44129": [
+  {
+   "kind": "visit_notes",
+   "also": "",
+   "fix": "document",
+   "quote": "the patient’s concerns were not documented by the provider in the medical records"
+  },
+  {
+   "kind": "safety",
+   "also": "",
+   "fix": "document",
+   "quote": "The records also lack information suggesting that the patient had an issue with infections at the site of the DexCom sensors in the past"
+  },
+  {
+   "kind": "conservative",
+   "also": "",
+   "fix": "document",
+   "quote": "there is no documentation that other resources have been utilized to avoid skin irritation"
+  }
+ ],
+ "MN24-42844": [
+  {
+   "kind": "imaging",
+   "also": "",
+   "fix": "step",
+   "quote": "the record establishes that the patient did not have any prior imaging studies of the area"
+  }
+ ],
+ "MN25-44838": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "document",
+   "quote": "there is no documentation in the clinical records submitted of a diagnosis of endometriosis"
+  },
+  {
+   "kind": "visit_notes",
+   "also": "",
+   "fix": "document",
+   "quote": "there is no medical documentation of any pain symptoms"
+  },
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "document",
+   "quote": "there is no information about prior successful or unsuccessful treatments for the patient’s condition"
+  }
+ ],
+ "MN24-42592": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "document",
+   "quote": "the submitted documentation did not include sleep logs or actigraphy showing a stable sleep schedule"
+  },
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "document",
+   "quote": "The records did not include documentation stating the patient had stopped all stimulants and wake-promoting agents for two weeks prior to the most recent PSG"
+  },
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "document",
+   "quote": "the records do not document that the patient has taken other conditionally recommended treatments including pitolisant and clarithromycin"
+  }
+ ],
+ "MN24-41953": [
+  {
+   "kind": "severity",
+   "also": "",
+   "fix": "none",
+   "quote": "there is no visible redundant buttock skin"
+  },
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "document",
+   "quote": "there is no report of appropriate medical treatment of a rash or of failure of appropriate medical treatment of a rash"
+  },
+  {
+   "kind": "function",
+   "also": "",
+   "fix": "document",
+   "quote": "interference with function is not documented by the medical information received for review"
+  }
+ ],
+ "MN24-43194": [
+  {
+   "kind": "function",
+   "also": "",
+   "fix": "step",
+   "quote": "it has not been demonstrated that the patient can safely operate a power mobility device"
+  }
+ ],
+ "MN25-44836": [
+  {
+   "kind": "benefit",
+   "also": "",
+   "fix": "none",
+   "quote": "there is no clinical evidence suggesting a lack of response to her current therapy regimen"
+  },
+  {
+   "kind": "severity",
+   "also": "",
+   "fix": "none",
+   "quote": "the patient's BMI is already within the normal range under her current treatment"
+  }
+ ],
+ "MN24-43057": [
+  {
+   "kind": "baseline",
+   "also": "",
+   "fix": "document",
+   "quote": "the submitted records did not document a starting BMI that was over 27 kg/m²"
+  },
+  {
+   "kind": "severity",
+   "also": "",
+   "fix": "none",
+   "quote": "the patient has a normal body weight by body mass index (BMI)"
+  }
+ ],
+ "MN25-45078": [
+  {
+   "kind": "conservative",
+   "also": "",
+   "fix": "document",
+   "quote": "detailed documentation is not clearly evident regarding a trial and failure of recent, reasonable, comprehensive, less invasive conservative care measures"
+  },
+  {
+   "kind": "severity",
+   "also": "",
+   "fix": "document",
+   "quote": "detailed qualification of the level of severity of prior and/or current symptoms is not clear"
+  }
+ ],
+ "EI24-42249": [
+  {
+   "kind": "cannot_take",
+   "also": "",
+   "fix": "document",
+   "quote": "the records do not indicate that the patient cannot effectively manage these standard monitoring devices"
+  },
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "document",
+   "quote": "or that these have been previously obtained to evaluate the patient’s condition"
+  }
+ ],
+ "MN25-45082": [
+  {
+   "kind": "conservative",
+   "also": "",
+   "fix": "document",
+   "quote": "the records lack documentation that the patient completed conservative management, including physical therapy or home exercises for at least six weeks"
+  }
+ ],
+ "MN25-45499": [
+  {
+   "kind": "specialist",
+   "also": "",
+   "fix": "step",
+   "quote": "without a formal recommendation from an OT provider"
+  }
+ ],
+ "EI24-41366": [
+  {
+   "kind": "conservative",
+   "also": "",
+   "fix": "document",
+   "quote": "there is a lack of documentation of lifestyle modifications or dietary changes that have been implemented prior to moving forward with pharmacotherapy"
+  }
+ ],
+ "MN24-42110": [
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "document",
+   "quote": "The records also do not report failure or appropriate treatment of a rash underneath the mons"
+  },
+  {
+   "kind": "function",
+   "also": "",
+   "fix": "none",
+   "quote": "The patient does not have a functional problem with a rash underneath the mons"
+  }
+ ],
+ "MN25-43990": [
+  {
+   "kind": "severity",
+   "also": "",
+   "fix": "document",
+   "quote": "there is a lack of documentation recording the patient’s weight"
+  }
+ ],
+ "MN26-46799": [
+  {
+   "kind": "history",
+   "also": "",
+   "fix": "document",
+   "quote": "there is no documentation of unusual anatomy or previous radiation in the area to be treated"
+  }
+ ],
+ "MN24-42579": [
+  {
+   "kind": "dose",
+   "also": "",
+   "fix": "document",
+   "quote": "there is no prescriber documentation outlining the medical rationale for an increase in Oxycontin"
+  }
+ ],
+ "MN25-46378": [
+  {
+   "kind": "lower_level",
+   "also": "",
+   "fix": "document",
+   "quote": "submitted records do not document that the patient required or requires the level of observation and treatment provided"
+  }
+ ],
+ "MN25-45785": [
+  {
+   "kind": "lower_level",
+   "also": "",
+   "fix": "document",
+   "quote": "There is insufficient clinical documentation to support the need for continued or repeat acute inpatient rehabilitation services"
+  }
+ ],
+ "EI24-42760": [],
+ "MN25-44039": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "the documentation does not support that this patient has established cardiovascular disease"
+  }
+ ],
+ "MN24-42510": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "there was no evidence of saline deflation"
+  },
+  {
+   "kind": "severity",
+   "also": "",
+   "fix": "none",
+   "quote": "There is no report of physical or medical symptoms of breast implant complications"
+  }
+ ],
+ "EI25-45834": [
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "document",
+   "quote": "the documentation does not demonstrate that established, FDA-approved therapies have been adequately tried and failed"
+  }
+ ],
+ "MN24-43135": [
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "document",
+   "quote": "the results from the bilateral steroid injections were not evident from the records"
+  },
+  {
+   "kind": "benefit",
+   "also": "",
+   "fix": "document",
+   "quote": "The provided examinations did not demonstrate any changes in the objective findings over the dates of service"
+  }
+ ],
+ "MN25-45481": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "the medical records do not support a diagnosis consistent with ISS or other conditions warranting growth hormone therapy"
+  },
+  {
+   "kind": "lab",
+   "also": "",
+   "fix": "none",
+   "quote": "The patient’s laboratory evaluations, response to stimulation testing, and growth pattern are not consistent with a qualifying condition for treatment"
+  }
+ ],
+ "MN26-46572": [
+  {
+   "kind": "specialist",
+   "also": "",
+   "fix": "document",
+   "quote": "insufficient documentation regarding orthopedic follow-up since the onset of acute pain"
+  }
+ ],
+ "EI25-45838": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "document",
+   "quote": "the available documentation does not establish a confirmed diagnosis that would support the use of HCG therapy"
+  }
+ ],
+ "MN24-42636": [
+  {
+   "kind": "visit_notes",
+   "also": "",
+   "fix": "document",
+   "quote": "these symptoms are not documented in the medical record"
+  },
+  {
+   "kind": "benefit",
+   "also": "",
+   "fix": "none",
+   "quote": "the records demonstrate that the patient has the expected response from Wegovy"
+  }
+ ],
+ "MN25-45081": [
+  {
+   "kind": "function",
+   "also": "",
+   "fix": "document",
+   "quote": "there is limited clinical documentation regarding the patient’s level of independence with transfers"
+  },
+  {
+   "kind": "alternatives",
+   "also": "",
+   "fix": "document",
+   "quote": "no clinical documentation provided indicating why the patient’s transfer needs cannot be met with a standard mechanical Hoyer lift"
+  }
+ ],
+ "MN24-41533": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "which are not common indications for WES as they do not have a known genetic etiology"
+  }
+ ],
+ "MN24-42644": [
+  {
+   "kind": "severity",
+   "also": "",
+   "fix": "none",
+   "quote": "This patient does not meet the aforementioned indications for a CGM"
+  }
+ ],
+ "MN24-41835": [
+  {
+   "kind": "plan",
+   "also": "",
+   "fix": "document",
+   "quote": "the records lack documentation justifying the addition of a third antipsychotic"
+  }
+ ],
+ "MN26-46980": [
+  {
+   "kind": "alternatives",
+   "also": "tried_failed",
+   "fix": "document",
+   "quote": "The medical record does not document clinical factors that would justify switching from tenofovir fumarate to Vemlidy"
+  }
+ ],
+ "UR26-46660": [
+  {
+   "kind": "emergency",
+   "also": "",
+   "fix": "none",
+   "quote": "The record does not document emergent or urgent symptoms such as acute"
+  }
+ ],
+ "MN25-46361": [
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "document",
+   "quote": "no report of chronic skinfold maceration under the pannus without response to oral or topical treatment for at least three months"
+  },
+  {
+   "kind": "severity",
+   "also": "",
+   "fix": "none",
+   "quote": "physical examination revealed a small panniculus with a small amount of overhanging skin"
+  }
+ ],
+ "MN24-41166": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "document",
+   "quote": "lack documentation underlying respiratory or neuromuscular diseases that would substantiate the use of the Monarch airway clearance system"
+  },
+  {
+   "kind": "imaging",
+   "also": "",
+   "fix": "none",
+   "quote": "without mentioning mucus plug or endobronchial debris"
+  }
+ ],
+ "EI24-41296": [
+  {
+   "kind": "conservative",
+   "also": "",
+   "fix": "document",
+   "quote": "there is a lack of documentation of adequate attempts at conservative measures utilized such as medical treatment, physical therapy, and injections"
+  },
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "there is a lack of evidence in the notes that the patient’s symptoms are exclusively vertebrogenic in origin"
+  }
+ ],
+ "MN25-43803": [
+  {
+   "kind": "severity",
+   "also": "",
+   "fix": "none",
+   "quote": "the patient’s current BMI is far below 27 kg/m²"
+  },
+  {
+   "kind": "comorbidity",
+   "also": "",
+   "fix": "none",
+   "quote": "the records do not note any adiposity-related complications"
+  }
+ ],
+ "MN24-42288": [
+  {
+   "kind": "lab",
+   "also": "",
+   "fix": "document",
+   "quote": "the records do not indicate that the patient’s family member underwent genetic testing to confirm or rule out hereditary breast cancer"
+  },
+  {
+   "kind": "severity",
+   "also": "",
+   "fix": "none",
+   "quote": "the patient has a low risk of hereditary breast cancer based on risk calculation"
+  }
+ ],
+ "MN25-44893": [
+  {
+   "kind": "lab",
+   "also": "",
+   "fix": "document",
+   "quote": "there is a lack of pancreatic elastase level or 72-hour fecal fat level documented to show that the enrollee has exocrine pancreatic insufficiency"
+  },
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "document",
+   "quote": "there is a lack of documentation showing that this enrollee has undergone testing for exocrine pancreatic insufficiency or attempted oral pancrelipase"
+  }
+ ],
+ "MN24-42116": [
+  {
+   "kind": "lab",
+   "also": "",
+   "fix": "document",
+   "quote": "The submitted records do not include MSLT results or the patient’s CSF hypocretin-1 concentration levels"
+  },
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "document",
+   "quote": "the records did not document REM sleep, and the sleep study did not list the medications that the patient was taking at the time"
+  }
+ ],
+ "MN24-42135": [
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "document",
+   "quote": "The records do not clearly document what type of outpatient treatment the patient expressed resistance to"
+  },
+  {
+   "kind": "plan",
+   "also": "",
+   "fix": "document",
+   "quote": "The records also do not report what the patient’s preference was for aftercare"
+  },
+  {
+   "kind": "lower_level",
+   "also": "",
+   "fix": "none",
+   "quote": "He was not assessed as unable to safely and or effectively engage in outpatient care"
+  }
+ ],
+ "EI24-41527": [
+  {
+   "kind": "history",
+   "also": "",
+   "fix": "document",
+   "quote": "a review of the records available for review failed to demonstrate evidence that the patient had a personal or family history of the screened conditions"
+  }
+ ],
+ "MN24-41919": [
+  {
+   "kind": "severity",
+   "also": "",
+   "fix": "document",
+   "quote": "The patient’s reported worsening bilateral knee pain is not corroborated by pain rating findings on the examinations"
+  },
+  {
+   "kind": "function",
+   "also": "",
+   "fix": "none",
+   "quote": "The objective findings on the examinations do not corroborate significant functional deficits"
+  }
+ ],
+ "MN25-43865": [
+  {
+   "kind": "severity",
+   "also": "",
+   "fix": "none",
+   "quote": "This patient’s height z-score has remained above 2.25 SDs for the past 12 years"
+  },
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "the documentation available for this review does not support a diagnosis of pediatric growth hormone deficiency"
+  }
+ ],
+ "MN26-46827": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "The treating providers have not identified diagnostic uncertainty"
+  },
+  {
+   "kind": "function",
+   "also": "",
+   "fix": "none",
+   "quote": "there is no clinical indication for cognitive rehabilitation"
+  }
+ ],
+ "MN25-45625": [
+  {
+   "kind": "lab",
+   "also": "",
+   "fix": "document",
+   "quote": "The documentation does not mention elevated lactic acid levels, myopathy, or other findings that would place mitochondrial disease on the differential diagnosis"
+  },
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "there is a lack of evidence in the record to indicate that a mitochondrial disorder should have been suspected in this patient"
+  }
+ ],
+ "EI24-41714": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "the lack of conclusive evidence that the patient’s symptoms are exclusively vertebrogenic in origin"
+  },
+  {
+   "kind": "imaging",
+   "also": "",
+   "fix": "none",
+   "quote": "Magnetic resonance imaging (MRI) did not mention the presence of Modic changes"
+  }
+ ],
+ "EI24-41383": [
+  {
+   "kind": "history",
+   "also": "",
+   "fix": "none",
+   "quote": "The records do not indicate that the patient has a history of heart disease"
+  },
+  {
+   "kind": "severity",
+   "also": "",
+   "fix": "none",
+   "quote": "which involves a patient with no cardiac symptoms"
+  }
+ ],
+ "MN25-45546": [
+  {
+   "kind": "benefit",
+   "also": "",
+   "fix": "document",
+   "quote": "the records do not demonstrate sufficient clinical benefit from prior similar interventions"
+  }
+ ],
+ "MN24-41783": [
+  {
+   "kind": "conservative",
+   "also": "",
+   "fix": "document",
+   "quote": "there is no documentation about her current exercise habits or that the patient has modified her lifestyle to incorporate dietary or exercise changes into her routine"
+  }
+ ],
+ "EI24-41067": [
+  {
+   "kind": "history",
+   "also": "",
+   "fix": "document",
+   "quote": "There is no documentation which indicated a prior history of DVT or pulmonary embolism"
+  }
+ ],
+ "MN24-40880": [
+  {
+   "kind": "comorbidity",
+   "also": "",
+   "fix": "none",
+   "quote": "There is no documentation that she has diabetes mellitus, and the patient is not taking medications for hypertension or elevated lipoprotein(a)"
+  }
+ ],
+ "MN24-42536": [
+  {
+   "kind": "dose",
+   "also": "",
+   "fix": "document",
+   "quote": "there is no recent provider documentation of the medical necessity for chronic opioid therapy"
+  },
+  {
+   "kind": "benefit",
+   "also": "",
+   "fix": "document",
+   "quote": "The provider did not document that the risk versus benefit ratio for starting opioid therapy was favorable for this patient"
+  }
+ ],
+ "MN24-40837": [
+  {
+   "kind": "lab",
+   "also": "",
+   "fix": "document",
+   "quote": "the patient does not have a documented GRIN2A OR GRIN2D mutation"
+  },
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "or autoimmune encephalitis that would medically indicate the use of IVIG"
+  }
+ ],
+ "MN25-43734": [
+  {
+   "kind": "severity",
+   "also": "",
+   "fix": "document",
+   "quote": "There is a lack of evidence in the records submitted supporting these symptoms"
+  },
+  {
+   "kind": "function",
+   "also": "",
+   "fix": "document",
+   "quote": "the records do not document that the requested breast reduction surgery would be performed to improve function"
+  }
+ ],
+ "MN24-42243": [
+  {
+   "kind": "function",
+   "also": "",
+   "fix": "none",
+   "quote": "Such a minor piece of chipped enamel would not affect the patient’s ability to chew"
+  },
+  {
+   "kind": "alternatives",
+   "also": "",
+   "fix": "none",
+   "quote": "a mesiolingual (ML) composite filling would be sufficient to treat the minor piece of chipped enamel that the patient reported"
+  }
+ ],
+ "MN24-43017": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "the lack of documentation of atherosclerotic cardiovascular disease"
+  },
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "document",
+   "quote": "there is a lack of documentation of an adequate trial with ezetimibe"
+  }
+ ],
+ "MN24-42081": [
+  {
+   "kind": "lab",
+   "also": "",
+   "fix": "document",
+   "quote": "The records did not report a fasting blood glucose of 218 mg/dL"
+  },
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "the submitted records in this case do not support a diagnosis of type 2 diabetes mellitus"
+  }
+ ],
+ "MN24-42831": [
+  {
+   "kind": "visit_notes",
+   "also": "",
+   "fix": "document",
+   "quote": "did not document any physical examination findings of the patient to support an indication for treatment"
+  }
+ ],
+ "MN24-41899": [
+  {
+   "kind": "alternatives",
+   "also": "",
+   "fix": "document",
+   "quote": "It is unclear from the records available why the provider states that the patient is not a surgical candidate"
+  },
+  {
+   "kind": "lab",
+   "also": "",
+   "fix": "step",
+   "quote": "Here, the patient underwent testing at 1:15 PM, thus making the testing inaccurate"
+  },
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "step",
+   "quote": "additional testing is recommended for confirmation, and then localization needs to be completed"
+  }
+ ],
+ "MN25-43712": [
+  {
+   "kind": "lab",
+   "also": "",
+   "fix": "document",
+   "quote": "The records do not provide documentation of blood testing, such as hemoglobin and hematocrit"
+  },
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "document",
+   "quote": "The records do not indicate that the patient has exhausted these non-invasive options to manage their symptoms"
+  }
+ ],
+ "MN24-43208": [
+  {
+   "kind": "history",
+   "also": "",
+   "fix": "document",
+   "quote": "there is a lack of documentation that the patient has a history of recurrent urinary tract infections"
+  },
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "document",
+   "quote": "the records do not document that the patient has attempted and failed treatment with physical therapy or medications"
+  }
+ ],
+ "MN25-43954": [
+  {
+   "kind": "conservative",
+   "also": "",
+   "fix": "document",
+   "quote": "detailed documentation regarding a trial and failure of recent, reasonable, comprehensive, less invasive conservative care measures is not evident"
+  },
+  {
+   "kind": "visit_notes",
+   "also": "",
+   "fix": "document",
+   "quote": "the records did not include objective findings for the patient’s cervical spine to corroborate any neurological deficits"
+  },
+  {
+   "kind": "benefit",
+   "also": "",
+   "fix": "document",
+   "quote": "The records also lack documentation of detailed functional improvement and percentages of pain and medication reduction with LESI"
+  }
+ ],
+ "MN26-46849": [
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "document",
+   "quote": "insufficient documentation of the trial and failure of FDA-approved pediatric therapies, such as adalimumab"
+  }
+ ],
+ "MN26-46622": [
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "step",
+   "quote": "the records do not indicate prior use of diabetes medications"
+  },
+  {
+   "kind": "comorbidity",
+   "also": "",
+   "fix": "none",
+   "quote": "no such history is documented for this patient"
+  }
+ ],
+ "MN24-42640": [
+  {
+   "kind": "function",
+   "also": "",
+   "fix": "none",
+   "quote": "The records lack documentation that the patient has impaired mobility or difficulty performing transfers"
+  },
+  {
+   "kind": "severity",
+   "also": "",
+   "fix": "none",
+   "quote": "The provider did not report any skin breakdown or pressure wounds"
+  }
+ ],
+ "MN25-43957": [
+  {
+   "kind": "baseline",
+   "also": "",
+   "fix": "document",
+   "quote": "The medical records lack documentation regarding the patient’s weight before initiating treatment with Wegovy"
+  },
+  {
+   "kind": "comorbidity",
+   "also": "",
+   "fix": "document",
+   "quote": "the records lack documentation that the patient has any co-morbidities that would benefit from pharmacotherapy"
+  }
+ ],
+ "EI25-43699": [
+  {
+   "kind": "plan",
+   "also": "",
+   "fix": "document",
+   "quote": "the submitted documentation does not address a decision regarding treatment of saphenous reflux or the target of the sclerotherapy"
+  },
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "document",
+   "quote": "the submitted documentation is also ambiguous about the presence of chronic venous thrombosis"
+  }
+ ],
+ "MN25-43525": [
+  {
+   "kind": "function",
+   "also": "",
+   "fix": "none",
+   "quote": "do not have any deficits in range of motion or function"
+  },
+  {
+   "kind": "benefit",
+   "also": "",
+   "fix": "document",
+   "quote": "The records do not document that the requested procedures will improve the patient’s function"
+  }
+ ],
+ "MN24-41272": [
+  {
+   "kind": "conservative",
+   "also": "",
+   "fix": "document",
+   "quote": "The records did not include detailed documentation regarding the trial and failure of recent, reasonable, comprehensive, less invasive conservative care measures"
+  },
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "document",
+   "quote": "the records do not clearly document what measures were failed and when"
+  }
+ ],
+ "MN24-42065": [
+  {
+   "kind": "conservative",
+   "also": "",
+   "fix": "document",
+   "quote": "The records did not include documentation of the trial and failure of recent, reasonable, comprehensive conservative care measures"
+  },
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "These findings do not corroborate significant pathology of the left knee"
+  }
+ ],
+ "MN25-44020": [
+  {
+   "kind": "visit_notes",
+   "also": "",
+   "fix": "document",
+   "quote": "the records lack documentation of a physical examination"
+  },
+  {
+   "kind": "baseline",
+   "also": "",
+   "fix": "document",
+   "quote": "the records also lack documentation of an evaluation from before and after the patient’s previous ablation treatment"
+  }
+ ],
+ "MN24-43311": [
+  {
+   "kind": "cannot_take",
+   "also": "",
+   "fix": "document",
+   "quote": "the records do not indicate that the patient has a fear of needles or any contraindications to gels, creams, or injections"
+  }
+ ],
+ "MN25-44104": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "photographs of the patient do not show that the patient has significant rectus diastasis"
+  },
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "document",
+   "quote": "The records do not document reports of appropriate medical treatment of a rash or failure of appropriate medical treatment of a rash"
+  },
+  {
+   "kind": "safety",
+   "also": "",
+   "fix": "document",
+   "quote": "the records do not demonstrate that an infection is present, suspected, or anticipated in this patient"
+  }
+ ],
+ "MN24-41727": [
+  {
+   "kind": "benefit",
+   "also": "",
+   "fix": "none",
+   "quote": "The patient’s medical record does not show that she had plateaued on Wegovy"
+  },
+  {
+   "kind": "safety",
+   "also": "",
+   "fix": "none",
+   "quote": "the record reveals documentation of chronic fatigue with a start date of 05/31/16, which predated the use of Wegovy"
+  }
+ ],
+ "MN24-42296": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "Based on the records provided for review, this patient does not meet these criteria"
+  },
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "document",
+   "quote": "there is a lack of documentation of a trial with other non-statin therapies, such as ezetimibe"
+  }
+ ],
+ "MN24-43303": [
+  {
+   "kind": "imaging",
+   "also": "",
+   "fix": "none",
+   "quote": "according to the imaging studies, the records reflect that the patient does not appear to demonstrate any mode of device failure"
+  }
+ ],
+ "MN25-46014": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "there is a lack of evidence of a disease or illness causing the patient’s difficulty getting pregnant at this point"
+  },
+  {
+   "kind": "history",
+   "also": "",
+   "fix": "none",
+   "quote": "the patient’s operative report does not mention that tubal ligation was performed"
+  }
+ ],
+ "MN24-41670": [
+  {
+   "kind": "severity",
+   "also": "",
+   "fix": "none",
+   "quote": "The records lack documentation of instability in the patient such as recurrent emergency room visits or the need for steroid bursts"
+  }
+ ],
+ "MN24-42121": [
+  {
+   "kind": "visit_notes",
+   "also": "",
+   "fix": "document",
+   "quote": "the records provided for review lack a medical history or physical examination confirming clinically significant nasal obstruction"
+  },
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "step",
+   "quote": "There is no indication that a mental health evaluation for body dysmorphic disorder versus persistent gender dysphoria was performed after these surgical procedures"
+  }
+ ],
+ "MN24-40909": [
+  {
+   "kind": "conservative",
+   "also": "",
+   "fix": "document",
+   "quote": "the records submitted for review lack documentation of the patient’s participation in at least six weeks of physical therapy and consistent NSAIDs use"
+  }
+ ],
+ "MN24-42043": [
+  {
+   "kind": "severity",
+   "also": "",
+   "fix": "none",
+   "quote": "the patient currently has a BMI that is lower than 30 kg/m2"
+  },
+  {
+   "kind": "comorbidity",
+   "also": "",
+   "fix": "none",
+   "quote": "the records do not document the presence of any adiposity-related complications"
+  }
+ ],
+ "MN25-45558": [
+  {
+   "kind": "lower_level",
+   "also": "",
+   "fix": "none",
+   "quote": "the clinical documentation does not demonstrate the presence of complications, instability, or risk factors that would necessitate inpatient hospitalization"
+  }
+ ],
+ "MN26-46654": [
+  {
+   "kind": "function",
+   "also": "",
+   "fix": "document",
+   "quote": "The records do not demonstrate that the requested procedure would improve function"
+  }
+ ],
+ "EI25-46002": [
+  {
+   "kind": "plan",
+   "also": "",
+   "fix": "document",
+   "quote": "the patient’s records do not report that the patient has been treated, or plans to undergo treatment, with radiation therapy"
+  }
+ ],
+ "MN26-46565": [
+  {
+   "kind": "imaging",
+   "also": "",
+   "fix": "none",
+   "quote": "does not clearly corroborate moderate left knee arthrosis/osteoarthritis"
+  },
+  {
+   "kind": "plan",
+   "also": "",
+   "fix": "document",
+   "quote": "there is no compelling rationale presented or extenuating circumstances noted to support the medical appropriateness of this request as an exception"
+  }
+ ],
+ "MN24-42764": [
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "step",
+   "quote": "the records do not indicate that the patient has been on osteoporotic medication"
+  },
+  {
+   "kind": "severity",
+   "also": "",
+   "fix": "none",
+   "quote": "the patient does not have a history of fragility fractures"
+  }
+ ],
+ "MN25-44665": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "this patient’s records do not document a history of cognitive impairment"
+  }
+ ],
+ "MN25-43929": [
+  {
+   "kind": "severity",
+   "also": "",
+   "fix": "none",
+   "quote": "The records do not indicate that the patient requires supplemental oxygen"
+  },
+  {
+   "kind": "severity",
+   "also": "",
+   "fix": "none",
+   "quote": "a sleep study that demonstrated an AHI of 19.4/hour"
+  }
+ ],
+ "MN25-43825": [
+  {
+   "kind": "function",
+   "also": "",
+   "fix": "document",
+   "quote": "There is insufficient clinical documentation indicating how the power standing feature will objectively improve his independence in performing daily activities"
+  },
+  {
+   "kind": "benefit",
+   "also": "",
+   "fix": "document",
+   "quote": "there must be objective evidence that demonstrates a quantifiable improvement in a specific patient’s independence and quality of life"
+  }
+ ],
+ "MN24-42375": [
+  {
+   "kind": "lab",
+   "also": "",
+   "fix": "document",
+   "quote": "the records did not include sufficient clinical data, specifically lipid values, to calculate the patient’s cardiac risk"
+  }
+ ],
+ "MN25-44649": [
+  {
+   "kind": "function",
+   "also": "",
+   "fix": "document",
+   "quote": "The medical records lack sufficient documentation regarding the patient’s current level of function in terms of performing daily activities and mobility"
+  },
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "step",
+   "quote": "There is also no documentation in the records supporting that the patient has trialed a power standing feature or standing frame"
+  },
+  {
+   "kind": "benefit",
+   "also": "",
+   "fix": "step",
+   "quote": "More objective evidence demonstrating a quantifiable improvement in the patient is required to support"
+  }
+ ],
+ "MN24-41534": [
+  {
+   "kind": "benefit",
+   "also": "",
+   "fix": "document",
+   "quote": "the records do not corroborate any significant change in the symptoms and/or objective findings to support the requested repeat imaging study"
+  }
+ ],
+ "MN24-42074": [
+  {
+   "kind": "severity",
+   "also": "",
+   "fix": "none",
+   "quote": "there is no indication of critical limb-threatening ischemia"
+  },
+  {
+   "kind": "conservative",
+   "also": "",
+   "fix": "step",
+   "quote": "the patient’s records do not document the treatment of arterial insufficiency with an adequate trial of a graded exercise regimen"
+  },
+  {
+   "kind": "visit_notes",
+   "also": "",
+   "fix": "document",
+   "quote": "This patient’s records do not include documentation of a clinical assessment in person"
+  }
+ ],
+ "MN25-43522": [
+  {
+   "kind": "conservative",
+   "also": "",
+   "fix": "step",
+   "quote": "Since the provided medical records fail to establish the patient’s engagement in a program of regular exercise and prescribed a low-calorie diet"
+  },
+  {
+   "kind": "plan",
+   "also": "",
+   "fix": "document",
+   "quote": "there is nothing in the provided medical records to suggest that Wegovy was or is to be prescribed as an adjunct to diet and exercise therapies"
+  }
+ ],
+ "EI24-41850": [
+  {
+   "kind": "comorbidity",
+   "also": "",
+   "fix": "none",
+   "quote": "The records do not document that the patient has atherosclerotic cardiovascular disease (ASCVD) or other high-risk conditions such as diabetes mellitus"
+  }
+ ],
+ "MN25-44388": [
+  {
+   "kind": "specialist",
+   "also": "",
+   "fix": "document",
+   "quote": "Given that the submitted records do not include a recommendation by an occupational therapist for home-based occupational therapy twice weekly"
+  },
+  {
+   "kind": "specialist",
+   "also": "",
+   "fix": "document",
+   "quote": "the submitted records did not include a formal speech therapy evaluation by a licensed speech language pathologist recommending services"
+  }
+ ],
+ "MN25-44900": [
+  {
+   "kind": "lab",
+   "also": "",
+   "fix": "document",
+   "quote": "given that the records do not include a negative tuberculosis (TB) test result required for an anti-tumor necrosis factor (TNF) biologic to be safely prescribed"
+  }
+ ],
+ "EI25-44262": [
+  {
+   "kind": "alternatives",
+   "also": "",
+   "fix": "document",
+   "quote": "the requested service is not likely to be more beneficial for the treatment of this patient’s rosacea than FDA-approved topical medications"
+  }
+ ],
+ "MN25-45571": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "document",
+   "quote": "the available documentation does not demonstrate sufficient objective findings to support the diagnosis or need for the requested procedure"
+  }
+ ],
+ "EI24-42816": [
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "document",
+   "quote": "There is a lack of documentation to indicate the patient was unable to effectively manage these standard monitoring devices"
+  }
+ ],
+ "MN24-43034": [
+  {
+   "kind": "plan",
+   "also": "",
+   "fix": "document",
+   "quote": "The Records do not clarify the current wound care plan or if the patient has undergone a thorough evaluation for other etiologies"
+  },
+  {
+   "kind": "imaging",
+   "also": "",
+   "fix": "document",
+   "quote": "there is no mention of ulceration in the provider’s evaluation or objective documentation of arterial perfusion to the lower extremities"
+  },
+  {
+   "kind": "diagnosis",
+   "also": "imaging",
+   "fix": "none",
+   "quote": "The records do not report any reflux in the saphenous veins"
+  }
+ ],
+ "MN25-45835": [
+  {
+   "kind": "diagnosis",
+   "also": "severity",
+   "fix": "none",
+   "quote": "In this case, the available documentation does not demonstrate evidence of loss of domain"
+  },
+  {
+   "kind": "imaging",
+   "also": "",
+   "fix": "none",
+   "quote": "Imaging findings do not support a persistent large hernia with irreducible contents"
+  }
+ ],
+ "MN24-42159": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "This patient’s records do not document the presence of any condition that is considered an indication for aquatic physical therapy"
+  },
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "document",
+   "quote": "There is a lack of reports that the patient has failed treatment with traditional land-based physical therapy"
+  }
+ ],
+ "MN25-44082": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "document",
+   "quote": "documentation is lacking regarding reasonably detailed and/or evidence-based findings supportive of the spinal vertebral bodies as being the overwhelming primary generators"
+  }
+ ],
+ "MN25-43467": [
+  {
+   "kind": "history",
+   "also": "",
+   "fix": "document",
+   "quote": "There is no documentation in the records provided that this patient would have been indicated for a high-risk screening MRI"
+  },
+  {
+   "kind": "specialist",
+   "also": "",
+   "fix": "step",
+   "quote": "a consultation with a breast surgeon would have been appropriate"
+  }
+ ],
+ "MN24-41870": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "the records do not reflect that the patient meets the criteria for a diagnosis of heterozygous familial hypercholesterolemia"
+  },
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "document",
+   "quote": "the records do not document a trial with bempedoic acid"
+  },
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "The documentation does not include evidence of clinic coronary disease such as angina"
+  }
+ ],
+ "EI25-46233": [
+  {
+   "kind": "imaging",
+   "also": "",
+   "fix": "none",
+   "quote": "this patient’s MRI does not document multifidus atrophy or other objective multifidus markers typically used for such selection"
+  },
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "step",
+   "quote": "Completion of the facet pathway (diagnostic blocks and, if positive, RFA) is recommended first"
+  }
+ ],
+ "MN24-42229": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "Ankle cuffing is not visible on the photos received for review"
+  },
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "none",
+   "quote": "there is no report of appropriate medical treatment of a rash or of failure of appropriate medical treatment of a rash"
+  }
+ ],
+ "MN25-44942": [
+  {
+   "kind": "conservative",
+   "also": "",
+   "fix": "document",
+   "quote": "There is no documentation of attempted lifestyle modifications"
+  },
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "step",
+   "quote": "discontinuation with reassessment could have been considered"
+  },
+  {
+   "kind": "benefit",
+   "also": "",
+   "fix": "step",
+   "quote": "monitoring response to that intervention would have been appropriate prior to initiating Veozah"
+  }
+ ],
+ "MN24-41978": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "The progress notes did not indicate tissue ischemia, hypoxia, or skin failure"
+  },
+  {
+   "kind": "lab",
+   "also": "",
+   "fix": "none",
+   "quote": "There were not tissue oxygen levels documenting hypoxia"
+  },
+  {
+   "kind": "visit_notes",
+   "also": "",
+   "fix": "document",
+   "quote": "Photographs of the patient provided included a binder without skin photographs to identify tissue compromise"
+  }
+ ],
+ "MN25-46374": [
+  {
+   "kind": "imaging",
+   "also": "",
+   "fix": "document",
+   "quote": "In this case, there is no documentation of a mammogram report"
+  },
+  {
+   "kind": "history",
+   "also": "",
+   "fix": "none",
+   "quote": "The patient is not considered high-risk according to the submitted information"
+  }
+ ],
+ "MN25-46017": [
+  {
+   "kind": "conservative",
+   "also": "",
+   "fix": "document",
+   "quote": "the documentation does not state that the patient’s underlying behavioral issues have been addressed"
+  }
+ ],
+ "MN25-44940": [
+  {
+   "kind": "imaging",
+   "also": "",
+   "fix": "document",
+   "quote": "In this case, there is no documentation of prior radiographs of the shoulder before the requested MRI"
+  },
+  {
+   "kind": "conservative",
+   "also": "",
+   "fix": "document",
+   "quote": "there is no documentation of a trial of optimal medical management, including physical therapy, for the patient’s shoulder pain"
+  },
+  {
+   "kind": "conservative",
+   "also": "",
+   "fix": "document",
+   "quote": "there is no documentation of a trial of conservative management"
+  }
+ ],
+ "MN24-41809": [
+  {
+   "kind": "severity",
+   "also": "benefit",
+   "fix": "document",
+   "quote": "no records that have shown a lack of continuous weight loss or a recent specific BMI in a range that meets current guidelines"
+  }
+ ],
+ "MN25-45596": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "document",
+   "quote": "the records did not sufficiently document disproportionate adiposity in the extremities compared to the trunk"
+  },
+  {
+   "kind": "visit_notes",
+   "also": "",
+   "fix": "document",
+   "quote": "Despite being requested, photographs were not submitted for review"
+  },
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "the records do not document an abnormal structure of the body caused by congenital defects, developmental abnormalities, trauma, infection, tumors, or disease"
+  }
+ ],
+ "MN25-44467": [
+  {
+   "kind": "diagnosis",
+   "also": "lab",
+   "fix": "step",
+   "quote": "would be to begin with a home sleep study"
+  }
+ ],
+ "MN25-44956": [
+  {
+   "kind": "severity",
+   "also": "",
+   "fix": "none",
+   "quote": "advanced imaging is not indicated in the absence of higher-risk features"
+  }
+ ],
+ "MN26-46620": [
+  {
+   "kind": "specialist",
+   "also": "plan",
+   "fix": "document",
+   "quote": "there is no formal, comprehensive evaluation recommending medically necessary speech therapy"
+  }
+ ],
+ "MN24-42865": [
+  {
+   "kind": "comorbidity",
+   "also": "",
+   "fix": "none",
+   "quote": "there is a lack of medical record confirming any weight-related comorbidity as required by guidelines"
+  }
+ ],
+ "MN25-43757": [
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "step",
+   "quote": "the patient has not been tried on psychostimulants"
+  },
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "document",
+   "quote": "it is also unknown whether the patient has had an adequate trial of atomoxetine"
+  }
+ ],
+ "MN25-45882": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "There is no documentation supporting a diagnosis of growth hormone deficiency or idiopathic short stature requiring treatment"
+  }
+ ],
+ "MN24-41202": [
+  {
+   "kind": "conservative",
+   "also": "",
+   "fix": "document",
+   "quote": "the submitted records do not document the trial and failure of recent, reasonable, comprehensive, less invasive conservative care measures"
+  },
+  {
+   "kind": "conservative",
+   "also": "",
+   "fix": "document",
+   "quote": "Physical therapy notes submitted for review were four years ago"
+  }
+ ],
+ "EI25-44982": [
+  {
+   "kind": "imaging",
+   "also": "",
+   "fix": "document",
+   "quote": "The records provided did not include any nuclear medicine imaging to support diagnostic radiology"
+  },
+  {
+   "kind": "visit_notes",
+   "also": "",
+   "fix": "document",
+   "quote": "with the absence of a neurologic examination"
+  },
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "document",
+   "quote": "documentation is lacking regarding reasonably detailed and evidence-based findings supportive of the spinal vertebral bodies"
+  }
+ ],
+ "MN24-41528": [
+  {
+   "kind": "conservative",
+   "also": "",
+   "fix": "document",
+   "quote": "there is a lack of documentation that the patient has undergone an adequate trial of nonpharmacologic interventions"
+  },
+  {
+   "kind": "alternatives",
+   "also": "tried_failed",
+   "fix": "document",
+   "quote": "the Health Plan’s formulary alternative Movantik to support treatment with Relistor"
+  }
+ ],
+ "MN24-41974": [
+  {
+   "kind": "benefit",
+   "also": "",
+   "fix": "document",
+   "quote": "There is no documentation indicating that the patient was or is making significant progress with therapy"
+  }
+ ],
+ "MN24-41595": [
+  {
+   "kind": "visit_notes",
+   "also": "history",
+   "fix": "document",
+   "quote": "Telephone visit notes did not document a thorough history confirming that the back pain is axial"
+  },
+  {
+   "kind": "visit_notes",
+   "also": "",
+   "fix": "document",
+   "quote": "The records did not note physical examination findings suggestive of facet joint-related back pain"
+  },
+  {
+   "kind": "conservative",
+   "also": "",
+   "fix": "document",
+   "quote": "the trial and failure of conservative care, including physical therapy"
+  }
+ ],
+ "MN25-44193": [
+  {
+   "kind": "comorbidity",
+   "also": "",
+   "fix": "none",
+   "quote": "had no history of cardiovascular disease and no documented symptoms suspicious for coronary ischemia"
+  }
+ ],
+ "MN25-45315": [
+  {
+   "kind": "lower_level",
+   "also": "function",
+   "fix": "document",
+   "quote": "The records lack recent therapy documentation supporting that the patient requires and can tolerate the intensity of therapies provided in acute inpatient rehabilitation"
+  },
+  {
+   "kind": "specialist",
+   "also": "",
+   "fix": "document",
+   "quote": "the clinical documentation does not support that the patient has the degree of medical complexity to require the oversight of a rehabilitation physician"
+  }
+ ],
+ "MN26-46804": [
+  {
+   "kind": "function",
+   "also": "",
+   "fix": "document",
+   "quote": "the records do not sufficiently document that the patient requires a power scooter for mobility and performing daily activities of living"
+  },
+  {
+   "kind": "alternatives",
+   "also": "",
+   "fix": "document",
+   "quote": "The medical records do not support that the patient cannot use a cane or walker for assistance with ambulation"
+  },
+  {
+   "kind": "safety",
+   "also": "function",
+   "fix": "document",
+   "quote": "the records lack documentation that the patient can safely transfer to and from the requested power scooter"
+  }
+ ],
+ "MN25-43819": [
+  {
+   "kind": "conservative",
+   "also": "tried_failed",
+   "fix": "document",
+   "quote": "there is no documentation in the record that the patient had tried and failed lifestyle changes for weight loss"
+  },
+  {
+   "kind": "severity",
+   "also": "",
+   "fix": "none",
+   "quote": "the patient’s weight was no longer greater than 27 kg/m2"
+  }
+ ],
+ "MN25-43646": [
+  {
+   "kind": "severity",
+   "also": "",
+   "fix": "document",
+   "quote": "the records did not include a current BMI for this patient"
+  },
+  {
+   "kind": "comorbidity",
+   "also": "",
+   "fix": "document",
+   "quote": "the presence of any adiposity-related complications"
+  }
+ ],
+ "MN24-43058": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "This patient does not fit either of these criteria, based on the provided documentation"
+  },
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "document",
+   "quote": "there is a lack of documentation of statin trials undergone by the patient other than rosuvastatin"
+  },
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "document",
+   "quote": "there is no documentation of a trial with ezetimibe"
+  }
+ ],
+ "MN24-40997": [
+  {
+   "kind": "severity",
+   "also": "",
+   "fix": "none",
+   "quote": "the patient’s condition lacks the markers of expected mortality within the next six months"
+  },
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "document",
+   "quote": "the records do not include documentation of a work-up on the patient’s abdominal mass"
+  }
+ ],
+ "EI24-41193": [
+  {
+   "kind": "alternatives",
+   "also": "",
+   "fix": "document",
+   "quote": "the records do not provide documentation as to why this patient would need advanced cardiolipin testing"
+  },
+  {
+   "kind": "comorbidity",
+   "also": "",
+   "fix": "none",
+   "quote": "given that the patient in this case is a low-risk patient without these risk factors"
+  }
+ ],
+ "MN25-43616": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "a review of the medical records does not support a diagnosis of foot drop"
+  },
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "document",
+   "quote": "there is no clinical information indicating the potential cause or etiology of the patient’s weakness"
+  },
+  {
+   "kind": "lower_level",
+   "also": "",
+   "fix": "document",
+   "quote": "the record does not support that the patient is homebound and cannot attend physical therapy on an outpatient basis"
+  }
+ ],
+ "MN26-46990": [
+  {
+   "kind": "lower_level",
+   "also": "",
+   "fix": "none",
+   "quote": "the record does not show an acute change in medical or functional status requiring the intensity of services provided in acute inpatient rehabilitation"
+  }
+ ],
+ "EI25-44947": [
+  {
+   "kind": "alternatives",
+   "also": "",
+   "fix": "document",
+   "quote": "PNS is unlikely to be more beneficial for the treatment of the patient’s condition than standard therapies such as medication management or physical therapy"
+  }
+ ],
+ "MN25-44195": [
+  {
+   "kind": "safety",
+   "also": "",
+   "fix": "none",
+   "quote": "the patient is able to tolerate a wide variety of solids by mouth without any documented concern for aspiration"
+  }
+ ],
+ "MN24-40698": [
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "step",
+   "quote": "The records do not demonstrate that the patient can use the Go Talk 9 device despite multiple speech therapy sessions"
+  },
+  {
+   "kind": "specialist",
+   "also": "",
+   "fix": "document",
+   "quote": "there is a lack of reports that the patient received the Go Talk 9 device after a comprehensive evaluation"
+  },
+  {
+   "kind": "benefit",
+   "also": "",
+   "fix": "document",
+   "quote": "a history of patient progress in gaining language or functional use of a communication device, which is not documented in this patient’s case"
+  }
+ ],
+ "MN24-40908": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "document",
+   "quote": "there is a lack of details regarding the autism testing by the developmental pediatrician"
+  },
+  {
+   "kind": "lab",
+   "also": "",
+   "fix": "document",
+   "quote": "there is a lack of cognitive testing records provided, including any cognitive testing done by the patient’s school psychologist"
+  },
+  {
+   "kind": "specialist",
+   "also": "",
+   "fix": "document",
+   "quote": "there is a lack of a neurologist examination or physical medicine and rehabilitation provider note"
+  }
+ ],
+ "EI24-41602": [
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "document",
+   "quote": "The medical records provided do not indicate that the patient failed to respond to treatment with intravenous (IV) steroids"
+  },
+  {
+   "kind": "cannot_take",
+   "also": "",
+   "fix": "none",
+   "quote": "the patient does not appear to have a specific contraindication to the recommended first-line acute gout flare therapies"
+  }
+ ],
+ "MN26-46714": [
+  {
+   "kind": "specialist",
+   "also": "",
+   "fix": "document",
+   "quote": "The records do not document completion of a comprehensive pain management pathway, including pain management specialist consultation"
+  },
+  {
+   "kind": "benefit",
+   "also": "",
+   "fix": "document",
+   "quote": "the records do not adequately demonstrate that the requested escalation in opioid quantity provides meaningful functional improvement"
+  },
+  {
+   "kind": "dose",
+   "also": "",
+   "fix": "document",
+   "quote": "nor do they include structured risk-benefit reassessment supporting dose escalation"
+  }
+ ],
+ "MN24-43306": [
+  {
+   "kind": "lab",
+   "also": "",
+   "fix": "document",
+   "quote": "This has not been established in this case"
+  },
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "document",
+   "quote": "The records provided do not reflect that the patient has undergone such evaluation"
+  }
+ ],
+ "EI24-41172": [
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "document",
+   "quote": "There is no documentation indicating that she received adjuvant cisplatin plus pemetrexed"
+  }
+ ],
+ "MN24-42660": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "there is a lack of documentation of any of these accepted indications for treatment with growth hormone therapy"
+  },
+  {
+   "kind": "lab",
+   "also": "",
+   "fix": "none",
+   "quote": "the patient’s growth hormone levels are normal, which fails to meet the requirements for growth hormone therapy"
+  }
+ ],
+ "MN24-42166": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "the records do not include any documentation of concern for autism spectrum disorder from her treating providers"
+  }
+ ],
+ "MN24-43138": [
+  {
+   "kind": "alternatives",
+   "also": "",
+   "fix": "document",
+   "quote": "there is a lack of indication for the addition of a lumbar back brace to improve the patient’s condition based on the records provided for review"
+  }
+ ],
+ "MN24-41918": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "the records do not show any history of post-herpetic neuralgia or any complaints related to this condition"
+  }
+ ],
+ "MN24-41975": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "The records do not note symptoms of anorexia, spasticity, or serotonin syndrome"
+  }
+ ],
+ "MN24-42303": [
+  {
+   "kind": "conservative",
+   "also": "",
+   "fix": "document",
+   "quote": "the records lack documentation showing that the patient’s condition has failed to improve after six or more weeks of nonoperative treatment"
+  },
+  {
+   "kind": "plan",
+   "also": "",
+   "fix": "document",
+   "quote": "The records also lack documentation indicating that the patient is being considered for invasive therapy such as epidural steroids or surgery"
+  },
+  {
+   "kind": "function",
+   "also": "",
+   "fix": "document",
+   "quote": "that her back pain is causing significant interference with daily function"
+  }
+ ],
+ "MN25-45622": [
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "document",
+   "quote": "Submitted photographs did not show boils or a rash under the abdominal pannus or document medical treatment, or failure of treatment, of a rash"
+  },
+  {
+   "kind": "plan",
+   "also": "",
+   "fix": "document",
+   "quote": "the nature of the requested unlisted procedure of the abdomen was not specified in the medical records received for review"
+  },
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "excess abdominal skin after weight loss is not an abnormal structure of the body"
+  }
+ ],
+ "MN24-41228": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "document",
+   "quote": "it is unclear if the patient meets the clinical criteria for a diagnosis of TMD"
+  },
+  {
+   "kind": "conservative",
+   "also": "",
+   "fix": "document",
+   "quote": "There is a lack of documentation showing that the patient has attempted conservative treatment options for the treatment of TMD"
+  }
+ ],
+ "MN25-43933": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "there is no mention of an ongoing pulmonary finding or symptom that would warrant a bronchoscopy"
+  },
+  {
+   "kind": "imaging",
+   "also": "",
+   "fix": "none",
+   "quote": "a lack of documentation of any unresolving radiographic findings that would warrant a bronchoscopy"
+  }
+ ],
+ "MN24-41375": [
+  {
+   "kind": "severity",
+   "also": "",
+   "fix": "none",
+   "quote": "the records do not support that the patient was experiencing mental health signs and/or symptoms at the level of acuity and/or complexity impacting safety and/or function"
+  },
+  {
+   "kind": "function",
+   "also": "",
+   "fix": "none",
+   "quote": "the records do not support that the patient had very severe functional impairment in life activities"
+  }
+ ],
+ "MN24-43180": [
+  {
+   "kind": "benefit",
+   "also": "",
+   "fix": "document",
+   "quote": "the records lack documentation regarding the patient’s objective progress with continued physical therapy"
+  }
+ ],
+ "MN24-40990": [
+  {
+   "kind": "imaging",
+   "also": "",
+   "fix": "document",
+   "quote": "The records did not include a dual-energy x-ray absorptiometry (DEXA) scan ruling out osteoporosis"
+  },
+  {
+   "kind": "cannot_take",
+   "also": "",
+   "fix": "none",
+   "quote": "and in fact meets FDA contraindications"
+  }
+ ],
+ "MN25-46057": [
+  {
+   "kind": "imaging",
+   "also": "",
+   "fix": "document",
+   "quote": "there is a lack of documentation of lumbar radiographs"
+  },
+  {
+   "kind": "conservative",
+   "also": "",
+   "fix": "document",
+   "quote": "a sufficient trial of optimal medical management, which includes physical therapy"
+  }
+ ],
+ "MN24-41571": [
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "document",
+   "quote": "the records do not indicate that the patient has tried and failed the use of standardized crutches or a CAM boot"
+  }
+ ],
+ "MN24-40829": [
+  {
+   "kind": "history",
+   "also": "",
+   "fix": "none",
+   "quote": "In this patient’s case, there is no report of unusual anatomy or previous irradiation"
+  }
+ ],
+ "MN24-41639": [
+  {
+   "kind": "conservative",
+   "also": "",
+   "fix": "document",
+   "quote": "The records lack documentation that the patient has implemented any lifestyle or dietary changes for weight loss"
+  }
+ ],
+ "MN24-41530": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "document",
+   "quote": "there is a lack of documentation confirming the presence of atrial fibrillation, whether paroxysmal, persistent, or longstanding persistent"
+  },
+  {
+   "kind": "lab",
+   "also": "",
+   "fix": "none",
+   "quote": "The electrocardiogram (EKG) report provided for review demonstrated normal sinus rhythm with no definitive atrial fibrillation"
+  }
+ ],
+ "MN25-44775": [
+  {
+   "kind": "imaging",
+   "also": "",
+   "fix": "none",
+   "quote": "diagnostic imaging does not corroborate significant pathology at all of the requested levels"
+  },
+  {
+   "kind": "conservative",
+   "also": "",
+   "fix": "document",
+   "quote": "The records did not include documentation of recent, reasonable, and comprehensive conservative care measures"
+  }
+ ],
+ "MN25-46185": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "The patient reports symptoms that are not consistent with urinary tract infection"
+  }
+ ],
+ "MN24-43354": [
+  {
+   "kind": "comorbidity",
+   "also": "",
+   "fix": "none",
+   "quote": "There is a lack of documentation of the patient having conditions necessitating or supporting the use of MAC in an endoscopic procedure"
+  }
+ ],
+ "MN26-46706": [
+  {
+   "kind": "lower_level",
+   "also": "function",
+   "fix": "document",
+   "quote": "The records do not contain sufficient documentation demonstrating the need for daily skilled nursing services"
+  }
+ ],
+ "MN24-40961": [
+  {
+   "kind": "severity",
+   "also": "",
+   "fix": "none",
+   "quote": "The records lack documentation of hemodynamic instability"
+  },
+  {
+   "kind": "lab",
+   "also": "",
+   "fix": "none",
+   "quote": "The records show that the patient had no acute ischemic ECG changes and a normal initial troponin level"
+  }
+ ],
+ "MN24-41131": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "document",
+   "quote": "the documentation provided does not indicate that narcolepsy has been ruled out and that a sleep study has been done"
+  }
+ ],
+ "MN26-46379": [
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "document",
+   "quote": "the records do not document medical treatment of a rash, failure of medical treatment of a rash"
+  },
+  {
+   "kind": "function",
+   "also": "",
+   "fix": "document",
+   "quote": "the providers did not chart the presence of a rash under the lax skin or functional issues related to the abdominal pannus"
+  },
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "Lax abdominal skin after weight loss is not an abnormal structure of the body"
+  }
+ ],
+ "MN24-41374": [
+  {
+   "kind": "severity",
+   "also": "",
+   "fix": "none",
+   "quote": "the records do not support that the patient was experiencing mental health signs and/or symptoms at the level of acuity and/or complexity"
+  },
+  {
+   "kind": "function",
+   "also": "",
+   "fix": "none",
+   "quote": "the records do not support that the patient had very severe functional impairment in life activities"
+  }
+ ],
+ "MN24-42078": [
+  {
+   "kind": "conservative",
+   "also": "",
+   "fix": "document",
+   "quote": "detailed documentation regarding trial and failure of recent, reasonable, comprehensive, less invasive conservative care measures is not provided"
+  },
+  {
+   "kind": "imaging",
+   "also": "",
+   "fix": "document",
+   "quote": "there are no formal diagnostic imaging studies provided for review"
+  },
+  {
+   "kind": "specialist",
+   "also": "",
+   "fix": "document",
+   "quote": "the spine surgeon in this case has not determined the etiology of the patient’s pain"
+  }
+ ],
+ "MN24-42307": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "a review of the record does not indicate that the patient was experiencing a recurrence of the disease"
+  }
+ ],
+ "MN25-45099": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "there is no indication of skin irritation, fungal or bacterial infections, skin friction, or intertrigo"
+  },
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "none",
+   "quote": "there is no report of medical treatment of a rash or of failure of medical treatment of a rash"
+  }
+ ],
+ "MN25-44711": [
+  {
+   "kind": "emergency",
+   "also": "",
+   "fix": "none",
+   "quote": "there is no evidence in the records that the patient has emergent complications"
+  },
+  {
+   "kind": "safety",
+   "also": "emergency",
+   "fix": "document",
+   "quote": "the submitted records do not establish that waiting until the scheduled surgery date poses a risk of irreversible harm"
+  }
+ ],
+ "MN25-45578": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "the patient does not have documented spinal instability, recent trauma, or recent spinal surgery that would warrant use of a brace"
+  }
+ ],
+ "MN24-42842": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "there is no evidence of the panniculus hanging below the pubic symphysis or genitalia"
+  },
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "there is no documentation in the record of an infection itself"
+  },
+  {
+   "kind": "function",
+   "also": "",
+   "fix": "none",
+   "quote": "the patient's appearance before the surgery was not completely abnormal"
+  }
+ ],
+ "EI25-44493": [],
+ "MN24-41735": [
+  {
+   "kind": "comorbidity",
+   "also": "",
+   "fix": "none",
+   "quote": "the records do not reflect that the patient is in a high-risk adult group that requires vaccination or repeat vaccination"
+  },
+  {
+   "kind": "history",
+   "also": "",
+   "fix": "none",
+   "quote": "The patient is not documented as being human immunodeficiency virus (HIV) positive, traveling to an area of outbreak, or working with the bacteria"
+  }
+ ],
+ "MN26-46495": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "There is no report of endometriosis being seen during that procedure"
+  },
+  {
+   "kind": "lab",
+   "also": "",
+   "fix": "none",
+   "quote": "There was no evidence of inflammation on the endometrial biopsy"
+  }
+ ],
+ "MN24-41281": [
+  {
+   "kind": "comorbidity",
+   "also": "",
+   "fix": "none",
+   "quote": "The patient did not have any documentation of significant heart, lung, kidney, or liver disease"
+  },
+  {
+   "kind": "history",
+   "also": "",
+   "fix": "none",
+   "quote": "there is a lack of documentation of a history of alcohol or substance abuse, previous history of difficulties with anesthesia"
+  }
+ ],
+ "EI25-43827": [
+  {
+   "kind": "tried_failed",
+   "also": "",
+   "fix": "document",
+   "quote": "the records do not show that the patient has tried and failed other therapies"
+  }
+ ],
+ "MN25-44671": [
+  {
+   "kind": "imaging",
+   "also": "",
+   "fix": "document",
+   "quote": "There is a lack of documentation indicating that radiographs were performed prior to the MRI at issue"
+  },
+  {
+   "kind": "conservative",
+   "also": "",
+   "fix": "document",
+   "quote": "There is also a lack of documentation of physical therapy conducted prior to the MRI"
+  },
+  {
+   "kind": "severity",
+   "also": "",
+   "fix": "none",
+   "quote": "there was no evidence of “red flag” symptoms or radiculopathy"
+  }
+ ],
+ "MN24-41155": [
+  {
+   "kind": "conservative",
+   "also": "",
+   "fix": "document",
+   "quote": "There is a lack of report or documentation of failure of recent, medically supervised conservative nasal therapy"
+  },
+  {
+   "kind": "severity",
+   "also": "",
+   "fix": "none",
+   "quote": "Physical examination shows only mild tip ptosis and mild septal deviation"
+  },
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "her nasal structure and nasal septum are within normal limits"
+  }
+ ],
+ "MN24-42230": [
+  {
+   "kind": "conservative",
+   "also": "",
+   "fix": "document",
+   "quote": "this patient’s records do not document that the patient is following some lifestyle and dietary restrictions"
+  },
+  {
+   "kind": "benefit",
+   "also": "",
+   "fix": "step",
+   "quote": "which may explain the lack of weight loss while on low-dose Ozempic"
+  }
+ ],
+ "MN24-41019": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "the patient does not have a documented condition where he cannot be exposed to elements"
+  }
+ ],
+ "MN24-41578": [
+  {
+   "kind": "severity",
+   "also": "",
+   "fix": "none",
+   "quote": "The records fail to document that the patient was experiencing very severe physical health problems"
+  },
+  {
+   "kind": "function",
+   "also": "",
+   "fix": "none",
+   "quote": "the records do not demonstrate that the patient had very severe functional impairment in life activities"
+  },
+  {
+   "kind": "safety",
+   "also": "",
+   "fix": "none",
+   "quote": "the records do not establish that the patient has a high likelihood of engaging in substance use disorder (SUD)-related behaviors"
+  }
+ ],
+ "MN25-45164": [
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "A recent mental health evaluation found no evidence to support a DSM-5 diagnosis"
+  },
+  {
+   "kind": "plan",
+   "also": "",
+   "fix": "document",
+   "quote": "a psychological evaluation is not being sought to answer questions about diagnosis, personality functioning, cognitive decline"
+  }
+ ],
+ "MN25-44889": [
+  {
+   "kind": "history",
+   "also": "",
+   "fix": "none",
+   "quote": "there has been no documented episode of C. difficile infection within the past two years"
+  },
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "none",
+   "quote": "the enrollee does not meet the criteria for recurrent infection"
+  }
+ ],
+ "MN24-41225": [
+  {
+   "kind": "benefit",
+   "also": "",
+   "fix": "document",
+   "quote": "there is no documentation by the provider concerning the outcome of the treatment and potential improvement with Epsolay Cream 5%"
+  },
+  {
+   "kind": "alternatives",
+   "also": "",
+   "fix": "document",
+   "quote": "there is no confirmation that the patient’s provider considered alternative medications due to the patient’s adverse reaction"
+  }
+ ],
+ "MN25-44457": [
+  {
+   "kind": "conservative",
+   "also": "",
+   "fix": "document",
+   "quote": "the records did not include detailed documentation regarding a trial and failure of recent conservative care measures"
+  },
+  {
+   "kind": "imaging",
+   "also": "",
+   "fix": "document",
+   "quote": "a detailed discussion of osteoporosis or diagnostic studies to rule out osteoporosis"
+  },
+  {
+   "kind": "diagnosis",
+   "also": "",
+   "fix": "document",
+   "quote": "the submitted documentation does not support that the patient both satisfied the FDA indications for the procedure"
+  }
+ ],
+ "MN25-45431": [
+  {
+   "kind": "visit_notes",
+   "also": "",
+   "fix": "document",
+   "quote": "the submitted records indicate that the enrollee's need for acupuncture has not been clinically evaluated"
+  }
+ ]
+}

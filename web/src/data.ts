@@ -3,6 +3,7 @@ import { useEffect, useState } from 'preact/hooks';
 import type { CaseRun } from '../../src/agents/run-log.ts';
 import type { Archive } from '../../src/core/archive.ts';
 import type { TopicSummary } from '../../src/core/card.ts';
+import { shardOf } from '../../src/core/shards.ts';
 import { type PackedArchive, unpackArchive } from '../../src/core/store.ts';
 
 const cache = new Map<string, Promise<unknown>>();
@@ -17,6 +18,42 @@ export function load<T>(path: string): Promise<T> {
   cache.set(path, request);
   request.catch(() => cache.delete(path));
   return request as Promise<T>;
+}
+
+/** The full text of one decision, from the small compressed file that holds it. */
+async function loadDecision(id: string): Promise<string> {
+  const path = `decisions/${shardOf(id)}.json.gz`;
+  const found = cache.get(path) as Promise<Record<string, string>> | undefined;
+  const request =
+    found ??
+    fetch(`/data/${path}`).then(async (response) => {
+      if (!response.ok || !response.body) throw new Error(`${path} answered ${response.status}`);
+      const bytes = new Uint8Array(await response.arrayBuffer());
+      // Some servers unpack the file on the way.
+      if (bytes[0] !== 0x1f) return JSON.parse(new TextDecoder().decode(bytes));
+      const open = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+      return new Response(open).json();
+    });
+  cache.set(path, request);
+  request.catch(() => cache.delete(path));
+  const text = (await request)[id];
+  if (!text) throw new Error(`no text for ${id}`);
+  return text;
+}
+
+export function useDecision(id: string): Loaded<string> {
+  const [state, setState] = useState<Loaded<string>>({ value: null, error: null });
+  useEffect(() => {
+    let live = true;
+    loadDecision(id).then(
+      (value) => live && setState({ value, error: null }),
+      (error) => live && setState({ value: null, error: String(error) }),
+    );
+    return () => {
+      live = false;
+    };
+  }, [id]);
+  return state;
 }
 
 export interface Loaded<T> {
@@ -69,9 +106,16 @@ export interface Evaluation {
   testFrom: number;
   archiveUntil: number;
   cases: number;
-  memory: Score;
+  model: string;
+  withMemory: Score;
+  alone: Score;
+  counting: Score;
   habit: Score;
-  modelAlone?: Score & { model: string };
+  /** Questions in the reviewers' own words, and how many brought back the right card. */
+  asked: number;
+  cardFound: number;
+  larger: { model: string; alone: Score; withMemory: Score };
+  reader: { decisions: number; agree: number; ours: Score; theirs: Score };
   curve: (Score & { year: number; decisions: number })[];
 }
 

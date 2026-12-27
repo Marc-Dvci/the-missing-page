@@ -2,17 +2,17 @@
 import { type ComponentChildren, Fragment } from 'preact';
 import { useState } from 'preact/hooks';
 import type { Call, Page, Precedent, Step } from '../../src/agents/run-log.ts';
-import { EVIDENCE } from '../../src/core/evidence.ts';
+import { EVIDENCE, type EvidenceKind } from '../../src/core/evidence.ts';
 import type { Suggestion } from '../../src/core/gap.ts';
 import { normalise } from '../../src/core/text.ts';
+import { useDecision } from './data.ts';
 
 export const percent = (part: number, whole: number): string => (whole ? `${Math.round((100 * part) / whole)}%` : '0%');
 
 export const count = (value: number): string => value.toLocaleString('en-US');
 
-/** The public search page where any decision number can be looked up. */
-export const DECISION_SEARCH =
-  'https://www.dmhc.ca.gov/FileaComplaint/IndependentMedicalReviewandComplaintReports.aspx';
+/** Where the state publishes every decision. */
+export const DECISION_SEARCH = 'https://data.ca.gov/dataset/independent-medical-review-imr-determinations-trend';
 
 export function Loading({ error }: { error: string | null }) {
   return error ? (
@@ -22,14 +22,41 @@ export function Loading({ error }: { error: string | null }) {
   );
 }
 
+/** The whole decision, opened under the quote, with the quoted words highlighted. */
+function DecisionText({ id, quote }: { id: string; quote: string }) {
+  const { value, error } = useDecision(id);
+  if (!value) return <Loading error={error} />;
+  return (
+    <p class="ruling">
+      <Highlighted text={value} quotes={[quote]} />
+    </p>
+  );
+}
+
+/** "Decision MN19-30486 (2019, coronary artery disease)", which opens to the reviewer's full text. */
+function Source({ id, year, about, quote }: { id: string; year: number; about?: string; quote: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <p class="soft small source">
+        The reviewer, in{' '}
+        <button type="button" class="link" aria-expanded={open} onClick={() => setOpen(!open)}>
+          decision {id}
+        </button>{' '}
+        ({[year, about].filter(Boolean).join(', ')})
+      </p>
+      {open && <DecisionText id={id} quote={quote} />}
+    </>
+  );
+}
+
 /** The reviewer's words, with the decision they come from. */
 export function Quote({ text, id, year, about }: { text: string; id: string; year: number; about?: string }) {
   return (
     <figure class="quote">
       <blockquote>“{text}”</blockquote>
-      <figcaption class="small soft">
-        Reviewer, decision {id}, {year}
-        {about ? `, ${about}` : ''}
+      <figcaption>
+        <Source id={id} year={year} about={about} quote={text} />
       </figcaption>
     </figure>
   );
@@ -46,12 +73,12 @@ export function Pair({ lost, won }: { lost?: Told; won?: Told }) {
           item && (
             <figure key={item.id} class={item.won ? 'won' : 'lost'}>
               <figcaption>
-                <strong>{item.won ? 'Won. The file had the page.' : 'Lost. The page was not in the file.'}</strong>
+                <strong>{item.won ? 'Won. The file showed it.' : 'Lost. The file did not show it.'}</strong>
               </figcaption>
               <blockquote>“{item.quote}”</blockquote>
-              <p class="soft small">
-                The reviewer, in decision {item.id} ({item.year}, {item.condition})
-              </p>
+              <div>
+                <Source id={item.id} year={item.year} about={item.condition} quote={item.quote} />
+              </div>
             </figure>
           ),
       )}
@@ -144,7 +171,18 @@ export function faxNumber(index: number, total: number): string {
 }
 
 /** One page at reading size, with the words that count highlighted, and what they prove. */
-export function OpenPage({ page, index, total }: { page: Omit<Page, 'id'>; index: number; total: number }) {
+export function OpenPage({
+  page,
+  asks = [],
+  index,
+  total,
+}: {
+  page: Omit<Page, 'id'>;
+  /** What the plan's letter itself asks for. */
+  asks?: { kind: EvidenceKind; quote: string }[];
+  index: number;
+  total: number;
+}) {
   return (
     <div class="opened">
       <article class="paper" aria-label={page.title}>
@@ -154,13 +192,17 @@ export function OpenPage({ page, index, total }: { page: Omit<Page, 'id'>; index
           <span>{faxNumber(index, total)}</span>
         </div>
         <pre class="typed">
-          <Highlighted text={page.text} quotes={page.proves.map((item) => item.quote)} />
+          <Highlighted text={page.text} quotes={[...page.proves, ...asks].map((item) => item.quote)} />
         </pre>
       </article>
       <div>
         <h3>What this page proves</h3>
         {page.proves.length === 0 ? (
-          <p class="soft">Nothing about the patient’s health. It counts as no evidence.</p>
+          <p class="soft">
+            {asks.length > 0
+              ? `Nothing about the patient’s health. It asks for ${asks.map((item) => EVIDENCE[item.kind].label.toLowerCase()).join(', and ')}.`
+              : 'Nothing about the patient’s health. It counts as no evidence.'}
+          </p>
         ) : (
           <ul class="facts">
             {page.proves.map((item) => (
@@ -235,18 +277,14 @@ const AGENT: Record<Step['agent'], string> = {
   learner: 'Learner',
 };
 
-const PACK: Record<Call['pack'], string> = {
-  decisions: 'Appeal decisions',
-  patient: 'Ruth’s file',
-  'next-patient': 'Daniel’s file',
-  clinic: 'Clinic charts',
-};
+const packName = (pack: Call['pack'], person: string): string =>
+  ({ decisions: 'Appeal decisions', patient: `${person}’s file`, clinic: 'The clinic’s charts' })[pack];
 
 /** The same calls on one line, with how Meko graded each search. */
-function Tools({ calls }: { calls: Call[] }) {
+function Tools({ calls, person }: { calls: Call[]; person: string }) {
   const groups = new Map<string, { times: number; bands: string[] }>();
   for (const call of calls) {
-    const name = call.tool === 'sql' ? 'SQL · YugabyteDB' : `${call.tool} · ${PACK[call.pack]}`;
+    const name = call.tool === 'sql' ? 'SQL · YugabyteDB' : `${call.tool} · ${packName(call.pack, person)}`;
     const group = groups.get(name) ?? { times: 0, bands: [] };
     group.times += 1;
     if (call.quality) group.bands.push(call.quality);
@@ -342,7 +380,7 @@ function Trace({ step }: { step: Step }) {
 }
 
 /** Every agent step as Meko recorded it. A row opens to its decision trace. */
-export function Steps({ steps }: { steps: Step[] }) {
+export function Steps({ steps, person }: { steps: Step[]; person: string }) {
   const [open, setOpen] = useState<number | null>(null);
   return (
     <Table label="What each agent did">
@@ -370,7 +408,7 @@ export function Steps({ steps }: { steps: Step[] }) {
                   <span class="soft">{step.reasoning}</span>
                 </td>
                 <td>
-                  <Tools calls={step.calls} />
+                  <Tools calls={step.calls} person={person} />
                 </td>
                 <td class="num">{count(step.tokens.input + step.tokens.output)}</td>
               </tr>

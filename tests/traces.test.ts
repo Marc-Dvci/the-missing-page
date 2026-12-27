@@ -3,7 +3,7 @@ import type { Step } from '../src/agents/run-log.ts';
 import { readTrace, readTraces } from '../src/agents/traces.ts';
 import { Budget, Meko, type PackName } from '../src/meko/client.ts';
 
-const PACKS: Record<PackName, string> = { decisions: 'D', patient: 'P', 'next-patient': 'N', clinic: 'C' };
+const PACKS: Record<PackName, string> = { decisions: 'D', patient: 'P', clinic: 'C' };
 const decision_trace = {
   plan: ['search', 'read'],
   kb_hits: [

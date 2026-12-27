@@ -1,6 +1,6 @@
-/** How the shared memory grows: a search falls short, the missing card is written, and the same search is replayed. */
-import { cardName, cardQuestion, type TopicSummary, writeCard } from '../core/card.ts';
-import type { AgentTools, SearchAnswer } from './recorder.ts';
+/** How the shared memory grows: a search misses the card it needed, the card is written, and the same search is replayed. */
+import { cardName, cardTitle, type TopicSummary, writeCard } from '../core/card.ts';
+import type { AgentTools } from './recorder.ts';
 
 export interface Learned {
   /** How Meko graded the replay: "high", "mid" or "low". */
@@ -11,18 +11,33 @@ export interface Learned {
   scores: [number, number];
 }
 
+/** What one search of the shared memory brought back, and what it took. */
+export interface Recall {
+  query: string;
+  /** How Meko graded the first search. */
+  quality: string;
+  /** Whether the first search brought back the card of this very treatment. */
+  known: boolean;
+  /** Best match of the first search, whichever card it came from. */
+  score: number;
+  ms: number;
+  /** The card itself, as Meko gave it back. Empty when it could not be found or written. */
+  card: string;
+  learned?: Learned;
+}
+
 /** What the learning round recorded about one treatment. */
-export interface Lesson extends Learned {
+export interface Lesson {
   id: string;
   name: string;
   decisions: number;
-  /** How Meko graded the first search, and whether it had found this treatment's card. */
-  before: string;
-  known: boolean;
-  /** Length of the card in characters. */
+  /** The first patient's question, and what the memory did about it. */
+  asked: Omit<Recall, 'card'>;
+  /** Length of the card in characters, and of the decisions it stands for. */
   card: number;
-  /** Length of the decisions it stands for. */
   read?: number;
+  /** Another patient's question about the same treatment, in other words. */
+  later?: { query: string; known: boolean; ms: number };
 }
 
 interface Replay {
@@ -32,9 +47,10 @@ interface Replay {
   after?: { band: string; best_score: number | null };
 }
 
-/** A strong match counts only when it is the card of this very treatment, and not one that reads alike. */
-export function isKnown(answer: Pick<SearchAnswer, 'quality' | 'hits'>, summary: Pick<TopicSummary, 'name'>): boolean {
-  return answer.quality === 'high' && answer.hits.some((hit) => hit.text.includes(cardQuestion(summary.name)));
+/** This treatment's own card, when it is among the passages. Cards read alike, so a strong match can be a neighbour's. */
+export function fromCard(passages: readonly string[], summary: Pick<TopicSummary, 'name'>): string {
+  const title = cardTitle(summary.name);
+  return passages.find((text) => text.includes(`${title}\n`)) ?? '';
 }
 
 /** Meko writes a search to its log a few seconds after answering it. */
@@ -42,14 +58,43 @@ const LOG_TRIES = 12;
 const REPLAYS = 3;
 /** How far apart two clocks may be, in milliseconds. */
 const CLOCKS = 30_000;
+/** How many cards a search brings back. */
+const CARDS = 5;
+const INDEX_TRIES = 10;
 
-/** `searchedAt` is when the weak search was made, so that an older one with the same words is never replayed. */
-export async function learn(
+/** Asks the shared memory about a treatment. When the right card isn't there and `mayLearn`, writes it and asks again. */
+export async function recall(
   tools: AgentTools,
   query: string,
   summary: TopicSummary,
-  searchedAt: number,
-): Promise<Learned> {
+  mayLearn: () => Promise<boolean> = async () => true,
+): Promise<Recall> {
+  const searchedAt = Date.now();
+  const first = await tools.search('decisions', query, CARDS, 'knowledge_base');
+  const found: Recall = {
+    query,
+    quality: first.quality,
+    known: false,
+    score: first.hits[0]?.score ?? 0,
+    ms: Date.now() - searchedAt,
+    card: fromCard(
+      first.hits.map((hit) => hit.text),
+      summary,
+    ),
+  };
+  if (found.card !== '') return { ...found, known: true };
+  if (!(await mayLearn())) return found;
+  const learned = await learn(tools, query, summary, searchedAt);
+  let card = '';
+  for (let round = 0; round < INDEX_TRIES && card === ''; round += 1) {
+    if (round > 0) await tools.wait(2000);
+    card = fromCard(await tools.lookUp('decisions', query, CARDS), summary);
+  }
+  return { ...found, learned, card };
+}
+
+/** `searchedAt` is when the weak search was made, so that an older one with the same words is never replayed. */
+async function learn(tools: AgentTools, query: string, summary: TopicSummary, searchedAt: number): Promise<Learned> {
   await tools.file('decisions', cardName(summary), writeCard(summary));
   const id = await logged(tools, query, searchedAt);
   let replay: Replay = {};

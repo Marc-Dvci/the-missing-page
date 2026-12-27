@@ -9,11 +9,15 @@ export interface KindCount {
   lostShown: number;
   /** Files that lost, where the reviewer said it was not documented. */
   lostWithout: number;
+  /** Of those, the ones where the step had never been taken, so no page could have shown it. */
+  never: number;
 }
 
 export interface TopicCount {
   won: number;
   lost: number;
+  /** Lost appeals where the reviewer found too little evidence for the treatment itself. No page of the file fixes that. */
+  unproven: number;
   kinds: Record<EvidenceKind, KindCount>;
 }
 
@@ -27,8 +31,9 @@ export function emptyCount(): TopicCount {
   return {
     won: 0,
     lost: 0,
+    unproven: 0,
     kinds: Object.fromEntries(
-      EVIDENCE_KINDS.map((kind) => [kind, { wonShown: 0, lostShown: 0, lostWithout: 0 }]),
+      EVIDENCE_KINDS.map((kind) => [kind, { wonShown: 0, lostShown: 0, lostWithout: 0, never: 0 }]),
     ) as Record<EvidenceKind, KindCount>,
   };
 }
@@ -39,7 +44,12 @@ function add(count: TopicCount, decision: Decision): void {
     count.kinds[kind][decision.outcome === 'won' ? 'wonShown' : 'lostShown'] += 1;
   }
   if (decision.outcome !== 'lost') return;
-  for (const kind of new Set(undocumented(decision))) count.kinds[kind].lostWithout += 1;
+  for (const kind of new Set(undocumented(decision))) {
+    count.kinds[kind].lostWithout += 1;
+    const gaps = decision.missing.filter((gap) => gap.kind === kind && gap.reason === 'undocumented');
+    if (gaps.every((gap) => gap.fix === 'step')) count.kinds[kind].never += 1;
+  }
+  if (decision.missing.some((gap) => gap.reason === 'not_proven')) count.unproven += 1;
 }
 
 /** The kinds of evidence the reviewer said the file did not show. */

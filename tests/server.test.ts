@@ -1,9 +1,12 @@
-import { describe, expect, it } from 'vitest';
+/** The API. The model is a set of rules, and Meko a small working memory. */
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { storedLesson } from '../src/agents/lessons.ts';
 import { buildArchive } from '../src/core/archive.ts';
-import { cardQuestion, groupByTopic, summarise, type TopicSummary } from '../src/core/card.ts';
-import { Budget, Meko } from '../src/meko/client.ts';
-import { ALLOWANCE, type Counter, createApp, type Reading, type ServerOptions } from '../src/server/app.ts';
+import { cardTitle, groupByTopic, summarise, type TopicSummary, writeCard } from '../src/core/card.ts';
+import { ALLOWANCE, type Counter, createApp, type Live, type Models, type Reading } from '../src/server/app.ts';
+import { seal, sealed } from '../src/server/seal.ts';
 import { decision, many } from './helpers.ts';
+import { type MekoScript, MekoStandIn, modelAnswer } from './stand-in.ts';
 
 const decisions = [
   ...many(30, () => decision('lost', { missing: ['tried_failed'] })),
@@ -15,6 +18,7 @@ const grouped = groupByTopic(archive, decisions);
 const summary = (id: string): TopicSummary => summarise(archive, id, grouped.get(id) ?? []);
 const LETTER = 'We have denied Repatha (evolocumab). LDL cholesterol was 128 mg/dL on the last test.';
 const PHOTO = 'data:image/jpeg;base64,AAAA';
+const LESSON = 'A pharmacy record proves it.';
 
 /** Starts every count at `start`, except the names that match `only`. */
 function counter(start = 0, only = /./): Counter {
@@ -27,40 +31,50 @@ function counter(start = 0, only = /./): Counter {
   };
 }
 
-interface Setup extends Partial<Pick<ServerOptions, 'read' | 'write' | 'counter'>> {
-  /** What Meko's tools answer, by name. */
-  tools?: Record<string, unknown>;
+const models = (change: Partial<Models> = {}): Models => ({
+  read: async () => ({}),
+  write: async () => ({ letter: [], refused: [] }),
+  teach: async () => ({ drafts: [{ text: LESSON, leaks: [] }], text: LESSON, same: null }),
+  config: { baseUrl: 'https://model.example/v1', apiKey: 'k', model: 'examiner' },
+  ...change,
+});
+
+interface Setup {
+  change?: Partial<Models> | null;
+  counts?: Counter;
+  memory?: MekoScript | null;
 }
 
-function open({ tools, counter: counts = counter(), ...models }: Setup = {}) {
-  const asked: { name: string; args: Record<string, unknown> }[] = [];
-  const fetch = async (url: string, init?: RequestInit) => {
-    if (url.includes('upload-url'))
-      return Response.json({ data: { url: 'https://store.example', key: 'k', already_uploaded: true } });
-    if (url.includes('document-status')) return Response.json({ data: { state: 'completed' } });
-    const { params } = JSON.parse(String(init?.body));
-    asked.push({ name: params.name, args: params.arguments });
-    const text = JSON.stringify(params.name === 'conversation_create' ? { id: 'c-1' } : tools?.[params.name]);
-    return Response.json({ result: { content: [{ type: 'text', text }] } });
-  };
-  const client = new Meko({
-    apiKey: 'k',
-    budget: new Budget({ turns: 0, memoryAdds: 0, contextSearches: 9, memorySearches: 0, knowledgeSearches: 0 }),
-    wait: async () => {},
-    fetch: fetch as typeof globalThis.fetch,
-  });
+function open({ change = {}, counts = counter(), memory = {} }: Setup = {}) {
+  const meko = new MekoStandIn(memory ?? {});
   const app = createApp({
     archive: async () => archive,
     topic: async (id) => summary(id),
     counter: counts,
     today: () => '2027-01-10',
-    ...models,
-    ...(tools ? { meko: { client, decisions: 'd-1' } } : {}),
+    ...(change ? { models: models(change) } : {}),
+    ...(memory ? { meko: { client: meko.client(), decisions: 'D', secret: 'secret' } } : {}),
   });
   const post = (path: string, body: unknown) =>
     app.request(path, { method: 'POST', body: typeof body === 'string' ? body : JSON.stringify(body) });
-  return { app, asked, post };
+  const live = async (body: unknown): Promise<Live[]> =>
+    (await (await post('/api/decide', body)).text())
+      .split('\n')
+      .filter(Boolean)
+      .map((line) => JSON.parse(line));
+  return { app, meko, post, live };
 }
+
+const step = <S extends Live['step']>(lines: Live[], name: S): Extract<Live, { step: S }> =>
+  (lines.find((line) => line.step === name) ?? expect.fail(`no step ${name}`)) as Extract<Live, { step: S }>;
+
+/** What the Examiner answers in these tests. */
+let ranked: unknown = [];
+beforeEach(() => {
+  ranked = [{ kind: 'tried_failed', document: 'the ezetimibe record', term: 'record', why: 'It is asked.' }];
+  vi.stubGlobal('fetch', async (_: string, init?: RequestInit) => modelAnswer(init, () => ({ ranked })));
+});
+afterEach(() => vi.unstubAllGlobals());
 
 describe('POST /api/read', () => {
   const read = async (): Promise<Reading> => ({
@@ -69,46 +83,51 @@ describe('POST /api/read', () => {
     proves: [
       { kind: 'lab', detail: 'LDL 128', quote: 'LDL cholesterol was 128 mg/dL' },
       { kind: 'lab', detail: 'again', quote: '128 mg/dL on the last test' },
-      { kind: 'tried_failed', detail: 'invented', quote: 'the patient tried three statins' },
+      { kind: 'tried_failed', detail: 'not on the page', quote: 'the patient tried three statins' },
       { kind: 'guideline', detail: 'x', quote: 'We have denied Repatha' },
       { kind: 'nonsense', detail: 'x', quote: 'We have denied Repatha' },
     ],
+    asks: [
+      { kind: 'severity', quote: 'denied Repatha (evolocumab)' },
+      { kind: 'imaging', quote: 'send us the scan' },
+    ],
   });
 
-  it('names the treatment and keeps only evidence quoted from the text', async () => {
-    const response = await open({ read }).post('/api/read', { text: LETTER });
+  it('names the treatment, and keeps only what is quoted from the text', async () => {
+    const response = await open({ change: { read } }).post('/api/read', { text: LETTER });
     expect(await response.json()).toEqual({
       text: LETTER,
       treatment: 'evolocumab [repatha]',
       condition: 'high cholesterol',
       topic,
       proves: [{ kind: 'lab', detail: 'LDL 128', quote: 'LDL cholesterol was 128 mg/dL' }],
+      asks: [{ kind: 'severity', detail: '', quote: 'denied Repatha (evolocumab)' }],
     });
   });
 
   it('checks the quotes from a photo against the words read on it', async () => {
     const photo = async () => ({ ...(await read()), text: LETTER });
-    const response = await open({ read: photo }).post('/api/read', { image: PHOTO });
+    const response = await open({ change: { read: photo } }).post('/api/read', { image: PHOTO });
     expect(await response.json()).toMatchObject({ text: LETTER, proves: [{ kind: 'lab' }] });
   });
 
   it('asks for a better photo when no words could be read', async () => {
     const blurred = async () => ({ text: '', proves: [] });
-    expect((await open({ read: blurred }).post('/api/read', { image: PHOTO })).status).toBe(502);
+    expect((await open({ change: { read: blurred } }).post('/api/read', { image: PHOTO })).status).toBe(502);
   });
 
   it('leaves the treatment open when nobody appealed it', async () => {
-    const response = await open({ read: async () => ({ treatment: 'moon dust' }) }).post('/api/read', { text: LETTER });
+    const unknown = async () => ({ treatment: 'moon dust' });
+    const response = await open({ change: { read: unknown } }).post('/api/read', { text: LETTER });
     expect(await response.json()).toMatchObject({ topic: null, proves: [] });
   });
 
   it('keeps nothing of the page: only counts are stored, and Meko is not told', async () => {
     const stored: string[] = [];
-    const counts: Counter = { add: async (name) => stored.push(name) && 1 };
-    const { post, asked } = open({ read, counter: counts, tools: {} });
+    const { post, meko } = open({ change: { read }, counts: { add: async (name) => stored.push(name) && 1 } });
     await post('/api/read', { text: LETTER });
     expect(stored).toEqual(['read:2027-01-10:local', 'read:2027-01-10', 'read']);
-    expect(asked).toEqual([]);
+    expect(meko.calls).toEqual([]);
   });
 
   it.each([
@@ -118,7 +137,7 @@ describe('POST /api/read', () => {
     [413, { image: `${PHOTO}${'A'.repeat(2_000_000)}` }],
     [415, { image: 'data:text/html;base64,AAAA' }],
   ])('answers %i to a request it cannot use', async (status, body) => {
-    expect((await open({ read }).post('/api/read', body)).status).toBe(status);
+    expect((await open({ change: { read } }).post('/api/read', body)).status).toBe(status);
   });
 
   it.each([
@@ -126,14 +145,87 @@ describe('POST /api/read', () => {
     ['everyone today', ALLOWANCE.read.day, /^read:[\d-]+$/],
     ['everyone, ever', ALLOWANCE.read.ever, /^read$/],
   ])('stops at the allowance of %s', async (_who, start, only) => {
-    const { post } = open({ read, counter: counter(start, only) });
+    const { post } = open({ change: { read }, counts: counter(start, only) });
     expect((await post('/api/read', { text: LETTER })).status).toBe(429);
   });
 
   it('stays useful without a model key, and when the model fails', async () => {
-    expect((await open().post('/api/read', { text: LETTER })).status).toBe(503);
+    expect((await open({ change: null }).post('/api/read', { text: LETTER })).status).toBe(503);
     const broken = async () => Promise.reject(new Error('down'));
-    expect((await open({ read: broken }).post('/api/read', { text: LETTER })).status).toBe(502);
+    expect((await open({ change: { read: broken } }).post('/api/read', { text: LETTER })).status).toBe(502);
+  });
+});
+
+describe('POST /api/decide, the live run', () => {
+  const request = { topic, treatment: 'Repatha', condition: 'high cholesterol', facts: [], asks: [] };
+
+  it('asks Meko, teaches it the missing card, decides, and records a turn', async () => {
+    const { live, meko } = open();
+    const lines = await live(request);
+    expect(lines.map((line) => line.step)).toEqual(['librarian', 'found', 'examiner', 'decided', 'trace']);
+    expect(step(lines, 'found')).toMatchObject({ from: 'meko', known: false, learned: { after: 'high' } });
+    expect(step(lines, 'decided').decided).toMatchObject({
+      kind: 'tried_failed',
+      document: 'the ezetimibe record',
+      term: 'record',
+      named: 30,
+    });
+    expect(meko.calls.at(-1)?.name).toBe('conversation_add_message');
+  });
+
+  it('finds the card at once for the next visitor', async () => {
+    const { live, meko } = open();
+    meko.shelf('D').documents.set('card.md', writeCard(summary(topic)));
+    const found = step(await live(request), 'found');
+    expect(found).toMatchObject({ known: true, card: expect.stringContaining(cardTitle('Evolocumab (Repatha)')) });
+  });
+
+  it('puts what the plan’s letter asks for first', async () => {
+    const { live } = open();
+    const asks = [{ kind: 'severity', quote: 'please send a severity score' }];
+    expect(step(await live({ ...request, asks }), 'decided').decided).toMatchObject({ kind: 'severity', asked: true });
+  });
+
+  it('hands over the lessons other patients left about this kind of document', async () => {
+    const { live, meko } = open();
+    const id = meko.promote('D', storedLesson('tried_failed', LESSON));
+    meko.promote('D', storedLesson('imaging', 'Ask the radiology department.'));
+    expect(step(await live(request), 'decided').lessons).toEqual([
+      { id, kind: 'tried_failed', text: LESSON, confirmed: 0 },
+    ]);
+  });
+
+  it('tells Meko the treatment and the condition, and nothing else of the file', async () => {
+    const { live, meko } = open();
+    ranked = [{ kind: 'tried_failed', document: 'the record of Ruth Alvarez', term: 'Alvarez' }];
+    await live({ ...request, facts: [{ kind: 'lab', detail: 'LDL 128 of Ruth Alvarez', quote: 'x' }] });
+    expect(meko.calls.length).toBeGreaterThan(4);
+    expect(JSON.stringify(meko.calls)).not.toMatch(/Alvarez|128/);
+  });
+
+  it.each([
+    ['Meko is not connected', { memory: null }],
+    ['Meko refuses', { memory: { broken: ['context_search'] } }],
+    ['the search allowance is spent', { counts: counter(ALLOWANCE.ask.ever, /^ask$/) }],
+  ])('works from the archive’s own card when %s', async (_why, setup) => {
+    const lines = await open(setup).live(request);
+    expect(step(lines, 'found')).toMatchObject({ from: 'archive', card: writeCard(summary(topic)) });
+    expect(step(lines, 'decided').decided.kind).toBe('tried_failed');
+  });
+
+  it('says so when the Examiner does not finish', async () => {
+    vi.stubGlobal('fetch', async () => new Response('no', { status: 401 }));
+    expect(step(await open().live(request), 'failed').error).toContain('The count on this page still works');
+  });
+
+  it.each([
+    [503, { change: null }, request],
+    [404, {}, { ...request, topic: 'moon-dust' }],
+    [429, { counts: counter(ALLOWANCE.decide.ever, /^decide$/) }, request],
+  ])('answers %i without asking anyone', async (status, setup, body) => {
+    const { post, meko } = open(setup);
+    expect((await post('/api/decide', body)).status).toBe(status);
+    expect(meko.calls).toEqual([]);
   });
 });
 
@@ -144,19 +236,19 @@ describe('POST /api/letter', () => {
     added: 'p2',
     pages: [{ text: LETTER }, { text: 'Ezetimibe failed.' }],
   };
-  type Written = Parameters<NonNullable<ServerOptions['write']>>;
+  type Written = Parameters<Models['write']>;
   const writer = () => {
     const given: Written[] = [];
     const write = async (...args: Written) => {
       given.push(args);
-      return { letter: [{ text: 'I appeal.', sources: ['p1'], ok: true }], refused: [] };
+      return { letter: [{ text: 'I appeal.', sources: ['p1'], words: [''], ok: true }], refused: [] };
     };
-    return { given, write };
+    return { given, change: { write } };
   };
 
   it('writes from the pages, one lost decision and one won', async () => {
-    const { given, write } = writer();
-    const response = await open({ write }).post('/api/letter', request);
+    const { given, change } = writer();
+    const response = await open({ change }).post('/api/letter', request);
     expect(await response.json()).toMatchObject({ letter: [{ text: 'I appeal.' }] });
     const [about, sources, added] = given[0];
     expect(about).toContain('Evolocumab (Repatha)');
@@ -166,8 +258,8 @@ describe('POST /api/letter', () => {
   });
 
   it('never calls a page found when it is not among the pages', async () => {
-    const { given, write } = writer();
-    await open({ write }).post('/api/letter', { ...request, added: 'p9' });
+    const { given, change } = writer();
+    await open({ change }).post('/api/letter', { ...request, added: 'p9' });
     expect(given[0][2]).toBeUndefined();
   });
 
@@ -181,89 +273,126 @@ describe('POST /api/letter', () => {
   });
 
   it('answers plainly when it is off, spent or broken', async () => {
-    expect((await open().post('/api/letter', request)).status).toBe(503);
-    const spent = { ...writer(), counter: counter(ALLOWANCE.letter.ever, /^letter$/) };
+    expect((await open({ change: null }).post('/api/letter', request)).status).toBe(503);
+    const spent = { ...writer(), counts: counter(ALLOWANCE.letter.ever, /^letter$/) };
     expect((await open(spent).post('/api/letter', request)).status).toBe(429);
     const broken = { write: async () => Promise.reject(new Error('down')) };
-    expect((await open(broken).post('/api/letter', request)).status).toBe(502);
+    expect((await open({ change: broken }).post('/api/letter', request)).status).toBe(502);
     const long = { ...request, pages: many(4, () => ({ text: 'x'.repeat(12_000) })) };
     expect((await open(writer()).post('/api/letter', long)).status).toBe(413);
   });
 });
 
 describe('the live memory', () => {
-  const question = cardQuestion('Evolocumab (Repatha)');
-  const found = (text: string, match_quality = 'high') => ({
-    match_quality,
-    results: { knowledge_base: [{ chunk_text: text, rerank_score: 0.99 }] },
+  it('lists what it holds: lessons, and the treatments nobody has asked about', async () => {
+    const { app, meko } = open();
+    meko.promote('D', storedLesson('tried_failed', LESSON));
+    const before = await (await app.request('/api/memory')).json();
+    expect(before).toMatchObject({ known: 0, unknown: [{ id: topic, decided: 35 }], lessons: [{ text: LESSON }] });
   });
 
-  it('returns Meko’s passage with its own grade', async () => {
-    const { app } = open({ tools: { context_search: found(`# ${question}`) } });
-    const response = await app.request(`/api/memory/${topic}`);
-    expect(await response.json()).toMatchObject({
-      quality: 'high',
-      known: true,
-      passages: [{ text: `# ${question}` }],
-    });
-  });
-
-  it('does not count another treatment’s card as an answer', async () => {
-    const { app } = open({ tools: { context_search: found('# Otezla denied') } });
-    expect(await (await app.request(`/api/memory/${topic}`)).json()).toMatchObject({ quality: 'high', known: false });
-  });
-
-  it('learns a treatment it did not know, and replays the search', async () => {
-    const { post, asked } = open({
-      tools: {
-        selflearning_query_log: { rows: [{ id: 'log-1', query: question, searched_at: new Date().toISOString() }] },
-        selflearning_verify: {
-          outcome: 'improved',
-          before: { best_score: null },
-          after: { band: 'high', best_score: 0.9 },
-        },
-      },
-    });
-    const response = await post(`/api/memory/${topic}/learn`, {});
-    expect(await response.json()).toMatchObject({ after: 'high', outcome: 'improved', scores: [0, 0.9] });
-    expect(asked.every((call) => call.name === 'conversation_create' || call.args.datapack_id === 'd-1')).toBe(true);
-  });
-
-  it.each([
-    ['/api/memory/moon-dust', 'GET'],
-    ['/api/memory/moon-dust/learn', 'POST'],
-  ])('refuses an unknown treatment before asking Meko: %s', async (path, method) => {
-    const { app, asked } = open({ tools: {} });
-    expect((await app.request(path, { method })).status).toBe(404);
-    expect(asked).toEqual([]);
-  });
-
-  it('answers plainly when Meko refuses', async () => {
-    const { app, post } = open({
-      tools: { context_search: { error: 'limit_reached' }, selflearning_query_log: { error: 'limit_reached' } },
-    });
-    expect((await app.request(`/api/memory/${topic}`)).status).toBe(502);
-    expect((await post(`/api/memory/${topic}/learn`, {})).status).toBe(502);
-  });
-
-  it('never passes the lifetime allowance', async () => {
-    const asks = open({ tools: {}, counter: counter(ALLOWANCE.ask.ever, /^ask$/) });
-    expect((await asks.app.request(`/api/memory/${topic}`)).status).toBe(429);
-    const lessons = open({ tools: {}, counter: counter(ALLOWANCE.learn.ever, /^learn$/) });
-    expect((await lessons.post(`/api/memory/${topic}/learn`, {})).status).toBe(429);
-  });
-
-  it('says when no memory is connected', async () => {
+  it('learns a treatment while the visitor watches, and holds it afterwards', async () => {
     const { app, post } = open();
-    expect((await app.request(`/api/memory/${topic}`)).status).toBe(503);
-    expect((await post(`/api/memory/${topic}/learn`, {})).status).toBe(503);
+    const learned = await (await post(`/api/memory/${topic}`, {})).json();
+    expect(learned).toMatchObject({ known: false, learned: { after: 'high', outcome: 'improved' } });
+    expect(await (await app.request('/api/memory')).json()).toMatchObject({ known: 1, unknown: [] });
+    expect(await (await post(`/api/memory/${topic}`, {})).json()).toMatchObject({ known: true });
+  });
+
+  it('refuses an unknown treatment before asking Meko', async () => {
+    const { post, meko } = open();
+    expect((await post('/api/memory/moon-dust', {})).status).toBe(404);
+    expect(meko.calls).toEqual([]);
+  });
+
+  it('answers plainly when it is off, spent or refused', async () => {
+    const path = `/api/memory/${topic}`;
+    expect((await open({ memory: null }).post(path, {})).status).toBe(503);
+    expect((await open({ memory: null }).app.request('/api/memory')).status).toBe(503);
+    expect((await open({ counts: counter(ALLOWANCE.ask.ever, /^ask$/) }).post(path, {})).status).toBe(429);
+    expect((await open({ memory: { broken: ['context_search'] } }).post(path, {})).status).toBe(502);
+    expect((await open({ memory: { broken: ['memory_get_all'] } }).app.request('/api/memory')).status).toBe(502);
+  });
+
+  it('teaches nothing once the learning allowance is spent', async () => {
+    const { post, meko } = open({ counts: counter(ALLOWANCE.learn.ever, /^learn$/) });
+    expect(await (await post(`/api/memory/${topic}`, {})).json()).toMatchObject({ known: false, card: '' });
+    expect(meko.shelf('D').documents.size).toBe(0);
+  });
+});
+
+describe('a visitor’s lesson', () => {
+  const page = 'Ezetimibe filled four times and stopped after 16 weeks, target not reached.';
+  const draft = { kind: 'tried_failed', title: 'Fill history', page };
+
+  it('is drafted, sealed, and shared only when the visitor says so', async () => {
+    const { post, meko } = open();
+    const { lesson, seal: mark } = (await (await post('/api/lesson', draft)).json()) as {
+      lesson: string;
+      seal: string;
+    };
+    expect(lesson).toBe(LESSON);
+    expect(meko.shelf('D').memories).toEqual([]);
+    const shared = await (
+      await post('/api/lesson/share', { kind: 'tried_failed', lesson, same: '', seal: mark })
+    ).json();
+    expect(shared).toMatchObject({ shared: true, lessons: [{ text: LESSON, confirmed: 0 }] });
+  });
+
+  it('cannot be written by the visitor', async () => {
+    const { post, meko } = open();
+    const { seal: mark } = (await (await post('/api/lesson', draft)).json()) as { seal: string };
+    const changed = { kind: 'tried_failed', lesson: 'Buy my cure.', same: '', seal: mark };
+    expect((await post('/api/lesson/share', changed)).status).toBe(403);
+    expect(meko.shelf('D').memories).toEqual([]);
+  });
+
+  it('confirms an earlier one instead of repeating it, and is not stored twice', async () => {
+    const { post, meko } = open({
+      change: { teach: async (_kind, _page, known) => ({ drafts: [], text: '', same: known[0] }) },
+    });
+    const id = meko.promote('D', storedLesson('tried_failed', LESSON));
+    const drafted = (await (await post('/api/lesson', draft)).json()) as { same: { id: string }; seal: string };
+    const body = { kind: 'tried_failed', lesson: '', same: drafted.same.id, seal: drafted.seal };
+    expect(await (await post('/api/lesson/share', body)).json()).toMatchObject({ lessons: [{ id, confirmed: 1 }] });
+    const twice = { kind: 'tried_failed', lesson: LESSON, same: '' };
+    const mark = await seal('secret', ['tried_failed', LESSON, '']);
+    await post('/api/lesson/share', { ...twice, seal: mark });
+    expect(meko.shelf('D').memories).toHaveLength(2);
+  });
+
+  it('answers plainly when there is nothing to teach from, or nothing passed', async () => {
+    expect((await open().post('/api/lesson', { ...draft, page: 'short' })).status).toBe(400);
+    expect((await open({ memory: null }).post('/api/lesson', draft)).status).toBe(503);
+    expect((await open({ counts: counter(ALLOWANCE.lesson.ever, /^lesson$/) }).post('/api/lesson', draft)).status).toBe(
+      429,
+    );
+    const teach = async () => ({
+      drafts: [{ text: 'Ask Ann.', leaks: [{ what: 'name' as const, text: 'Ann' }] }],
+      text: '',
+      same: null,
+    });
+    const answer = await (await open({ change: { teach } }).post('/api/lesson', draft)).json();
+    expect(answer).toMatchObject({ lesson: '', seal: '', refused: [{ text: 'Ask Ann.' }] });
+    const broken = { teach: async () => Promise.reject(new Error('down')) };
+    expect((await open({ change: broken }).post('/api/lesson', draft)).status).toBe(502);
+  });
+});
+
+describe('the seal', () => {
+  it('holds for the same text and the same secret only', async () => {
+    const mark = await seal('secret', ['a', 'b']);
+    expect(await sealed('secret', ['a', 'b'], mark)).toBe(true);
+    expect(await sealed('secret', ['ab', ''], mark)).toBe(false);
+    expect(await sealed('other', ['a', 'b'], mark)).toBe(false);
+    expect(await sealed('secret', ['a', 'b'], 'not a mark')).toBe(false);
   });
 });
 
 describe('the rest', () => {
   it('reports what is switched on', async () => {
-    const response = await open().app.request('/api/health');
-    expect(await response.json()).toEqual({ ok: true, reads: false, writes: false, memory: false });
+    const off = open({ change: null, memory: null });
+    expect(await (await off.app.request('/api/health')).json()).toEqual({ ok: true, models: false, memory: false });
   });
 
   it('answers unknown paths with 404', async () => {

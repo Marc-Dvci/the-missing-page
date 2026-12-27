@@ -17,7 +17,10 @@ const LABEL: Record<Screen, string> = {
   memory: 'How the memory learns',
 };
 
-const fromAddress = (): Screen => SCREENS.find((screen) => location.hash === `#/${screen}`) ?? 'ruth';
+const parts = (): string[] => location.hash.replace(/^#\//, '').split('/');
+const fromAddress = (): Screen => SCREENS.find((screen) => screen === parts()[0]) ?? 'ruth';
+/** "#/check/ruth" opens the live check with Ruth's file. */
+const caseFromAddress = (): string | null => ['ruth', 'daniel'].find((id) => id === parts()[1]) ?? null;
 
 function Mark() {
   return (
@@ -39,9 +42,11 @@ function Mark() {
 
 function App() {
   const [screen, setScreen] = useState<Screen>(fromAddress);
+  const [file, setFile] = useState(caseFromAddress);
   useEffect(() => {
     const follow = () => {
       setScreen(fromAddress());
+      setFile(caseFromAddress());
       window.scrollTo(0, 0);
     };
     window.addEventListener('hashchange', follow);
@@ -77,7 +82,7 @@ function App() {
           <CaseScreen id="ruth" next={{ label: 'See what it changes for Daniel', go: () => go('daniel') }} />
         )}
         {screen === 'daniel' && <CaseScreen id="daniel" next={null} />}
-        {screen === 'check' && <CheckScreen />}
+        {screen === 'check' && <CheckScreen key={file} file={file} />}
         {screen === 'archive' && <ArchiveScreen />}
         {screen === 'memory' && <MemoryScreen />}
       </main>

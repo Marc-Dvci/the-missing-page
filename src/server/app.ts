@@ -1,16 +1,28 @@
 /** The API behind the page. The rest of the site is static files and works without it. */
 import { type Context, Hono } from 'hono';
-import { isKnown, type Learned, learn } from '../agents/learn.ts';
+import { stream } from 'hono/streaming';
+import { type Decided, decide } from '../agents/decide.ts';
+import { type Recall, recall } from '../agents/learn.ts';
+import {
+  type LessonDraft,
+  readLessons,
+  type SharedLesson,
+  storedConfirmation,
+  storedLesson,
+} from '../agents/lessons.ts';
 import { decisionSource } from '../agents/letter.ts';
 import { AgentTools } from '../agents/recorder.ts';
 import type { Call } from '../agents/run-log.ts';
 import type { Archive } from '../core/archive.ts';
-import { cardQuestion, closest, type TopicSummary } from '../core/card.ts';
-import { type EvidenceKind, isEvidenceKind, MEDICINE_KINDS } from '../core/evidence.ts';
+import { cardName, closest, memoryQuestion, namedIn, type TopicSummary, writeCard } from '../core/card.ts';
+import { EVIDENCE, type EvidenceKind, isEvidenceKind, MEDICINE_KINDS } from '../core/evidence.ts';
+import { missingPages } from '../core/gap.ts';
 import type { CheckedSentence, Source } from '../core/letter.ts';
 import { quoteIsIn } from '../core/text.ts';
-import { findTopic } from '../core/topics.ts';
-import { Access, BudgetSpent, type Meko } from '../meko/client.ts';
+import { findTopic, type Topic } from '../core/topics.ts';
+import type { ModelConfig } from '../llm/client.ts';
+import { Access, type Meko } from '../meko/client.ts';
+import { seal, sealed } from './seal.ts';
 
 /** Counts that survive between requests: one number per name. */
 export interface Counter {
@@ -24,29 +36,42 @@ export interface Reading {
   treatment?: string;
   condition?: string;
   proves?: { kind?: unknown; detail?: unknown; quote?: unknown }[];
+  /** What a denial letter itself names as missing. */
+  asks?: { kind?: unknown; quote?: unknown }[];
+}
+
+export interface Models {
+  /** Reads a page. */
+  read: (page: { text: string } | { image: string }) => Promise<Reading>;
+  write: (
+    about: string,
+    sources: Source[],
+    added?: string,
+  ) => Promise<{ letter: CheckedSentence[]; refused: CheckedSentence[] }>;
+  /** Writes what the next patient can learn from a page, and looks at it twice. */
+  teach: (kind: EvidenceKind, page: { title: string; text: string }, known: SharedLesson[]) => Promise<LessonDraft>;
+  /** The Examiner's model. */
+  config: ModelConfig;
 }
 
 export interface ServerOptions {
   archive: () => Promise<Archive>;
   topic: (id: string) => Promise<TopicSummary>;
   counter: Counter;
-  /** Reads a page with the language model. Absent when no key is set. */
-  read?: (page: { text: string } | { image: string }) => Promise<Reading>;
-  write?: (
-    about: string,
-    sources: Source[],
-    added?: string,
-  ) => Promise<{ letter: CheckedSentence[]; refused: CheckedSentence[] }>;
-  meko?: { client: Meko; decisions: string };
+  /** Absent when no key is set. */
+  models?: Models;
+  meko?: { client: Meko; decisions: string; secret: string };
   today?: () => string;
 }
 
 /** What a public page may spend: per visitor and day, per day, and in all. */
 export const ALLOWANCE = {
-  read: { visitor: 24, day: 400, ever: 6000 },
-  letter: { visitor: 3, day: 40, ever: 300 },
-  ask: { visitor: 6, day: 60, ever: 300 },
-  learn: { visitor: 3, day: 25, ever: 120 },
+  read: { visitor: 40, day: 500, ever: 6000 },
+  decide: { visitor: 30, day: 300, ever: 3000 },
+  letter: { visitor: 4, day: 40, ever: 300 },
+  ask: { visitor: 12, day: 80, ever: 330 },
+  learn: { visitor: 3, day: 15, ever: 60 },
+  lesson: { visitor: 3, day: 20, ever: 80 },
 } as const;
 
 type Spending = keyof typeof ALLOWANCE;
@@ -55,20 +80,39 @@ const MAX_TEXT = 12_000;
 const MAX_IMAGE = 2_000_000;
 const MAX_PAGES = 12;
 const DAY = 86_400;
-const RECENTLY = 15 * 60_000;
+/** How long a card, the lessons and the list of cards stay in this server's own memory. */
+const FRESH = 10 * 60_000;
+const BRIEFLY = 30_000;
 
 const SPENT: Record<Spending, string> = {
   read: 'That is enough pages for today. Choose the treatment from the list and tick what your file shows.',
+  decide: 'The agents have answered enough for today. The count on this page still works.',
   letter: 'That is enough letters for today.',
-  ask: 'The live memory has answered enough for today. The evidence on this page is the same.',
+  ask: 'The live memory has answered enough for today.',
   learn: 'The memory has learned enough for today.',
+  lesson: 'That is enough lessons for today.',
 };
 
-const NO_READER = 'Reading pages is off here. Choose the treatment from the list and tick what your file shows.';
+const NO_MODEL = 'Reading pages is off here. Choose the treatment from the list and tick what your file shows.';
 const NO_MEMORY = 'The live memory is not connected here.';
 
+/** One line of the live run, as the page receives it. */
+export type Live =
+  | { step: 'librarian'; query: string }
+  | ({ step: 'found'; from: 'meko' | 'archive' } & Recall)
+  | { step: 'examiner' }
+  | { step: 'decided'; decided: Decided; lessons: SharedLesson[]; ms: number }
+  | { step: 'trace'; conversation: string; message: string }
+  | { step: 'failed'; error: string };
+
+const object = (value: unknown): Record<string, unknown> =>
+  typeof value === 'object' && value !== null ? (value as Record<string, unknown>) : {};
+const text = (value: unknown, most = 300): string => (typeof value === 'string' ? value.trim().slice(0, most) : '');
+const list = (value: unknown): Record<string, unknown>[] =>
+  Array.isArray(value) ? value.slice(0, 40).map(object) : [];
+
 export function createApp(options: ServerOptions): Hono {
-  const { archive, topic, counter, read, write, meko } = options;
+  const { archive, topic, counter, models, meko } = options;
   const today = options.today ?? (() => new Date().toISOString().slice(0, 10));
   const app = new Hono();
 
@@ -84,16 +128,14 @@ export function createApp(options: ServerOptions): Hono {
     );
   };
 
-  app.get('/api/health', (c) =>
-    c.json({ ok: true, reads: Boolean(read), writes: Boolean(write), memory: Boolean(meko) }),
-  );
+  app.get('/api/health', (c) => c.json({ ok: true, models: Boolean(models), memory: Boolean(meko) }));
 
-  /** Reads one page: which treatment it is about, and which evidence it documents, each with its quote. */
+  /** Reads one page: the treatment, what the page documents, and what a denial letter itself asks for. */
   app.post('/api/read', async (c) => {
-    if (!read) return c.json({ error: NO_READER }, 503);
-    const body = await c.req.json<{ text?: unknown; image?: unknown }>().catch(() => null);
-    const image = typeof body?.image === 'string' ? body.image : null;
-    const typed = typeof body?.text === 'string' ? body.text.trim() : '';
+    if (!models) return c.json({ error: NO_MODEL }, 503);
+    const body = object(await c.req.json().catch(() => null));
+    const image = typeof body.image === 'string' ? body.image : null;
+    const typed = typeof body.text === 'string' ? body.text.trim() : '';
     if (image) {
       if (!/^data:image\/(jpeg|png|webp);base64,/.test(image)) return c.json({ error: 'Add a photo, or a PDF.' }, 415);
       if (image.length > MAX_IMAGE) return c.json({ error: 'That photo is too large.' }, 413);
@@ -102,39 +144,159 @@ export function createApp(options: ServerOptions): Hono {
       if (typed.length > MAX_TEXT) return c.json({ error: `Paste at most ${MAX_TEXT} characters at a time.` }, 413);
     }
     if (!(await allowed(c, 'read'))) return c.json({ error: SPENT.read }, 429);
-    const answer = await read(image ? { image } : { text: typed }).catch(() => null);
-    const text = image ? String(answer?.text ?? '').trim() : typed;
-    if (!answer || text.length < 20) {
+    const answer = await models.read(image ? { image } : { text: typed }).catch(() => null);
+    const words = image ? String(answer?.text ?? '').trim() : typed;
+    if (!answer || words.length < 20) {
       return c.json({ error: 'This page could not be read. Try a sharper photo, or paste the text.' }, 502);
     }
     const { map } = await archive();
-    const proves = (answer.proves ?? []).flatMap(({ kind, detail, quote }) =>
-      isEvidenceKind(kind) && !MEDICINE_KINDS.includes(kind) && typeof quote === 'string' && quoteIsIn(quote, text)
-        ? [{ kind: kind as EvidenceKind, detail: String(detail ?? ''), quote }]
-        : [],
-    );
+    const quoted = (items: Reading['proves'] = []) => {
+      const found = items.flatMap(({ kind, detail, quote }) =>
+        isEvidenceKind(kind) && !MEDICINE_KINDS.includes(kind) && typeof quote === 'string' && quoteIsIn(quote, words)
+          ? [{ kind, detail: String(detail ?? ''), quote }]
+          : [],
+      );
+      return found.filter((item, index) => found.findIndex((other) => other.kind === item.kind) === index);
+    };
     return c.json({
-      text,
+      text: words,
       treatment: answer.treatment ?? '',
       condition: answer.condition ?? '',
       topic: answer.treatment ? findTopic(map, answer.treatment) : null,
-      proves: proves.filter((item, index) => proves.findIndex((other) => other.kind === item.kind) === index),
+      proves: quoted(answer.proves),
+      asks: quoted(answer.asks),
+    });
+  });
+
+  const librarian = async (calls: Call[]): Promise<{ tools: AgentTools; access: Access; conversation: string }> => {
+    const { client, decisions } = meko as NonNullable<typeof meko>;
+    const access = new Access('librarian', ['decisions'], client, { decisions, patient: '', clinic: '' });
+    const conversation = String(
+      (await access.tool('decisions', 'conversation_create', { title: 'A visitor’s question' })).id,
+    );
+    return { tools: new AgentTools(access, conversation, calls), access, conversation };
+  };
+
+  const cards = new Map<string, { at: number; found: Recall }>();
+  let lessonsKept: { at: number; lessons: SharedLesson[] } | null = null;
+
+  const lessonsNow = async (tools?: AgentTools): Promise<SharedLesson[]> => {
+    if (!meko) return [];
+    if (!lessonsKept || Date.now() - lessonsKept.at > BRIEFLY) {
+      const from = tools ?? (await librarian([])).tools;
+      lessonsKept = { at: Date.now(), lessons: readLessons(await from.memories('decisions', true)) };
+    }
+    return lessonsKept.lessons;
+  };
+
+  /** The card for a treatment: from Meko, taught on the spot when it is missing, or from the archive as a last resort. */
+  const cardFor = async (
+    c: Context,
+    summary: TopicSummary,
+    query: string,
+    tools: AgentTools | null,
+  ): Promise<{ found: Recall; from: 'meko' | 'archive' }> => {
+    const kept = cards.get(summary.id);
+    if (kept && Date.now() - kept.at < FRESH) return { found: { ...kept.found, query }, from: 'meko' };
+    if (tools && (await allowed(c, 'ask'))) {
+      try {
+        const found = await recall(tools, query, summary, () => allowed(c, 'learn'));
+        if (found.card !== '') {
+          cards.set(summary.id, { at: Date.now(), found: { ...found, known: true, learned: undefined } });
+          return { found, from: 'meko' };
+        }
+      } catch {
+        // The same card can be written from the archive, so the visitor still gets an answer.
+      }
+    }
+    return {
+      found: { query, quality: '', known: false, score: 0, ms: 0, card: writeCard(summary) },
+      from: 'archive',
+    };
+  };
+
+  /**
+   * The live run: the Librarian asks the shared memory, the Examiner decides, and the page hears about each step as it
+   * happens. The memory is asked about a treatment and a condition. Nothing else of the visitor's file reaches it.
+   */
+  app.post('/api/decide', async (c) => {
+    if (!models) return c.json({ error: NO_MODEL }, 503);
+    const body = object(await c.req.json().catch(() => null));
+    const known = typeof body.topic === 'string' ? (await archive()).map.topics.get(body.topic) : undefined;
+    if (!known) return c.json({ error: 'Unknown treatment.' }, 404);
+    if (!(await allowed(c, 'decide'))) return c.json({ error: SPENT.decide }, 429);
+    const kinds = (items: unknown) =>
+      list(items).flatMap((item) =>
+        isEvidenceKind(item.kind) ? [{ kind: item.kind, detail: text(item.detail), quote: text(item.quote, 400) }] : [],
+      );
+    const facts = kinds(body.facts);
+    const treatment = text(body.treatment, 120) || known.name;
+    const condition = text(body.condition, 160);
+    return stream(c, async (out) => {
+      const say = (line: Live) => out.write(`${JSON.stringify(line)}\n`);
+      try {
+        const summary = await topic(known.id);
+        const query = memoryQuestion(treatment, condition, known.parent === null ? known.name : '');
+        await say({ step: 'librarian', query });
+        const calls: Call[] = [];
+        const agent = meko ? await librarian(calls).catch(() => null) : null;
+        const { found, from } = await cardFor(c, summary, query, agent?.tools ?? null);
+        const { card } = found;
+        await say({ step: 'found', from, ...found });
+        await say({ step: 'examiner' });
+        const started = Date.now();
+        const counts = missingPages(await archive(), known.id, new Set(facts.map((fact) => fact.kind))).map((row) => ({
+          ...row,
+          lostWithout: summary.kinds.find((item) => item.kind === row.kind)?.lostWithout ?? 0,
+        }));
+        const decided = await decide({
+          request: treatment,
+          condition,
+          facts,
+          asks: kinds(body.asks),
+          card,
+          counts,
+          naming: async (kind, term) => namedIn(summary, kind, term),
+          config: models.config,
+        });
+        const lessons = agent
+          ? (await lessonsNow(agent.tools).catch(() => [])).filter((lesson) => lesson.kind === decided.kind)
+          : [];
+        await say({ step: 'decided', decided, lessons, ms: Date.now() - started });
+        if (agent) {
+          const { kind, term, named } = decided;
+          const turn = await agent.access.tool('decisions', 'conversation_add_message', {
+            conversation_id: agent.conversation,
+            input: `Which document does a file for ${known.name} lack?`,
+            output: `${EVIDENCE[kind].label}${term ? `, above all ${term}, which ${named} reviewers named` : ''}.`,
+            reasoning:
+              from === 'meko' ? 'Decided from the card this search brought back.' : 'Decided from the archive.',
+            plan: ['search the shared memory', 'choose the document that fits', 'count who asked for it'],
+            metadata: JSON.stringify({ sources: [cardName(summary)], calls: calls.map((call) => call.tool) }),
+          });
+          await say({
+            step: 'trace',
+            conversation: agent.conversation,
+            message: String(turn.message_id ?? turn.id ?? ''),
+          });
+        }
+      } catch {
+        await say({ step: 'failed', error: 'The agents did not finish. The count on this page still works.' });
+      }
     });
   });
 
   /** Drafts the appeal from the visitor's own pages and two real decisions. Nothing is kept. */
   app.post('/api/letter', async (c) => {
-    if (!write) return c.json({ error: 'Writing letters is off here.' }, 503);
-    const body = await c.req
-      .json<{ topic?: unknown; kind?: unknown; condition?: unknown; added?: unknown; pages?: unknown }>()
-      .catch(() => null);
-    const pages = (Array.isArray(body?.pages) ? body.pages : [])
-      .map((page: unknown) => String((page as { text?: unknown } | null)?.text ?? '').trim())
-      .filter((text) => text !== '')
+    if (!models) return c.json({ error: 'Writing letters is off here.' }, 503);
+    const body = object(await c.req.json().catch(() => null));
+    const pages = (Array.isArray(body.pages) ? body.pages : [])
+      .map((page: unknown) => text(object(page).text, 3 * MAX_TEXT))
+      .filter((page) => page !== '')
       .slice(0, MAX_PAGES);
     const { map } = await archive();
     if (
-      typeof body?.topic !== 'string' ||
+      typeof body.topic !== 'string' ||
       !map.topics.has(body.topic) ||
       !isEvidenceKind(body.kind) ||
       pages.length === 0
@@ -143,75 +305,106 @@ export function createApp(options: ServerOptions): Hono {
     if (pages.join('').length > 3 * MAX_TEXT) return c.json({ error: 'That is too much text for one letter.' }, 413);
     if (!(await allowed(c, 'letter'))) return c.json({ error: SPENT.letter }, 429);
     const summary = await topic(body.topic);
-    const condition = typeof body.condition === 'string' ? body.condition : '';
     const facts = summary.kinds.find((item) => item.kind === body.kind);
-    const decisions = [
-      ...closest(facts?.gaps ?? [], condition)
+    const near = (found: TopicSummary['guidelines'] | undefined, won: boolean) =>
+      closest(found ?? [], text(body.condition), text(body.term, 60))
         .slice(0, 1)
-        .map((item) => ({ ...item, won: false })),
-      ...closest(facts?.wins ?? [], condition)
-        .slice(0, 1)
-        .map((item) => ({ ...item, won: true })),
-    ].map(decisionSource);
-    const sources = [...pages.map((text, index) => ({ id: `p${index + 1}`, text })), ...decisions];
+        .map((item) => decisionSource({ ...item, won }));
+    const sources = [
+      ...pages.map((page, index) => ({ id: `p${index + 1}`, text: page })),
+      ...near(facts?.gaps, false),
+      ...near(facts?.wins, true),
+    ];
     const added = sources.some((source) => source.id === body.added) ? String(body.added) : undefined;
-    const written = await write(`Treatment: ${summary.name}.`, sources, added).catch(() => null);
+    const written = await models.write(`Treatment: ${summary.name}.`, sources, added).catch(() => null);
     if (!written) return c.json({ error: 'The letter could not be written. Try again in a minute.' }, 502);
     return c.json(written);
   });
 
-  const librarian = async (calls: Call[]): Promise<AgentTools> => {
-    const { client, decisions } = meko as NonNullable<typeof meko>;
-    const packs = { decisions, patient: '', 'next-patient': '', clinic: '' };
-    const access = new Access('librarian', ['decisions'], client, packs);
-    const conversation = await access.tool('decisions', 'conversation_create', { title: 'A visitor’s question' });
-    return new AgentTools(access, String(conversation.id), calls);
-  };
+  /** What the shared memory holds right now: the lessons patients left, and the treatments nobody has asked about. */
+  let cardsThere: { at: number; ids: Set<string> } | null = null;
+  app.get('/api/memory', async (c) => {
+    if (!meko) return c.json({ error: NO_MEMORY }, 503);
+    try {
+      if (!cardsThere || Date.now() - cardsThere.at > BRIEFLY) {
+        const there = await meko.client.documents(meko.decisions);
+        cardsThere = { at: Date.now(), ids: new Set([...there.keys()].map((name) => name.replace(/\.md$/, ''))) };
+      }
+      const { map, counts } = await archive();
+      const decided = ({ id }: Topic) => (counts.get(id)?.won ?? 0) + (counts.get(id)?.lost ?? 0);
+      const treatments = [...map.topics.values()].filter((item) => item.parent !== null);
+      const unknown = treatments
+        .filter((item) => !cardsThere?.ids.has(item.id))
+        .sort((a, b) => decided(b) - decided(a))
+        .map((item) => ({ id: item.id, name: item.name, decided: decided(item) }));
+      return c.json({ lessons: await lessonsNow(), known: treatments.length - unknown.length, unknown });
+    } catch {
+      return c.json({ error: 'The live memory did not answer.' }, 502);
+    }
+  });
 
-  /** Asks the shared memory in Meko, live, what it knows about one treatment. */
-  app.get('/api/memory/:topic', async (c) => {
+  /** Asks the memory about a treatment it has no card for, and lets the page watch it learn. */
+  app.post('/api/memory/:topic', async (c) => {
     if (!meko) return c.json({ error: NO_MEMORY }, 503);
     const found = (await archive()).map.topics.get(c.req.param('topic'));
     if (!found) return c.json({ error: 'Unknown treatment.' }, 404);
     if (!(await allowed(c, 'ask'))) return c.json({ error: SPENT.ask }, 429);
-    const calls: Call[] = [];
     try {
-      const answer = await (await librarian(calls)).search('decisions', cardQuestion(found.name), 3, 'knowledge_base');
-      return c.json({
-        quality: answer.quality,
-        known: isKnown(answer, found),
-        ms: calls[0].ms,
-        query: cardQuestion(found.name),
-        passages: answer.hits.filter((hit) => hit.source === 'knowledge').slice(0, 2),
-      });
-    } catch (error) {
-      return c.json({ error: unanswered(error) }, 502);
+      const started = Date.now();
+      const { tools } = await librarian([]);
+      const summary = await topic(found.id);
+      const answer = await recall(tools, memoryQuestion(found.name), summary, () => allowed(c, 'learn'));
+      cardsThere = null;
+      return c.json({ ...answer, took: Date.now() - started });
+    } catch {
+      return c.json({ error: 'The live memory did not answer.' }, 502);
     }
   });
 
-  /** The memory had a gap: writes the missing card from the archive and replays the same search. */
-  app.post('/api/memory/:topic/learn', async (c) => {
-    if (!meko) return c.json({ error: NO_MEMORY }, 503);
-    const id = c.req.param('topic');
-    const found = (await archive()).map.topics.get(id);
-    if (!found) return c.json({ error: 'Unknown treatment.' }, 404);
-    if (!(await allowed(c, 'learn'))) return c.json({ error: SPENT.learn }, 429);
-    const calls: Call[] = [];
-    const started = Date.now();
+  /** Drafts what the next patient can learn from the page a visitor found. Only a sealed draft can be shared. */
+  app.post('/api/lesson', async (c) => {
+    if (!models || !meko) return c.json({ error: NO_MEMORY }, 503);
+    const body = object(await c.req.json().catch(() => null));
+    const page = text(body.page, MAX_TEXT);
+    if (!isEvidenceKind(body.kind) || page.length < 40) return c.json({ error: 'Add the page you found first.' }, 400);
+    if (!(await allowed(c, 'lesson'))) return c.json({ error: SPENT.lesson }, 429);
+    const { kind } = body;
     try {
-      const tools = await librarian(calls);
-      const learned: Learned = await learn(tools, cardQuestion(found.name), await topic(id), started - RECENTLY);
-      return c.json({ ...learned, ms: Date.now() - started });
-    } catch (error) {
-      return c.json({ error: unanswered(error) }, 502);
+      const {
+        text: lesson,
+        same,
+        drafts,
+      } = await models.teach(kind, { title: text(body.title, 80), text: page }, await lessonsNow());
+      const refused = drafts.filter((draft) => draft.leaks.length > 0);
+      if (!same && lesson === '') return c.json({ lesson: '', same: null, refused, seal: '' });
+      return c.json({ lesson, same, refused, seal: await seal(meko.secret, [kind, lesson, same?.id ?? '']) });
+    } catch {
+      return c.json({ error: 'No lesson could be written. Try again in a minute.' }, 502);
+    }
+  });
+
+  app.post('/api/lesson/share', async (c) => {
+    if (!meko) return c.json({ error: NO_MEMORY }, 503);
+    const body = object(await c.req.json().catch(() => null));
+    const [kind, lesson, same] = [body.kind, body.lesson, body.same].map((value) => String(value ?? ''));
+    if (!isEvidenceKind(kind) || !(await sealed(meko.secret, [kind, lesson, same], String(body.seal ?? ''))))
+      return c.json({ error: 'This lesson was not written here.' }, 403);
+    try {
+      const { tools } = await librarian([]);
+      const known = readLessons(await tools.memories('decisions', true));
+      const repeated = known.some((item) => item.kind === kind && item.text === lesson);
+      if (!repeated) {
+        const memory = await tools.remember('decisions', same ? storedConfirmation(same) : storedLesson(kind, lesson));
+        await tools.call('decisions', 'memory_promote', { memory_ids: [memory] });
+      }
+      lessonsKept = null;
+      return c.json({ shared: true, lessons: await lessonsNow(tools) });
+    } catch {
+      return c.json({ error: 'The lesson could not be shared. Try again in a minute.' }, 502);
     }
   });
 
   app.notFound((c) => c.json({ error: 'Not found' }, 404));
+  app.onError((_, c) => c.json({ error: 'Something went wrong here. Try again in a minute.' }, 500));
   return app;
 }
-
-const unanswered = (error: unknown): string =>
-  error instanceof BudgetSpent
-    ? SPENT.ask
-    : 'The live memory did not answer. The evidence on this page comes from the same decisions.';

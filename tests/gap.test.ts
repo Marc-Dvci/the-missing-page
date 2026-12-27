@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildArchive, levels, undocumented } from '../src/core/archive.ts';
 import { EVIDENCE_KINDS, MEDICINE_KINDS } from '../src/core/evidence.ts';
-import { missingPages } from '../src/core/gap.ts';
+import { combine, missingPages } from '../src/core/gap.ts';
 import { packArchive, unpackArchive } from '../src/core/store.ts';
 import { topicOf } from '../src/core/topics.ts';
 import { decision, many } from './helpers.ts';
@@ -21,7 +21,7 @@ describe('buildArchive', () => {
   it('counts wins, losses and evidence for one treatment', () => {
     const count = archive.counts.get(topic);
     expect(count).toMatchObject({ won: 30, lost: 25 });
-    expect(count?.kinds.tried_failed).toEqual({ wonShown: 30, lostShown: 0, lostWithout: 20 });
+    expect(count?.kinds.tried_failed).toEqual({ wonShown: 30, lostShown: 0, lostWithout: 20, never: 0 });
   });
 
   it('counts a rule that is not met as something no page can fix', () => {
@@ -67,9 +67,36 @@ describe('missingPages', () => {
   });
 });
 
+describe('combine', () => {
+  const counts = [
+    { kind: 'lab', share: 0.4 },
+    { kind: 'plan', share: 0.3 },
+    { kind: 'dose', share: 0.01 },
+  ] as const;
+
+  it('lets the reader’s first answer stand when the count allows it', () => {
+    expect(combine(counts, ['plan'])).toEqual(['plan', 'lab', 'dose']);
+  });
+
+  it('overrules it when reviewers missed something else far more often', () => {
+    expect(combine(counts, ['dose'])[0]).toBe('lab');
+  });
+
+  it('is the plain count when the reader has nothing to say', () => {
+    expect(combine(counts, [])).toEqual(['lab', 'plan', 'dose']);
+  });
+});
+
 describe('the packed archive', () => {
   it('gives the same answers after a round trip through JSON', () => {
-    const packed = packArchive(archive, { decisions: 95, won: 30, lost: 65, lostWithGap: 65, years: [2024, 2024] });
+    const packed = packArchive(archive, {
+      decisions: 95,
+      won: 30,
+      lost: 65,
+      lostWithGap: 65,
+      years: [2024, 2024],
+      recent: { from: 2021, lost: 65, withGap: 65, fixable: 60 },
+    });
     const back = unpackArchive(JSON.parse(JSON.stringify(packed)));
     expect(missingPages(back, topic, ['lab'])).toEqual(missingPages(archive, topic, ['lab']));
     expect(topicOf(back.map, { treatment: 'repatha', group: '' })).toBe(topic);

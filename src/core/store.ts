@@ -3,10 +3,18 @@ import { type Archive, emptyCount, type TopicCount } from './archive.ts';
 import { EVIDENCE_KINDS } from './evidence.ts';
 import type { Topic } from './topics.ts';
 
-type PackedCount = [won: number, lost: number, ...kinds: number[]];
+type PackedCount = [won: number, lost: number, unproven: number, ...kinds: number[]];
 
 export interface PackedArchive {
-  source: { decisions: number; won: number; lost: number; lostWithGap: number; years: [number, number] };
+  source: {
+    decisions: number;
+    won: number;
+    lost: number;
+    lostWithGap: number;
+    years: [number, number];
+    /** Appeals lost since `from`, those that named something missing, and those a document could have answered. */
+    recent: { from: number; lost: number; withGap: number; fixable: number };
+  };
   kinds: string[];
   all: PackedCount;
   topics: (Topic & { count: PackedCount })[];
@@ -16,21 +24,23 @@ function pack(count: TopicCount): PackedCount {
   return [
     count.won,
     count.lost,
+    count.unproven,
     ...EVIDENCE_KINDS.flatMap((kind) => {
-      const { wonShown, lostShown, lostWithout } = count.kinds[kind];
-      return [wonShown, lostShown, lostWithout];
+      const { wonShown, lostShown, lostWithout, never } = count.kinds[kind];
+      return [wonShown, lostShown, lostWithout, never];
     }),
   ];
 }
 
-function unpack([won, lost, ...numbers]: PackedCount, kinds: readonly string[]): TopicCount {
+function unpack([won, lost, unproven, ...numbers]: PackedCount, kinds: readonly string[]): TopicCount {
   const count = emptyCount();
   count.won = won;
   count.lost = lost;
+  count.unproven = unproven;
   kinds.forEach((kind, index) => {
-    const [wonShown, lostShown, lostWithout] = numbers.slice(index * 3, index * 3 + 3);
+    const [wonShown, lostShown, lostWithout, never] = numbers.slice(index * 4, index * 4 + 4);
     if (Object.hasOwn(count.kinds, kind))
-      count.kinds[kind as keyof TopicCount['kinds']] = { wonShown, lostShown, lostWithout };
+      count.kinds[kind as keyof TopicCount['kinds']] = { wonShown, lostShown, lostWithout, never };
   });
   return count;
 }

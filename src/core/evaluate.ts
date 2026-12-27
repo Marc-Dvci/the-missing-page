@@ -2,7 +2,7 @@
  * The test: take an appeal that was lost, hide the reviewer's reasons, and ask what is missing from the file.
  * The answer is right when it names what the reviewer said was not documented.
  */
-import { type Archive, buildArchive, undocumented } from './archive.ts';
+import { type Archive, buildArchive } from './archive.ts';
 import { type Decision, type EvidenceKind, MEDICINE_KINDS } from './evidence.ts';
 import { missingPages, PRIOR } from './gap.ts';
 import { topicOf } from './topics.ts';
@@ -14,13 +14,22 @@ export interface Case {
   shown: EvidenceKind[];
 }
 
-/** Lost appeals from these years where the reviewer named at least one page the file could have held. */
-export function casesFrom(decisions: readonly Decision[], from: number, to = Number.POSITIVE_INFINITY): Case[] {
+/**
+ * Lost appeals from these years where the reviewer named something the file did not show. With `fixable`, only what a
+ * document could have answered counts: the question a patient has before an appeal.
+ */
+export function casesFrom(
+  decisions: readonly Decision[],
+  { from, to = Number.POSITIVE_INFINITY, fixable = false }: { from: number; to?: number; fixable?: boolean },
+): Case[] {
   return decisions
     .filter((decision) => decision.outcome === 'lost' && decision.year >= from && decision.year <= to)
     .map((decision) => {
       const shown = decision.present.map((finding) => finding.kind);
-      const truth = undocumented(decision).filter((kind) => !MEDICINE_KINDS.includes(kind) && !shown.includes(kind));
+      const truth = decision.missing
+        .filter((gap) => gap.reason === 'undocumented' && (!fixable || gap.fix === 'document'))
+        .map((gap) => gap.kind)
+        .filter((kind) => !MEDICINE_KINDS.includes(kind) && !shown.includes(kind));
       return { decision, truth, shown };
     })
     .filter(({ truth }) => truth.length > 0);

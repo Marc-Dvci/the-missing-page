@@ -148,6 +148,15 @@ export function isEvidenceKind(value: unknown): value is EvidenceKind {
 export const GAP_REASONS = ['undocumented', 'not_met', 'not_proven'] as const;
 export type GapReason = (typeof GAP_REASONS)[number];
 
+/**
+ * What could have answered a reviewer who said the file does not show something.
+ * - `document`: a record the patient may already have, or a statement the doctor can write.
+ * - `step`: something has to happen first, such as a treatment that was never tried.
+ * - `none`: the patient, as the reviewer describes them, does not have what was asked for.
+ */
+export const FIXES = ['document', 'step', 'none'] as const;
+export type Fix = (typeof FIXES)[number];
+
 export type Outcome = 'won' | 'lost';
 
 export interface Finding {
@@ -162,6 +171,8 @@ export interface Gap extends Finding {
   reason: GapReason;
   /** For `undocumented`: the page that would have answered the reviewer. */
   page?: string;
+  /** For `undocumented`: what could have answered the reviewer. Read for appeals lost since 2021. */
+  fix?: Fix;
 }
 
 /** One real appeal decision, read into evidence. */

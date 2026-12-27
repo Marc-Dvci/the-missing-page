@@ -75,6 +75,34 @@ describe('alike', () => {
   });
 });
 
+describe('naming', () => {
+  it('counts lost appeals, not remarks, and only for this treatment', async () => {
+    expect((await ledger.naming('evolocumab', 'tried_failed', 'Documentation of tried_failed')).times).toBe(20);
+    expect((await ledger.naming('evolocumab', 'tried_failed', 'moon dust')).times).toBe(0);
+    expect((await ledger.naming('mri', 'tried_failed', 'documentation')).times).toBe(0);
+  });
+
+  it('puts the decisions that name the thing first', async () => {
+    const mixed = await ledgerOf([
+      ...many(25, () => decision('lost', { missing: ['tried_failed'], year: 2026 })),
+      decision('lost', { missing: ['tried_failed'], year: 2019, condition: 'x' }),
+    ]);
+    await mixed.query(
+      `UPDATE finding SET quote = 'the record does not say that ezetimibe was ever tried by this patient' WHERE decision IN (SELECT key FROM decision WHERE year = 2019)`,
+      [],
+    );
+    const { found } = await mixed.ledger.alike('evolocumab', 'tried_failed', 'lost', [], '', 'ezetimibe');
+    expect(found[0].year).toBe(2019);
+  });
+
+  it('never shows a lost file that no document could have saved', async () => {
+    const mixed = await ledgerOf(
+      many(26, (index) => decision('lost', { missing: ['tried_failed'], fix: index ? 'none' : 'document' })),
+    );
+    expect((await mixed.ledger.alike('evolocumab', 'tried_failed', 'lost', [])).found).toHaveLength(1);
+  });
+});
+
 describe('loading', () => {
   it('stores every decision and finding once, even when it runs twice', async () => {
     const count = async (table: string) => Number((await query(`SELECT count(*) FROM ${table}`, []))[0].count);

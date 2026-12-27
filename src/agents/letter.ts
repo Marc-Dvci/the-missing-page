@@ -1,7 +1,7 @@
-/** Drafts an appeal and keeps only the sentences that stand on a source. Refused sentences go back with the reason. */
+/** Drafts an appeal. Plain code checks each sentence, a second reader checks what it means, and refusals go back. */
 import { type CheckedSentence, checkLetter, type Sentence, type Source } from '../core/letter.ts';
 import { chatJson, type ModelConfig } from '../llm/client.ts';
-import { WRITE_LETTER } from './prompts.ts';
+import { CHECK_LETTER, WRITE_LETTER } from './prompts.ts';
 
 export interface LetterRequest {
   /** Who asks, and for what. */
@@ -9,7 +9,7 @@ export interface LetterRequest {
   /** The page that was missing and has been found. */
   added?: string;
   sources: readonly Source[];
-  model: string;
+  model?: string;
   config?: ModelConfig;
   rounds?: number;
 }
@@ -32,17 +32,53 @@ export async function writeLetter({ about, added, sources, model, config, rounds
       config,
     );
     const checked = checkLetter(
-      draft.sentences.map((item) => ({ text: String(item.text ?? ''), sources: (item.sources ?? []).map(String) })),
+      draft.sentences.map((item) => ({
+        text: String(item.text ?? ''),
+        sources: (item.sources ?? []).map(String),
+        words: (item.words ?? []).map(String),
+      })),
       sources,
       added,
     );
-    letter = checked.filter((item) => item.ok);
-    const bad = checked.filter((item) => !item.ok);
+    const standing = await secondReader(
+      checked.filter((item) => item.ok),
+      sources,
+      { model, config },
+    );
+    letter = standing.filter((item) => item.ok);
+    const bad = [...checked, ...standing].filter((item) => !item.ok);
     refused.push(...bad);
     if (bad.length === 0) break;
     feedback = `\n\nYour last draft had sentences that were refused:\n${bad.map((item) => `- "${item.text}": ${item.problem}`).join('\n')}\nWrite the whole letter again.`;
   }
   return { letter, refused };
+}
+
+/** Sees each sentence with its own sources only, and refuses what they do not say. */
+async function secondReader(
+  sentences: readonly CheckedSentence[],
+  sources: readonly Source[],
+  { model, config }: Pick<LetterRequest, 'model' | 'config'>,
+): Promise<CheckedSentence[]> {
+  if (sentences.length === 0) return [];
+  const textOf = new Map(sources.map((source) => [source.id, source.text]));
+  const used = [...new Set(sentences.flatMap((sentence) => sentence.sources))];
+  const answer = await chatJson<{ sentences: { n?: number; ok?: boolean; problem?: string }[] }>(
+    {
+      model,
+      system: CHECK_LETTER,
+      user: `Sources:\n${used.map((id) => `[${id}]\n${textOf.get(id)}`).join('\n\n')}\n\nSentences:\n${sentences.map((sentence, index) => `${index + 1}. (${sentence.sources.join(', ')}) ${sentence.text}`).join('\n')}`,
+      maxTokens: 1500,
+      accept: (value) => (value as { sentences?: unknown[] } | null)?.sentences?.length === sentences.length,
+    },
+    config,
+  );
+  return sentences.map((sentence, index) => {
+    const verdict = answer.sentences.find((item) => item.n === index + 1);
+    return verdict?.ok === true
+      ? sentence
+      : { ...sentence, ok: false, problem: verdict?.problem || 'its sources do not say this' };
+  });
 }
 
 /** An earlier decision, as a source a letter may cite. */
@@ -57,6 +93,6 @@ export function decisionSource(item: {
   return {
     id: item.id,
     decision: true,
-    text: `Appeal of another patient, ${item.year}, ${item.condition}, ${outcome}. The reviewer wrote: "${item.quote}"`,
+    text: `Decision ${item.id}: appeal of another patient, ${item.year}, ${item.condition}, ${outcome}. The reviewer wrote: "${item.quote}"`,
   };
 }

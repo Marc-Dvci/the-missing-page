@@ -1,105 +1,134 @@
 {
   "testFrom": 2024,
   "archiveUntil": 2023,
-  "cases": 650,
-  "memory": {
-    "cases": 650,
-    "first": 0.37384615384615383,
-    "firstThree": 0.6323076923076923
+  "cases": 450,
+  "model": "deepseek-v4.1-flash-1214",
+  "withMemory": {
+    "cases": 450,
+    "first": 0.26,
+    "firstThree": 0.5177777777777778
+  },
+  "alone": {
+    "cases": 450,
+    "first": 0.3022222222222222,
+    "firstThree": 0.46444444444444444
+  },
+  "counting": {
+    "cases": 450,
+    "first": 0.3888888888888889,
+    "firstThree": 0.6244444444444445
   },
   "habit": {
-    "cases": 650,
-    "first": 0.2692307692307692,
-    "firstThree": 0.5307692307692308
+    "cases": 450,
+    "first": 0.2,
+    "firstThree": 0.5311111111111111
+  },
+  "cardFound": 286,
+  "asked": 390,
+  "larger": {
+    "model": "qwen4-max",
+    "alone": {
+      "cases": 240,
+      "first": 0.38333333333333336,
+      "firstThree": 0.6291666666666667
+    },
+    "withMemory": {
+      "cases": 240,
+      "first": 0.325,
+      "firstThree": 0.6166666666666667
+    }
+  },
+  "reader": {
+    "decisions": 200,
+    "agree": 147,
+    "ours": {
+      "cases": 192,
+      "first": 0.3645833333333333,
+      "firstThree": 0.6197916666666666
+    },
+    "theirs": {
+      "cases": 185,
+      "first": 0.3621621621621622,
+      "firstThree": 0.6432432432432432
+    }
   },
   "curve": [
     {
       "year": 2003,
       "decisions": 1461,
-      "cases": 650,
-      "first": 0.2569230769230769,
-      "firstThree": 0.4907692307692308
+      "cases": 450,
+      "first": 0.17333333333333334,
+      "firstThree": 0.43555555555555553
     },
     {
       "year": 2005,
       "decisions": 3208,
-      "cases": 650,
-      "first": 0.2553846153846154,
-      "firstThree": 0.52
+      "cases": 450,
+      "first": 0.19333333333333333,
+      "firstThree": 0.46
     },
     {
       "year": 2007,
       "decisions": 5630,
-      "cases": 650,
-      "first": 0.30923076923076925,
-      "firstThree": 0.54
+      "cases": 450,
+      "first": 0.26,
+      "firstThree": 0.48
     },
     {
       "year": 2009,
       "decisions": 8583,
-      "cases": 650,
-      "first": 0.2953846153846154,
-      "firstThree": 0.5415384615384615
+      "cases": 450,
+      "first": 0.2311111111111111,
+      "firstThree": 0.4822222222222222
     },
     {
       "year": 2011,
       "decisions": 11471,
-      "cases": 650,
-      "first": 0.30923076923076925,
-      "firstThree": 0.5876923076923077
+      "cases": 450,
+      "first": 0.26666666666666666,
+      "firstThree": 0.5466666666666666
     },
     {
       "year": 2013,
       "decisions": 13871,
-      "cases": 650,
-      "first": 0.3230769230769231,
-      "firstThree": 0.58
+      "cases": 450,
+      "first": 0.29333333333333333,
+      "firstThree": 0.5644444444444444
     },
     {
       "year": 2015,
       "decisions": 17383,
-      "cases": 650,
-      "first": 0.35384615384615387,
-      "firstThree": 0.5938461538461538
+      "cases": 450,
+      "first": 0.3333333333333333,
+      "firstThree": 0.5622222222222222
     },
     {
       "year": 2017,
       "decisions": 23392,
-      "cases": 650,
-      "first": 0.3507692307692308,
-      "firstThree": 0.6184615384615385
+      "cases": 450,
+      "first": 0.35777777777777775,
+      "firstThree": 0.6133333333333333
     },
     {
       "year": 2019,
       "decisions": 28406,
-      "cases": 650,
-      "first": 0.36153846153846153,
-      "firstThree": 0.6153846153846154
+      "cases": 450,
+      "first": 0.3711111111111111,
+      "firstThree": 0.6133333333333333
     },
     {
       "year": 2021,
       "decisions": 32736,
-      "cases": 650,
-      "first": 0.3646153846153846,
-      "firstThree": 0.6415384615384615
+      "cases": 450,
+      "first": 0.38,
+      "firstThree": 0.6333333333333333
     },
     {
       "year": 2023,
       "decisions": 36758,
-      "cases": 650,
-      "first": 0.37384615384615383,
-      "firstThree": 0.6323076923076923
+      "cases": 450,
+      "first": 0.3888888888888889,
+      "firstThree": 0.6244444444444445
     }
-  ],
-  "modelAlone": {
-    "model": "qwen4-max",
-    "cases": 400,
-    "first": 0.3425,
-    "firstThree": 0.58,
-    "memoryOnSameCases": {
-      "cases": 400,
-      "first": 0.3725,
-      "firstThree": 0.6475
-    }
-  }
+  ]
 }

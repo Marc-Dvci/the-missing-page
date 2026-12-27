@@ -481,6 +481,22 @@ mark {
   border: 2px solid var(--ink);
 }
 
+.source .link {
+  font-size: inherit;
+}
+
+.ruling {
+  margin: 10px 0 0;
+  max-height: 340px;
+  overflow: auto;
+  padding: 16px 18px;
+  background: var(--paper);
+  box-shadow:
+    0 1px 2px rgb(20 23 28 / 14%),
+    0 8px 24px rgb(20 23 28 / 8%);
+  font: 400 15.5px / 1.55 var(--typed);
+}
+
 .pair blockquote {
   margin: 4px 0 8px;
   font: 400 17px / 1.5 var(--typed);
@@ -825,4 +841,80 @@ tr.pick:hover td {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* Counted pages, smaller when there are hundreds */
+.tally.small i {
+  width: 9px;
+  height: 12px;
+}
+
+.tally.small i.here {
+  background: #9aa4b2;
+  border-color: #9aa4b2;
+}
+
+.tally.small.strong i.here {
+  background: var(--act);
+  border-color: var(--act);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 900px;
+}
+
+.hunts td,
+.hunts th {
+  padding-right: 8px;
+  white-space: nowrap;
+}
+
+.source-line {
+  display: block;
+}
+
+.source-line + .source-line {
+  margin-top: 8px;
+}
+
+.source-line q {
+  display: block;
+  color: #646c78;
+}
+
+.refused {
+  margin-top: 18px;
+}
+
+.refused s {
+  text-decoration-color: #a3261d;
+}
+
+.aside {
+  max-width: 68ch;
+  margin: 14px 0 0;
+}
+
+.live b {
+  font-weight: 600;
+}
+
+.live details {
+  margin-top: 4px;
+}
+
+.live summary {
+  font-weight: 400;
+  color: var(--act);
+}
+
+section.tight h2 {
+  margin-top: 26px;
+}
+
+.slip + .slip {
+  margin-top: 14px;
 }

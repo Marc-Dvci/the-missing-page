@@ -6,5 +6,5 @@
   "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api/*"], "not_found_handling": "single-page-application" },
   "durable_objects": { "bindings": [{ "name": "COUNTS", "class_name": "Counts" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Counts"] }],
-  "vars": { "MODEL_NAME": "qwen4-35b-a3b", "LETTER_MODEL": "qwen4-35b-a3b" }
+  "vars": { "MODEL_NAME": "qwen4-35b-a3b", "AGENT_MODEL": "deepseek-v4.1-flash-1214" }
 }

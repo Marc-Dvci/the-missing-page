@@ -7,6 +7,8 @@ export interface ReadPage {
   condition: string;
   topic: string | null;
   proves: { kind: EvidenceKind; detail: string; quote: string }[];
+  /** What a denial letter itself names as missing. */
+  asks: { kind: EvidenceKind; quote: string }[];
 }
 
 const LONG_SIDE = 1700;

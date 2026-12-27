@@ -119,6 +119,63 @@ export class AgentTools {
     return answer;
   }
 
+  /** Searches one datapack's documents, on Meko's own meter for them. */
+  async lookUp(pack: PackName, query: string, limit = 5): Promise<string[]> {
+    const started = Date.now();
+    const { results = [] } = (await this.access.tool(pack, 'knowledgebase_search', {
+      conversation_id: this.conversation,
+      query,
+      limit,
+    })) as { results?: { chunk_text?: string; rerank_score?: number }[] };
+    const hits = results.map((hit) => ({ source: 'knowledge', text: hit.chunk_text ?? '', score: hit.rerank_score }));
+    this.calls.push({
+      tool: 'knowledgebase_search',
+      pack,
+      ms: Date.now() - started,
+      results: hits.slice(0, 4).map((hit) => ({ ...hit, text: hit.text.slice(0, 400) })),
+      note: query,
+    });
+    return hits.map((hit) => hit.text);
+  }
+
+  /** Every memory of a datapack, page by page. `promoted` reads the lessons shared with everyone. */
+  async memories(pack: PackName, promoted = false): Promise<{ id?: string; data?: string }[]> {
+    const all: { id?: string; data?: string }[] = [];
+    for (let page = 1, pages = 1; page <= pages; page += 1) {
+      const answer = await this.call(
+        pack,
+        'memory_get_all',
+        { page, page_size: 100, ...(promoted ? { promoted } : {}) },
+        promoted ? 'lessons shared by patients' : 'facts of the file',
+      );
+      pages = Number(answer.total_pages ?? 1);
+      all.push(...((answer.memories ?? answer.promoted_memories ?? []) as { id?: string; data?: string }[]));
+    }
+    return all;
+  }
+
+  /** Stores a page exactly as it is and returns the hash that brings it back. */
+  async keep(pack: PackName, filename: string, content: string): Promise<string> {
+    const stored = await this.call(
+      pack,
+      'artifact_put',
+      {
+        filename,
+        content_type: 'text/markdown',
+        content_base64: btoa(String.fromCharCode(...new TextEncoder().encode(content))),
+      },
+      filename,
+    );
+    return String(stored.content_hash ?? '');
+  }
+
+  async fetch(pack: PackName, hash: string, name: string): Promise<string> {
+    const stored = await this.call(pack, 'artifact_get', { content_hash: hash }, name);
+    return new TextDecoder().decode(
+      Uint8Array.from(atob(String(stored.content_base64 ?? '')), (letter) => letter.charCodeAt(0)),
+    );
+  }
+
   /** `only` limits the search to one source, so that an old conversation can't pass for a document. */
   async search(pack: PackName, query: string, limit = 5, only?: 'knowledge_base'): Promise<SearchAnswer> {
     const started = Date.now();

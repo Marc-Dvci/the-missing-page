@@ -1,11 +1,19 @@
-/** How the shared memory grows: filled gaps, lessons from patients, and the test that measures it. */
-import { useState } from 'preact/hooks';
-import type { Lesson } from '../../src/agents/learn.ts';
-import { LearningChart } from './chart.tsx';
-import { type Evaluation, useFile, useRun } from './data.ts';
+/** How the shared memory grows: cards it writes when a search misses, lessons from patients, and the test of both. */
+import { useEffect, useState } from 'preact/hooks';
+import type { Hunted } from '../../pipeline/lessons.ts';
+import type { Lesson, Recall } from '../../src/agents/learn.ts';
+import type { SharedLesson } from '../../src/agents/lessons.ts';
+import { LearningChart, SameModel } from './chart.tsx';
+import { type Evaluation, useFile } from './data.ts';
+import { ask } from './pages.ts';
 import { count, Loading, Slip, Table } from './parts.tsx';
+import { time } from './steps.tsx';
 
-const show = (value: number) => `${Math.round(value * 100)}%`;
+interface Holds {
+  lessons: SharedLesson[];
+  known: number;
+  unknown: { id: string; name: string; decided: number }[];
+}
 
 /** One small page per treatment: a hole while the memory has no card for it. */
 function Pages({ lessons, has, label }: { lessons: Lesson[]; has: (lesson: Lesson) => boolean; label: string }) {
@@ -27,145 +35,176 @@ function Pages({ lessons, has, label }: { lessons: Lesson[]; has: (lesson: Lesso
   );
 }
 
-function Learning({ lessons }: { lessons: Lesson[] }) {
-  const [all, setAll] = useState(false);
-  const decided = lessons.reduce((sum, lesson) => sum + lesson.decisions, 0);
+/** Lets a visitor teach the live memory a treatment nobody has asked about yet. */
+function Teach({ holds, refresh }: { holds: Holds; refresh: () => void }) {
+  const [busy, setBusy] = useState<string | null>(null);
+  const [answer, setAnswer] = useState<{ name: string; decided: number; recall: Recall & { took: number } } | null>(
+    null,
+  );
+  const [error, setError] = useState('');
+  const teach = async ({ id, name, decided }: Holds['unknown'][number]) => {
+    setError('');
+    setAnswer(null);
+    setBusy(name);
+    try {
+      setAnswer({ name, decided, recall: await ask(`/api/memory/${id}`, {}) });
+      refresh();
+    } catch (problem) {
+      setError((problem as Error).message);
+    }
+    setBusy(null);
+  };
+  const { learned } = answer?.recall ?? {};
   return (
     <>
+      <h3>Teach it one now</h3>
       <p>
-        Meko grades every search. When it doesn’t bring back the card of the treatment that was asked about, the
-        Librarian writes that card from the archive, adds it, and Meko replays the very same search. This is what
-        happened with {lessons.length} of the most appealed treatments, which cover {count(decided)} decisions.
+        The live memory holds cards for {holds.known} treatments. Nobody has asked about these yet. Pick one, and the
+        search will miss, the Librarian will write the card, and Meko will replay the same search.
       </p>
-      <Pages lessons={lessons} has={(lesson) => lesson.known} label="treatments found at the first search" />
-      <Pages lessons={lessons} has={(lesson) => lesson.after === 'high'} label="found when the search was replayed" />
-      <Table label="The learning round, treatment by treatment">
-        <table class="steps" style="max-width:860px;margin-top:22px">
-          <thead>
-            <tr>
-              <th>Treatment</th>
-              <th class="num">Decisions</th>
-              <th>First search</th>
-              <th>Replayed</th>
-              <th class="num">Best match</th>
-            </tr>
-          </thead>
-          <tbody>
-            {lessons.slice(0, all ? undefined : 8).map((lesson) => (
-              <tr key={lesson.id}>
-                <td>{lesson.name}</td>
-                <td class="num">{count(lesson.decisions)}</td>
-                <td>
-                  <span class={`band ${lesson.before}`}>{lesson.before}</span>
-                  {!lesson.known && lesson.before !== 'low' && <span class="soft">, another treatment’s card</span>}
-                </td>
-                <td class={`band ${lesson.after}`}>{lesson.after}</td>
-                <td class="num">
-                  {lesson.scores[0].toFixed(2)} → {lesson.scores[1].toFixed(2)}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </Table>
-      {!all && lessons.length > 8 && (
-        <div class="actions">
-          <button type="button" class="quiet" onClick={() => setAll(true)}>
-            Show all {lessons.length}
+      <div class="chips">
+        {holds.unknown.slice(0, 8).map((item) => (
+          <button key={item.id} type="button" class="quiet" disabled={busy !== null} onClick={() => teach(item)}>
+            {item.name}
           </button>
-        </div>
-      )}
-      <p style="margin-top:22px">
-        Then it is your turn: pick a treatment nobody has asked about in <a href="#/check">your own denial</a>, and
-        watch the memory learn it.
-      </p>
+        ))}
+      </div>
+      <div class="live" aria-live="polite">
+        {busy && <p class="soft">Asking about {busy}, then writing its card…</p>}
+        {answer && learned && (
+          <>
+            <p>
+              The first search brought back other treatments. The Librarian wrote the card for {answer.name} from{' '}
+              {count(answer.decided)} decisions. Replayed, the same search went from a best match of{' '}
+              {learned.scores[0].toFixed(2)} to <strong>{learned.scores[1].toFixed(2)}</strong>, which Meko grades{' '}
+              <span class={`band ${learned.after}`}>{learned.after}</span>. It took {time(answer.recall.took)}.
+            </p>
+            <details>
+              <summary>Read the new card</summary>
+              <pre class="card">{answer.recall.card.trim()}</pre>
+            </details>
+          </>
+        )}
+        {answer && !learned && answer.recall.known && (
+          <p>Someone taught it {answer.name} a moment before you. The card came back at the first search.</p>
+        )}
+        {error && <p role="alert">{error}</p>}
+      </div>
     </>
+  );
+}
+
+/** How many searches each of the sixteen patients needed, without lessons and with them. */
+function Hunts({ hunts }: { hunts: { alone: Hunted[]; together: Hunted[] } }) {
+  const row = (name: string, items: Hunted[]) => {
+    const total = items.reduce((sum, item) => sum + item.searches.length, 0);
+    return (
+      <tr>
+        <td>{name}</td>
+        {items.map((item) => (
+          <td key={item.id} class="num" title={item.searches.map((search) => search.words).join(' · ')}>
+            {item.right ? item.searches.length : '–'}
+          </td>
+        ))}
+        <td class="num">
+          <strong>{total}</strong>
+        </td>
+      </tr>
+    );
+  };
+  return (
+    <Table label="Searches each patient's page took">
+      <table class="steps hunts">
+        <thead>
+          <tr>
+            <th>Searches needed by patient</th>
+            {hunts.alone.map((item, index) => (
+              <th key={item.id} class="num">
+                {index + 1}
+              </th>
+            ))}
+            <th class="num">All</th>
+          </tr>
+        </thead>
+        <tbody>
+          {row('Without lessons', hunts.alone)}
+          {row('With the lessons of those before', hunts.together)}
+        </tbody>
+      </table>
+    </Table>
   );
 }
 
 export function MemoryScreen() {
   const { value: evaluation, error } = useFile<Evaluation>('evaluation.json');
   const learning = useFile<Lesson[]>('learning.json');
-  const ruth = useRun('ruth');
-  const daniel = useRun('daniel');
+  const hunts = useFile<{ alone: Hunted[]; together: Hunted[] }>('lessons.json');
+  const [holds, setHolds] = useState<Holds | null>(null);
+  const refresh = () => {
+    ask<Holds>('/api/memory').then(setHolds, () => setHolds(null));
+  };
+  useEffect(refresh, []);
   if (!evaluation) return <Loading error={error} />;
-  const { memory, habit, modelAlone, curve } = evaluation;
+  const lessons = learning.value ?? [];
+  const firsts = hunts.value?.together.filter((item) => item.lessons === 0).length ?? 0;
   return (
     <>
-      <h1>Every decision it reads makes the next answer better.</h1>
+      <h1>The same model names the right document more often once it can read the memory.</h1>
       <p class="lead">
-        The test: take {count(evaluation.cases)} appeals lost since {evaluation.testFrom}, hide the reviewer’s reasons,
-        and ask which page was missing. The memory only holds decisions up to {evaluation.archiveUntil}.
+        The test: {count(evaluation.cases)} appeals lost since {evaluation.testFrom} that a document could have
+        answered. The reviewer’s reasons are hidden, and the memory stops at the end of {evaluation.archiveUntil}. Was
+        the document the reviewer missed among the first three answers?
       </p>
-      <h2>It learns with the archive</h2>
+      <SameModel evaluation={evaluation} />
+
+      <h2>It gets better as it reads</h2>
       <LearningChart evaluation={evaluation} />
-      <details style="margin-top:14px">
-        <summary>The same numbers as a table</summary>
-        <Table label="The test, by the last year the memory had read">
-          <table class="steps" style="max-width:640px;margin-top:10px">
-            <thead>
-              <tr>
-                <th>Decisions up to</th>
-                <th class="num">Decisions read</th>
-                <th class="num">Named first</th>
-                <th class="num">In the first three</th>
-              </tr>
-            </thead>
-            <tbody>
-              {curve.map((point) => (
-                <tr key={point.year}>
-                  <td>{point.year}</td>
-                  <td class="num">{count(point.decisions)}</td>
-                  <td class="num">{show(point.first)}</td>
-                  <td class="num">{show(point.firstThree)}</td>
-                </tr>
-              ))}
-              {modelAlone && (
-                <tr>
-                  <td>{modelAlone.model}, no shared memory</td>
-                  <td class="num">0</td>
-                  <td class="num">{show(modelAlone.first)}</td>
-                  <td class="num">{show(modelAlone.firstThree)}</td>
-                </tr>
-              )}
-              <tr>
-                <td>Most common gap, always</td>
-                <td class="num">0</td>
-                <td class="num">{show(habit.first)}</td>
-                <td class="num">{show(habit.firstThree)}</td>
-              </tr>
-              <tr>
-                <td>
-                  <strong>The shared memory</strong>
-                </td>
-                <td class="num">{count(curve[curve.length - 1].decisions)}</td>
-                <td class="num">
-                  <strong>{show(memory.first)}</strong>
-                </td>
-                <td class="num">
-                  <strong>{show(memory.firstThree)}</strong>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </Table>
-      </details>
 
       <h2>It notices what it doesn’t know</h2>
-      {learning.value ? <Learning lessons={learning.value} /> : <Loading error={learning.error} />}
+      <p>
+        Every treatment has one card, a page that sums up its decisions in the reviewers’ own words. When a patient asks
+        about a treatment and its card doesn’t come back, the Librarian writes it, and Meko replays the very same
+        search. This is what happened with {lessons.length} of the most appealed treatments, each asked about in the
+        words of a real appeal.
+      </p>
+      {lessons.length > 0 && (
+        <>
+          <Pages
+            lessons={lessons}
+            has={(lesson) => lesson.asked.known}
+            label="cards were there for the first patient"
+          />
+          <Pages
+            lessons={lessons}
+            has={(lesson) => Boolean(lesson.later?.known)}
+            label="were there for the next one, who asked in other words"
+          />
+        </>
+      )}
+      {holds && holds.unknown.length > 0 && <Teach holds={holds} refresh={refresh} />}
 
-      <h2>It learns from patients too</h2>
-      {ruth.value?.lesson.shared && daniel.value?.helpedBy && (
+      <h2>Patients teach each other</h2>
+      {hunts.value && (
         <>
           <p>
-            Ruth’s case left one lesson. Names, dates and numbers are refused by rule, and it stayed private until she
-            said yes:
+            Sixteen patients each need one page from a clinic archive of 224, where many pages mention their case and
+            one proves it. The first {firsts} had nobody to learn from. Each one who finds the page leaves a lesson, or
+            confirms an earlier one, and the clinic’s agent reads those before it searches.
           </p>
-          <Slip>{ruth.value.lesson.text}</Slip>
-          <p style="margin-top:22px">
-            Daniel has another illness, another plan and another clinic. When his agent wrote to that clinic, it added
-            Ruth’s lesson to the request, and never learned whose it was.
-          </p>
+          <Hunts hunts={hunts.value} />
+        </>
+      )}
+      {holds && holds.lessons.length > 0 && (
+        <>
+          <h3>What the live memory has learned from patients so far</h3>
+          {holds.lessons.slice(0, 4).map((lesson) => (
+            <Slip key={lesson.id}>
+              {lesson.text}
+              {lesson.confirmed > 0 && (
+                <span class="soft"> Confirmed {lesson.confirmed === 1 ? 'once' : `${lesson.confirmed} times`}.</span>
+              )}
+            </Slip>
+          ))}
         </>
       )}
     </>

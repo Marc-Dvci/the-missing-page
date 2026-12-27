@@ -1,11 +1,13 @@
-/** One patient's whole case. Only the network is replaced: Meko and the model answer from small rules below. */
+/** One patient's whole case. Only the network is replaced: Meko by a small working memory, the model by a few rules. */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { FIND_PAGE, PLAN_SEARCH, READ_PAGE, WRITE_LESSON, WRITE_LETTER } from '../src/agents/prompts.ts';
-import { type CaseFile, runCase } from '../src/agents/run.ts';
+import { storedLesson } from '../src/agents/lessons.ts';
+import { CHECK_LETTER, READ_PAGE, SEARCH_CHART, WRITE_LESSON, WRITE_LETTER } from '../src/agents/prompts.ts';
+import { type CaseFile, chartPage, runCase } from '../src/agents/run.ts';
 import { buildArchive } from '../src/core/archive.ts';
-import { cardQuestion, groupByTopic, summarise } from '../src/core/card.ts';
-import { Budget, Meko, type PackName } from '../src/meko/client.ts';
+import { cardTitle, groupByTopic, summarise, writeCard } from '../src/core/card.ts';
+import type { PackName } from '../src/meko/client.ts';
 import { decision, ledgerOf, many } from './helpers.ts';
+import { type MekoScript, MekoStandIn, modelAnswer } from './stand-in.ts';
 
 const decisions = [
   ...many(20, () => decision('won', { present: ['tried_failed', 'lab'] })),
@@ -16,11 +18,11 @@ const { ledger } = await ledgerOf(decisions, archive);
 const summaries = new Map(
   [...groupByTopic(archive, decisions)].map(([id, list]) => [id, summarise(archive, id, list)]),
 );
-const PACKS: Record<PackName, string> = { decisions: 'D', patient: 'P', 'next-patient': 'N', clinic: 'C' };
+const repatha = [...summaries.values()].find((summary) => summary.parent) ?? expect.fail('no treatment');
+const PACKS: Record<PackName, string> = { decisions: 'D', patient: 'P', clinic: 'C' };
 
 const FILE: CaseFile = {
   id: 'ruth',
-  pack: 'patient',
   person: 'Ruth Alvarez',
   age: 61,
   request: 'Repatha',
@@ -29,116 +31,94 @@ const FILE: CaseFile = {
   names: ['Ruth Alvarez', 'Alder Pharmacy'],
   pages: [
     { id: 'denial', title: 'Denial letter', from: 'Westmere', stamp: 'DEC 08', text: 'We denied Repatha.' },
-    { id: 'lab', title: 'Blood test', from: 'Clinic', stamp: 'OCT 28', text: 'LDL cholesterol 128 mg/dL, high.' },
+    { id: 'blood', title: 'Blood test', from: 'Clinic', stamp: 'OCT 28', text: 'LDL cholesterol 128 mg/dL, high.' },
   ],
   clinicPages: [
-    { id: 'billing', title: 'Billing sheet', from: 'Clinic', stamp: 'NOV 03', text: 'Copay received.' },
+    { id: 'billing', title: 'Billing sheet', from: 'Clinic', stamp: 'NOV 03', text: 'Copay received, no treatment.' },
     {
       id: 'fills',
       title: 'Fill history',
       from: 'Alder Pharmacy',
       stamp: 'JUN 24',
-      text: 'Ezetimibe stopped after 16 weeks, target not reached.',
+      text: 'Ezetimibe treatment stopped after 16 weeks, target not reached.',
     },
   ],
 };
 
-interface Script {
+const LDL = { text: 'My LDL was 128 mg/dL.', sources: ['blood'], words: ['LDL cholesterol 128 mg/dL'] };
+
+interface Script extends MekoScript {
   lessons?: string[];
-  drafts?: string[];
-  letter?: unknown[];
-  quality?: string[];
-  /** Whether the shared memory holds the card of this treatment. */
+  drafts?: { lesson?: string; same?: number }[];
+  letters?: unknown[][];
+  /** Sentences the second reader refuses. */
+  doubted?: string[];
+  /** Whether the shared memory already holds this treatment's card. */
   known?: boolean;
-  /** How many looks at the search log come back without the new search. */
-  lag?: number;
+  examined?: { kind: string; document?: string; term?: string }[];
+  denial?: string;
 }
 
-/** Stands in for the two services this project does not own. */
-function network({
-  lessons = [],
-  drafts = ['A pharmacy record proves an earlier treatment.'],
-  letter,
-  quality = ['low'],
-  known = true,
-  lag = 0,
-}: Script) {
-  const tools: { name: string; args: Record<string, unknown> }[] = [];
-  const letters = [...(letter ?? [[{ text: 'My LDL was 128 mg/dL.', sources: ['lab'] }]])];
-  const lessonDrafts = [...drafts];
-  const grades = [...quality];
-  const model = (system: string, user: string): unknown => {
+const model =
+  (script: Script) =>
+  (system: string, user: string): unknown => {
     if (system === READ_PAGE) {
-      if (user.includes('Denial')) return { treatment: 'evolocumab [repatha]', proves: [] };
+      if (user.includes('Denial'))
+        return {
+          treatment: 'evolocumab [repatha]',
+          condition: 'high cholesterol',
+          asks: script.denial ? [{ kind: 'severity', quote: 'send a severity score' }] : [],
+        };
       if (user.includes('LDL'))
         return { proves: [{ kind: 'lab', detail: 'LDL 128', quote: 'LDL cholesterol 128 mg/dL' }] };
-      return { proves: [{ kind: 'tried_failed', detail: 'ezetimibe', quote: 'Ezetimibe stopped after 16 weeks' }] };
-    }
-    if (system === PLAN_SEARCH) return { searches: ['fill history'] };
-    if (system === FIND_PAGE) return { file: 'fills', why: 'It shows the drug and the dates.' };
-    if (system === WRITE_LETTER) return { sentences: letters.shift() ?? [] };
-    if (system === WRITE_LESSON) return { lesson: lessonDrafts.shift() ?? '' };
-    throw new Error('unexpected prompt');
-  };
-  const meko = (name: string, args: Record<string, unknown>): unknown => {
-    tools.push({ name, args });
-    if (name === 'conversation_create') return { id: `conversation-${tools.length}` };
-    if (name === 'conversation_add_message') return { message_id: `message-${tools.length}` };
-    if (name === 'context_search')
       return {
-        match_quality: grades.shift() ?? 'high',
-        results: { knowledge_base: [{ chunk_text: known ? `# ${args.query}` : 'another card' }] },
+        proves: [{ kind: 'tried_failed', detail: 'ezetimibe', quote: 'Ezetimibe treatment stopped after 16 weeks' }],
       };
-    if (name === 'selflearning_query_log') {
-      const asked = tools.filter((tool) => tool.name === 'selflearning_query_log').length;
-      const query = tools.find((tool) => tool.name === 'context_search')?.args.query;
-      const row = (id: string, at: number) => ({ id, query, searched_at: new Date(at).toISOString() });
-      // The log lags behind, and already holds the same words from an hour ago.
-      return { rows: [...(asked > lag ? [row('log-now', Date.now())] : []), row('log-old', Date.now() - 3_600_000)] };
     }
-    if (name === 'selflearning_verify')
-      return { outcome: 'improved', before: { best_score: 0.2 }, after: { band: 'high', best_score: 0.9 } };
-    if (name === 'memory_get_all') return { promoted_memories: lessons.map((data) => ({ data })) };
-    if (name === 'memory_add') return { results: [{ id: 'memory-1' }] };
-    if (name === 'artifact_put') return { content_hash: 'abc' };
-    return { ok: true };
+    if (system === SEARCH_CHART)
+      return user.includes('Ezetimibe')
+        ? { file: 'fills', why: 'It shows the drug.' }
+        : { search: 'treatment history' };
+    if (system === WRITE_LETTER) return { sentences: script.letters?.shift() ?? [LDL] };
+    if (system === CHECK_LETTER) {
+      const sentences = user.split('Sentences:\n')[1].split('\n');
+      return {
+        sentences: sentences.map((text, index) => {
+          const doubted = script.doubted?.some((part) => text.includes(part)) ?? false;
+          return { n: index + 1, ok: !doubted, problem: doubted ? 'the page says something else' : '' };
+        }),
+      };
+    }
+    if (system === WRITE_LESSON) return script.drafts?.shift() ?? { lesson: 'A pharmacy record proves it.' };
+    if (system.includes('You decide which document'))
+      return {
+        ranked: script.examined ?? [
+          { kind: 'tried_failed', document: 'the ezetimibe record.', term: 'record', why: 'It is asked.' },
+        ],
+      };
+    throw new Error(`unexpected prompt: ${system.slice(0, 60)}`);
   };
-  const send = async (url: string | URL | Request, init?: RequestInit) => {
-    const address = String(url);
-    if (address.includes('/chat/completions')) {
-      const { messages } = JSON.parse(String(init?.body));
-      const content = JSON.stringify(model(messages[0].content, messages[1].content));
-      return Response.json({ choices: [{ message: { content } }], usage: { prompt_tokens: 10, completion_tokens: 5 } });
-    }
-    if (address.endsWith('/mcp')) {
-      const { params } = JSON.parse(String(init?.body));
-      return Response.json({
-        result: { content: [{ type: 'text', text: JSON.stringify(meko(params.name, params.arguments)) }] },
-      });
-    }
-    if (address.includes('upload-url'))
-      return Response.json({ data: { url: 'https://store.example', key: 'k', already_uploaded: true } });
-    if (address.includes('document-status')) return Response.json({ data: { state: 'completed' } });
-    throw new Error(`unexpected address ${address}`);
-  };
-  vi.stubGlobal('fetch', send);
-  return tools;
+
+function open(script: Script = {}, file = FILE) {
+  const meko = new MekoStandIn(script);
+  if (script.known) meko.shelf('D').documents.set(`${repatha.id}.md`, writeCard(repatha));
+  for (const lesson of script.lessons ?? []) meko.promote('D', storedLesson('tried_failed', lesson));
+  for (const page of file.clinicPages) meko.shelf('C').documents.set(`${page.id}.md`, chartPage(page));
+  vi.stubGlobal('fetch', async (_: string, init?: RequestInit) => modelAnswer(init, model(script)));
+  const run = (share = true) =>
+    runCase(file, {
+      meko: meko.client(),
+      packs: PACKS,
+      archive,
+      ledger,
+      summaries,
+      model: 'test-model',
+      share: async () => share,
+    });
+  return { meko, run };
 }
 
-const run = (share = true, file = FILE) =>
-  runCase(file, {
-    meko: new Meko({
-      apiKey: 'k',
-      wait: async () => {},
-      budget: new Budget({ turns: 99, memoryAdds: 99, contextSearches: 99, memorySearches: 9, knowledgeSearches: 9 }),
-    }),
-    packs: PACKS,
-    archive,
-    ledger,
-    summaries,
-    model: 'test-model',
-    share: async () => share,
-  });
+const named = (meko: MekoStandIn, name: string) => meko.calls.filter((call) => call.name === name);
 
 beforeEach(() => {
   vi.stubEnv('MODEL_API_KEY', 'k');
@@ -151,11 +131,15 @@ afterEach(() => {
 });
 
 describe('a whole case', () => {
-  it('finds the missing page, gets it from the clinic and closes the gap', async () => {
-    network({});
-    const result = await run();
-    expect(result.gap.kind).toBe('tried_failed');
-    expect(result.pages.at(-1)).toMatchObject({ id: 'fills', added: true });
+  it('names the document, gets it from the clinic and closes the gap', async () => {
+    const result = await open().run();
+    expect(result.gap).toMatchObject({
+      kind: 'tried_failed',
+      document: 'the ezetimibe record',
+      lost: 20,
+      lostWithout: 20,
+    });
+    expect(result.pages.at(-1)).toMatchObject({ id: 'fills', added: true, proves: [{ kind: 'tried_failed' }] });
     expect(result.after.map((item) => item.kind)).not.toContain('tried_failed');
     expect(result.steps.map((step) => step.agent)).toEqual([
       'reader',
@@ -168,112 +152,155 @@ describe('a whole case', () => {
     ]);
   });
 
-  it('fills a gap in the shared memory and replays the same search', async () => {
-    const tools = network({ quality: ['low'] });
-    const { search } = await run();
-    expect(search).toMatchObject({ before: 'low', after: 'high', outcome: 'improved', scores: [0.2, 0.9] });
-    expect(tools.filter((tool) => tool.name === 'selflearning_verify')).toHaveLength(1);
+  it('puts what the plan’s own letter asks for before what is counted', async () => {
+    const pages = [{ ...FILE.pages[0], text: 'We denied Repatha. Please send a severity score.' }, FILE.pages[1]];
+    const file = { ...FILE, pages };
+    await expect(open({ denial: 'score' }, file).run()).rejects.toThrow('does not prove severity');
   });
 
-  it('waits for the search log, and never replays an older search', async () => {
-    const tools = network({ lag: 3 });
-    await run();
-    expect(tools.find((tool) => tool.name === 'selflearning_verify')?.args.log_id).toBe('log-now');
+  it('works from what Meko holds: without the stored facts, nothing is known about the file', async () => {
+    const { meko, run } = open();
+    const result = await run();
+    const stored = meko.shelf('P').memories.map((memory) => memory.data);
+    expect(stored).toHaveLength(2);
+    expect(stored[0]).toContain('“LDL cholesterol 128 mg/dL” Page blood.');
+    expect(result.pages[1].proves).toEqual([
+      { kind: 'lab', detail: 'LDL 128', quote: 'LDL cholesterol 128 mg/dL', page: 'blood' },
+    ]);
+    expect(named(meko, 'artifact_get')).toHaveLength(3);
   });
 
-  it('is not fooled by a strong match on another treatment’s card', async () => {
-    const tools = network({ quality: ['high'], known: false });
-    await run();
-    expect(tools.some((tool) => tool.name === 'selflearning_verify')).toBe(true);
+  it('counts in SQL how many reviewers named the document, and says nothing when none did', async () => {
+    expect((await open().run()).gap).toMatchObject({ term: 'record', named: 20 });
+    const unheard = [{ kind: 'tried_failed', document: 'the moon dust record', term: 'moon dust' }];
+    expect((await open({ examined: unheard }).run()).gap).toMatchObject({ term: '', named: 0 });
+  });
+
+  it('falls back to the count when the Examiner names something else entirely', async () => {
+    const { gap } = await open({ examined: [{ kind: 'nonsense' }] }).run();
+    expect(gap).toMatchObject({ kind: 'tried_failed', document: expect.stringContaining('each treatment tried') });
   });
 
   it('stores the SQL behind every count in the decision trace', async () => {
-    const tools = network({});
-    const result = await run();
-    const turn = tools.find(
-      (tool) => tool.name === 'conversation_add_message' && tool.args.input === 'Which page is missing?',
+    const { meko, run } = open();
+    await run();
+    const turn = named(meko, 'conversation_add_message').find(
+      (call) => call.args.input === 'Which document is missing?',
     );
     const { sql } = JSON.parse(String(turn?.args.metadata)) as { sql: { purpose: string; text: string }[] };
     expect(sql.map((item) => item.purpose)).toEqual([
       'count what lost files lacked',
+      'count the reviewers who named “record”',
       'find lost files with the same hole',
       'find won files that had the page',
     ]);
     expect(sql[0].text).toContain('FROM finding');
-    expect(result.gap).toMatchObject({ lost: 20, lostWithout: 20 });
-  });
-
-  it('shows one file that lost without the page and one that won with it', async () => {
-    network({});
-    const { gap } = await run();
-    expect(gap.lostLikeThis[0].quote).toMatch(/no documentation of tried_failed/);
-    expect(gap.wonLikeThis[0]).toMatchObject({ won: true });
-  });
-
-  it('writes no card when the memory already knows the treatment', async () => {
-    const tools = network({ quality: ['high'] });
-    expect((await run()).search).toEqual({ before: 'high', query: cardQuestion('Evolocumab (Repatha)') });
-    expect(tools.some((tool) => tool.name === 'selflearning_verify')).toBe(false);
   });
 
   it('keeps the clinic out of the patient’s file', async () => {
-    const tools = network({});
-    const result = await run();
-    expect(result.refusals).toEqual([{ agent: 'clinic', pack: 'patient' }]);
-    const packs = new Set(tools.filter((tool) => tool.args.agent_id === 'clinic').map((tool) => tool.args.datapack_id));
+    const { meko, run } = open();
+    expect((await run()).refusals).toEqual([{ agent: 'clinic', pack: 'patient' }]);
+    const packs = new Set(
+      meko.calls.filter((call) => call.args.agent_id === 'clinic').map((call) => call.args.datapack_id),
+    );
     expect([...packs]).toEqual(['C']);
   });
 
   it('never writes the patient’s name into the shared datapack', async () => {
-    const tools = network({});
+    const { meko, run } = open();
     await run();
-    const shared = tools.filter((tool) => tool.args.datapack_id === 'D').map((tool) => JSON.stringify(tool.args));
+    const shared = meko.calls.filter((call) => call.args.datapack_id === 'D').map((call) => JSON.stringify(call.args));
     expect(shared.length).toBeGreaterThan(5);
     for (const text of shared) expect(text).not.toMatch(/Ruth|Alvarez|Westmere/);
   });
+});
 
-  it('sends back sentences without a source, and keeps only what passes', async () => {
-    network({
-      letter: [
-        [
-          { text: 'My LDL was 128 mg/dL.', sources: ['lab'] },
-          { text: 'My LDL was 190 mg/dL.', sources: ['lab'] },
-        ],
-        [{ text: 'My LDL was 128 mg/dL.', sources: ['lab'] }],
-      ],
-    });
-    const result = await run();
+describe('the shared memory', () => {
+  it('fills its gap and replays the same search', async () => {
+    const { meko, run } = open();
+    const { recall } = await run();
+    expect(recall).toMatchObject({ known: false, learned: { after: 'high', outcome: 'improved' } });
+    expect(recall.learned?.scores[1]).toBeGreaterThan(recall.learned?.scores[0] ?? 1);
+    expect(recall.card).toContain(cardTitle(repatha.name));
+    expect(meko.shelf('D').documents.get(`${repatha.id}.md`)).toBe(writeCard(repatha));
+  });
+
+  it('asks in the words of the letter', async () => {
+    expect((await open().run()).recall.query).toBe(
+      'A health plan refused evolocumab [repatha] for high cholesterol. What did the files that lost their appeal not show?',
+    );
+  });
+
+  it('writes no card when it already knows the treatment', async () => {
+    const { meko, run } = open({ known: true });
+    expect((await run()).recall).toMatchObject({ known: true });
+    expect(named(meko, 'selflearning_verify')).toHaveLength(0);
+  });
+
+  it('is not fooled by another treatment’s card', async () => {
+    const { meko, run } = open();
+    meko.shelf('D').documents.set('other.md', writeCard({ ...repatha, id: 'other', name: `${repatha.name} plus` }));
+    expect((await run()).recall.known).toBe(false);
+  });
+
+  it('waits for the search log, and never replays an older search', async () => {
+    const { meko, run } = open({ lag: 3 });
+    await run();
+    expect(named(meko, 'selflearning_verify')[0].args.log_id).toBe('log-0');
+  });
+});
+
+describe('the letter', () => {
+  it('sends back a number its source does not have, and keeps only what passes', async () => {
+    const wrong = { ...LDL, text: 'My LDL was 190 mg/dL.' };
+    const result = await open({ letters: [[LDL, wrong], [LDL]] }).run();
     expect(result.refused.map((item) => item.problem)).toEqual(['number not in the source: 190']);
     expect(result.letter).toHaveLength(1);
+  });
+
+  it('sends back what the second reader doubts', async () => {
+    const wrong = { ...LDL, text: 'My LDL is perfectly normal.' };
+    const result = await open({ letters: [[LDL, wrong], [LDL]], doubted: ['perfectly'] }).run();
+    expect(result.refused).toMatchObject([{ text: wrong.text, problem: 'the page says something else' }]);
+    expect(result.letter.map((item) => item.text)).toEqual([LDL.text]);
   });
 });
 
 describe('the lesson', () => {
   it('is shared only after the patient says yes', async () => {
-    const tools = network({});
-    const result = await run(false);
-    expect(result.lesson.shared).toBe(false);
-    expect(tools.some((tool) => tool.name === 'memory_promote')).toBe(false);
+    const { meko, run } = open();
+    expect((await run(false)).lesson.shared).toBe(false);
+    expect(named(meko, 'memory_promote')).toHaveLength(0);
   });
 
   it('is refused while it names someone, then written again', async () => {
-    const tools = network({ drafts: ['Ask Alder for the record.', 'Ask the pharmacy for the record.'] });
+    const drafts = [{ lesson: 'Ask Alder for the record.' }, { lesson: 'Ask the pharmacy for the record.' }];
+    const { meko, run } = open({ drafts });
     const { lesson } = await run();
     expect(lesson.drafts[0].leaks).toEqual([{ what: 'name', text: 'Alder' }]);
     expect(lesson).toMatchObject({ text: 'Ask the pharmacy for the record.', shared: true });
-    expect(tools.filter((tool) => tool.name === 'memory_promote')).toHaveLength(1);
+    expect(meko.shelf('D').memories.filter((memory) => memory.promoted)).toHaveLength(1);
   });
 
   it('is dropped when every draft gives someone away', async () => {
-    const tools = network({ drafts: ['Ask Alder.', 'Alder has it.', 'Go to Alder.'] });
+    const { meko, run } = open({
+      drafts: [{ lesson: 'Ask Alder.' }, { lesson: 'Alder has it.' }, { lesson: 'Go to Alder.' }],
+    });
     expect((await run()).lesson).toMatchObject({ text: '', shared: false });
-    expect(tools.some((tool) => tool.name === 'memory_promote')).toBe(false);
+    expect(named(meko, 'memory_promote')).toHaveLength(0);
   });
 
-  it('from an earlier patient reaches the next clinic’s request', async () => {
-    network({ lessons: ['Lesson: how to prove treatments already tried, and how they failed. Ask the pharmacy.'] });
-    const result = await run(true, { ...FILE, id: 'daniel', pack: 'next-patient' });
-    expect(result.helpedBy).toEqual({ lesson: 'Ask the pharmacy.' });
-    expect(result.request_.text).toContain('From an earlier case: Ask the pharmacy.');
+  it('from an earlier patient reaches the next clinic with the request', async () => {
+    const { run } = open({ lessons: ['Ask the pharmacy.'] });
+    const result = await run();
+    expect(result.helpedBy).toMatchObject([{ kind: 'tried_failed', text: 'Ask the pharmacy.', confirmed: 0 }]);
+  });
+
+  it('is confirmed, not repeated, when it helped again', async () => {
+    const { meko, run } = open({ lessons: ['Ask the pharmacy.'], drafts: [{ lesson: '', same: 1 }] });
+    const { lesson } = await run();
+    expect(lesson).toMatchObject({ text: '', shared: true, confirms: { text: 'Ask the pharmacy.' } });
+    const shared = meko.shelf('D').memories.filter((memory) => memory.promoted);
+    expect(shared.at(-1)?.data).toBe(`Confirmed by another patient: lesson ${shared[0].id}`);
   });
 });

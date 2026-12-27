@@ -21,6 +21,9 @@ const METER_OF: Record<string, Meter> = {
   knowledgebase_search: 'knowledgeSearches',
 };
 
+/** With pauses that double, the last try comes about fifty seconds after the first. */
+const TRIES = 6;
+
 /** Tools that don't accept the name of the agent. */
 const NO_AGENT = /^(track_token_usage|selflearning_|project_|datapack_|knowledgebase_delete_document)/;
 
@@ -57,12 +60,12 @@ export class MekoError extends Error {
 export class Budget {
   readonly used: Record<Meter, number>;
   private readonly limits: Record<Meter, number>;
-  private readonly save: (used: Record<Meter, number>) => void;
+  private readonly save: (spent: Meter, used: Record<Meter, number>) => void;
 
   constructor(
     limits: Record<Meter, number>,
     used: Partial<Record<Meter, number>> = {},
-    save: (used: Record<Meter, number>) => void = () => {},
+    save: (spent: Meter, used: Record<Meter, number>) => void = () => {},
   ) {
     this.limits = limits;
     this.used = { turns: 0, memoryAdds: 0, contextSearches: 0, memorySearches: 0, knowledgeSearches: 0, ...used };
@@ -72,7 +75,7 @@ export class Budget {
   spend(meter: Meter): void {
     if (this.used[meter] >= this.limits[meter]) throw new BudgetSpent(meter, this.limits[meter]);
     this.used[meter] += 1;
-    this.save(this.used);
+    this.save(meter, this.used);
   }
 }
 
@@ -108,7 +111,8 @@ export class Meko {
   async tool(name: string, args: Json): Promise<Json> {
     const meter = METER_OF[name];
     if (meter) this.budget.spend(meter);
-    const response = await this.send(MCP_URL, {
+    const read = async (response: Response) => readRpc(await response.text());
+    const message = await this.send(MCP_URL, read, {
       method: 'POST',
       headers: { ...this.headers(), Accept: 'application/json, text/event-stream' },
       body: JSON.stringify({
@@ -118,19 +122,19 @@ export class Meko {
         params: { name, arguments: args },
       }),
     });
-    const message = readRpc(await response.text());
     if (message.error) throw new MekoError('RPC', JSON.stringify(message.error).slice(0, 300));
     return readToolResult(message.result as Json);
   }
 
   /** Calls the REST API and returns `data`. */
   async rest<T = Json>(method: string, path: string, body?: unknown): Promise<T> {
-    const response = await this.send(`${REST_URL}${path}`, {
+    const read = async (response: Response) =>
+      (await response.json()) as { data: T; error?: { code: string; message: string } };
+    const answer = await this.send(`${REST_URL}${path}`, read, {
       method,
       headers: this.headers(),
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),
     });
-    const answer = (await response.json()) as { data: T; error?: { code: string; message: string } };
     if (answer.error) throw new MekoError(answer.error.code, answer.error.message);
     return answer.data;
   }
@@ -154,10 +158,25 @@ export class Meko {
       const form = new FormData();
       for (const [name, value] of Object.entries(ticket.fields ?? {})) form.append(name, value);
       form.append('file', new Blob([bytes]), filename);
-      const stored = await this.send(ticket.url, { method: 'POST', body: form });
+      const stored = await this.send(ticket.url, async (response) => response, { method: 'POST', body: form });
       if (!stored.ok) throw new MekoError('UPLOAD', `storage answered ${stored.status}`);
     }
     return ticket.key;
+  }
+
+  /** Every document of a datapack's knowledge base by file name, with whether it can be searched yet. */
+  async documents(datapackId: string): Promise<Map<string, boolean>> {
+    const all = new Map<string, boolean>();
+    for (let page = 1, more = true; more; page += 1) {
+      const list = await this.rest<{ items: { document_name: string; status: string }[]; has_more: boolean }>(
+        'GET',
+        `/datapacks/${datapackId}/knowledge-bases/documents?page=${page}&page_size=200`,
+      );
+      // Meko puts the storage path before the name.
+      for (const item of list.items) all.set(item.document_name.replace(/^.*\//, ''), item.status === 'COMPLETED');
+      more = list.has_more;
+    }
+    return all;
   }
 
   async uploadState(datapackId: string, key: string): Promise<string> {
@@ -171,14 +190,14 @@ export class Meko {
     }
   }
 
-  /** Sends a request, trying again on rate limits, server errors and dropped connections. */
-  private async send(url: string, init: RequestInit): Promise<Response> {
+  /** Sends a request, trying again on rate limits, server errors, dropped connections and answers cut short. */
+  private async send<T>(url: string, read: (response: Response) => Promise<T>, init: RequestInit): Promise<T> {
     let last: unknown;
-    for (let attempt = 0; attempt < 4; attempt += 1) {
+    for (let attempt = 0; attempt < TRIES; attempt += 1) {
       if (attempt > 0) await this.wait(800 * 2 ** attempt);
       try {
         const response = await this.fetch(url, { ...init, signal: AbortSignal.timeout(60_000) });
-        if (response.status !== 429 && response.status < 500) return response;
+        if (response.status !== 429 && response.status < 500) return await read(response);
         last = new MekoError('HTTP', `${response.status} from ${new URL(url).pathname}`);
       } catch (error) {
         last = error;
@@ -214,7 +233,8 @@ function safeJson(text: string): unknown {
   }
 }
 
-export type PackName = 'decisions' | 'patient' | 'next-patient' | 'clinic';
+/** In one case there is one shared memory, one patient and one clinic. No other patient's file can be named. */
+export type PackName = 'decisions' | 'patient' | 'clinic';
 
 /** A view of Meko for one agent, limited to the datapacks on its list. Anything else is refused before it is sent. */
 export class Access {

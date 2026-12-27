@@ -63,6 +63,13 @@ test('a page opens under the row, with the words that prove something highlighte
   await expect(page.locator('.opened')).toContainText('It counts as no evidence.');
 });
 
+test('a quoted decision opens to the reviewer’s full text, with the quoted words highlighted', async ({ page }) => {
+  await page.goto('/#/ruth');
+  await page.getByRole('button', { name: 'decision MN19-30486' }).click();
+  await expect(page.locator('.ruling')).toContainText('the Health Plan’s denial should be upheld');
+  await expect(page.locator('.ruling mark')).toContainText('do not document an adequate trial of multi-drug therapy');
+});
+
 test('every agent step opens to its decision trace, with the SQL it ran', async ({ page }) => {
   await page.goto('/#/ruth');
   await page.getByRole('button', { name: 'Examiner' }).first().click();

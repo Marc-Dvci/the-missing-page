@@ -8,20 +8,28 @@ const STATE = 'raw/meko.json';
 export const LIMITS: Record<Meter, number> = {
   turns: 450,
   memoryAdds: 2000,
-  contextSearches: 450,
+  contextSearches: 500,
   memorySearches: 100,
-  knowledgeSearches: 100,
+  knowledgeSearches: 900,
+};
+
+/** Every datapack of the project: the shared memory, one per patient, one per clinic, and two for the tests. */
+export type Pack = 'decisions' | 'ruth' | 'daniel' | 'harbor' | 'lakeside' | 'charts' | 'past';
+
+/** What a case may reach: the shared memory, its own patient and that patient's clinic. */
+const CASES: Record<string, Record<PackName, Pack>> = {
+  ruth: { decisions: 'decisions', patient: 'ruth', clinic: 'harbor' },
+  daniel: { decisions: 'decisions', patient: 'daniel', clinic: 'lakeside' },
 };
 
 interface State {
   used: Partial<Record<Meter, number>>;
-  packs: Partial<Record<PackName, string>>;
+  packs: Partial<Record<Pack, string>>;
   project?: { id: string; folders: Record<string, string> };
-  cards: Record<string, string>;
 }
 
 export function readState(): State {
-  return existsSync(STATE) ? (JSON.parse(readFileSync(STATE, 'utf8')) as State) : { used: {}, packs: {}, cards: {} };
+  return existsSync(STATE) ? (JSON.parse(readFileSync(STATE, 'utf8')) as State) : { used: {}, packs: {} };
 }
 
 export function saveState(change: Partial<State>): void {
@@ -32,13 +40,30 @@ export function saveState(change: Partial<State>): void {
 export function openMeko(): Meko {
   const apiKey = process.env.MEKO_API_KEY;
   if (!apiKey) throw new Error('MEKO_API_KEY is not set');
-  return new Meko({ apiKey, budget: new Budget(LIMITS, readState().used, (used) => saveState({ used })) });
+  // Two scripts may run at once, so each call adds one to what the file says now.
+  const add = (meter: Meter) => {
+    const { used } = readState();
+    saveState({ used: { ...used, [meter]: (used[meter] ?? 0) + 1 } });
+  };
+  return new Meko({ apiKey, budget: new Budget(LIMITS, readState().used, add) });
 }
 
-export function packIds(): Record<PackName, string> {
-  const { packs } = readState();
-  for (const name of ['decisions', 'patient', 'next-patient', 'clinic'] as const) {
-    if (!packs[name]) throw new Error(`no ${name} datapack yet: run node --env-file=.env pipeline/setup.ts`);
-  }
-  return packs as Record<PackName, string>;
+export function packId(name: Pack): string {
+  const id = readState().packs[name];
+  if (!id) throw new Error(`no ${name} datapack yet: run node --env-file=.env pipeline/setup.ts`);
+  return id;
 }
+
+export function packsOf(caseId: string): Record<PackName, string> {
+  const packs = CASES[caseId];
+  if (!packs) throw new Error(`no datapacks for ${caseId}`);
+  return { decisions: packId(packs.decisions), patient: packId(packs.patient), clinic: packId(packs.clinic) };
+}
+
+/** For work that only concerns one datapack. The other two names lead nowhere. */
+export const onlyPack = (name: 'decisions' | 'clinic', pack: Pack): Record<PackName, string> => ({
+  decisions: '',
+  patient: '',
+  clinic: '',
+  [name]: packId(pack),
+});

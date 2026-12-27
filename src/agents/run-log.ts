@@ -6,18 +6,22 @@ import type { Leak } from '../core/lesson.ts';
 import type { CheckedSentence } from '../core/letter.ts';
 import type { Alike, Statement } from '../db/ledger.ts';
 import type { PackName } from '../meko/client.ts';
-import type { Learned } from './learn.ts';
+import type { Search } from './clinic.ts';
+import type { Decided } from './decide.ts';
+import type { Fact } from './facts.ts';
+import type { Recall } from './learn.ts';
+import type { SharedLesson } from './lessons.ts';
 
 export type AgentName = 'reader' | 'librarian' | 'examiner' | 'clinic' | 'writer' | 'learner';
 
 /** The datapacks each agent may open. Everything else is refused before a call leaves the app. */
 export const MAY_OPEN: Record<AgentName, readonly PackName[]> = {
-  reader: ['patient', 'next-patient'],
+  reader: ['patient'],
   librarian: ['decisions'],
-  examiner: ['patient', 'next-patient', 'decisions'],
+  examiner: ['patient', 'decisions'],
   clinic: ['clinic'],
-  writer: ['patient', 'next-patient', 'decisions'],
-  learner: ['patient', 'next-patient', 'decisions'],
+  writer: ['patient', 'decisions'],
+  learner: ['patient', 'decisions'],
 };
 
 /** One call to a Meko tool, or one statement on YugabyteDB. */
@@ -85,9 +89,10 @@ export interface CaseRun {
   pages: Page[];
   before: Suggestion[];
   after: Suggestion[];
-  gap: {
-    kind: EvidenceKind;
-    ask: string;
+  /** What the denial letter itself names as missing. */
+  asks: Fact[];
+  /** The document to ask for, with the appeals behind the choice. */
+  gap: Decided & {
     askWhom: string;
     /** Lost appeals for this treatment, and how many of them had the same hole. */
     lost: number;
@@ -97,12 +102,21 @@ export interface CaseRun {
     wonLikeThis: Precedent[];
   };
   request_: { to: string; text: string };
-  search: { query: string; before: string } & Partial<Learned>;
-  /** A lesson another patient shared, when one fits. */
-  helpedBy: { lesson: string } | null;
+  recall: Recall;
+  /** Lessons other patients shared about this kind of page. */
+  helpedBy: SharedLesson[];
+  /** The clinic agent's searches in its own chart. */
+  searches: Search[];
   letter: CheckedSentence[];
   refused: CheckedSentence[];
-  lesson: { drafts: { text: string; leaks: Leak[] }[]; text: string; shared: boolean; memoryId: string | null };
+  lesson: {
+    drafts: { text: string; leaks: Leak[] }[];
+    text: string;
+    /** An earlier lesson this case confirms, instead of repeating it. */
+    confirms: SharedLesson | null;
+    shared: boolean;
+    memoryId: string | null;
+  };
   refusals: { agent: string; pack: string }[];
   packetHash: string | null;
   steps: Step[];

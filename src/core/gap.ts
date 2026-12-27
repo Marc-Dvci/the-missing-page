@@ -17,6 +17,20 @@ export interface Suggestion {
   share: number;
 }
 
+/**
+ * Sets a reader's three answers beside the count. Weights chosen on appeals from 2021 to 2023, where the two together
+ * did better than either: a reader's first answer stands unless reviewers missed another kind much more often.
+ */
+const WEIGHTS = [2.5, 1.5, 0.875];
+
+export function combine(counts: readonly Suggestion[], read: readonly EvidenceKind[]): EvidenceKind[] {
+  const place = new Map(read.map((kind, index) => [kind, WEIGHTS[index] ?? 0]));
+  return counts
+    .map(({ kind, share }) => ({ kind, weight: Math.log(share + 1e-4) + (place.get(kind) ?? 0) }))
+    .sort((a, b) => b.weight - a.weight || a.kind.localeCompare(b.kind))
+    .map(({ kind }) => kind);
+}
+
 /** Ranks every kind of evidence the file lacks by how often its absence was named when similar appeals were lost. */
 export function missingPages(
   archive: Archive,

@@ -18,7 +18,7 @@ const LIMITS: Record<Meter, number> = {
   memorySearches: 2,
   knowledgeSearches: 2,
 };
-const PACKS: Record<PackName, string> = { decisions: 'd-1', patient: 'p-1', 'next-patient': 'n-1', clinic: 'c-1' };
+const PACKS: Record<PackName, string> = { decisions: 'd-1', patient: 'p-1', clinic: 'c-1' };
 
 const answer = (value: unknown, extra = {}) =>
   new Response(
@@ -35,7 +35,7 @@ function open(...responses: (Response | Error)[]) {
     return next;
   });
   const saved: Record<Meter, number>[] = [];
-  const budget = new Budget(LIMITS, {}, (used) => saved.push({ ...used }));
+  const budget = new Budget(LIMITS, {}, (_, used) => saved.push({ ...used }));
   const meko = new Meko({ apiKey: 'mko_tkn_test', budget, fetch: send as typeof fetch, wait: async () => {} });
   return { meko, calls, saved, budget };
 }
@@ -71,10 +71,18 @@ describe('Meko.tool', () => {
     expect(calls).toHaveLength(3);
   });
 
-  it('gives up after four attempts', async () => {
+  it('gives up after six attempts', async () => {
     const { meko, calls } = open(...Array.from({ length: 6 }, () => new Response('', { status: 503 })));
     await expect(meko.tool('conversation_create', {})).rejects.toThrow(/503/);
-    expect(calls).toHaveLength(4);
+    expect(calls).toHaveLength(6);
+  });
+});
+
+describe('an answer cut short', () => {
+  it('is asked for again', async () => {
+    const { meko, calls } = open(new Response(''), answer({ ok: true }));
+    expect(await meko.tool('conversation_create', {})).toEqual({ ok: true });
+    expect(calls).toHaveLength(2);
   });
 });
 

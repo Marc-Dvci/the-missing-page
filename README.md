@@ -172,7 +172,7 @@ to get the same answer as the browser's own counting. `npm run e2e` drives every
 | `pipeline` | Reading the decisions, loading the database, running and measuring |
 | `data` | The evidence read from every decision, the patients' files, recorded model answers |
 
-Decisions: [Independent Medical Review determinations](https://data.chhs.ca.gov/dataset/independent-medical-review-imr-determinations-trend), California Department of Managed Health Care.
+Decisions: [Independent Medical Review determinations](https://data.ca.gov/dataset/independent-medical-review-imr-determinations-trend), California Department of Managed Health Care, CC BY.
 Code: [MIT](LICENSE).
 
 [^1]: KFF, [Claims Denials and Appeals in ACA Marketplace Plans in 2024](https://www.kff.org/affordable-care-act/claims-denials-and-appeals-in-aca-marketplace-plans-in-2024/), on HealthCare.gov insurers.

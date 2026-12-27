@@ -1,97 +1,105 @@
 /**
- * Can the shared memory name the page a reviewer said was missing? Tested on appeals lost from 2024 on, with an
- * archive that stops at the end of 2023. Settings were chosen on 2021 to 2023 only.
+ * Can the memory name the document a reviewer said was missing? Tested on appeals lost from 2024 on where a document
+ * could have answered, with a memory that stops at the end of 2023. Settings were chosen on 2021 to 2023 only.
  *
- *   node pipeline/evaluate.ts            counts only, no key needed
- *   node --env-file=.env pipeline/evaluate.ts --model qwen4-max     also asks a model that has no shared memory
+ *   npm run evaluate      scores the recorded answers and counts the rest again. No key, no network
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { parseArgs } from 'node:util';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { archiveUntil, byCounting, byHabit, type Case, casesFrom, type Score, score } from '../src/core/evaluate.ts';
-import { EVIDENCE, EVIDENCE_KINDS, type EvidenceKind, isEvidenceKind, MEDICINE_KINDS } from '../src/core/evidence.ts';
-import { chatJson, usage } from '../src/llm/client.ts';
+import { type EvidenceKind, isEvidenceKind } from '../src/core/evidence.ts';
 import { loadDecisions } from './build.ts';
+import { type Answer, TEST } from './test.ts';
 
-const TEST_FROM = 2024;
-const { values: args } = parseArgs({
-  options: {
-    model: { type: 'string' },
-    sample: { type: 'string', default: '400' },
-    concurrency: { type: 'string', default: '40' },
-  },
-});
-
+const open = <T>(path: string): T => JSON.parse(readFileSync(path, 'utf8')) as T;
 const show = (name: string, { cases, first, firstThree }: Score) =>
   console.log(
-    `${name.padEnd(42)} ${cases} cases  first ${(100 * first).toFixed(1)}%  in the first three ${(100 * firstThree).toFixed(1)}%`,
+    `${name.padEnd(48)} ${cases} appeals  first ${(100 * first).toFixed(1)}%  in the first three ${(100 * firstThree).toFixed(1)}%`,
   );
+const keep = (name: string, found: Score): Score => {
+  show(name, found);
+  return found;
+};
 
 const decisions = loadDecisions();
-const test = casesFrom(decisions, TEST_FROM);
-const archive = archiveUntil(decisions, TEST_FROM - 1);
-const results: Record<string, unknown> = { testFrom: TEST_FROM, archiveUntil: TEST_FROM - 1, cases: test.length };
+const test = casesFrom(decisions, { from: TEST.from, fixable: true });
+const archive = archiveUntil(decisions, TEST.until);
+const key = ({ decision }: Case) => decision.key;
 
-const memory = score(test, byCounting(archive));
-const habit = score(test, byHabit(archive));
-show('shared memory', memory);
-show('always the most common gap', habit);
-Object.assign(results, { memory, habit });
+const recorded = open<Record<string, Answer>>(TEST.file);
+const withMemory = keep(
+  `${TEST.model} with the memory`,
+  score(test, (item) => recorded[key(item)]?.withMemory ?? []),
+);
+const alone = keep(
+  `${TEST.model} alone`,
+  score(test, (item) => recorded[key(item)]?.alone ?? []),
+);
+const counting = keep('counting', score(test, byCounting(archive)));
+const habit = keep('always the most common gap', score(test, byHabit(archive)));
 
 const curve = [2003, 2005, 2007, 2009, 2011, 2013, 2015, 2017, 2019, 2021, 2023].map((year) => {
   const past = archiveUntil(decisions, year);
-  const point = { year, decisions: past.all.won + past.all.lost, ...score(test, byCounting(past)) };
-  show(`archive until ${year} (${point.decisions})`, point);
-  return point;
+  return {
+    year,
+    decisions: past.all.won + past.all.lost,
+    ...keep(`counting up to ${year}`, score(test, byCounting(past))),
+  };
 });
-results.curve = curve;
 
-// Answers already recorded are scored again without a call.
-const model = args.model ?? 'qwen4-max';
-{
-  const system = `A patient's health plan denied a treatment and the patient lost the appeal, because the file did not document something the reviewer needed. From the request and what the file did show, name the kinds of evidence most likely to have been missing.
+// A larger model that reasons at length, without the memory. It answered 400 of the appeals.
+const large = open<Record<string, EvidenceKind[]>>('data/eval/qwen4-max.json');
+const both = test.filter((item) => large[key(item)] && recorded[key(item)]);
+const larger = {
+  model: 'qwen4-max',
+  alone: keep(
+    'qwen4-max alone',
+    score(both, (item) => large[key(item)]),
+  ),
+  withMemory: keep(
+    `${TEST.model} with the memory, same appeals`,
+    score(both, (item) => recorded[key(item)].withMemory),
+  ),
+};
 
-Kinds:
-${EVIDENCE_KINDS.filter((kind) => !MEDICINE_KINDS.includes(kind))
-  .map((kind) => `- ${kind}: ${EVIDENCE[kind].label}`)
-  .join('\n')}
+// A second reader, from another model family, named what was missing in 200 of the appeals without seeing our labels.
+const second = open<Record<string, { kind: string; also: string }[]>>('data/eval/second-reader.json');
+const read = new Set(Object.keys(second));
+const others = casesFrom(decisions, { from: TEST.from }).filter((item) => read.has(key(item)));
+const theirs = others
+  .map((item) => ({
+    ...item,
+    truth: second[key(item)]
+      .flatMap(({ kind, also }) => [kind, also])
+      .filter(isEvidenceKind)
+      .filter((kind) => !item.shown.includes(kind)),
+  }))
+  .filter((item) => item.truth.length > 0);
+const reader = {
+  decisions: read.size,
+  agree: others.filter((item) =>
+    item.truth.some((kind) => theirs.find((other) => key(other) === key(item))?.truth.includes(kind)),
+  ).length,
+  ours: keep('counting, our labels on the second reader’s part', score(others, byCounting(archive))),
+  theirs: keep('counting, the second reader’s labels', score(theirs, byCounting(archive))),
+};
 
-Return JSON: {"missing": ["kind", "kind", "kind"]}, the most likely first, exactly three, none that the file already shows.`;
-  const cacheFile = `data/eval/${model}.json`;
-  mkdirSync('data/eval', { recursive: true });
-  const answers: Record<string, EvidenceKind[]> = existsSync(cacheFile)
-    ? JSON.parse(readFileSync(cacheFile, 'utf8'))
-    : {};
-  const key = ({ decision }: Case) => decision.key;
-  // Every n-th case, so the sample covers all years and treatments.
-  const step = Math.max(1, test.length / Number(args.sample));
-  const asked = Array.from(
-    { length: Math.min(test.length, Number(args.sample)) },
-    (_, index) => test[Math.floor(index * step)],
-  );
-  const waiting = args.model ? asked.filter((item) => !answers[key(item)]) : [];
-  await Promise.all(
-    Array.from({ length: Number(args.concurrency) }, async () => {
-      for (let item = waiting.pop(); item; item = waiting.pop()) {
-        const { decision, shown } = item;
-        const reply = await chatJson<{ missing: unknown[] }>({
-          model,
-          system,
-          user: `Request: ${decision.treatment} (${decision.group})\nCondition: ${decision.condition}\nThe file shows: ${decision.present.map((fact) => `${fact.kind}: ${fact.detail}`).join('; ') || 'nothing in particular'}`,
-          thinking: true,
-          maxTokens: 6000,
-          accept: (value) => Array.isArray((value as { missing?: unknown })?.missing),
-        }).catch(() => null);
-        if (reply) answers[key(item)] = reply.missing.filter(isEvidenceKind).filter((kind) => !shown.includes(kind));
-      }
-    }),
-  );
-  writeFileSync(cacheFile, JSON.stringify(answers));
-  const answered = asked.filter((item) => answers[key(item)]);
-  const alone = score(answered, (item) => answers[key(item)]);
-  show(`${model}, no shared memory`, alone);
-  const same = score(answered, byCounting(archive));
-  show('shared memory on the same cases', same);
-  results.modelAlone = { model, ...alone, memoryOnSameCases: same };
-  console.log(usage);
-}
+const all = Object.values(recorded);
+const results = {
+  testFrom: TEST.from,
+  archiveUntil: TEST.until,
+  cases: test.length,
+  model: TEST.model,
+  withMemory,
+  alone,
+  counting,
+  habit,
+  cardFound: all.filter((answer) => answer.found).length,
+  asked: all.length,
+  larger,
+  reader,
+  curve,
+};
+console.log(
+  `the right card came back for ${results.cardFound} of ${results.asked} questions; second reader agrees on ${reader.agree} of ${others.length}`,
+);
 writeFileSync('web/public/data/evaluation.json', `${JSON.stringify(results, null, 2)}\n`);
