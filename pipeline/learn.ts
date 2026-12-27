@@ -3,7 +3,7 @@
  * appeal. When the search doesn't bring back the treatment's own card, the Librarian writes it and Meko replays the
  * same search. Later, another patient asks about the same treatment in other words.
  *
- *   node --env-file=.env pipeline/learn.ts --count 40
+ *   node --env-file=.env pipeline/learn.ts --count 36
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
@@ -20,7 +20,7 @@ import { onlyPack, openMeko } from './meko.ts';
 const PAUSE = 6500;
 const OUT = 'web/public/data/learning.json';
 
-const { values: args } = parseArgs({ options: { count: { type: 'string', default: '40' } } });
+const { values: args } = parseArgs({ options: { count: { type: 'string', default: '36' } } });
 const packed = JSON.parse(readFileSync('web/public/data/archive.json', 'utf8')) as PackedArchive;
 const lessons: Lesson[] = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : [];
 const save = () => writeFileSync(OUT, `${JSON.stringify(lessons, null, 1)}\n`);
@@ -64,7 +64,8 @@ for (const lesson of lessons.filter((item) => !item.later)) {
   const [, second] = twoPatients(lesson.id);
   const started = Date.now();
   const query = memoryQuestion(second.treatment, second.condition);
-  const passages = await newTools().lookUp('decisions', query, 5);
+  const { hits } = await newTools().search('decisions', query, 5, 'knowledge_base');
+  const passages = hits.map((hit) => hit.text);
 
   lesson.later = { query, known: fromCard(passages, lesson) !== '', ms: Date.now() - started };
   save();

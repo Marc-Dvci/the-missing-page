@@ -14,7 +14,13 @@ export interface LetterRequest {
   rounds?: number;
 }
 
-export async function writeLetter({ about, added, sources, model, config, rounds = 3 }: LetterRequest) {
+const CAME_LATE = 'This page was missing from the file before, and it is attached to this appeal.';
+
+export async function writeLetter({ about, added, sources: given, model, config, rounds = 3 }: LetterRequest) {
+  // The writer, the rules and the second reader all have to know which page came late.
+  const sources = given.map((source) =>
+    source.id === added ? { ...source, text: `${source.text}\n${CAME_LATE}` } : source,
+  );
   const listed = sources.map((source) => `[${source.id}]\n${source.text}`).join('\n\n');
   const refused: CheckedSentence[] = [];
   let letter: CheckedSentence[] = [];
@@ -25,8 +31,7 @@ export async function writeLetter({ about, added, sources, model, config, rounds
         model,
         system: WRITE_LETTER,
         user: `${about} ${added ? `The page that was missing before and is attached now: ${added}.` : 'No missing page has been found yet, so the letter does not mention one.'}\n\nSources:\n${listed}${feedback}`,
-        thinking: true,
-        maxTokens: 7000,
+        maxTokens: 2500,
         accept: (value) => Array.isArray((value as { sentences?: unknown } | null)?.sentences),
       },
       config,
@@ -45,11 +50,13 @@ export async function writeLetter({ about, added, sources, model, config, rounds
       sources,
       { model, config },
     );
-    letter = standing.filter((item) => item.ok);
+    // The fullest draft is the one that counts, not the last one.
+    const kept = standing.filter((item) => item.ok);
+    if (kept.length >= letter.length) letter = kept;
     const bad = [...checked, ...standing].filter((item) => !item.ok);
     refused.push(...bad);
     if (bad.length === 0) break;
-    feedback = `\n\nYour last draft had sentences that were refused:\n${bad.map((item) => `- "${item.text}": ${item.problem}`).join('\n')}\nWrite the whole letter again.`;
+    feedback = `\n\nYour last draft had sentences that were refused:\n${bad.map((item) => `- "${item.text}": ${item.problem}`).join('\n')}\nWrite the whole letter again. Keep the sentences that were not refused, and copy every "words" from its source exactly as it stands there.`;
   }
   return { letter, refused };
 }

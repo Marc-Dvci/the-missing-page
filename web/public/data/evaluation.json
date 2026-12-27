@@ -1,41 +1,41 @@
 {
   "testFrom": 2024,
   "archiveUntil": 2023,
-  "cases": 450,
+  "cases": 300,
   "model": "deepseek-v4.1-flash-1214",
   "withMemory": {
-    "cases": 450,
-    "first": 0.26,
-    "firstThree": 0.5177777777777778
+    "cases": 300,
+    "first": 0.4266666666666667,
+    "firstThree": 0.6333333333333333
   },
   "alone": {
-    "cases": 450,
-    "first": 0.3022222222222222,
-    "firstThree": 0.46444444444444444
+    "cases": 300,
+    "first": 0.36333333333333334,
+    "firstThree": 0.5366666666666666
   },
   "counting": {
-    "cases": 450,
-    "first": 0.3888888888888889,
-    "firstThree": 0.6244444444444445
+    "cases": 300,
+    "first": 0.42333333333333334,
+    "firstThree": 0.6333333333333333
   },
   "habit": {
-    "cases": 450,
-    "first": 0.2,
-    "firstThree": 0.5311111111111111
+    "cases": 300,
+    "first": 0.19333333333333333,
+    "firstThree": 0.54
   },
-  "cardFound": 286,
-  "asked": 390,
+  "cardFound": 270,
+  "asked": 300,
   "larger": {
     "model": "qwen4-max",
     "alone": {
-      "cases": 240,
-      "first": 0.38333333333333336,
-      "firstThree": 0.6291666666666667
+      "cases": 199,
+      "first": 0.4371859296482412,
+      "firstThree": 0.6683417085427136
     },
     "withMemory": {
-      "cases": 240,
-      "first": 0.325,
-      "firstThree": 0.6166666666666667
+      "cases": 199,
+      "first": 0.4623115577889447,
+      "firstThree": 0.6683417085427136
     }
   },
   "reader": {
@@ -56,79 +56,79 @@
     {
       "year": 2003,
       "decisions": 1461,
-      "cases": 450,
-      "first": 0.17333333333333334,
-      "firstThree": 0.43555555555555553
+      "cases": 300,
+      "first": 0.17,
+      "firstThree": 0.4266666666666667
     },
     {
       "year": 2005,
       "decisions": 3208,
-      "cases": 450,
-      "first": 0.19333333333333333,
-      "firstThree": 0.46
+      "cases": 300,
+      "first": 0.19,
+      "firstThree": 0.45
     },
     {
       "year": 2007,
       "decisions": 5630,
-      "cases": 450,
-      "first": 0.26,
-      "firstThree": 0.48
+      "cases": 300,
+      "first": 0.25666666666666665,
+      "firstThree": 0.4633333333333333
     },
     {
       "year": 2009,
       "decisions": 8583,
-      "cases": 450,
-      "first": 0.2311111111111111,
-      "firstThree": 0.4822222222222222
+      "cases": 300,
+      "first": 0.21666666666666667,
+      "firstThree": 0.48
     },
     {
       "year": 2011,
       "decisions": 11471,
-      "cases": 450,
-      "first": 0.26666666666666666,
-      "firstThree": 0.5466666666666666
+      "cases": 300,
+      "first": 0.25666666666666665,
+      "firstThree": 0.5433333333333333
     },
     {
       "year": 2013,
       "decisions": 13871,
-      "cases": 450,
-      "first": 0.29333333333333333,
-      "firstThree": 0.5644444444444444
+      "cases": 300,
+      "first": 0.2966666666666667,
+      "firstThree": 0.5633333333333334
     },
     {
       "year": 2015,
       "decisions": 17383,
-      "cases": 450,
-      "first": 0.3333333333333333,
-      "firstThree": 0.5622222222222222
+      "cases": 300,
+      "first": 0.34,
+      "firstThree": 0.5633333333333334
     },
     {
       "year": 2017,
       "decisions": 23392,
-      "cases": 450,
-      "first": 0.35777777777777775,
-      "firstThree": 0.6133333333333333
+      "cases": 300,
+      "first": 0.37,
+      "firstThree": 0.62
     },
     {
       "year": 2019,
       "decisions": 28406,
-      "cases": 450,
-      "first": 0.3711111111111111,
-      "firstThree": 0.6133333333333333
+      "cases": 300,
+      "first": 0.39,
+      "firstThree": 0.6166666666666667
     },
     {
       "year": 2021,
       "decisions": 32736,
-      "cases": 450,
-      "first": 0.38,
-      "firstThree": 0.6333333333333333
+      "cases": 300,
+      "first": 0.4033333333333333,
+      "firstThree": 0.6433333333333333
     },
     {
       "year": 2023,
       "decisions": 36758,
-      "cases": 450,
-      "first": 0.3888888888888889,
-      "firstThree": 0.6244444444444445
+      "cases": 300,
+      "first": 0.42333333333333334,
+      "firstThree": 0.6333333333333333
     }
   ]
 }

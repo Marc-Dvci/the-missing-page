@@ -173,7 +173,9 @@ export function CheckScreen({ file: caseId }: { file: string | null }) {
   const share = facts ? facts.lostWithout / Math.max(1, lost) : 0;
   const theirWords = pages.flatMap((page) => page.asks).find((item) => item.kind === kind)?.quote;
   const message =
-    kind && topic.value ? `I am appealing a denied request (${topic.value.name}). Please send me: ${document}.` : '';
+    kind && topic.value
+      ? `I am appealing the refusal of ${topic.value.name}. Please send me this document: ${inline(document)}.`
+      : '';
   const answered = asked ? pages.findIndex((page) => page.proves.some((item) => item.kind === asked.kind)) : -1;
   const complete = answered >= 0;
   const total = pages.length + (complete ? 0 : 1);
@@ -185,6 +187,10 @@ export function CheckScreen({ file: caseId }: { file: string | null }) {
   const refusedName = pages.find((page) => page.treatment)?.treatment;
   const others = counted.filter((row) => row.kind !== kind);
   const instead = topic.value?.kinds.find((item) => item.kind === 'cannot_take');
+
+  const steps = topic.value && !complete && (
+    <LiveSteps run={run} name={topic.value.name} decided={won + lost} facts={shown.size} />
+  );
 
   return (
     <>
@@ -303,9 +309,7 @@ export function CheckScreen({ file: caseId }: { file: string | null }) {
         </section>
       )}
 
-      {topic.value && !complete && (
-        <LiveSteps run={run} name={topic.value.name} decided={won + lost} facts={shown.size} />
-      )}
+      {thinking && steps}
       {run.state === 'failed' && !complete && (
         <p class="soft small">{run.error ?? 'The agents did not finish.'} The answer above comes from the count.</p>
       )}
@@ -350,6 +354,8 @@ export function CheckScreen({ file: caseId }: { file: string | null }) {
           )}
         </section>
       )}
+
+      {!thinking && steps}
 
       {topicId && complete && asked && (
         <Letter

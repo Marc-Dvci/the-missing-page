@@ -4,16 +4,15 @@
  */
 import type { Archive } from '../core/archive.ts';
 import { cardName, memoryQuestion, type TopicSummary } from '../core/card.ts';
-import { EVIDENCE, type EvidenceKind, isEvidenceKind, MEDICINE_KINDS } from '../core/evidence.ts';
+import { EVIDENCE, type EvidenceKind } from '../core/evidence.ts';
 import type { CheckedSentence, Source } from '../core/letter.ts';
-import { quoteIsIn } from '../core/text.ts';
 import { topicOf } from '../core/topics.ts';
 import type { Ledger, Ranked } from '../db/ledger.ts';
 import { chatJson } from '../llm/client.ts';
 import type { Meko, PackName } from '../meko/client.ts';
 import { huntPage, type Search } from './clinic.ts';
 import { decide } from './decide.ts';
-import { type Fact, readAsks, readFacts, storedAsk, storedFact } from './facts.ts';
+import { type Claim, type Fact, proven, readAsks, readFacts, requested, storedAsk, storedFact } from './facts.ts';
 import { type Recall, recall } from './learn.ts';
 import {
   draftLesson,
@@ -57,8 +56,8 @@ export interface RunOptions {
 interface PageReading {
   treatment?: string;
   condition?: string;
-  proves?: { kind?: unknown; detail?: unknown; quote?: unknown }[];
-  asks?: { kind?: unknown; quote?: unknown }[];
+  proves?: Claim[];
+  asks?: Claim[];
 }
 
 const isObject = (value: unknown): boolean => typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -70,19 +69,15 @@ async function readPage(page: Omit<Page, 'proves'>, model: string) {
     model,
     system: READ_PAGE,
     user: `Page "${page.title}" from ${page.from}:\n\n${page.text}`,
-    thinking: true,
-    maxTokens: 6000,
+    maxTokens: 1800,
     accept: isObject,
   });
-  const quoted = (items: { kind?: unknown; detail?: unknown; quote?: unknown }[] = []): Fact[] => {
-    const facts = items.flatMap(({ kind, detail, quote }) =>
-      isEvidenceKind(kind) && !MEDICINE_KINDS.includes(kind) && typeof quote === 'string' && quoteIsIn(quote, page.text)
-        ? [{ kind, detail: String(detail ?? ''), quote, page: page.id }]
-        : [],
-    );
-    return facts.filter((fact, index) => facts.findIndex((other) => other.kind === fact.kind) === index);
+  const from = <T>(items: T[]) => items.map((item) => ({ ...item, page: page.id }));
+  return {
+    facts: from(proven(reading.proves, page.text)),
+    asks: from(requested(reading.asks, page.text)),
+    reading,
   };
-  return { facts: quoted(reading.proves), asks: quoted(reading.asks), reading };
 }
 
 /** Saves what a page says, and waits until the memory gives it all back. */

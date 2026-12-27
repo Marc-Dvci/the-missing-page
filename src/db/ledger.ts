@@ -78,6 +78,7 @@ export const ALIKE = `
 WITH close AS (
   SELECT d.reference, d.year, d.won, d.condition, f.quote, f.page,
          ($7::text <> '' AND strpos(lower(f.quote), lower($7::text)) > 0) AS names_it,
+         coalesce(f.fix = 'document', false) AS fixable,
          count(DISTINCT same.kind)::int AS in_common,
          (SELECT count(DISTINCT word) FROM regexp_split_to_table(lower(d.condition), '[^a-z]+') AS word
           WHERE word = ANY ($5::text[]))::int AS same_words
@@ -85,10 +86,10 @@ WITH close AS (
   JOIN finding f ON f.decision = d.key AND f.kind = $2 AND f.gap IS NOT DISTINCT FROM $3 AND coalesce(f.fix, 'document') = 'document'
   LEFT JOIN finding same ON same.decision = d.key AND same.gap IS NULL AND same.kind = ANY ($4::text[])
   WHERE (d.treatment = $1 OR d.category = $1) AND d.won = ($3::text IS NULL) AND length(f.quote) BETWEEN 60 AND 260
-  GROUP BY d.key, d.reference, d.year, d.won, d.condition, f.place, f.quote, f.page
+  GROUP BY d.key, d.reference, d.year, d.won, d.condition, f.place, f.quote, f.page, f.fix
 )
 SELECT * FROM close
-ORDER BY names_it DESC, in_common + least(same_words, 2) DESC, year DESC, reference DESC
+ORDER BY names_it DESC, fixable DESC, in_common + least(same_words, 2) DESC, year DESC, reference DESC
 LIMIT $6`;
 
 /** How many lost appeals for this treatment name the very thing, such as "ezetimibe", among what the file did not show. */

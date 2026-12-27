@@ -7,8 +7,8 @@
  "topicName": "Apremilast (Otezla)",
  "plan": "Northgate Health",
  "clinic": "Lakeside Dermatology",
- "ranAt": "2026-12-27T17:32:20.628Z",
- "model": "qwen4-max",
+ "ranAt": "2026-12-27T21:46:30.917Z",
+ "model": "deepseek-v4.1-flash-1214",
  "pages": [
   {
    "file": "01-denial.md",
@@ -29,13 +29,27 @@
    "proves": [
     {
      "kind": "diagnosis",
-     "detail": "Dermatologist diagnoses moderate plaque psoriasis in 34-year-old patient under her care",
-     "quote": "Daniel Cho, 34, is under my care for moderate plaque psoriasis."
+     "detail": "Moderate plaque psoriasis under dermatologist's care",
+     "quote": "Daniel Cho, 34, is under my care for moderate plaque psoriasis.",
+     "page": "02-doctor-letter"
+    },
+    {
+     "kind": "dose",
+     "detail": "Requested dose is 30 mg twice daily",
+     "quote": "I am asking for Otezla 30 mg twice daily.",
+     "page": "02-doctor-letter"
     },
     {
      "kind": "severity",
-     "detail": "Plaques cover 12% of body surface, including both palms",
-     "quote": "The plaques cover 12% of his body, including both palms."
+     "detail": "Plaques cover 12% of body surface",
+     "quote": "The plaques cover 12% of his body, including both palms.",
+     "page": "02-doctor-letter"
+    },
+    {
+     "kind": "specialist",
+     "detail": "Board-certified dermatologist requesting treatment",
+     "quote": "Priya Raman, MD Board-certified dermatologist",
+     "page": "02-doctor-letter"
     }
    ]
   },
@@ -49,23 +63,21 @@
    "proves": [
     {
      "kind": "severity",
-     "detail": "BSA 12% involvement; PASI score 13.4",
-     "quote": "Body surface area 12%. PASI score 13.4."
+     "detail": "Body surface area 12%",
+     "quote": "Body surface area 12%.",
+     "page": "03-visit-note"
     },
     {
      "kind": "diagnosis",
-     "detail": "Exam shows scaling plaques on elbows, knees, scalp, palms",
-     "quote": "red, scaling plaques on elbows, knees, scalp and both palms"
+     "detail": "Plaque psoriasis documented at visit",
+     "quote": "Daniel Cho, 34. Plaque psoriasis.",
+     "page": "03-visit-note"
     },
     {
      "kind": "function",
-     "detail": "Palmar fissures bleed during work",
-     "quote": "Palms are cracked and bleed when he works."
-    },
-    {
-     "kind": "visit_notes",
-     "detail": "Dermatology visit 11/24/2026 documenting active plaque disease",
-     "quote": "Visit note, November 24, 2026"
+     "detail": "Cracked palms bleed when working",
+     "quote": "Palms are cracked and bleed when he works.",
+     "page": "03-visit-note"
     }
    ]
   },
@@ -79,8 +91,9 @@
    "proves": [
     {
      "kind": "diagnosis",
-     "detail": "Left elbow punch biopsy, reported March 19, 2025, confirms psoriasis.",
-     "quote": "regular acanthosis, parakeratosis with neutrophils, thinning above the papillae. Diagnosis: psoriasis."
+     "detail": "Biopsy findings supporting psoriasis diagnosis",
+     "quote": "regular acanthosis, parakeratosis with neutrophils, thinning above the papillae",
+     "page": "04-biopsy"
     }
    ]
   },
@@ -94,8 +107,9 @@
    "proves": [
     {
      "kind": "function",
-     "detail": "Cannot knead dough by hand since September; palms split; 9 workdays missed",
-     "quote": "Since September he cannot knead dough by hand because the skin of his palms splits."
+     "detail": "Cannot knead dough by hand since September; palms split",
+     "quote": "Since September he cannot knead dough by hand because the skin of his palms splits.",
+     "page": "05-work-note"
     }
    ]
   },
@@ -109,23 +123,21 @@
    "proves": [
     {
      "kind": "conservative",
-     "detail": "Topical clobetasol 0.05% filled four times March–July 2025 before systemic therapy.",
-     "quote": "Clobetasol 0.05% ointment, 60 g Mar 20 2025, Apr 24 2025, Jun 02 2025, Jul 15 2025"
-    },
-    {
-     "kind": "tried_failed",
-     "detail": "Methotrexate 15 mg weekly, 20 weeks, stopped; plaques unchanged.",
-     "quote": "methotrexate stopped by Dr. Raman after 20 weeks. Liver enzymes raised three times the normal limit, plaques unchanged."
-    },
-    {
-     "kind": "cannot_take",
-     "detail": "Methotrexate discontinued by Dr. Raman for liver enzyme elevation, 3x normal.",
-     "quote": "methotrexate stopped by Dr. Raman after 20 weeks. Liver enzymes raised three times the normal limit"
+     "detail": "Topical clobetasol and calcipotriene filled Mar–Oct 2025",
+     "quote": "Clobetasol 0.05% ointment, 60 g      Mar 20 2025, Apr 24 2025, Jun 02 2025, Jul 15 2025",
+     "page": "fill-history"
     },
     {
      "kind": "lab",
-     "detail": "Liver enzymes three times upper normal limit, noted May 28, 2026.",
-     "quote": "Liver enzymes raised three times the normal limit, plaques unchanged."
+     "detail": "Liver enzymes three times normal limit",
+     "quote": "Liver enzymes raised three times the normal limit",
+     "page": "fill-history"
+    },
+    {
+     "kind": "tried_failed",
+     "detail": "Methotrexate stopped after 20 weeks; liver enzymes elevated, plaques unchanged",
+     "quote": "methotrexate stopped by Dr. Raman after 20 weeks. Liver enzymes raised three times the normal limit, plaques unchanged.",
+     "page": "fill-history"
     }
    ],
    "added": true
@@ -134,418 +146,512 @@
  "before": [
   {
    "kind": "tried_failed",
-   "share": 0.38470909834618694,
-   "lostWithout": 30
+   "share": 0.3846959985773651,
+   "lostWithout": 30,
+   "never": 6
   },
   {
    "kind": "cannot_take",
-   "share": 0.3030147917131299,
-   "lostWithout": 26
+   "share": 0.29097637707771884,
+   "lostWithout": 25,
+   "never": 0
   },
   {
    "kind": "alternatives",
-   "share": 0.0797641648619006,
-   "lostWithout": 6
+   "share": 0.06873901734485807,
+   "lostWithout": 5,
+   "never": 0
   },
   {
    "kind": "lab",
-   "share": 0.03699784083060394,
-   "lostWithout": 3
+   "share": 0.036970003821857556,
+   "lostWithout": 3,
+   "never": 0
+  },
+  {
+   "kind": "visit_notes",
+   "share": 0.02646393464438003,
+   "lostWithout": 2,
+   "never": 0
   },
   {
    "kind": "comorbidity",
-   "share": 0.013637896408556463,
-   "lostWithout": 1
+   "share": 0.01361988422642645,
+   "lostWithout": 1,
+   "never": 0
   },
   {
    "kind": "conservative",
-   "share": 0.005314248716795771,
-   "lostWithout": 0
+   "share": 0.0053126112456930415,
+   "lostWithout": 0,
+   "never": 0
   },
   {
    "kind": "benefit",
-   "share": 0.002863281970231431,
-   "lostWithout": 0
+   "share": 0.0028239826637659416,
+   "lostWithout": 0,
+   "never": 0
   },
   {
    "kind": "plan",
-   "share": 0.0021807840146141023,
-   "lostWithout": 0
+   "share": 0.0021725966591004584,
+   "lostWithout": 0,
+   "never": 0
   },
   {
    "kind": "history",
-   "share": 0.0014897712092625847,
-   "lostWithout": 0
-  },
-  {
-   "kind": "dose",
-   "share": 0.0014783089115434835,
-   "lostWithout": 0
+   "share": 0.0014750339693380262,
+   "lostWithout": 0,
+   "never": 0
   },
   {
    "kind": "imaging",
-   "share": 0.0007548741783579375,
-   "lostWithout": 0
-  },
-  {
-   "kind": "specialist",
-   "share": 0.00046340432207222614,
-   "lostWithout": 0
+   "share": 0.0007122999296869908,
+   "lostWithout": 0,
+   "never": 0
   },
   {
    "kind": "safety",
-   "share": 0.0004372047844285668,
-   "lostWithout": 0
+   "share": 0.0003798932958330618,
+   "lostWithout": 0,
+   "never": 0
   },
   {
    "kind": "lower_level",
-   "share": 0.0002898323851829825,
-   "lostWithout": 0
-  },
-  {
-   "kind": "emergency",
-   "share": 0.00015555975475922787,
-   "lostWithout": 0
+   "share": 0.00026035790533386567,
+   "lostWithout": 0,
+   "never": 0
   },
   {
    "kind": "baseline",
-   "share": 0.0001440974570401269,
-   "lostWithout": 0
+   "share": 0.00014245998593739818,
+   "lostWithout": 0,
+   "never": 0
+  },
+  {
+   "kind": "emergency",
+   "share": 0.0001113480349855526,
+   "lostWithout": 0,
+   "never": 0
   },
   {
    "kind": "network",
-   "share": 0.000026199537643659435,
-   "lostWithout": 0
+   "share": 0.000022924595438202,
+   "lostWithout": 0,
+   "never": 0
   }
  ],
  "after": [
   {
+   "kind": "cannot_take",
+   "share": 0.29097637707771884,
+   "lostWithout": 25,
+   "never": 0
+  },
+  {
    "kind": "alternatives",
-   "share": 0.0797641648619006,
-   "lostWithout": 6
+   "share": 0.06873901734485807,
+   "lostWithout": 5,
+   "never": 0
+  },
+  {
+   "kind": "visit_notes",
+   "share": 0.02646393464438003,
+   "lostWithout": 2,
+   "never": 0
   },
   {
    "kind": "comorbidity",
-   "share": 0.013637896408556463,
-   "lostWithout": 1
+   "share": 0.01361988422642645,
+   "lostWithout": 1,
+   "never": 0
   },
   {
    "kind": "benefit",
-   "share": 0.002863281970231431,
-   "lostWithout": 0
+   "share": 0.0028239826637659416,
+   "lostWithout": 0,
+   "never": 0
   },
   {
    "kind": "plan",
-   "share": 0.0021807840146141023,
-   "lostWithout": 0
+   "share": 0.0021725966591004584,
+   "lostWithout": 0,
+   "never": 0
   },
   {
    "kind": "history",
-   "share": 0.0014897712092625847,
-   "lostWithout": 0
-  },
-  {
-   "kind": "dose",
-   "share": 0.0014783089115434835,
-   "lostWithout": 0
+   "share": 0.0014750339693380262,
+   "lostWithout": 0,
+   "never": 0
   },
   {
    "kind": "imaging",
-   "share": 0.0007548741783579375,
-   "lostWithout": 0
-  },
-  {
-   "kind": "specialist",
-   "share": 0.00046340432207222614,
-   "lostWithout": 0
+   "share": 0.0007122999296869908,
+   "lostWithout": 0,
+   "never": 0
   },
   {
    "kind": "safety",
-   "share": 0.0004372047844285668,
-   "lostWithout": 0
+   "share": 0.0003798932958330618,
+   "lostWithout": 0,
+   "never": 0
   },
   {
    "kind": "lower_level",
-   "share": 0.0002898323851829825,
-   "lostWithout": 0
-  },
-  {
-   "kind": "emergency",
-   "share": 0.00015555975475922787,
-   "lostWithout": 0
+   "share": 0.00026035790533386567,
+   "lostWithout": 0,
+   "never": 0
   },
   {
    "kind": "baseline",
-   "share": 0.0001440974570401269,
-   "lostWithout": 0
+   "share": 0.00014245998593739818,
+   "lostWithout": 0,
+   "never": 0
+  },
+  {
+   "kind": "emergency",
+   "share": 0.0001113480349855526,
+   "lostWithout": 0,
+   "never": 0
   },
   {
    "kind": "network",
-   "share": 0.000026199537643659435,
-   "lostWithout": 0
+   "share": 0.000022924595438202,
+   "lostWithout": 0,
+   "never": 0
   }
  ],
+ "asks": [],
  "gap": {
   "kind": "tried_failed",
-  "ask": "a note listing each treatment tried, the dates, and why it was stopped",
+  "document": "Dermatology records showing topical steroids, phototherapy, or methotrexate tried for psoriasis, with dates and how each failed",
+  "term": "methotrexate",
+  "named": 8,
+  "why": "Insurers often require proof that standard treatments were tried and did not work before approving apremilast.",
+  "next": [
+   "cannot_take",
+   "alternatives"
+  ],
+  "asked": false,
   "askWhom": "the prescribing doctor",
   "lost": 72,
   "lostWithout": 30,
   "lostLikeThis": [
    {
-    "id": "MN15-20812",
-    "year": 2015,
+    "id": "MN21-35572",
+    "year": 2021,
     "won": false,
-    "condition": "chronic plaque psoriasis",
-    "quote": "Given that the patient has not failed other systemic therapies, the request for coverage of Otezla is not medically necessary",
+    "condition": "palmoplantar psoriasis",
+    "quote": "he has not failed an adequate trial and there is no reported contraindication to treatment with methotrexate",
     "inCommon": 2,
-    "page": "notes documenting failed trials of etanercept or adalimumab"
+    "page": "note showing methotrexate was tried and failed"
    },
    {
-    "id": "MN15-19963",
-    "year": 2015,
+    "id": "MN19-31552",
+    "year": 2019,
     "won": false,
-    "condition": "extensive plaque psoriasis",
-    "quote": "There is no documentation of trial and failure or contraindication to treatment with methotrexate, acitretin, cyclosporine, or ultraviolet light phototherapy.",
+    "condition": "psoriatic arthritis",
+    "quote": "the medical records did not demonstrate a failure of or contraindication to NSAIDs and csDMARDs, like methotrexate",
     "inCommon": 2,
-    "page": "records showing trial and failure of first-line systemic therapies or phototherapy"
+    "page": "records showing NSAID and methotrexate trials were attempted and failed"
    },
    {
-    "id": "MN20-34195",
-    "year": 2020,
+    "id": "MN18-27356",
+    "year": 2018,
     "won": false,
-    "condition": "psoriasis",
-    "quote": "the records do not document any contraindications to standard of care biologic agents",
-    "inCommon": 2,
-    "page": "note showing prior trials of injectable biologic agents"
+    "condition": "plaque psoriasis",
+    "quote": "does not indicate that this patient has tried and failed first line therapy with oral systemic agents such as methotrexate, cyclosporine or acitretin, in addition to Enbrel and Humira",
+    "inCommon": 0,
+    "page": "note showing trial and failure of oral systemic agents (methotrexate, cyclosporine, acitretin) or biologics (Enbrel, Humira)"
    }
   ],
   "wonLikeThis": [
    {
-    "id": "MN19-32026",
+    "id": "MN19-30564",
     "year": 2019,
     "won": true,
-    "condition": "moderate to severe psoriasis",
-    "quote": "She had been treated with the topical agents, Taclonex and Clobetasol, but her condition was only partially alleviated.",
-    "inCommon": 2
-   },
-   {
-    "id": "MN24-43370",
-    "year": 2024,
-    "won": true,
-    "condition": "psoriatic arthritis and plaque psoriasis",
-    "quote": "failed treatment with topical steroids, NSAIDs, and biological disease-modifying anti-rheumatic agent (bDMARD) Taltz",
+    "condition": "moderate to severe plaque psoriasis",
+    "quote": "this patient has failed first-line therapies with high potency topical steroids, Humira, and methotrexate",
     "inCommon": 1
    },
    {
-    "id": "MN24-41969",
+    "id": "MN19-30460",
+    "year": 2019,
+    "won": true,
+    "condition": "chronic plaque psoriasis",
+    "quote": "He has failed treatment with high potency topical steroids, methotrexate and Humira.",
+    "inCommon": 1
+   },
+   {
+    "id": "MN24-41525",
     "year": 2024,
     "won": true,
     "condition": "psoriasis",
-    "quote": "He tried medications such as Remicade but had worsening of his psoriasis.",
-    "inCommon": 2
+    "quote": "the patient has failed treatment with methotrexate, Enbrel, acitretin, phototherapy, Goekerman therapy, and Tremfya",
+    "inCommon": 1
    }
   ]
  },
  "request_": {
   "to": "Lakeside Dermatology",
-  "text": "Please send one document from the chart of Daniel Cho: a note listing each treatment tried, the dates, and why it was stopped. It is needed for the appeal of Otezla. From an earlier case: Request the pharmacy's fill history, which the dispensing pharmacy keeps and the prescribing clinic files in its chart. With the pharmacist's note, it should show each prior therapy was filled consistently, taken long enough, stopped by the prescriber, and missed the target."
+  "text": "Please send one document from the chart of Daniel Cho: Dermatology records showing topical steroids, phototherapy, or methotrexate tried for psoriasis, with dates and how each failed. It is needed for the appeal of Otezla."
  },
- "search": {
-  "query": "Apremilast (Otezla) denied by the health plan: what was missing from the files that lost the appeal, and what did winning files show?",
-  "before": "mid",
-  "after": "high",
-  "outcome": "improved",
-  "scores": [
-   0.6944,
-   0.8759
-  ]
+ "recall": {
+  "query": "A health plan refused apremilast (Otezla) for moderate plaque psoriasis. What did the files that lost their appeal not show?",
+  "quality": "mid",
+  "known": false,
+  "score": 0.16100114784381406,
+  "ms": 509,
+  "card": "Section: Appeals for Apremilast (Otezla)\n\nApremilast (Otezla) (also written otzela) was refused and appealed 155 times between 2015 and 2026. Patients won 83 and lost 72. In 54 of the lost appeals, the reviewer named something the file did not show. What the lost files did not show:\n\nTreatments already tried, and how they failed [tried_failed]: missing in 30 of 72 lost appeals (42%). In 6 of those, the step had never been taken. Decision MN21-35572 (2021): \"he has not failed an adequate trial and there is no reported contraindication to treatment with methotrexate\" Other reviewers: No trial of full-dose prescription-strength NSAIDs documented (MN20-33631); No documentation of failure or contraindication to csDMARDs or bDMARDs (MN20-33745); No documentation that injectable biologics were tried and failed (MN20-34195); No documentation of prior treatment with acitretin or cyclosporine (MN19-30754); No failure or contraindication documented for NSAIDs or csDMARDs (MN19-31552); No documentation of failure on methotrexate, cyclosporine, acitretin, Enbrel, Humira (MN18-27356).Why the usual treatment is unsafe for this patient [cannot_take]: missing in 25 of 72 lost appeals (35%). Decision MN20-33631 (2020): \"the records do not reflect a medical contraindication to NSAIDs\" Other reviewers: No intolerance or contraindication to methotrexate or acitretin shown (MN18-27333); No documented intolerance or contraindication to methotrexate or acitretin (MN18-27356); No documentation why preferred formulary agents cannot be used (MN18-28413); No documented reason patient cannot use preferred agents (MN18-28924); No contraindications to preferred agents documented (MN18-29326); No contraindication, adverse effect, or failed trial documented for preferred treatments (MN18-29561).Why the plan’s alternative will not do [alternatives]: missing in 5 of 72 lost appeals (7%). Decision MN19-31696 (2019): \"Documentation does not demonstrate why the enrollee cannot use methotrexate, cyclosporine, or acitretin\" Other reviewers: No failure or intolerance to formulary biologics documented (MN18-27749); No reason given for not using preferred formulary agents (MN17-25278); No documentation of trying Plan's preferred therapies (MN17-25529); No documentation of systemic or biologic medication trials (MN17-26727).Proof of the diagnosis [diagnosis]: missing in 2 of 72 lost appeals (3%). Decision MN17-26200 (2017): \"there is no documentation of objective findings that this patient has either of these diagnoses\" Other reviewers: No documentation establishing plaque psoriasis diagnosis (MN15-20687).The lab or genetic result [lab]: missing in 3 of 72 lost appeals (4%). Decision MN18-28413 (2018): \"there is no documentation of transaminitis due to statin therapy\" Other reviewers: Elevated liver function tests with unknown chronicity and etiology (MN18-28441); No abnormal liver function tests documented despite history of alcohol use (MN17-25496). What the winning files showed:Treatments already tried, and how they failed [tried_failed]: cited in 54% of the 83 appeals that won and 50% of those that lost. Decision MN26-46400 (2026): \"The patient has tried several topical therapies, including multiple topical steroids, without adequate relief.\"Proof of the diagnosis [diagnosis]: cited in 49% of the 83 appeals that won and 43% of those that lost. Decision MN26-46397 (2026): \"Otezla (apremilast) is indicated for patients with active psoriatic arthritis\"Why the plan’s alternative will not do [alternatives]: cited in 41% of the 83 appeals that won and 3% of those that lost. Decision MN26-46400 (2026): \"Phototherapy is not feasible, as the patient is unable to attend frequent treatment sessions.\"How severe it is, as a number [severity]: cited in 41% of the 83 appeals that won and 10% of those that lost. Decision MN26-46397 (2026): \"particularly in patients with mild to moderate peripheral disease\" In 29 of the 72 lost appeals, the reviewer found too little medical evidence for the treatment itself. No page of the file changes that; a published study may. Guidelines the reviewers relied on:Decision MN26-46397 (2026): \"Current expert consensus supports its use in patients with moderately active, non-erosive psoriatic arthritis\"Decision MN26-46400 (2026): \"clinical guidelines provide a stronger recommendation for apremilast\"",
+  "learned": {
+   "after": "mid",
+   "outcome": "improved",
+   "scores": [
+    0.548,
+    0.5866
+   ]
+  }
  },
- "helpedBy": {
-  "lesson": "Request the pharmacy's fill history, which the dispensing pharmacy keeps and the prescribing clinic files in its chart. With the pharmacist's note, it should show each prior therapy was filled consistently, taken long enough, stopped by the prescriber, and missed the target."
- },
+ "helpedBy": [
+  {
+   "id": "d5709a4e-acf4-4cb9-acec-c2e15d054063",
+   "kind": "tried_failed",
+   "text": "A pharmacy fill history, held by the pharmacy, can document which treatments were tried and how they failed if it shows the stopped drug and the prescriber's note that it did not work.",
+   "confirmed": 0
+  }
+ ],
+ "searches": [
+  {
+   "words": "pharmacy fill history methotrexate phototherapy topical steroid",
+   "found": [
+    "fill-history"
+   ]
+  }
+ ],
  "letter": [
   {
-   "text": "I am appealing Northgate Health's December 15, 2026 denial of Otezla 30 mg tablets, one tablet twice daily, for my plaque psoriasis.",
+   "text": "I am appealing Northgate Health's denial of coverage for Otezla 30 mg twice daily.",
    "sources": [
-    "01-denial",
+    "01-denial"
+   ],
+   "words": [
+    "Your request for coverage of Otezla has been denied."
+   ],
+   "ok": true
+  },
+  {
+   "text": "The pharmacy fill history page was missing from my file before, and it is attached to this appeal now.",
+   "sources": [
+    "fill-history"
+   ],
+   "words": [
+    "This page was missing from the file before, and it is attached to this appeal."
+   ],
+   "ok": true
+  },
+  {
+   "text": "I am under the care of a dermatologist for moderate plaque psoriasis.",
+   "sources": [
     "02-doctor-letter"
    ],
-   "ok": true
-  },
-  {
-   "text": "The pharmacy fill history was missing before and is attached now: clobetasol ointment fills in 2025, and calcipotriene cream fills in August, September and October 2025.",
-   "sources": [
-    "fill-history"
+   "words": [
+    "Daniel Cho, 34, is under my care for moderate plaque psoriasis."
    ],
    "ok": true
   },
   {
-   "text": "It also lists methotrexate 15 mg weekly from January to April 2026, stopped by Dr. Raman after 20 weeks for liver enzymes three times the normal limit, plaques unchanged.",
+   "text": "The plaques cover 12% of my body, including both palms, and my PASI score is 13.4.",
    "sources": [
-    "fill-history"
-   ],
-   "ok": true
-  },
-  {
-   "text": "In decision MN15-19963, another patient's appeal was lost, and the reviewer wrote there was no documentation of trial and failure or contraindication to methotrexate.",
-   "sources": [
-    "MN15-19963"
-   ],
-   "ok": true
-  },
-  {
-   "text": "My attached fill history supplies that documentation: a methotrexate trial of 20 weeks, ended for raised liver enzymes while my plaques stayed unchanged.",
-   "sources": [
-    "fill-history",
-    "MN15-19963"
-   ],
-   "ok": true
-  },
-  {
-   "text": "In decision MN19-32026, another patient's appeal was won, and the reviewer wrote she had been treated with topical agents but her condition was only partially alleviated.",
-   "sources": [
-    "MN19-32026"
-   ],
-   "ok": true
-  },
-  {
-   "text": "My file shows the same: after those clobetasol and calcipotriene fills, my November 24, 2026 visit still records 12% body surface area and a PASI score of 13.4.",
-   "sources": [
-    "fill-history",
     "03-visit-note"
    ],
-   "ok": true
-  },
-  {
-   "text": "My employer reports I have missed 9 working days since September 1 because the skin of my palms splits and I cannot knead dough by hand.",
-   "sources": [
-    "05-work-note"
+   "words": [
+    "Body surface area 12%. PASI score 13.4."
    ],
    "ok": true
   },
   {
-   "text": "Please reconsider coverage of Otezla 30 mg twice daily, which Dr. Raman requested because it is taken by mouth and does not require regular blood tests.",
+   "text": "The fill history shows I filled clobetasol, calcipotriene, and methotrexate, and that methotrexate was stopped after 20 weeks because liver enzymes were raised three times the normal limit and plaques were unchanged.",
    "sources": [
-    "02-doctor-letter",
-    "01-denial"
+    "fill-history"
+   ],
+   "words": [
+    "methotrexate stopped by Dr. Raman after 20 weeks. Liver enzymes raised three times the normal limit, plaques unchanged."
+   ],
+   "ok": true
+  },
+  {
+   "text": "In decision MN21-35572, another patient's appeal was lost, and the reviewer wrote \"he has not failed an adequate trial and there is no reported contraindication to treatment with methotrexate\".",
+   "sources": [
+    "MN21-35572"
+   ],
+   "words": [
+    "he has not failed an adequate trial and there is no reported contraindication to treatment with methotrexate"
+   ],
+   "ok": true
+  },
+  {
+   "text": "In decision MN19-30564, another patient's appeal was won, and the reviewer wrote \"this patient has failed first-line therapies with high potency topical steroids, Humira, and methotrexate\".",
+   "sources": [
+    "MN19-30564"
+   ],
+   "words": [
+    "this patient has failed first-line therapies with high potency topical steroids, Humira, and methotrexate"
+   ],
+   "ok": true
+  },
+  {
+   "text": "My fill history shows I filled clobetasol and calcipotriene before methotrexate, and methotrexate was stopped after 20 weeks with plaques unchanged.",
+   "sources": [
+    "fill-history"
+   ],
+   "words": [
+    "Clobetasol 0.05% ointment"
+   ],
+   "ok": true
+  },
+  {
+   "text": "I ask that Northgate Health approve coverage of Otezla 30 mg twice daily.",
+   "sources": [
+    "02-doctor-letter"
+   ],
+   "words": [
+    "I am asking for Otezla 30 mg twice daily."
    ],
    "ok": true
   }
  ],
- "refused": [],
+ "refused": [
+  {
+   "text": "I am under the care of a dermatologist for moderate plaque psoriasis, and a skin biopsy confirmed the diagnosis.",
+   "sources": [
+    "02-doctor-letter"
+   ],
+   "words": [
+    "moderate plaque psoriasis"
+   ],
+   "ok": false,
+   "problem": "No source mentions a skin biopsy confirming the diagnosis."
+  }
+ ],
  "lesson": {
-  "drafts": [
-   {
-    "text": "Ask the clinic for the pharmacy fill history filed in your chart: repeated refills of earlier therapies, plus a pharmacist or prescriber note explaining why one was stopped, can prove prior treatments were tried and failed.",
-    "leaks": []
-   }
-  ],
-  "text": "Ask the clinic for the pharmacy fill history filed in your chart: repeated refills of earlier therapies, plus a pharmacist or prescriber note explaining why one was stopped, can prove prior treatments were tried and failed.",
-  "shared": false,
-  "memoryId": null
+  "drafts": [],
+  "text": "",
+  "confirms": {
+   "id": "d5709a4e-acf4-4cb9-acec-c2e15d054063",
+   "kind": "tried_failed",
+   "text": "A pharmacy fill history, held by the pharmacy, can document which treatments were tried and how they failed if it shows the stopped drug and the prescriber's note that it did not work.",
+   "confirmed": 0
+  },
+  "shared": true,
+  "memoryId": "f16f67f3-59f2-49f4-8991-5ff6f70d2c0f"
  },
  "refusals": [
   {
    "agent": "clinic",
-   "pack": "next-patient"
+   "pack": "patient"
   }
  ],
- "packetHash": "a460d1e01d04f1060c24d6cbf469b98b946ca2f36d95e92fa551fee430f40366",
+ "packetHash": "77be2b0dd70ea89536a0946e11f68a9493b4c2cd2847922a2ad76b2e5e85e834",
  "steps": [
   {
    "agent": "reader",
    "title": "What does this file prove?",
-   "summary": "5 pages read. They document: proof of the diagnosis; how severe it is, as a number; what the patient can no longer do; recent visit notes.",
+   "summary": "5 pages read, 9 facts saved. They document: proof of the diagnosis; how severe it is, as a number; why this dose or quantity; a specialist’s opinion; what the patient can no longer do. The denial letter names nothing that is missing.",
    "reasoning": "A fact counts only when the page contains the quoted words. Each one is saved as a private memory of this patient.",
    "calls": [
     {
-     "tool": "memory_add",
-     "pack": "next-patient",
-     "ms": 713,
-     "note": "Recent visit notes: Dermatology visit 11/24/2026 documenting active plaque disease (page 03-visit-note)"
+     "tool": "artifact_put",
+     "pack": "patient",
+     "ms": 194,
+     "note": "01-denial.md"
+    },
+    {
+     "tool": "artifact_put",
+     "pack": "patient",
+     "ms": 377,
+     "note": "02-doctor-letter.md"
+    },
+    {
+     "tool": "artifact_put",
+     "pack": "patient",
+     "ms": 406,
+     "note": "05-work-note.md"
+    },
+    {
+     "tool": "artifact_put",
+     "pack": "patient",
+     "ms": 412,
+     "note": "04-biopsy.md"
+    },
+    {
+     "tool": "artifact_put",
+     "pack": "patient",
+     "ms": 640,
+     "note": "03-visit-note.md"
     },
     {
      "tool": "memory_add",
-     "pack": "next-patient",
-     "ms": 744,
-     "note": "Proof of the diagnosis: Left elbow punch biopsy, reported March 19, 2025, confirms psoriasis. (page 04-biopsy)"
+     "pack": "patient",
+     "ms": 369,
+     "note": "The file shows a specialist’s opinion. Board-certified dermatologist requesting treatment “Priya Raman, MD Board-certified dermatologist” Page 02-doctor-letter."
     },
     {
      "tool": "memory_add",
-     "pack": "next-patient",
-     "ms": 804,
-     "note": "What the patient can no longer do: Cannot knead dough by hand since September; palms split; 9 workdays missed (page 05-work-note)"
+     "pack": "patient",
+     "ms": 400,
+     "note": "The file shows why this dose or quantity. Requested dose is 30 mg twice daily “I am asking for Otezla 30 mg twice daily.” Page 02-doctor-letter."
     },
     {
      "tool": "memory_add",
-     "pack": "next-patient",
-     "ms": 824,
-     "note": "What the patient can no longer do: Palmar fissures bleed during work (page 03-visit-note)"
+     "pack": "patient",
+     "ms": 407,
+     "note": "The file shows how severe it is, as a number. Plaques cover 12% of body surface “The plaques cover 12% of his body, including both palms.” Page 02-doctor-letter."
     },
     {
      "tool": "memory_add",
-     "pack": "next-patient",
-     "ms": 832,
-     "note": "Proof of the diagnosis: Dermatologist diagnoses moderate plaque psoriasis in 34-year-old patient under her care (page 02-doctor-letter)"
+     "pack": "patient",
+     "ms": 438,
+     "note": "The file shows proof of the diagnosis. Moderate plaque psoriasis under dermatologist's care “Daniel Cho, 34, is under my care for moderate plaque psoriasis.” Page 02-doctor-letter."
     },
     {
      "tool": "memory_add",
-     "pack": "next-patient",
-     "ms": 836,
-     "note": "How severe it is, as a number: BSA 12% involvement; PASI score 13.4 (page 03-visit-note)"
+     "pack": "patient",
+     "ms": 593,
+     "note": "The file shows what the patient can no longer do. Cracked palms bleed when working “Palms are cracked and bleed when he works.” Page 03-visit-note."
     },
     {
      "tool": "memory_add",
-     "pack": "next-patient",
-     "ms": 837,
-     "note": "How severe it is, as a number: Plaques cover 12% of body surface, including both palms (page 02-doctor-letter)"
+     "pack": "patient",
+     "ms": 599,
+     "note": "The file shows proof of the diagnosis. Plaque psoriasis documented at visit “Daniel Cho, 34. Plaque psoriasis.” Page 03-visit-note."
     },
     {
      "tool": "memory_add",
-     "pack": "next-patient",
-     "ms": 976,
-     "note": "Proof of the diagnosis: Exam shows scaling plaques on elbows, knees, scalp, palms (page 03-visit-note)"
+     "pack": "patient",
+     "ms": 632,
+     "note": "The file shows how severe it is, as a number. Body surface area 12% “Body surface area 12%.” Page 03-visit-note."
     },
     {
-     "tool": "knowledgebase_upload_document",
-     "pack": "next-patient",
-     "ms": 4166,
-     "note": "daniel-01-denial.md"
+     "tool": "memory_add",
+     "pack": "patient",
+     "ms": 638,
+     "note": "The file shows proof of the diagnosis. Biopsy findings supporting psoriasis diagnosis “regular acanthosis, parakeratosis with neutrophils, thinning above the papillae” Page 04-biopsy."
     },
     {
-     "tool": "knowledgebase_upload_document",
-     "pack": "next-patient",
-     "ms": 4594,
-     "note": "daniel-02-doctor-letter.md"
-    },
-    {
-     "tool": "knowledgebase_upload_document",
-     "pack": "next-patient",
-     "ms": 4648,
-     "note": "daniel-04-biopsy.md"
-    },
-    {
-     "tool": "knowledgebase_upload_document",
-     "pack": "next-patient",
-     "ms": 4702,
-     "note": "daniel-03-visit-note.md"
-    },
-    {
-     "tool": "knowledgebase_upload_document",
-     "pack": "next-patient",
-     "ms": 4742,
-     "note": "daniel-05-work-note.md"
+     "tool": "memory_add",
+     "pack": "patient",
+     "ms": 665,
+     "note": "The file shows what the patient can no longer do. Cannot knead dough by hand since September; palms split “Since September he cannot knead dough by hand because the skin of his palms splits.” Page 05-work-note."
     }
    ],
    "tokens": {
-    "input": 3028,
-    "output": 2907
+    "input": 3231,
+    "output": 567
    },
    "trace": {
-    "conversation": "ccffd3a30e7745fab27da69e762d4e85",
-    "message": "c38692076ec8e496976fc9fb72dd6a08",
-    "pack": "next-patient"
+    "conversation": "122036b12b8f4b6485a71f35e098831e",
+    "message": "356a2d889eb3108ac414641403011d11",
+    "pack": "patient"
    },
    "recorded": {
     "plan": [
@@ -561,47 +667,52 @@
      },
      {
       "name": "memory_add",
-      "ms": 213,
+      "ms": 236,
       "detail": ""
      },
      {
       "name": "memory_add",
-      "ms": 241,
+      "ms": 255,
       "detail": ""
      },
      {
       "name": "memory_add",
-      "ms": 264,
+      "ms": 287,
       "detail": ""
      },
      {
       "name": "memory_add",
-      "ms": 253,
+      "ms": 251,
       "detail": ""
      },
      {
       "name": "memory_add",
-      "ms": 230,
+      "ms": 232,
       "detail": ""
      },
      {
       "name": "memory_add",
-      "ms": 249,
+      "ms": 223,
       "detail": ""
      },
      {
       "name": "memory_add",
-      "ms": 247,
+      "ms": 250,
       "detail": ""
      },
      {
       "name": "memory_add",
-      "ms": 248,
+      "ms": 252,
+      "detail": ""
+     },
+     {
+      "name": "memory_add",
+      "ms": 262,
       "detail": ""
      },
      {
       "name": "conversation_add_message",
-      "ms": 148,
+      "ms": 167,
       "detail": ""
      }
     ],
@@ -613,60 +724,60 @@
   {
    "agent": "librarian",
    "title": "How were appeals for Apremilast (Otezla) decided?",
-   "summary": "The search came back mid. I wrote the card for Apremilast (Otezla) from 155 decisions, added it, and replayed the search: the match went from mid to high.",
-   "reasoning": "A weak match means the memory has a gap. Filling it once serves every later patient with the same request.",
+   "summary": "The memory had no card for Apremilast (Otezla). I wrote it from 155 decisions and had the same search replayed: the best match went from 0.55 to 0.59.",
+   "reasoning": "The search brought back other treatments. Writing the card once serves every later patient with the same request.",
    "calls": [
     {
      "tool": "context_search",
      "pack": "decisions",
-     "ms": 557,
+     "ms": 509,
      "quality": "mid",
      "hint": "Partial match: use these results, and tell the user what is missing.",
      "results": [
       {
        "source": "knowledge",
-       "text": "Section: Evolocumab (Repatha) denied by the health plan: what was missing from the files that lost the appeal, and what did winning files show?\n\nEvolocumab (Repatha) was denied and appealed 117 times between 2016 and 2026. Patients won 47 and lost 70. In 57 of the 70 lost appeals, the reviewer named something the file did not show.",
-       "score": 0.9990377645212688
-      },
-      {
-       "source": "knowledge",
-       "text": "Section: Evolocumab (Repatha) denied by the health plan: what was missing from the files that lost the appeal, and what did winning files show? > Evolocumab (Repatha) denied: what was missing from the files that lost\n\nProof of the diagnosis: missing in 31 of 70 lost appeals (44%). Decision MN25-43459 (2025): \"The documentation does not support established cardiovascular disease.\"Treatments already",
-       "score": 0.9986648293636698
-      },
-      {
-       "source": "knowledge",
-       "text": "Section: Evolocumab (Repatha) denied by the health plan: what was missing from the files that lost the appeal, and what did winning files show? > Evolocumab (Repatha) approved on appeal: what the winning files showed\n\nWhy the usual treatment is unsafe for this patient: cited in 66% of the 47 appeals that won and 16% of those that lost. Decision MN24-42405 (2024): \"the records document that the pat",
-       "score": 0.9982207236906171
-      },
-      {
-       "source": "knowledge",
-       "text": "Section: Evolocumab (Repatha) denied by the health plan: what was missing from the files that lost the appeal, and what did winning files show? > Evolocumab (Repatha): guidelines the reviewers relied on\n\nDecision MN26-46848 (2026): \"The American College of Cardiology (ACC) recommends adding non-statin therapy in very-high-risk patients\"Decision MN25-46376 (2025): \"based on current guidelines from ",
-       "score": 0.9980831706061115
+       "text": "Section: Appeals for Evolocumab (Repatha)\n\nEvolocumab (Repatha) (also written repatha injector, repatha pushtronex) was refused and appealed 117 times between 2016 and 2026. Patients won 47 and lost 70. In 57 of the lost appeals, the reviewer named something the file did not show. What the lost files did not show:\n\nProof of the diagnosis [diagnosis]: missing in 31 of 70 lost appeals (44%). Decisio",
+       "score": 0.16100114784381406
       }
      ],
-     "note": "Apremilast (Otezla) denied by the health plan: what was missing from the files that lost the appeal, and what did winning files show?"
+     "note": "A health plan refused apremilast (Otezla) for moderate plaque psoriasis. What did the files that lost their appeal not show?"
     },
     {
      "tool": "knowledgebase_upload_document",
      "pack": "decisions",
-     "ms": 2216,
+     "ms": 2896,
      "note": "apremilast.md"
     },
     {
      "tool": "selflearning_query_log",
      "pack": "decisions",
-     "ms": 154
+     "ms": 333
     },
     {
      "tool": "selflearning_query_log",
      "pack": "decisions",
-     "ms": 140
+     "ms": 311
     },
     {
      "tool": "selflearning_verify",
      "pack": "decisions",
-     "ms": 1017,
-     "note": "replay of: Apremilast (Otezla) denied by the health plan: what was missing from the files that lost the appeal, and what did winning files show?"
+     "ms": 1060,
+     "note": "replay of: A health plan refused apremilast (Otezla) for moderate plaque psoriasis. What did the files that lost their appeal not show?"
+    },
+    {
+     "tool": "context_search",
+     "pack": "decisions",
+     "ms": 521,
+     "quality": "mid",
+     "hint": "Partial match: use these results, and tell the user what is missing.",
+     "results": [
+      {
+       "source": "knowledge",
+       "text": "Section: Appeals for Apremilast (Otezla)\n\nApremilast (Otezla) (also written otzela) was refused and appealed 155 times between 2015 and 2026. Patients won 83 and lost 72. In 54 of the lost appeals, the reviewer named something the file did not show. What the lost files did not show:\n\nTreatments already tried, and how they failed [tried_failed]: missing in 30 of 72 lost appeals (42%). In 6 of those",
+       "score": 0.9894087148157263
+      }
+     ],
+     "note": "A health plan refused apremilast (Otezla) for moderate plaque psoriasis. What did the files that lost their appeal not show?"
     }
    ],
    "tokens": {
@@ -674,21 +785,26 @@
     "output": 0
    },
    "trace": {
-    "conversation": "3e5c6143585e41cfb5c28ab35f1add04",
-    "message": "5b4448279fcc413a9d1466f379c15165",
+    "conversation": "d3a9c7d6f4b747298dbdabf61e851c7a",
+    "message": "9d2d45a568f38a8440e9ade665a333db",
     "pack": "decisions"
    },
    "recorded": {
     "plan": [
-     "search",
-     "write the missing card from the archive",
+     "search in the words of the letter",
+     "write the card if it is not there",
      "replay the same search"
     ],
     "phases": [
      {
       "name": "knowledgebase_search",
       "ms": 0,
-      "detail": "4 hits"
+      "detail": "1 hit"
+     },
+     {
+      "name": "knowledgebase_search",
+      "ms": 1,
+      "detail": "1 hit"
      },
      {
       "name": "llm_invoke",
@@ -697,136 +813,168 @@
      },
      {
       "name": "conversation_add_message",
-      "ms": 151,
+      "ms": 174,
       "detail": ""
      }
     ],
     "found": [
      {
+      "document": "apremilast.md",
+      "score": 0.5866427128780399
+     },
+     {
       "document": "evolocumab.md",
-      "score": 0.6943704647716907
+      "score": 0.5480490460402201
      }
     ],
-    "queries": 1,
-    "queryMs": 3
+    "queries": 2,
+    "queryMs": 7
    }
   },
   {
    "agent": "examiner",
-   "title": "Which page is missing?",
-   "summary": "Missing: treatments already tried, and how they failed. In 30 of the 72 lost appeals for Otezla, the reviewer said the file did not show this.",
-   "reasoning": "Counted over 155 decisions on this treatment. The file shows 4 kinds of evidence; of those it lacks, this one was missing most often when patients lost.",
+   "title": "Which document is missing?",
+   "summary": "Missing: Dermatology records showing topical steroids, phototherapy, or methotrexate tried for psoriasis, with dates and how each failed. In 30 of the 72 lost appeals for Apremilast (Otezla), the reviewer said the file did not show treatments already tried, and how they failed, and 8 of them named methotrexate.",
+   "reasoning": "Insurers often require proof that standard treatments were tried and did not work before approving apremilast.",
    "calls": [
+    {
+     "tool": "memory_get_all",
+     "pack": "patient",
+     "ms": 228,
+     "note": "facts of the file"
+    },
+    {
+     "tool": "memory_get_all",
+     "pack": "decisions",
+     "ms": 386,
+     "note": "lessons shared by patients"
+    },
     {
      "tool": "sql",
      "pack": "decisions",
-     "ms": 163,
+     "ms": 183,
      "note": "count what lost files lacked",
      "statement": {
       "purpose": "count what lost files lacked",
-      "text": "WITH asked AS (\n  SELECT id, parent, coalesce(parent, id) AS category FROM treatment WHERE id = $1\n), lost AS (\n  SELECT count(*) AS everywhere,\n         count(*) FILTER (WHERE d.category = asked.category) AS similar,\n         count(*) FILTER (WHERE d.treatment = asked.id) AS here\n  FROM decision d CROSS JOIN asked\n  WHERE NOT d.won\n), named AS (\n  SELECT f.kind,\n         count(DISTINCT d.key) AS everywhere,\n         count(DISTINCT d.key) FILTER (WHERE d.category = asked.category) AS similar,\n         count(DISTINCT d.key) FILTER (WHERE d.treatment = asked.id) AS here\n  FROM finding f JOIN decision d ON d.key = f.decision CROSS JOIN asked\n  WHERE f.gap = 'undocumented' AND NOT d.won AND f.kind <> ALL ($2::text[])\n  GROUP BY f.kind\n), nearby AS (\n  SELECT named.kind,\n         (named.similar + $3::float8 * (named.everywhere / (lost.everywhere + $3::float8))) / (lost.similar + $3::float8) AS share\n  FROM named CROSS JOIN lost\n)\nSELECT kind,\n       CASE WHEN asked.parent IS NULL THEN named.similar ELSE named.here END::int AS lost_without,\n       CASE WHEN asked.parent IS NULL THEN lost.similar ELSE lost.here END::int AS lost,\n       CASE WHEN asked.parent IS NULL THEN nearby.share\n            ELSE (named.here + $3::float8 * nearby.share) / (lost.here + $3::float8) END AS share\nFROM named JOIN nearby USING (kind) CROSS JOIN lost CROSS JOIN asked\nORDER BY share DESC, kind",
+      "text": "WITH asked AS (\n  SELECT id, parent, coalesce(parent, id) AS category FROM treatment WHERE id = $1\n), lost AS (\n  SELECT count(*) AS everywhere,\n         count(*) FILTER (WHERE d.category = asked.category) AS similar,\n         count(*) FILTER (WHERE d.treatment = asked.id) AS here\n  FROM decision d CROSS JOIN asked\n  WHERE NOT d.won\n), named AS (\n  SELECT f.kind,\n         count(DISTINCT d.key) AS everywhere,\n         count(DISTINCT d.key) FILTER (WHERE d.category = asked.category) AS similar,\n         count(DISTINCT d.key) FILTER (WHERE d.treatment = asked.id) AS here,\n         count(DISTINCT d.key) FILTER (WHERE f.fix = 'step' AND d.category = asked.category) AS similar_never,\n         count(DISTINCT d.key) FILTER (WHERE f.fix = 'step' AND d.treatment = asked.id) AS here_never\n  FROM finding f JOIN decision d ON d.key = f.decision CROSS JOIN asked\n  WHERE f.gap = 'undocumented' AND NOT d.won AND f.kind <> ALL ($2::text[])\n  GROUP BY f.kind\n), nearby AS (\n  SELECT named.kind,\n         (named.similar + $3::float8 * (named.everywhere / (lost.everywhere + $3::float8))) / (lost.similar + $3::float8) AS share\n  FROM named CROSS JOIN lost\n)\nSELECT kind,\n       CASE WHEN asked.parent IS NULL THEN named.similar ELSE named.here END::int AS lost_without,\n       CASE WHEN asked.parent IS NULL THEN named.similar_never ELSE named.here_never END::int AS never,\n       CASE WHEN asked.parent IS NULL THEN lost.similar ELSE lost.here END::int AS lost,\n       CASE WHEN asked.parent IS NULL THEN nearby.share\n            ELSE (named.here + $3::float8 * nearby.share) / (lost.here + $3::float8) END AS share\nFROM named JOIN nearby USING (kind) CROSS JOIN lost CROSS JOIN asked\nORDER BY share DESC, kind",
       "values": [
        "apremilast",
        [
+        "function",
         "diagnosis",
         "severity",
-        "function",
-        "visit_notes",
+        "dose",
+        "specialist",
         "guideline",
         "indication",
         "studies"
        ],
        30
       ],
-      "rows": 17,
-      "ms": 163
+      "rows": 16,
+      "ms": 183
      }
     },
     {
      "tool": "sql",
      "pack": "decisions",
-     "ms": 44,
+     "ms": 13,
+     "note": "count the reviewers who named “methotrexate”",
+     "statement": {
+      "purpose": "count the reviewers who named “methotrexate”",
+      "text": "SELECT count(DISTINCT d.key)::int AS times\nFROM decision d\nJOIN finding f ON f.decision = d.key AND f.kind = $2 AND f.gap = 'undocumented'\nWHERE (d.treatment = $1 OR d.category = $1) AND NOT d.won\n  AND strpos(lower(f.quote), lower($3::text)) > 0",
+      "values": [
+       "apremilast",
+       "tried_failed",
+       "methotrexate"
+      ],
+      "rows": 1,
+      "ms": 13
+     }
+    },
+    {
+     "tool": "sql",
+     "pack": "decisions",
+     "ms": 55,
      "note": "find lost files with the same hole",
      "statement": {
       "purpose": "find lost files with the same hole",
-      "text": "WITH close AS (\n  SELECT d.reference, d.year, d.won, d.condition, f.quote, f.page,\n         count(DISTINCT same.kind)::int AS in_common,\n         (SELECT count(DISTINCT word) FROM regexp_split_to_table(lower(d.condition), '[^a-z]+') AS word\n          WHERE word = ANY ($5::text[]))::int AS same_words\n  FROM decision d\n  JOIN finding f ON f.decision = d.key AND f.kind = $2 AND f.gap IS NOT DISTINCT FROM $3\n  LEFT JOIN finding same ON same.decision = d.key AND same.gap IS NULL AND same.kind = ANY ($4::text[])\n  WHERE (d.treatment = $1 OR d.category = $1) AND d.won = ($3::text IS NULL) AND length(f.quote) BETWEEN 60 AND 260\n  GROUP BY d.key, d.reference, d.year, d.won, d.condition, f.place, f.quote, f.page\n)\nSELECT * FROM close\nORDER BY in_common + least(same_words, 2) DESC, year DESC, reference DESC\nLIMIT $6",
+      "text": "WITH close AS (\n  SELECT d.reference, d.year, d.won, d.condition, f.quote, f.page,\n         ($7::text <> '' AND strpos(lower(f.quote), lower($7::text)) > 0) AS names_it,\n         coalesce(f.fix = 'document', false) AS fixable,\n         count(DISTINCT same.kind)::int AS in_common,\n         (SELECT count(DISTINCT word) FROM regexp_split_to_table(lower(d.condition), '[^a-z]+') AS word\n          WHERE word = ANY ($5::text[]))::int AS same_words\n  FROM decision d\n  JOIN finding f ON f.decision = d.key AND f.kind = $2 AND f.gap IS NOT DISTINCT FROM $3 AND coalesce(f.fix, 'document') = 'document'\n  LEFT JOIN finding same ON same.decision = d.key AND same.gap IS NULL AND same.kind = ANY ($4::text[])\n  WHERE (d.treatment = $1 OR d.category = $1) AND d.won = ($3::text IS NULL) AND length(f.quote) BETWEEN 60 AND 260\n  GROUP BY d.key, d.reference, d.year, d.won, d.condition, f.place, f.quote, f.page, f.fix\n)\nSELECT * FROM close\nORDER BY names_it DESC, fixable DESC, in_common + least(same_words, 2) DESC, year DESC, reference DESC\nLIMIT $6",
       "values": [
        "apremilast",
        "tried_failed",
        "undocumented",
        [
+        "function",
         "diagnosis",
         "severity",
-        "function",
-        "visit_notes"
+        "dose",
+        "specialist"
        ],
        [
         "moderate",
         "plaque",
         "psoriasis"
        ],
-       3
+       3,
+       "methotrexate"
       ],
       "rows": 3,
-      "ms": 44
+      "ms": 55
      }
     },
     {
      "tool": "sql",
      "pack": "decisions",
-     "ms": 27,
+     "ms": 30,
      "note": "find won files that had the page",
      "statement": {
       "purpose": "find won files that had the page",
-      "text": "WITH close AS (\n  SELECT d.reference, d.year, d.won, d.condition, f.quote, f.page,\n         count(DISTINCT same.kind)::int AS in_common,\n         (SELECT count(DISTINCT word) FROM regexp_split_to_table(lower(d.condition), '[^a-z]+') AS word\n          WHERE word = ANY ($5::text[]))::int AS same_words\n  FROM decision d\n  JOIN finding f ON f.decision = d.key AND f.kind = $2 AND f.gap IS NOT DISTINCT FROM $3\n  LEFT JOIN finding same ON same.decision = d.key AND same.gap IS NULL AND same.kind = ANY ($4::text[])\n  WHERE (d.treatment = $1 OR d.category = $1) AND d.won = ($3::text IS NULL) AND length(f.quote) BETWEEN 60 AND 260\n  GROUP BY d.key, d.reference, d.year, d.won, d.condition, f.place, f.quote, f.page\n)\nSELECT * FROM close\nORDER BY in_common + least(same_words, 2) DESC, year DESC, reference DESC\nLIMIT $6",
+      "text": "WITH close AS (\n  SELECT d.reference, d.year, d.won, d.condition, f.quote, f.page,\n         ($7::text <> '' AND strpos(lower(f.quote), lower($7::text)) > 0) AS names_it,\n         coalesce(f.fix = 'document', false) AS fixable,\n         count(DISTINCT same.kind)::int AS in_common,\n         (SELECT count(DISTINCT word) FROM regexp_split_to_table(lower(d.condition), '[^a-z]+') AS word\n          WHERE word = ANY ($5::text[]))::int AS same_words\n  FROM decision d\n  JOIN finding f ON f.decision = d.key AND f.kind = $2 AND f.gap IS NOT DISTINCT FROM $3 AND coalesce(f.fix, 'document') = 'document'\n  LEFT JOIN finding same ON same.decision = d.key AND same.gap IS NULL AND same.kind = ANY ($4::text[])\n  WHERE (d.treatment = $1 OR d.category = $1) AND d.won = ($3::text IS NULL) AND length(f.quote) BETWEEN 60 AND 260\n  GROUP BY d.key, d.reference, d.year, d.won, d.condition, f.place, f.quote, f.page, f.fix\n)\nSELECT * FROM close\nORDER BY names_it DESC, fixable DESC, in_common + least(same_words, 2) DESC, year DESC, reference DESC\nLIMIT $6",
       "values": [
        "apremilast",
        "tried_failed",
        null,
        [
+        "function",
         "diagnosis",
         "severity",
-        "function",
-        "visit_notes"
+        "dose",
+        "specialist"
        ],
        [
         "moderate",
         "plaque",
         "psoriasis"
        ],
-       3
+       3,
+       "methotrexate"
       ],
       "rows": 3,
-      "ms": 27
+      "ms": 30
      }
-    },
-    {
-     "tool": "memory_get_all",
-     "pack": "decisions",
-     "ms": 142,
-     "note": "Collective Memory"
     }
    ],
    "tokens": {
-    "input": 0,
-    "output": 0
+    "input": 1737,
+    "output": 322
    },
    "trace": {
-    "conversation": "abb66f9bf74942d9a1c9f37f87f703a3",
-    "message": "cadbe5388c38d2d830b7f5df81c1c91e",
-    "pack": "next-patient"
+    "conversation": "1d0a6a3ad73c47a49936784a28d11276",
+    "message": "46dc32ce2fd6d784b8108bfec9b3f4fc",
+    "pack": "patient"
    },
    "recorded": {
     "plan": [
-     "count what lost files lacked",
-     "find the files most like this one, lost and won",
-     "look for a lesson from earlier patients",
-     "ask for one page"
+     "read the facts of this file and the card",
+     "choose the document that fits this patient",
+     "count in SQL how many reviewers asked for it",
+     "find the decisions most like this one"
     ],
     "phases": [
      {
       "name": "conversation_add_message",
-      "ms": 155,
+      "ms": 165,
       "detail": ""
      }
     ],
@@ -837,103 +985,41 @@
   },
   {
    "agent": "clinic",
-   "title": "Please send one document from the chart of Daniel Cho: a note listing each treatment tried, the dates, and why it was stopped. It is needed for the appeal of Otezla. From an earlier case: Request the pharmacy's fill history, which the dispensing pharmacy keeps and the prescribing clinic files in its chart. With the pharmacist's note, it should show each prior therapy was filled consistently, taken long enough, stopped by the prescriber, and missed the target.",
-   "summary": "Found in the chart: Pharmacy fill history, from Corner Drug. Sent this page only.",
-   "reasoning": "The pharmacy fill history lists each prior therapy with fill dates and the pharmacist's note gives the prescriber's stop reason and lack of response.",
+   "title": "Please send one document from the chart of Daniel Cho: Dermatology records showing topical steroids, phototherapy, or methotrexate tried for psoriasis, with dates and how each failed. It is needed for the appeal of Otezla.",
+   "summary": "Found after one search in the chart: Pharmacy fill history, from Corner Drug. Sent this page only.",
+   "reasoning": "The pharmacy fill history documents topical steroid and methotrexate fills with dates, and the pharmacist's note records methotrexate stopped for elevated liver enzymes with plaques unchanged.",
    "calls": [
     {
-     "tool": "knowledgebase_upload_document",
+     "tool": "knowledgebase_search",
      "pack": "clinic",
-     "ms": 3364,
-     "note": "daniel-intake-form.md"
-    },
-    {
-     "tool": "knowledgebase_upload_document",
-     "pack": "clinic",
-     "ms": 3475,
-     "note": "daniel-fill-history.md"
-    },
-    {
-     "tool": "knowledgebase_upload_document",
-     "pack": "clinic",
-     "ms": 4647,
-     "note": "daniel-insurance-card.md"
-    },
-    {
-     "tool": "context_search",
-     "pack": "clinic",
-     "ms": 898,
-     "quality": "mid",
-     "hint": "Partial match: use these results, and tell the user what is missing.",
+     "ms": 409,
      "results": [
       {
        "source": "knowledge",
        "text": "Section: Pharmacy fill history, file fill-history\n\nCORNER DRUG Fill history, January 1, 2025 to November 24, 2026\n\nPatient: Daniel Cho\n\nClobetasol 0.05% ointment, 60 g      Mar 20 2025, Apr 24 2025, Jun 02 2025, Jul 15 2025 Calcipotriene 0.005% cream, 60 g     Aug 12 2025, Sep 16 2025, Oct 21 2025 Methotrexate 15 mg weekly            Jan 08 2026, Feb 05 2026, Mar 05 2026, Apr 02 2026, Apr 30 2026\n",
-       "score": 0.9795552613512519
+       "score": 0.9791428973471671
       }
      ],
-     "note": "Daniel Cho: pharmacy fill history record listing dispense dates and refills for each prior psoriasis therapy"
-    },
-    {
-     "tool": "context_search",
-     "pack": "clinic",
-     "ms": 733,
-     "quality": "mid",
-     "hint": "Partial match: use these results, and tell the user what is missing.",
-     "results": [
-      {
-       "source": "knowledge",
-       "text": "Section: Pharmacy fill history, file fill-history\n\nCORNER DRUG Fill history, January 1, 2025 to November 24, 2026\n\nPatient: Daniel Cho\n\nClobetasol 0.05% ointment, 60 g      Mar 20 2025, Apr 24 2025, Jun 02 2025, Jul 15 2025 Calcipotriene 0.005% cream, 60 g     Aug 12 2025, Sep 16 2025, Oct 21 2025 Methotrexate 15 mg weekly            Jan 08 2026, Feb 05 2026, Mar 05 2026, Apr 02 2026, Apr 30 2026\n",
-       "score": 0.24401885809682047
-      }
-     ],
-     "note": "Daniel Cho: pharmacist note documenting adherence, days supplied, and prescriber-ordered discontinuation"
-    },
-    {
-     "tool": "context_search",
-     "pack": "clinic",
-     "ms": 506,
-     "quality": "mid",
-     "hint": "Partial match: use these results, and tell the user what is missing.",
-     "results": [
-      {
-       "source": "knowledge",
-       "text": "Section: New patient form, file intake-form\n\nLAKESIDE DERMATOLOGY New patient form, March 11, 2025\n\nName: Daniel Cho Reason for visit: rash on elbows and hands, two years Allergies: none known Occupation: baker Pharmacy: Corner Drug",
-       "score": 0.1779441608250177
-      }
-     ],
-     "note": "Daniel Cho: dermatology treatment summary note listing each prior therapy tried, start and stop dates, and reason stopped for inadequate response or intolerance"
+     "note": "pharmacy fill history methotrexate phototherapy topical steroid"
     }
    ],
    "tokens": {
-    "input": 826,
-    "output": 494
+    "input": 882,
+    "output": 97
    },
    "trace": {
-    "conversation": "5ac8c818d229401d83f306188b441cf4",
-    "message": "64224709a8ec316a4310e4ed85104c86",
+    "conversation": "4c8e3a7fdb9b4b7ea15a2cb9bb297b13",
+    "message": "f419ae60331bb5a9e77c09c8ae5aed10",
     "pack": "clinic"
    },
    "recorded": {
     "plan": [
-     "turn the request into concrete searches",
-     "search the chart",
-     "send one page"
+     "search “pharmacy fill history methotrexate phototherapy topical steroid”"
     ],
     "phases": [
      {
       "name": "knowledgebase_search",
-      "ms": 0,
-      "detail": "1 hit"
-     },
-     {
-      "name": "knowledgebase_search",
-      "ms": 0,
-      "detail": "1 hit"
-     },
-     {
-      "name": "knowledgebase_search",
-      "ms": 0,
+      "ms": 267,
       "detail": "1 hit"
      },
      {
@@ -943,79 +1029,75 @@
      },
      {
       "name": "conversation_add_message",
-      "ms": 187,
+      "ms": 156,
       "detail": ""
      }
     ],
     "found": [
      {
-      "document": "daniel-fill-history.md",
-      "score": 0.5953737739722483
-     },
-     {
-      "document": "daniel-intake-form.md",
-      "score": 0.5760940600943927
+      "document": "fill-history.md",
+      "score": 0.492457388387345
      }
     ],
-    "queries": 3,
-    "queryMs": 12
+    "queries": 0,
+    "queryMs": 0
    }
   },
   {
    "agent": "examiner",
    "title": "Does the new page close the gap?",
-   "summary": "Yes. Pharmacy fill history documents it: \"methotrexate stopped by Dr. Raman after 20 weeks. Liver enzymes raised three times the normal limit, plaques unchanged.\". The file is ready.",
+   "summary": "Yes. Pharmacy fill history documents it: “methotrexate stopped by Dr. Raman after 20 weeks. Liver enzymes raised three times the normal limit, plaques unchanged.”. The file is ready.",
    "reasoning": "The new page was read by the same rules as the others, and the count was made again.",
    "calls": [
     {
-     "tool": "memory_add",
-     "pack": "next-patient",
-     "ms": 692,
-     "note": "Why the usual treatment is unsafe for this patient: Methotrexate discontinued by Dr. Raman for liver enzyme elevation, 3x normal. (page fill-history)"
+     "tool": "artifact_put",
+     "pack": "patient",
+     "ms": 173,
+     "note": "fill-history.md"
     },
     {
      "tool": "memory_add",
-     "pack": "next-patient",
-     "ms": 739,
-     "note": "Treatments already tried, and how they failed: Methotrexate 15 mg weekly, 20 weeks, stopped; plaques unchanged. (page fill-history)"
+     "pack": "patient",
+     "ms": 431,
+     "note": "The file shows treatments already tried, and how they failed. Methotrexate stopped after 20 weeks; liver enzymes elevated, plaques unchanged “methotrexate stopped by Dr. Raman after 20 weeks. Liver enzymes raised three times the normal limit, plaques unchanged.” Page fill-history."
     },
     {
      "tool": "memory_add",
-     "pack": "next-patient",
-     "ms": 745,
-     "note": "Simpler care tried first, with dates: Topical clobetasol 0.05% filled four times March–July 2025 before systemic therapy. (page fill-history)"
+     "pack": "patient",
+     "ms": 550,
+     "note": "The file shows the lab or genetic result. Liver enzymes three times normal limit “Liver enzymes raised three times the normal limit” Page fill-history."
     },
     {
      "tool": "memory_add",
-     "pack": "next-patient",
-     "ms": 746,
-     "note": "The lab or genetic result: Liver enzymes three times upper normal limit, noted May 28, 2026. (page fill-history)"
+     "pack": "patient",
+     "ms": 592,
+     "note": "The file shows simpler care tried first, with dates. Topical clobetasol and calcipotriene filled Mar–Oct 2025 “Clobetasol 0.05% ointment, 60 g      Mar 20 2025, Apr 24 2025, Jun 02 2025, Jul 15 2025” Page fill-history."
     },
     {
-     "tool": "knowledgebase_upload_document",
-     "pack": "next-patient",
-     "ms": 6071,
-     "note": "daniel-fill-history.md"
+     "tool": "memory_get_all",
+     "pack": "patient",
+     "ms": 162,
+     "note": "facts of the file"
     },
     {
      "tool": "sql",
      "pack": "decisions",
-     "ms": 145,
+     "ms": 67,
      "note": "count what lost files lacked",
      "statement": {
       "purpose": "count what lost files lacked",
-      "text": "WITH asked AS (\n  SELECT id, parent, coalesce(parent, id) AS category FROM treatment WHERE id = $1\n), lost AS (\n  SELECT count(*) AS everywhere,\n         count(*) FILTER (WHERE d.category = asked.category) AS similar,\n         count(*) FILTER (WHERE d.treatment = asked.id) AS here\n  FROM decision d CROSS JOIN asked\n  WHERE NOT d.won\n), named AS (\n  SELECT f.kind,\n         count(DISTINCT d.key) AS everywhere,\n         count(DISTINCT d.key) FILTER (WHERE d.category = asked.category) AS similar,\n         count(DISTINCT d.key) FILTER (WHERE d.treatment = asked.id) AS here\n  FROM finding f JOIN decision d ON d.key = f.decision CROSS JOIN asked\n  WHERE f.gap = 'undocumented' AND NOT d.won AND f.kind <> ALL ($2::text[])\n  GROUP BY f.kind\n), nearby AS (\n  SELECT named.kind,\n         (named.similar + $3::float8 * (named.everywhere / (lost.everywhere + $3::float8))) / (lost.similar + $3::float8) AS share\n  FROM named CROSS JOIN lost\n)\nSELECT kind,\n       CASE WHEN asked.parent IS NULL THEN named.similar ELSE named.here END::int AS lost_without,\n       CASE WHEN asked.parent IS NULL THEN lost.similar ELSE lost.here END::int AS lost,\n       CASE WHEN asked.parent IS NULL THEN nearby.share\n            ELSE (named.here + $3::float8 * nearby.share) / (lost.here + $3::float8) END AS share\nFROM named JOIN nearby USING (kind) CROSS JOIN lost CROSS JOIN asked\nORDER BY share DESC, kind",
+      "text": "WITH asked AS (\n  SELECT id, parent, coalesce(parent, id) AS category FROM treatment WHERE id = $1\n), lost AS (\n  SELECT count(*) AS everywhere,\n         count(*) FILTER (WHERE d.category = asked.category) AS similar,\n         count(*) FILTER (WHERE d.treatment = asked.id) AS here\n  FROM decision d CROSS JOIN asked\n  WHERE NOT d.won\n), named AS (\n  SELECT f.kind,\n         count(DISTINCT d.key) AS everywhere,\n         count(DISTINCT d.key) FILTER (WHERE d.category = asked.category) AS similar,\n         count(DISTINCT d.key) FILTER (WHERE d.treatment = asked.id) AS here,\n         count(DISTINCT d.key) FILTER (WHERE f.fix = 'step' AND d.category = asked.category) AS similar_never,\n         count(DISTINCT d.key) FILTER (WHERE f.fix = 'step' AND d.treatment = asked.id) AS here_never\n  FROM finding f JOIN decision d ON d.key = f.decision CROSS JOIN asked\n  WHERE f.gap = 'undocumented' AND NOT d.won AND f.kind <> ALL ($2::text[])\n  GROUP BY f.kind\n), nearby AS (\n  SELECT named.kind,\n         (named.similar + $3::float8 * (named.everywhere / (lost.everywhere + $3::float8))) / (lost.similar + $3::float8) AS share\n  FROM named CROSS JOIN lost\n)\nSELECT kind,\n       CASE WHEN asked.parent IS NULL THEN named.similar ELSE named.here END::int AS lost_without,\n       CASE WHEN asked.parent IS NULL THEN named.similar_never ELSE named.here_never END::int AS never,\n       CASE WHEN asked.parent IS NULL THEN lost.similar ELSE lost.here END::int AS lost,\n       CASE WHEN asked.parent IS NULL THEN nearby.share\n            ELSE (named.here + $3::float8 * nearby.share) / (lost.here + $3::float8) END AS share\nFROM named JOIN nearby USING (kind) CROSS JOIN lost CROSS JOIN asked\nORDER BY share DESC, kind",
       "values": [
        "apremilast",
        [
+        "conservative",
+        "lab",
+        "tried_failed",
+        "function",
         "diagnosis",
         "severity",
-        "function",
-        "visit_notes",
-        "conservative",
-        "tried_failed",
-        "cannot_take",
-        "lab",
+        "dose",
+        "specialist",
         "guideline",
         "indication",
         "studies"
@@ -1023,18 +1105,18 @@
        30
       ],
       "rows": 13,
-      "ms": 145
+      "ms": 67
      }
     }
    ],
    "tokens": {
-    "input": 756,
-    "output": 1609
+    "input": 753,
+    "output": 190
    },
    "trace": {
-    "conversation": "abb66f9bf74942d9a1c9f37f87f703a3",
-    "message": "a5ae33d46816270e34dc671b804989d7",
-    "pack": "next-patient"
+    "conversation": "1d0a6a3ad73c47a49936784a28d11276",
+    "message": "f764bce2063a0f99f23613eca42432f0",
+    "pack": "patient"
    },
    "recorded": {
     "plan": [],
@@ -1042,31 +1124,26 @@
      {
       "name": "llm_invoke",
       "ms": 0,
-      "detail": "5 calls"
+      "detail": "6 calls"
      },
      {
       "name": "memory_add",
-      "ms": 219,
+      "ms": 285,
       "detail": ""
      },
      {
       "name": "memory_add",
-      "ms": 260,
+      "ms": 194,
       "detail": ""
      },
      {
       "name": "memory_add",
-      "ms": 262,
-      "detail": ""
-     },
-     {
-      "name": "memory_add",
-      "ms": 241,
+      "ms": 227,
       "detail": ""
      },
      {
       "name": "conversation_add_message",
-      "ms": 267,
+      "ms": 182,
       "detail": ""
      }
     ],
@@ -1078,28 +1155,66 @@
   {
    "agent": "writer",
    "title": "Write the appeal",
-   "summary": "9 sentences, each with its source. 0 refused on the way. 6 pages attached.",
-   "reasoning": "Every sentence names a page or a decision, and every number in it exists in that source.",
+   "summary": "9 sentences, each with the words it relies on. 1 refused on the way. 6 pages attached.",
+   "reasoning": "Plain code refuses a sentence whose quoted words or numbers are not in its source. A second reader then refuses what the source does not say.",
    "calls": [
     {
+     "tool": "artifact_get",
+     "pack": "patient",
+     "ms": 137,
+     "note": "02-doctor-letter.md"
+    },
+    {
+     "tool": "artifact_get",
+     "pack": "patient",
+     "ms": 139,
+     "note": "03-visit-note.md"
+    },
+    {
+     "tool": "artifact_get",
+     "pack": "patient",
+     "ms": 146,
+     "note": "01-denial.md"
+    },
+    {
+     "tool": "artifact_get",
+     "pack": "patient",
+     "ms": 353,
+     "note": "fill-history.md"
+    },
+    {
+     "tool": "artifact_get",
+     "pack": "patient",
+     "ms": 362,
+     "note": "04-biopsy.md"
+    },
+    {
+     "tool": "artifact_get",
+     "pack": "patient",
+     "ms": 383,
+     "note": "05-work-note.md"
+    },
+    {
      "tool": "artifact_put",
-     "pack": "next-patient",
-     "ms": 498
+     "pack": "patient",
+     "ms": 506,
+     "note": "appeal-daniel.md"
     }
    ],
    "tokens": {
-    "input": 1491,
-    "output": 3440
+    "input": 5253,
+    "output": 1737
    },
    "trace": {
-    "conversation": "d78918930f2e4c3c8fe49b497ca75387",
-    "message": "32cff0f291c79fb6b85c829fe4d76dba",
-    "pack": "next-patient"
+    "conversation": "edde3e939c82422687525f0eb97252cd",
+    "message": "b91aa40d0c136996fa9e1a52612afc84",
+    "pack": "patient"
    },
    "recorded": {
     "plan": [
+     "read the pages back",
      "draft",
-     "check each sentence",
+     "check each sentence twice",
      "store the packet"
     ],
     "phases": [
@@ -1110,7 +1225,7 @@
      },
      {
       "name": "conversation_add_message",
-      "ms": 157,
+      "ms": 147,
       "detail": ""
      }
     ],
@@ -1122,20 +1237,37 @@
   {
    "agent": "learner",
    "title": "What can the next patient learn from this?",
-   "summary": "An earlier lesson already covered this case, so nothing new was added.",
-   "reasoning": "The memory should grow in value, not in size.",
-   "calls": [],
+   "summary": "Shared with every patient: an earlier lesson worked again: A pharmacy fill history, held by the pharmacy, can document which treatments were tried and how they failed if it shows the stopped drug and the prescriber's note that it did not work.",
+   "reasoning": "The memory already had this lesson, so the case confirms it. A lesson more patients confirm is read first.",
+   "calls": [
+    {
+     "tool": "memory_add",
+     "pack": "decisions",
+     "ms": 365,
+     "note": "Confirmed by another patient: lesson d5709a4e-acf4-4cb9-acec-c2e15d054063"
+    },
+    {
+     "tool": "memory_promote",
+     "pack": "decisions",
+     "ms": 210,
+     "note": "A pharmacy fill history, held by the pharmacy, can document which treatments were tried and how they failed if it shows the stopped drug and the prescriber's note that it did not work."
+    }
+   ],
    "tokens": {
-    "input": 430,
-    "output": 349
+    "input": 411,
+    "output": 11
    },
    "trace": {
-    "conversation": "a6046de1cf474d49b30b38d33a9d8a29",
-    "message": "0b4a50860d94340767ba6d8cbbd50bbf",
+    "conversation": "511bc170a84446128b28be3e603028da",
+    "message": "fd9a0c023f419300fff1fdb872483392",
     "pack": "decisions"
    },
    "recorded": {
-    "plan": [],
+    "plan": [
+     "read the earlier lessons",
+     "write a new one or confirm one",
+     "ask the patient"
+    ],
     "phases": [
      {
       "name": "llm_invoke",
@@ -1143,8 +1275,13 @@
       "detail": "3 calls"
      },
      {
+      "name": "memory_add",
+      "ms": 226,
+      "detail": ""
+     },
+     {
       "name": "conversation_add_message",
-      "ms": 154,
+      "ms": 161,
       "detail": ""
      }
     ],

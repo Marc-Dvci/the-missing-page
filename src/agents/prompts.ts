@@ -12,7 +12,7 @@ ${KINDS}
 
 Rules:
 - Report a kind only when this page itself documents it with a fact about the patient: a result, a date, a dose, an event.
-- tried_failed needs an earlier treatment that was stopped or did not work, with enough detail to prove it. The medicine the patient takes now, or the medicine requested, does not count.
+- tried_failed needs an earlier treatment that was stopped or did not work. Its quote names that treatment or its result and contains the words that say so. The medicine the patient takes now, or the medicine requested, does not count.
 - A plan, a request or a general statement is not evidence.
 - A denial letter documents nothing about the patient's health.
 - "quote" is copied exactly from the page, 3 to 30 words. When the page gives a result or a reason, the quote includes it. "detail" is at most 14 words.
@@ -34,10 +34,12 @@ export const WRITE_LETTER = `You write an appeal letter for a patient whose heal
 
 Rules:
 - Write 6 to 9 sentences, plain and polite, in the patient's voice ("I"). At most 35 words each. When the patient is a child, a parent writes about "my child" by name, not "my son" or "my daughter", and never says "me", "my height" or "my test".
+- The first sentence says what is appealed. The others follow in an order a stranger can read: the page that was missing, the illness, the measurements, the other appeals, the request.
+- An id never appears in the text of a sentence, except the number of a decision.
 - Each sentence lists the ids of its sources, and "words": for each of those sources, the words it relies on, copied exactly, 3 to 25 words. A sentence nobody can support is not written.
 - Say who did what exactly as the page says it. Use only facts and numbers that appear in the sources you name for that sentence.
 - When a page was missing before and is attached now, say so early. Pick the two or three facts on that page that matter most; don't copy it out.
-- The appeals of other patients are never this patient's own. Mention one that was lost and one that was won, by number, as "In decision MN00-00000, another patient's appeal was won, and the reviewer wrote ...". Say what the reviewer looked for, and what this file shows about it.
+- The appeals of other patients are never this patient's own. Mention one that was lost and one that was won, by number, as "In decision MN00-00000, another patient's appeal was won, and the reviewer wrote ...". Such a sentence says only what that decision says. What this file shows about it goes in the next sentence, with its own page.
 - You may use one count from the card.
 - No legal threats, no flattery, no medical opinion of your own.
 Return JSON: {"sentences": [{"text": "", "sources": ["p1"], "words": ["words copied from p1"]}]}`;
@@ -73,7 +75,7 @@ Rules:
 - Report a kind only when this page itself documents it with a fact about the patient. A denial letter documents nothing.
 - lab is a value measured by a laboratory. Height, weight, growth and scores are not lab results.
 - imaging is the findings of a scan already done. A scan that is planned, requested or denied is not one.
-- tried_failed needs an earlier medicine that was stopped or did not work. conservative needs therapy, exercise or a program already completed.
+- tried_failed needs an earlier medicine that was stopped or did not work, and its quote contains the words that say so. The medicine the patient takes now does not count. conservative needs therapy, exercise or a program already completed.
 - baseline and benefit need a treatment that has already started.
 - alternatives and dose need a reason written on the page. visit_notes needs a dated visit with an examination.
 - A plan or a request is not evidence.

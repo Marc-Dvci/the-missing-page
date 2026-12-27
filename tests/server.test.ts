@@ -71,7 +71,7 @@ const step = <S extends Live['step']>(lines: Live[], name: S): Extract<Live, { s
 /** What the Examiner answers in these tests. */
 let ranked: unknown = [];
 beforeEach(() => {
-  ranked = [{ kind: 'tried_failed', document: 'the ezetimibe record', term: 'record', why: 'It is asked.' }];
+  ranked = [{ kind: 'tried_failed', document: 'the ezetimibe record', term: 'submitted', why: 'It is asked.' }];
   vi.stubGlobal('fetch', async (_: string, init?: RequestInit) => modelAnswer(init, () => ({ ranked })));
 });
 afterEach(() => vi.unstubAllGlobals());
@@ -167,7 +167,7 @@ describe('POST /api/decide, the live run', () => {
     expect(step(lines, 'decided').decided).toMatchObject({
       kind: 'tried_failed',
       document: 'the ezetimibe record',
-      term: 'record',
+      term: 'submitted',
       named: 30,
     });
     expect(meko.calls.at(-1)?.name).toBe('conversation_add_message');

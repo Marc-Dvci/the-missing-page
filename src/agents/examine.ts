@@ -17,7 +17,7 @@ Rules:
 - When you are given a card from the shared memory, start from how often each kind was missing in the lost appeals for this treatment, then from what fits this patient's condition and file. Without a card, use your own judgement.
 - Rank exactly three kinds, the most likely first, none that the file already shows.
 - "document": for each kind, the exact record to ask for, at most 25 words: which medicine, test, scan or program, and what the record must state. Take the names from the decisions when they fit this patient. Never ask again for what the file shows.
-- "term": the medicine, test, scan or program that names it, one to three words as a reviewer would write it, or empty.
+- "term": the one medicine, test, scan or program that names it, as a reviewer would write it, for example "ezetimibe". Only the name, never "trial" or "record". Empty when there is none.
 - "why": for each kind, one sentence of at most 25 words, for the patient. No numbers.
 - "notes" comes first: at most 60 words on what this file lacks, how often that was missing in lost appeals, and what fits this patient.
 Return JSON: {"notes": "", "ranked": [{"kind": "", "document": "", "term": "", "why": ""}]}`;

@@ -34,6 +34,26 @@ export interface Decision extends Examination {
   naming: (kind: EvidenceKind, term: string) => Promise<number>;
 }
 
+/** Words that name no medicine and no test, whatever stands beside them. */
+const GENERAL =
+  /^(trials?|records?|notes?|reports?|results?|therap(y|ies)|treatments?|medications?|medicines?|documentation|failure|history|tests?|dose|prior|with|from)$/i;
+
+/**
+ * The name reviewers used. The Examiner may write "ezetimibe", "ezetimibe trial" or "ezetimibe and bempedoic acid":
+ * the whole term first, then its parts, then its single words. None when no reviewer used any.
+ */
+async function mostNamed(term: string, naming: (name: string) => Promise<number>) {
+  const parts = term.split(/\s*(?:,|\/|\bor\b|\band\b|[()])\s*/);
+  const words = term.split(/[^\p{L}\p{N}-]+/u).filter((word) => word.length >= 4 && !GENERAL.test(word));
+  for (const names of [[term], parts, words]) {
+    const wanted = [...new Set(names)].filter((name) => name.length >= 3 && !GENERAL.test(name)).slice(0, 4);
+    const counted = await Promise.all(wanted.map(async (name) => ({ term: name, named: await naming(name) })));
+    const best = counted.sort((x, y) => y.named - x.named)[0];
+    if (best && best.named > 0) return best;
+  }
+  return { term: '', named: 0 };
+}
+
 const withoutStop = (text: string): string => text.replace(/[.;\s]+$/, '');
 
 export async function decide({ counts, naming, ...asked }: Decision): Promise<Decided> {
@@ -48,12 +68,11 @@ export async function decide({ counts, naming, ...asked }: Decision): Promise<De
   );
   const [kind, ...next] = [...new Set([...letter, ...ranked])];
   const choice = choices.find((item) => item.kind === kind && item.document !== '');
-  const term = choice?.term ?? '';
-  const named = term.length >= 3 ? await naming(kind, term) : 0;
+  const { term, named } = await mostNamed(choice?.term ?? '', (name) => naming(kind, name));
   return {
     kind,
     document: withoutStop(choice?.document ?? EVIDENCE[kind].ask),
-    term: named > 0 ? term : '',
+    term,
     named,
     why: choice?.why || 'Reviewers missed this most often when appeals like this one were lost.',
     next: next.slice(0, 2),

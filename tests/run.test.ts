@@ -93,7 +93,12 @@ const model =
     if (system.includes('You decide which document'))
       return {
         ranked: script.examined ?? [
-          { kind: 'tried_failed', document: 'the ezetimibe record.', term: 'record', why: 'It is asked.' },
+          {
+            kind: 'tried_failed',
+            document: 'the ezetimibe record.',
+            term: 'documentation of tried_failed',
+            why: 'It is asked.',
+          },
         ],
       };
     throw new Error(`unexpected prompt: ${system.slice(0, 60)}`);
@@ -171,9 +176,16 @@ describe('a whole case', () => {
   });
 
   it('counts in SQL how many reviewers named the document, and says nothing when none did', async () => {
-    expect((await open().run()).gap).toMatchObject({ term: 'record', named: 20 });
+    expect((await open().run()).gap).toMatchObject({ term: 'documentation of tried_failed', named: 20 });
     const unheard = [{ kind: 'tried_failed', document: 'the moon dust record', term: 'moon dust' }];
     expect((await open({ examined: unheard }).run()).gap).toMatchObject({ term: '', named: 0 });
+  });
+
+  it('keeps the name most reviewers used when the Examiner gives several', async () => {
+    const several = [{ kind: 'tried_failed', document: 'both records', term: 'moon dust and submitted' }];
+    expect((await open({ examined: several }).run()).gap).toMatchObject({ term: 'submitted', named: 20 });
+    const wordy = [{ kind: 'tried_failed', document: 'it', term: 'submitted trial' }];
+    expect((await open({ examined: wordy }).run()).gap).toMatchObject({ term: 'submitted', named: 20 });
   });
 
   it('falls back to the count when the Examiner names something else entirely', async () => {
@@ -190,7 +202,7 @@ describe('a whole case', () => {
     const { sql } = JSON.parse(String(turn?.args.metadata)) as { sql: { purpose: string; text: string }[] };
     expect(sql.map((item) => item.purpose)).toEqual([
       'count what lost files lacked',
-      'count the reviewers who named “record”',
+      'count the reviewers who named “documentation of tried_failed”',
       'find lost files with the same hole',
       'find won files that had the page',
     ]);
@@ -241,6 +253,12 @@ describe('the shared memory', () => {
     const { meko, run } = open();
     meko.shelf('D').documents.set('other.md', writeCard({ ...repatha, id: 'other', name: `${repatha.name} plus` }));
     expect((await run()).recall.known).toBe(false);
+  });
+
+  it('replays the search itself when Meko keeps no more replays', async () => {
+    const { recall } = await open({ full: true }).run();
+    expect(recall.learned).toMatchObject({ outcome: 'improved', after: 'high' });
+    expect(recall.card).toContain(cardTitle(repatha.name));
   });
 
   it('waits for the search log, and never replays an older search', async () => {

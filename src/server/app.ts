@@ -2,6 +2,7 @@
 import { type Context, Hono } from 'hono';
 import { stream } from 'hono/streaming';
 import { type Decided, decide } from '../agents/decide.ts';
+import { type Claim, proven, requested } from '../agents/facts.ts';
 import { type Recall, recall } from '../agents/learn.ts';
 import {
   type LessonDraft,
@@ -15,10 +16,9 @@ import { AgentTools } from '../agents/recorder.ts';
 import type { Call } from '../agents/run-log.ts';
 import type { Archive } from '../core/archive.ts';
 import { cardName, closest, memoryQuestion, namedIn, type TopicSummary, writeCard } from '../core/card.ts';
-import { EVIDENCE, type EvidenceKind, isEvidenceKind, MEDICINE_KINDS } from '../core/evidence.ts';
+import { EVIDENCE, type EvidenceKind, isEvidenceKind } from '../core/evidence.ts';
 import { missingPages } from '../core/gap.ts';
 import type { CheckedSentence, Source } from '../core/letter.ts';
-import { quoteIsIn } from '../core/text.ts';
 import { findTopic, type Topic } from '../core/topics.ts';
 import type { ModelConfig } from '../llm/client.ts';
 import { Access, type Meko } from '../meko/client.ts';
@@ -35,9 +35,9 @@ export interface Reading {
   text?: string;
   treatment?: string;
   condition?: string;
-  proves?: { kind?: unknown; detail?: unknown; quote?: unknown }[];
+  proves?: Claim[];
   /** What a denial letter itself names as missing. */
-  asks?: { kind?: unknown; quote?: unknown }[];
+  asks?: Claim[];
 }
 
 export interface Models {
@@ -69,8 +69,8 @@ export const ALLOWANCE = {
   read: { visitor: 40, day: 500, ever: 6000 },
   decide: { visitor: 30, day: 300, ever: 3000 },
   letter: { visitor: 4, day: 40, ever: 300 },
-  ask: { visitor: 12, day: 80, ever: 330 },
-  learn: { visitor: 3, day: 15, ever: 60 },
+  ask: { visitor: 12, day: 80, ever: 300 },
+  learn: { visitor: 3, day: 15, ever: 40 },
   lesson: { visitor: 3, day: 20, ever: 80 },
 } as const;
 
@@ -150,21 +150,13 @@ export function createApp(options: ServerOptions): Hono {
       return c.json({ error: 'This page could not be read. Try a sharper photo, or paste the text.' }, 502);
     }
     const { map } = await archive();
-    const quoted = (items: Reading['proves'] = []) => {
-      const found = items.flatMap(({ kind, detail, quote }) =>
-        isEvidenceKind(kind) && !MEDICINE_KINDS.includes(kind) && typeof quote === 'string' && quoteIsIn(quote, words)
-          ? [{ kind, detail: String(detail ?? ''), quote }]
-          : [],
-      );
-      return found.filter((item, index) => found.findIndex((other) => other.kind === item.kind) === index);
-    };
     return c.json({
       text: words,
       treatment: answer.treatment ?? '',
       condition: answer.condition ?? '',
       topic: answer.treatment ? findTopic(map, answer.treatment) : null,
-      proves: quoted(answer.proves),
-      asks: quoted(answer.asks),
+      proves: proven(answer.proves, words),
+      asks: requested(answer.asks, words),
     });
   });
 

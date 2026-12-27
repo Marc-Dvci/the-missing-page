@@ -58,6 +58,23 @@ describe('checkLetter', () => {
     expect(check('I cannot take statins.', ['p4'], words).problem).toBe('no words quoted from p4'),
   );
 
+  it('drops a source it does not quote, and checks the sentence against the rest', () => {
+    const both = check('My LDL was 128 mg/dL.', ['p4', 'MN25-43575'], [WORDS.p4, 'words nobody wrote there']);
+    expect(both).toMatchObject({ ok: true, sources: ['p4'], words: [WORDS.p4] });
+    const wrong = check('My LDL was 128 mg/dL.', ['p4', 'MN25-43575'], ['not on the page', WORDS['MN25-43575']]);
+    expect(wrong.problem).toBe('number not in the source: 128');
+  });
+
+  it('matches quotes to sources in any order, and “two weeks” to “2 weeks”', () => {
+    const plan = { id: 'p1', text: 'Repatha 140 mg/mL, one injection every 2 weeks' };
+    const words = [WORDS.p4, 'one injection every two weeks'];
+    const text = 'I need one injection every two weeks, and my LDL was 128 mg/dL.';
+    expect(checkLetter([{ text, sources: ['p1', 'p4'], words }], [plan, ...sources])[0]).toMatchObject({
+      ok: true,
+      words: [words[1], words[0]],
+    });
+  });
+
   it('verifies a length of time written in words', () => {
     expect(check('I took it for twelve weeks.', ['p4']).problem).toBe('number not in the source: 12');
     expect(check('I took it for twenty-eight days.', ['p4']).ok).toBe(true);

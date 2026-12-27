@@ -1,5 +1,6 @@
 /** How a patient's facts are kept in Meko's memory, and read back by the agents that work on the case. */
-import { EVIDENCE, EVIDENCE_KINDS, type EvidenceKind } from '../core/evidence.ts';
+import { EVIDENCE, EVIDENCE_KINDS, type EvidenceKind, isEvidenceKind, MEDICINE_KINDS } from '../core/evidence.ts';
+import { quoteIsIn, saysItEnded } from '../core/text.ts';
 
 export interface Fact {
   kind: EvidenceKind;
@@ -8,6 +9,33 @@ export interface Fact {
   /** The page it comes from. */
   page: string;
 }
+
+/** What a model says a page documents, before anything is checked. */
+export interface Claim {
+  kind?: unknown;
+  detail?: unknown;
+  quote?: unknown;
+}
+
+const quoted = (claims: readonly Claim[], page: string, counts: (kind: EvidenceKind, quote: string) => boolean) => {
+  const found = claims.flatMap(({ kind, detail, quote }) =>
+    isEvidenceKind(kind) &&
+    !MEDICINE_KINDS.includes(kind) &&
+    typeof quote === 'string' &&
+    quoteIsIn(quote, page) &&
+    counts(kind, quote)
+      ? [{ kind, detail: String(detail ?? ''), quote }]
+      : [],
+  );
+  return found.filter((item, index) => found.findIndex((other) => other.kind === item.kind) === index);
+};
+
+/** Keeps what the page really says, once per kind. A treatment counts as tried only when its quote says it ended. */
+export const proven = (claims: readonly Claim[] = [], page: string) =>
+  quoted(claims, page, (kind, quote) => kind !== 'tried_failed' || saysItEnded(quote));
+
+/** Keeps what a denial letter really asks for, once per kind. */
+export const requested = (claims: readonly Claim[] = [], page: string) => quoted(claims, page, () => true);
 
 const SHOWS = 'The file shows';
 const ASKS = 'The plan’s letter asks for';

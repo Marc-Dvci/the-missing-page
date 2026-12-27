@@ -1,0 +1,919 @@
+{
+ "alone": [
+  {
+   "id": "a1",
+   "searches": [
+    {
+     "words": "dermatology note eczema triamcinolone methotrexate failed",
+     "found": [
+      "a1-pharmacy-fill-history",
+      "a1-specialist-consultation",
+      "a1-visit-note",
+      "a1-earlier-visit-note",
+      "a1-letter-to-another-doctor",
+      "a1-referral-letter",
+      "a1-laboratory-report"
+     ]
+    }
+   ],
+   "file": "a1-pharmacy-fill-history",
+   "right": true,
+   "lessons": 0
+  },
+  {
+   "id": "b1",
+   "searches": [
+    {
+     "words": "physical therapy lumbar spine discharge summary",
+     "found": [
+      "b1-attendance-sheet",
+      "b1-referral-letter",
+      "b1-visit-note",
+      "b1-earlier-visit-note",
+      "b1-billing-sheet",
+      "b1-specialist-consultation"
+     ]
+    }
+   ],
+   "file": "b1-attendance-sheet",
+   "right": true,
+   "lessons": 0
+  },
+  {
+   "id": "c1",
+   "searches": [
+    {
+     "words": "speech therapy evaluation activities of daily living",
+     "found": [
+      "c1-referral-letter",
+      "c1-specialist-consultation",
+      "c1-letter-to-another-doctor",
+      "c1-phone-message",
+      "c1-visit-note",
+      "c1-new-patient-form"
+     ]
+    },
+    {
+     "words": "school report speech communication classroom participation",
+     "found": [
+      "c1-report-from-her-school",
+      "c1-referral-letter",
+      "c1-specialist-consultation",
+      "c1-letter-to-another-doctor"
+     ]
+    }
+   ],
+   "file": "c1-report-from-her-school",
+   "right": true,
+   "lessons": 0
+  },
+  {
+   "id": "d1",
+   "searches": [
+    {
+     "words": "PHQ-9 depression screening score",
+     "found": [
+      "d1-waiting-room-questionnaire",
+      "d1-referral-letter"
+     ]
+    },
+    {
+     "words": "psychiatry progress note PHQ-9 score",
+     "found": [
+      "d1-waiting-room-questionnaire",
+      "d1-earlier-visit-note",
+      "d1-visit-note",
+      "d1-laboratory-report",
+      "d1-new-patient-form",
+      "d1-medication-list"
+     ]
+    },
+    {
+     "words": "PHQ-9 total score 21 clinician review",
+     "found": [
+      "d1-waiting-room-questionnaire"
+     ]
+    },
+    {
+     "words": "PHQ-9 score 21 October 2026 clinician",
+     "found": [
+      "d1-waiting-room-questionnaire",
+      "d1-referral-letter",
+      "d1-letter-to-another-doctor",
+      "d1-medication-list",
+      "d1-phone-message",
+      "d1-visit-note",
+      "d1-billing-sheet",
+      "d1-appointment-history",
+      "d1-laboratory-report",
+      "d1-earlier-visit-note",
+      "d1-new-patient-form"
+     ]
+    },
+    {
+     "words": "PHQ-9 administered scored date",
+     "found": [
+      "d1-waiting-room-questionnaire",
+      "d1-laboratory-report",
+      "d1-new-patient-form"
+     ]
+    },
+    {
+     "words": "depression rating scale score recorded clinician",
+     "found": [
+      "d1-waiting-room-questionnaire",
+      "d1-referral-letter",
+      "d1-laboratory-report",
+      "d1-new-patient-form",
+      "d1-earlier-visit-note"
+     ]
+    }
+   ],
+   "file": "d1-waiting-room-questionnaire",
+   "right": true,
+   "lessons": 0
+  },
+  {
+   "id": "a2",
+   "searches": [
+    {
+     "words": "neurology note migraine topiramate propranolol failed",
+     "found": [
+      "a2-pharmacy-fill-history",
+      "a2-visit-note",
+      "a2-earlier-visit-note",
+      "a2-referral-letter",
+      "a2-prior-authorization-form",
+      "a2-letter-to-another-doctor",
+      "a2-specialist-consultation",
+      "a2-new-patient-form",
+      "a2-phone-message",
+      "a2-medication-list"
+     ]
+    }
+   ],
+   "file": "a2-pharmacy-fill-history",
+   "right": true,
+   "lessons": 0
+  },
+  {
+   "id": "b2",
+   "searches": [
+    {
+     "words": "physical therapy knee program start end outcome",
+     "found": [
+      "b2-referral-letter",
+      "b2-prior-authorization-form",
+      "b2-attendance-sheet",
+      "b2-earlier-visit-note",
+      "b2-billing-sheet"
+     ]
+    }
+   ],
+   "file": "b2-attendance-sheet",
+   "right": true,
+   "lessons": 0
+  },
+  {
+   "id": "c2",
+   "searches": [
+    {
+     "words": "occupational therapy evaluation fine motor coordination",
+     "found": [
+      "c2-referral-letter",
+      "c2-report-from-his-school"
+     ]
+    }
+   ],
+   "file": "c2-report-from-his-school",
+   "right": true,
+   "lessons": 0
+  },
+  {
+   "id": "d2",
+   "searches": [
+    {
+     "words": "rheumatoid arthritis DAS28 CRP score",
+     "found": [
+      "d2-waiting-room-questionnaire",
+      "d2-laboratory-report",
+      "d2-prior-authorization-form",
+      "d2-specialist-consultation",
+      "d2-letter-to-another-doctor",
+      "d2-earlier-visit-note",
+      "d2-visit-note",
+      "d2-referral-letter",
+      "d2-medication-list",
+      "d2-billing-sheet",
+      "d2-new-patient-form",
+      "d2-phone-message",
+      "d2-consent-form",
+      "d2-appointment-history"
+     ]
+    },
+    {
+     "words": "rheumatoid arthritis disease activity score joint count",
+     "found": [
+      "d2-waiting-room-questionnaire",
+      "d2-visit-note",
+      "d2-laboratory-report",
+      "d2-referral-letter",
+      "d2-earlier-visit-note",
+      "d2-new-patient-form",
+      "d2-specialist-consultation",
+      "d2-prior-authorization-form",
+      "d2-letter-to-another-doctor"
+     ]
+    },
+    {
+     "words": "joint examination tender swollen joint count",
+     "found": [
+      "d2-visit-note",
+      "d2-referral-letter",
+      "d2-new-patient-form"
+     ]
+    },
+    {
+     "words": "RAPID3 score date rheumatoid arthritis",
+     "found": [
+      "d2-waiting-room-questionnaire",
+      "d2-specialist-consultation",
+      "d2-prior-authorization-form",
+      "d2-visit-note",
+      "d2-earlier-visit-note",
+      "d2-letter-to-another-doctor",
+      "d2-laboratory-report",
+      "d2-referral-letter",
+      "d2-medication-list",
+      "d2-billing-sheet",
+      "d2-phone-message",
+      "d2-new-patient-form",
+      "d2-appointment-history"
+     ]
+    },
+    {
+     "words": "rheumatology infusion clinic note DAS28 score",
+     "found": [
+      "d2-waiting-room-questionnaire",
+      "d2-earlier-visit-note",
+      "d2-laboratory-report",
+      "d2-visit-note",
+      "d2-referral-letter",
+      "d2-letter-to-another-doctor",
+      "d2-billing-sheet",
+      "d2-prior-authorization-form",
+      "d2-medication-list",
+      "d2-phone-message",
+      "d2-specialist-consultation",
+      "d2-new-patient-form",
+      "d2-appointment-history",
+      "d2-consent-form"
+     ]
+    },
+    {
+     "words": "RAPID3 questionnaire score 19.3 high activity",
+     "found": [
+      "d2-waiting-room-questionnaire"
+     ]
+    }
+   ],
+   "file": "d2-waiting-room-questionnaire",
+   "right": true,
+   "lessons": 0
+  },
+  {
+   "id": "a3",
+   "searches": [
+    {
+     "words": "medication list alendronate bisphosphonate discontinued",
+     "found": [
+      "a3-medication-list",
+      "a3-pharmacy-fill-history"
+     ]
+    }
+   ],
+   "file": "a3-pharmacy-fill-history",
+   "right": true,
+   "lessons": 0
+  },
+  {
+   "id": "b3",
+   "searches": [
+    {
+     "words": "physical therapy shoulder sessions completed",
+     "found": [
+      "b3-attendance-sheet",
+      "b3-phone-message",
+      "b3-visit-note",
+      "b3-specialist-consultation",
+      "b3-earlier-visit-note",
+      "b3-referral-letter",
+      "b3-letter-to-another-doctor",
+      "b3-new-patient-form"
+     ]
+    }
+   ],
+   "file": "b3-attendance-sheet",
+   "right": true,
+   "lessons": 0
+  },
+  {
+   "id": "c3",
+   "searches": [
+    {
+     "words": "occupational therapy home ADL assessment",
+     "found": [
+      "c3-referral-letter",
+      "c3-report-of-a-home-visit",
+      "c3-earlier-visit-note",
+      "c3-visit-note",
+      "c3-specialist-consultation"
+     ]
+    },
+    {
+     "words": "nursing home visit note bathing dressing transfers",
+     "found": [
+      "c3-report-of-a-home-visit",
+      "c3-visit-note",
+      "c3-earlier-visit-note"
+     ]
+    },
+    {
+     "words": "physical therapy functional mobility home assessment",
+     "found": [
+      "c3-referral-letter",
+      "c3-earlier-visit-note",
+      "c3-visit-note",
+      "c3-report-of-a-home-visit",
+      "c3-specialist-consultation",
+      "c3-letter-to-another-doctor"
+     ]
+    },
+    {
+     "words": "home health aide care plan bathing dressing meals",
+     "found": [
+      "c3-report-of-a-home-visit"
+     ]
+    },
+    {
+     "words": "social work note caregiver support daily activities",
+     "found": [
+      "c3-visit-note",
+      "c3-referral-letter",
+      "c3-earlier-visit-note",
+      "c3-letter-to-another-doctor"
+     ]
+    },
+    {
+     "words": "home visit note meals cooking shopping laundry",
+     "found": [
+      "c3-report-of-a-home-visit",
+      "c3-visit-note",
+      "c3-earlier-visit-note"
+     ]
+    }
+   ],
+   "file": "",
+   "right": false,
+   "lessons": 0
+  },
+  {
+   "id": "d3",
+   "searches": [
+    {
+     "words": "migraine headache diary days per month",
+     "found": [
+      "d3-earlier-visit-note",
+      "d3-visit-note",
+      "d3-waiting-room-questionnaire",
+      "d3-new-patient-form",
+      "d3-specialist-consultation",
+      "d3-phone-message",
+      "d3-referral-letter"
+     ]
+    }
+   ],
+   "file": "d3-waiting-room-questionnaire",
+   "right": true,
+   "lessons": 0
+  },
+  {
+   "id": "a4",
+   "searches": [
+    {
+     "words": "gastroenterology clinic note Crohn's azathioprine Humira",
+     "found": [
+      "a4-earlier-visit-note",
+      "a4-visit-note",
+      "a4-referral-letter",
+      "a4-pharmacy-fill-history",
+      "a4-specialist-consultation",
+      "a4-prior-authorization-form",
+      "a4-new-patient-form",
+      "a4-laboratory-report"
+     ]
+    }
+   ],
+   "file": "a4-pharmacy-fill-history",
+   "right": true,
+   "lessons": 0
+  },
+  {
+   "id": "b4",
+   "searches": [
+    {
+     "words": "physical therapy progress note back pain",
+     "found": [
+      "b4-letter-to-another-doctor",
+      "b4-earlier-visit-note",
+      "b4-visit-note",
+      "b4-referral-letter",
+      "b4-phone-message",
+      "b4-specialist-consultation",
+      "b4-new-patient-form",
+      "b4-laboratory-report"
+     ]
+    },
+    {
+     "words": "physical therapy discharge summary visits completed",
+     "found": [
+      "b4-attendance-sheet",
+      "b4-visit-note",
+      "b4-earlier-visit-note",
+      "b4-appointment-history",
+      "b4-referral-letter"
+     ]
+    }
+   ],
+   "file": "b4-attendance-sheet",
+   "right": true,
+   "lessons": 0
+  },
+  {
+   "id": "c4",
+   "searches": [
+    {
+     "words": "occupational therapy home evaluation ADL assistance",
+     "found": [
+      "c4-report-of-a-home-visit",
+      "c4-referral-letter",
+      "c4-specialist-consultation",
+      "c4-letter-to-another-doctor",
+      "c4-visit-note"
+     ]
+    }
+   ],
+   "file": "c4-report-of-a-home-visit",
+   "right": true,
+   "lessons": 0
+  },
+  {
+   "id": "d4",
+   "searches": [
+    {
+     "words": "sleep study report apnea index Epworth",
+     "found": [
+      "d4-earlier-visit-note",
+      "d4-waiting-room-questionnaire",
+      "d4-referral-letter",
+      "d4-specialist-consultation",
+      "d4-visit-note"
+     ]
+    }
+   ],
+   "file": "d4-waiting-room-questionnaire",
+   "right": true,
+   "lessons": 0
+  }
+ ],
+ "together": [
+  {
+   "id": "a1",
+   "searches": [
+    {
+     "words": "dermatology note eczema triamcinolone methotrexate failed",
+     "found": [
+      "a1-pharmacy-fill-history",
+      "a1-specialist-consultation",
+      "a1-visit-note",
+      "a1-earlier-visit-note",
+      "a1-letter-to-another-doctor",
+      "a1-referral-letter",
+      "a1-laboratory-report"
+     ]
+    }
+   ],
+   "file": "a1-pharmacy-fill-history",
+   "right": true,
+   "lessons": 0,
+   "left": "lesson"
+  },
+  {
+   "id": "b1",
+   "searches": [
+    {
+     "words": "physical therapy back exercises start end outcome",
+     "found": [
+      "b1-specialist-consultation",
+      "b1-earlier-visit-note",
+      "b1-attendance-sheet"
+     ]
+    }
+   ],
+   "file": "b1-attendance-sheet",
+   "right": true,
+   "lessons": 0,
+   "left": "lesson"
+  },
+  {
+   "id": "c1",
+   "searches": [
+    {
+     "words": "speech therapy evaluation activities limitations",
+     "found": [
+      "c1-referral-letter",
+      "c1-prior-authorization-form",
+      "c1-specialist-consultation",
+      "c1-letter-to-another-doctor",
+      "c1-visit-note",
+      "c1-phone-message",
+      "c1-new-patient-form"
+     ]
+    },
+    {
+     "words": "school report speech activities cannot do",
+     "found": [
+      "c1-report-from-her-school",
+      "c1-referral-letter",
+      "c1-letter-to-another-doctor",
+      "c1-specialist-consultation",
+      "c1-appointment-history"
+     ]
+    },
+    {
+     "words": "occupational therapy evaluation daily living activities",
+     "found": [
+      "c1-referral-letter",
+      "c1-specialist-consultation",
+      "c1-visit-note"
+     ]
+    }
+   ],
+   "file": "c1-report-from-her-school",
+   "right": true,
+   "lessons": 0,
+   "left": "lesson"
+  },
+  {
+   "id": "d1",
+   "searches": [
+    {
+     "words": "PHQ-9 depression screening score",
+     "found": [
+      "d1-waiting-room-questionnaire",
+      "d1-referral-letter"
+     ]
+    },
+    {
+     "words": "psychiatry progress note PHQ-9 score",
+     "found": [
+      "d1-waiting-room-questionnaire",
+      "d1-earlier-visit-note",
+      "d1-visit-note",
+      "d1-laboratory-report",
+      "d1-new-patient-form",
+      "d1-medication-list"
+     ]
+    },
+    {
+     "words": "PHQ-9 total score 21 clinician review",
+     "found": [
+      "d1-waiting-room-questionnaire"
+     ]
+    },
+    {
+     "words": "PHQ-9 score documented clinician assessment October 2026",
+     "found": [
+      "d1-waiting-room-questionnaire",
+      "d1-laboratory-report",
+      "d1-letter-to-another-doctor",
+      "d1-appointment-history",
+      "d1-billing-sheet",
+      "d1-earlier-visit-note",
+      "d1-new-patient-form"
+     ]
+    },
+    {
+     "words": "PHQ-9 administered scored visit note October 2026",
+     "found": [
+      "d1-waiting-room-questionnaire",
+      "d1-visit-note",
+      "d1-earlier-visit-note",
+      "d1-billing-sheet",
+      "d1-referral-letter",
+      "d1-letter-to-another-doctor",
+      "d1-phone-message",
+      "d1-appointment-history",
+      "d1-laboratory-report",
+      "d1-new-patient-form"
+     ]
+    },
+    {
+     "words": "depression rating scale score recorded nursing intake",
+     "found": [
+      "d1-waiting-room-questionnaire",
+      "d1-new-patient-form"
+     ]
+    }
+   ],
+   "file": "d1-waiting-room-questionnaire",
+   "right": true,
+   "lessons": 0,
+   "left": "lesson"
+  },
+  {
+   "id": "a2",
+   "searches": [
+    {
+     "words": "pharmacy dispensing record topiramate propranolol fills",
+     "found": [
+      "a2-pharmacy-fill-history"
+     ]
+    }
+   ],
+   "file": "a2-pharmacy-fill-history",
+   "right": true,
+   "lessons": 1,
+   "left": "confirmation"
+  },
+  {
+   "id": "b2",
+   "searches": [
+    {
+     "words": "physical therapy attendance record knee sessions",
+     "found": [
+      "b2-attendance-sheet",
+      "b2-billing-sheet",
+      "b2-referral-letter",
+      "b2-earlier-visit-note",
+      "b2-visit-note",
+      "b2-specialist-consultation",
+      "b2-letter-to-another-doctor"
+     ]
+    }
+   ],
+   "file": "b2-attendance-sheet",
+   "right": true,
+   "lessons": 1,
+   "left": "confirmation"
+  },
+  {
+   "id": "c2",
+   "searches": [
+    {
+     "words": "school report occupational therapy coordination daily activities",
+     "found": [
+      "c2-visit-note",
+      "c2-referral-letter",
+      "c2-report-from-his-school",
+      "c2-earlier-visit-note",
+      "c2-new-patient-form"
+     ]
+    }
+   ],
+   "file": "c2-report-from-his-school",
+   "right": true,
+   "lessons": 1,
+   "left": "lesson"
+  },
+  {
+   "id": "d2",
+   "searches": [
+    {
+     "words": "rheumatoid arthritis activity score DAS28",
+     "found": [
+      "d2-waiting-room-questionnaire",
+      "d2-earlier-visit-note",
+      "d2-specialist-consultation",
+      "d2-visit-note",
+      "d2-laboratory-report",
+      "d2-prior-authorization-form",
+      "d2-letter-to-another-doctor",
+      "d2-referral-letter",
+      "d2-medication-list",
+      "d2-billing-sheet",
+      "d2-new-patient-form",
+      "d2-phone-message",
+      "d2-consent-form",
+      "d2-appointment-history"
+     ]
+    }
+   ],
+   "file": "d2-waiting-room-questionnaire",
+   "right": true,
+   "lessons": 1,
+   "left": "confirmation"
+  },
+  {
+   "id": "a3",
+   "searches": [
+    {
+     "words": "pharmacy dispensing record alendronate bisphosphonate fills",
+     "found": [
+      "a3-pharmacy-fill-history",
+      "a3-medication-list"
+     ]
+    }
+   ],
+   "file": "a3-pharmacy-fill-history",
+   "right": true,
+   "lessons": 1,
+   "left": "confirmation"
+  },
+  {
+   "id": "b3",
+   "searches": [
+    {
+     "words": "physical therapy shoulder sessions attended",
+     "found": [
+      "b3-attendance-sheet",
+      "b3-visit-note",
+      "b3-specialist-consultation",
+      "b3-earlier-visit-note",
+      "b3-referral-letter",
+      "b3-new-patient-form",
+      "b3-phone-message",
+      "b3-letter-to-another-doctor",
+      "b3-appointment-history"
+     ]
+    }
+   ],
+   "file": "b3-attendance-sheet",
+   "right": true,
+   "lessons": 1,
+   "left": "confirmation"
+  },
+  {
+   "id": "c3",
+   "searches": [
+    {
+     "words": "occupational therapy ADL assessment home activities",
+     "found": [
+      "c3-referral-letter",
+      "c3-report-of-a-home-visit",
+      "c3-earlier-visit-note",
+      "c3-visit-note"
+     ]
+    },
+    {
+     "words": "physical therapy functional mobility home assessment",
+     "found": [
+      "c3-referral-letter",
+      "c3-earlier-visit-note",
+      "c3-visit-note",
+      "c3-report-of-a-home-visit",
+      "c3-specialist-consultation",
+      "c3-letter-to-another-doctor"
+     ]
+    },
+    {
+     "words": "caregiver home care note bathing dressing meals",
+     "found": [
+      "c3-report-of-a-home-visit"
+     ]
+    },
+    {
+     "words": "home health aide care plan ADL assistance bathing dressing",
+     "found": [
+      "c3-report-of-a-home-visit"
+     ]
+    },
+    {
+     "words": "social work note home activities caregiver assistance",
+     "found": [
+      "c3-report-of-a-home-visit",
+      "c3-referral-letter",
+      "c3-visit-note",
+      "c3-earlier-visit-note"
+     ]
+    },
+    {
+     "words": "nursing home visit note bathing dressing toileting transfers",
+     "found": [
+      "c3-report-of-a-home-visit",
+      "c3-visit-note",
+      "c3-earlier-visit-note"
+     ]
+    }
+   ],
+   "file": "c3-report-of-a-home-visit",
+   "right": true,
+   "lessons": 2,
+   "left": "lesson"
+  },
+  {
+   "id": "d3",
+   "searches": [
+    {
+     "words": "migraine headache diary days per month",
+     "found": [
+      "d3-earlier-visit-note",
+      "d3-visit-note",
+      "d3-waiting-room-questionnaire",
+      "d3-new-patient-form",
+      "d3-specialist-consultation",
+      "d3-phone-message",
+      "d3-referral-letter"
+     ]
+    }
+   ],
+   "file": "d3-waiting-room-questionnaire",
+   "right": true,
+   "lessons": 1,
+   "left": "confirmation"
+  },
+  {
+   "id": "a4",
+   "searches": [
+    {
+     "words": "pharmacy dispensing record azathioprine Humira fills",
+     "found": [
+      "a4-pharmacy-fill-history",
+      "a4-medication-list"
+     ]
+    }
+   ],
+   "file": "a4-pharmacy-fill-history",
+   "right": true,
+   "lessons": 1,
+   "left": "confirmation"
+  },
+  {
+   "id": "b4",
+   "searches": [
+    {
+     "words": "physical therapy attendance record sessions back pain",
+     "found": [
+      "b4-earlier-visit-note",
+      "b4-visit-note",
+      "b4-referral-letter",
+      "b4-phone-message",
+      "b4-letter-to-another-doctor",
+      "b4-new-patient-form"
+     ]
+    },
+    {
+     "words": "therapy progress note discharge summary back leg pain",
+     "found": [
+      "b4-letter-to-another-doctor",
+      "b4-attendance-sheet",
+      "b4-earlier-visit-note",
+      "b4-visit-note",
+      "b4-referral-letter",
+      "b4-phone-message"
+     ]
+    }
+   ],
+   "file": "b4-attendance-sheet",
+   "right": true,
+   "lessons": 1,
+   "left": "confirmation"
+  },
+  {
+   "id": "c4",
+   "searches": [
+    {
+     "words": "occupational therapy home visit report transfers bathroom",
+     "found": [
+      "c4-report-of-a-home-visit",
+      "c4-visit-note",
+      "c4-billing-sheet",
+      "c4-referral-letter",
+      "c4-specialist-consultation",
+      "c4-appointment-history"
+     ]
+    }
+   ],
+   "file": "c4-report-of-a-home-visit",
+   "right": true,
+   "lessons": 3,
+   "left": "lesson"
+  },
+  {
+   "id": "d4",
+   "searches": [
+    {
+     "words": "Epworth sleepiness scale questionnaire score",
+     "found": [
+      "d4-waiting-room-questionnaire",
+      "d4-specialist-consultation"
+     ]
+    }
+   ],
+   "file": "d4-waiting-room-questionnaire",
+   "right": true,
+   "lessons": 1,
+   "left": "confirmation"
+  }
+ ]
+}

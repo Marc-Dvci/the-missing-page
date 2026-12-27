@@ -67,3 +67,11 @@ const SAYS_UNDOCUMENTED = new RegExp(
 export function saysUndocumented(quote: string): boolean {
   return SAYS_UNDOCUMENTED.test(quote);
 }
+
+const SAYS_ENDED =
+  /\b(stop(s|ped)?|discontinu\w+|fail(ed|ure)?|unchanged|ineffective|intoleran\w+|not (tolerat\w+|reach\w*|respond\w*|work\w*|help\w*|improv\w*)|no (\w+ )?(improvement|change|response|relief|benefit|effect)|did(n.t| not)|without (\w+ ){0,3}(improvement|response|relief|benefit|reaching)|switched|replaced|side effects?|worse(ned)?)\b/i;
+
+/** An earlier treatment counts only when the page's own words say that it ended or did not work. */
+export function saysItEnded(quote: string): boolean {
+  return SAYS_ENDED.test(quote);
+}

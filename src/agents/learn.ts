@@ -1,5 +1,6 @@
 /** How the shared memory grows: a search misses the card it needed, the card is written, and the same search is replayed. */
 import { cardName, cardTitle, type TopicSummary, writeCard } from '../core/card.ts';
+import { MekoError } from '../meko/client.ts';
 import type { AgentTools } from './recorder.ts';
 
 export interface Learned {
@@ -84,22 +85,34 @@ export async function recall(
   };
   if (found.card !== '') return { ...found, known: true };
   if (!(await mayLearn())) return found;
-  const learned = await learn(tools, query, summary, searchedAt);
+  const learned = await learn(tools, query, summary, searchedAt, found.score);
   let card = '';
   for (let round = 0; round < INDEX_TRIES && card === ''; round += 1) {
-    if (round > 0) await tools.wait(2000);
-    card = fromCard(await tools.lookUp('decisions', query, CARDS), summary);
+    if (round > 0) await tools.wait(2500);
+    const again = await tools.search('decisions', query, CARDS, 'knowledge_base');
+    card = fromCard(
+      again.hits.map((hit) => hit.text),
+      summary,
+    );
   }
   return { ...found, learned, card };
 }
 
 /** `searchedAt` is when the weak search was made, so that an older one with the same words is never replayed. */
-async function learn(tools: AgentTools, query: string, summary: TopicSummary, searchedAt: number): Promise<Learned> {
+async function learn(
+  tools: AgentTools,
+  query: string,
+  summary: TopicSummary,
+  searchedAt: number,
+  before: number,
+): Promise<Learned> {
   await tools.file('decisions', cardName(summary), writeCard(summary));
   const id = await logged(tools, query, searchedAt);
   let replay: Replay = {};
   for (let round = 0; round < REPLAYS; round += 1) {
-    replay = await tools.call('decisions', 'selflearning_verify', { log_id: id }, `replay of: ${query}`);
+    replay = await tools
+      .call('decisions', 'selflearning_verify', { log_id: id }, `replay of: ${query}`)
+      .catch((error) => replayByHand(error, tools, query, before));
     if (replay.after?.band === 'high' || !replay.indexing) break;
     await tools.wait(2500);
   }
@@ -108,6 +121,18 @@ async function learn(tools: AgentTools, query: string, summary: TopicSummary, se
     after: replay.after.band,
     outcome: replay.outcome ?? '',
     scores: [replay.before?.best_score ?? 0, replay.after.best_score ?? 0],
+  };
+}
+
+/** Meko keeps fifty replayed searches per datapack. After that, the same search is simply made again. */
+async function replayByHand(error: unknown, tools: AgentTools, query: string, before: number): Promise<Replay> {
+  if (!(error instanceof MekoError && error.code === 'LIMIT_REACHED')) throw error;
+  const { quality, hits } = await tools.search('decisions', query, CARDS, 'knowledge_base');
+  const score = hits[0]?.score ?? 0;
+  return {
+    outcome: score > before ? 'improved' : 'no_change',
+    before: { best_score: before },
+    after: { band: quality, best_score: score },
   };
 }
 

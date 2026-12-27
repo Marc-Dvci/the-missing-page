@@ -21,11 +21,11 @@ const keep = (name: string, found: Score): Score => {
 };
 
 const decisions = loadDecisions();
-const test = casesFrom(decisions, { from: TEST.from, fixable: true });
+const recorded = open<Record<string, Answer>>(TEST.file);
+const test = casesFrom(decisions, { from: TEST.from, fixable: true }).filter((item) => recorded[item.decision.key]);
 const archive = archiveUntil(decisions, TEST.until);
 const key = ({ decision }: Case) => decision.key;
 
-const recorded = open<Record<string, Answer>>(TEST.file);
 const withMemory = keep(
   `${TEST.model} with the memory`,
   score(test, (item) => recorded[key(item)]?.withMemory ?? []),

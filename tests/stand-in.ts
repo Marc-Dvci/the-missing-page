@@ -15,6 +15,8 @@ export interface Call {
 export interface MekoScript {
   /** How many looks at the search log come back without the newest search. */
   lag?: number;
+  /** The datapack keeps no more replayed searches. */
+  full?: boolean;
   /** Tools that fail, by name. */
   broken?: string[];
 }
@@ -74,6 +76,7 @@ export class MekoStandIn {
     const pack = String(args.datapack_id);
     const { memories, artifacts } = this.shelf(pack);
     if (this.script.broken?.includes(name)) return { error: 'limit_reached' };
+    if (this.script.full && name === 'selflearning_verify') return { error: 'LIMIT_REACHED' };
     this.next += 1;
     const id = `${name}-${this.next}`;
     switch (name) {
