@@ -1,8 +1,8 @@
-/** Gives an agent its view of Meko and writes down every call, so a step can be shown and audited afterwards. */
-
+/** Gives an agent its view of Meko and writes down every call, so a step can be shown and checked afterwards. */
+import type { Statement } from '../db/ledger.ts';
 import { usage } from '../llm/client.ts';
 import { Access, type AccessRefused, type Json, type Meko, type PackName } from '../meko/client.ts';
-import { type AgentName, MAY_OPEN, type MekoCall, type Step } from './run-log.ts';
+import { type AgentName, type Call, MAY_OPEN, type Step } from './run-log.ts';
 
 export interface SearchAnswer {
   quality: string;
@@ -35,7 +35,7 @@ export class Recorder {
       this.refusals.push({ agent: refusal.agent, pack: refusal.pack }),
     );
     const conversation = await this.conversation(access, agent, home);
-    const calls: MekoCall[] = [];
+    const calls: Call[] = [];
     const before = { ...usage };
     const tools = new AgentTools(access, conversation, calls);
     const { summary, reasoning, plan, sources } = await work(tools);
@@ -46,7 +46,12 @@ export class Recorder {
       output: summary,
       reasoning,
       ...(plan ? { plan } : {}),
-      metadata: JSON.stringify({ sources: sources ?? [], calls: calls.map((call) => call.tool) }),
+      metadata: JSON.stringify({
+        sources: sources ?? [],
+        calls: calls.map((call) => call.tool),
+        // The exact statements behind any count the agent gives.
+        sql: calls.flatMap((call) => (call.statement ? [call.statement] : [])),
+      }),
     });
     const message = String(saved.message_id ?? saved.id ?? '');
     if (tokens.input > 0) {
@@ -87,12 +92,24 @@ export class Recorder {
 export class AgentTools {
   private readonly access: Access;
   private readonly conversation: string;
-  private readonly calls: MekoCall[];
+  private readonly calls: Call[];
 
-  constructor(access: Access, conversation: string, calls: MekoCall[]) {
+  constructor(access: Access, conversation: string, calls: Call[]) {
     this.access = access;
     this.conversation = conversation;
     this.calls = calls;
+  }
+
+  /** Writes down a statement the agent ran on the archive. */
+  async count<T extends { statement: Statement }>(asked: Promise<T>): Promise<T> {
+    const answer = await asked;
+    const { statement } = answer;
+    this.calls.push({ tool: 'sql', pack: 'decisions', ms: statement.ms, note: statement.purpose, statement });
+    return answer;
+  }
+
+  wait(ms: number): Promise<void> {
+    return this.access.wait(ms);
   }
 
   async call(pack: PackName, tool: string, args: Json, note?: string): Promise<Json> {
@@ -102,9 +119,15 @@ export class AgentTools {
     return answer;
   }
 
-  async search(pack: PackName, query: string, limit = 5): Promise<SearchAnswer> {
+  /** `only` limits the search to one source, so that an old conversation can't pass for a document. */
+  async search(pack: PackName, query: string, limit = 5, only?: 'knowledge_base'): Promise<SearchAnswer> {
     const started = Date.now();
-    const answer = await this.access.tool(pack, 'context_search', { conversation_id: this.conversation, query, limit });
+    const answer = await this.access.tool(pack, 'context_search', {
+      conversation_id: this.conversation,
+      query,
+      limit,
+      ...(only ? { force_source: only } : {}),
+    });
     const read = readSearch(answer);
     this.calls.push({
       tool: 'context_search',
@@ -137,10 +160,6 @@ export class AgentTools {
       state = await this.access.uploadState(pack, key);
     }
     this.calls.push({ tool: 'knowledgebase_upload_document', pack, ms: Date.now() - started, note: filename });
-  }
-
-  rest<T>(pack: PackName, method: string, path: (id: string) => string, body?: (id: string) => unknown): Promise<T> {
-    return this.access.rest<T>(pack, method, path, body);
   }
 }
 

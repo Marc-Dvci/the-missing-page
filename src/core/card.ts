@@ -40,7 +40,7 @@ export interface TopicSummary {
   guidelines: Example[];
 }
 
-const EXAMPLES = 4;
+const EXAMPLES = 12;
 
 /** A quote worth showing: long enough to stand alone, short enough to read. */
 const readable = (quote: string): number => (quote.length >= 60 && quote.length <= 260 ? 1 : 0);
@@ -113,6 +113,15 @@ export function summarise(archive: Archive, topicId: string, decisions: readonly
     kinds: kinds.filter((kind) => kind.lostWithout + kind.wonShown + kind.lostShown > 0),
     guidelines: examples(guidelines),
   };
+}
+
+const wordsOf = (condition: string): Set<string> => new Set(condition.toLowerCase().match(/[a-z]{5,}/g) ?? []);
+
+/** The examples whose condition is described in the patient's words, first. */
+export function closest(found: readonly Example[], condition: string): Example[] {
+  const words = wordsOf(condition);
+  const same = (example: Example) => [...wordsOf(example.condition)].filter((word) => words.has(word)).length;
+  return [...found].sort((a, b) => same(b) - same(a));
 }
 
 const percent = (part: number, whole: number): string => (whole === 0 ? '0%' : `${Math.round((100 * part) / whole)}%`);

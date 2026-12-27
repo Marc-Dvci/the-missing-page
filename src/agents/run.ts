@@ -1,15 +1,17 @@
 /** Six agents take one denied claim from the letter to the appeal, through the memory they share in Meko. */
 import type { Archive } from '../core/archive.ts';
-import { cardName, cardQuestion, type TopicSummary, writeCard } from '../core/card.ts';
+import { cardName, cardQuestion, type TopicSummary } from '../core/card.ts';
 import { EVIDENCE, type EvidenceKind, isEvidenceKind, MEDICINE_KINDS } from '../core/evidence.ts';
-import { missingPages, type Suggestion } from '../core/gap.ts';
 import { findLeaks, type Leak } from '../core/lesson.ts';
-import { type CheckedSentence, checkLetter, type Sentence, type Source } from '../core/letter.ts';
+import type { CheckedSentence, Source } from '../core/letter.ts';
 import { quoteIsIn } from '../core/text.ts';
 import { topicOf } from '../core/topics.ts';
+import type { Ledger, Ranked } from '../db/ledger.ts';
 import { chatJson } from '../llm/client.ts';
 import type { Meko, PackName } from '../meko/client.ts';
-import { FIND_PAGE, PLAN_SEARCH, READ_PAGE, WRITE_LESSON, WRITE_LETTER } from './prompts.ts';
+import { isKnown, learn } from './learn.ts';
+import { decisionSource, writeLetter } from './letter.ts';
+import { FIND_PAGE, PLAN_SEARCH, READ_PAGE, WRITE_LESSON } from './prompts.ts';
 import { Recorder } from './recorder.ts';
 import type { CaseRun, Page, Precedent } from './run-log.ts';
 
@@ -31,6 +33,8 @@ export interface RunOptions {
   meko: Meko;
   packs: Record<PackName, string>;
   archive: Archive;
+  /** The archive in YugabyteDB, for every count. */
+  ledger: Ledger;
   summaries: ReadonlyMap<string, TopicSummary>;
   model: string;
   /** The person's answer to "share this lesson?". */
@@ -71,7 +75,7 @@ const kindsShown = (pages: readonly Page[]): Set<EvidenceKind> =>
 const lessonAbout = (kind: EvidenceKind): string => `Lesson: how to prove ${EVIDENCE[kind].label.toLowerCase()}`;
 
 export async function runCase(file: CaseFile, options: RunOptions): Promise<CaseRun> {
-  const { meko, packs, archive, summaries, model } = options;
+  const { meko, packs, archive, ledger, summaries, model } = options;
   const say = options.say ?? (() => {});
   const home = file.pack;
   const log = new Recorder(meko, packs, model);
@@ -79,10 +83,12 @@ export async function runCase(file: CaseFile, options: RunOptions): Promise<Case
   // 1. Reader: what does each page prove?
   let pages: Page[] = [];
   let topicId = '';
+  let condition = '';
   await log.step('reader', home, 'What does this file prove?', async (tools) => {
     const read = await Promise.all(file.pages.map((page) => readPage(page, model)));
     pages = read.map((item) => item.page);
     const treatment = read.map((item) => item.reading.treatment ?? '').find((name) => name !== '') ?? file.request;
+    condition = read.map((item) => item.reading.condition ?? '').join(' ');
     topicId = topicOf(archive.map, { treatment, group: '' });
     const facts = pages.flatMap((page) => page.proves.map((item) => ({ ...item, page: page.id })));
     await Promise.all([
@@ -109,39 +115,21 @@ export async function runCase(file: CaseFile, options: RunOptions): Promise<Case
 
   // 2. Librarian: what does the shared memory know about this treatment?
   const query = cardQuestion(summary.name);
-  const search: CaseRun['search'] = { query, before: 'low', after: null, outcome: null, scores: null };
+  const search: CaseRun['search'] = { query, before: 'low' };
   await log.step('librarian', 'decisions', `How were appeals for ${summary.name} decided?`, async (tools) => {
-    const first = await tools.search('decisions', query);
+    const searchedAt = Date.now();
+    const first = await tools.search('decisions', query, 5, 'knowledge_base');
     search.before = first.quality;
-    if (first.quality === 'high') {
+    if (isKnown(first, summary)) {
       return {
         summary: `The shared memory already covers ${summary.name}. Match quality: high.`,
         reasoning: 'A high match means the card can be used as it is.',
         sources: [cardName(summary)],
       };
     }
-    await tools.file('decisions', cardName(summary), writeCard(summary));
-    const { rows } = (await tools.call('decisions', 'selflearning_query_log', { band: 'all', last: '1d' })) as {
-      rows?: { id: string; query: string }[];
-    };
-    const weak = rows?.find((row) => row.query === query);
-    if (weak) {
-      const replay = (await tools.call(
-        'decisions',
-        'selflearning_verify',
-        { log_id: weak.id },
-        `replay of: ${query}`,
-      )) as {
-        outcome?: string;
-        before?: { best_score: number | null };
-        after?: { band: string; best_score: number | null };
-      };
-      search.outcome = replay.outcome ?? null;
-      search.after = replay.after?.band ?? null;
-      search.scores = [replay.before?.best_score ?? 0, replay.after?.best_score ?? 0];
-    }
+    Object.assign(search, await learn(tools, query, summary, searchedAt));
     return {
-      summary: `The search came back ${first.quality}. I wrote the card for ${summary.name} from ${summary.won + summary.lost} decisions, added it, and replayed the search: the match went from ${first.quality} to ${search.after ?? 'unknown'}.`,
+      summary: `The search came back ${first.quality}. I wrote the card for ${summary.name} from ${summary.won + summary.lost} decisions, added it, and replayed the search: the match went from ${first.quality} to ${search.after}.`,
       reasoning:
         'A weak match means the memory has a gap. Filling it once serves every later patient with the same request.',
       plan: ['search', 'write the missing card from the archive', 'replay the same search'],
@@ -149,26 +137,23 @@ export async function runCase(file: CaseFile, options: RunOptions): Promise<Case
     };
   });
 
-  // 3. Examiner: which page is missing? Plain counting decides.
-  let before: Suggestion[] = [];
+  // 3. Examiner: which page is missing? SQL counts it; no model has a say.
+  let before: Ranked[] = [];
   let kind: EvidenceKind = 'tried_failed';
-  let precedents: Precedent[] = [];
-  let because = '';
+  let lost = 0;
+  let lostLikeThis: Precedent[] = [];
+  let wonLikeThis: Precedent[] = [];
   let askWhom = '';
   let helpedBy: CaseRun['helpedBy'] = null;
   let request = '';
   await log.step('examiner', home, 'Which page is missing?', async (tools) => {
-    before = missingPages(archive, topicId, kindsShown(pages));
+    const shown = kindsShown(pages);
+    const counted = await tools.count(ledger.rank(topicId, shown));
+    before = counted.ranked;
+    lost = counted.lost;
     kind = before[0].kind;
-    const facts = summary.kinds.find((item) => item.kind === kind);
-    precedents = (facts?.gaps ?? []).map(({ id, year, condition, quote, page }) => ({
-      id,
-      year,
-      condition,
-      quote,
-      ...(page ? { page } : {}),
-    }));
-    because = `In ${facts?.lostWithout ?? 0} of the ${summary.lost} lost appeals for ${file.request}, the reviewer said the file did not show this.`;
+    lostLikeThis = (await tools.count(ledger.alike(topicId, kind, 'lost', shown, condition))).found;
+    wonLikeThis = (await tools.count(ledger.alike(topicId, kind, 'won', shown, condition))).found;
     askWhom = EVIDENCE[kind].from;
     // Lessons are few and labelled by the page they help to find, so the list is read directly.
     const { promoted_memories: lessons = [] } = (await tools.call(
@@ -188,14 +173,15 @@ export async function runCase(file: CaseFile, options: RunOptions): Promise<Case
       ...(helpedBy ? [`From an earlier case: ${(helpedBy as { lesson: string }).lesson}`] : []),
     ].join(' ');
     return {
-      summary: `Missing: ${EVIDENCE[kind].label.toLowerCase()}. ${because}`,
-      reasoning: `Counted over ${summary.won + summary.lost} decisions on this treatment. The file shows ${kindsShown(pages).size} kinds of evidence; of those it lacks, this one was missing most often when patients lost.`,
+      summary: `Missing: ${EVIDENCE[kind].label.toLowerCase()}. In ${before[0].lostWithout} of the ${lost} lost appeals for ${file.request}, the reviewer said the file did not show this.`,
+      reasoning: `Counted over ${summary.won + summary.lost} decisions on this treatment. The file shows ${shown.size} kinds of evidence; of those it lacks, this one was missing most often when patients lost.`,
       plan: [
-        'compare the file with won and lost appeals',
+        'count what lost files lacked',
+        'find the files most like this one, lost and won',
         'look for a lesson from earlier patients',
         'ask for one page',
       ],
-      sources: precedents.map((item) => item.id),
+      sources: [...lostLikeThis, ...wonLikeThis].map((item) => item.id),
     };
   });
   say(`missing ${kind}; helped by lesson: ${helpedBy ? 'yes' : 'no'}`);
@@ -218,7 +204,7 @@ export async function runCase(file: CaseFile, options: RunOptions): Promise<Case
     });
     const passages = new Set<string>();
     for (const words of plan.searches.slice(0, 3)) {
-      const found = await tools.search('clinic', `${file.person}: ${String(words)}`, 4);
+      const found = await tools.search('clinic', `${file.person}: ${String(words)}`, 4, 'knowledge_base');
       for (const hit of found.hits) passages.add(hit.text);
     }
     const chosen = await chatJson<{ file?: string; why?: string; quote?: string }>({
@@ -243,7 +229,7 @@ export async function runCase(file: CaseFile, options: RunOptions): Promise<Case
   });
 
   // 5. Examiner again: does the page close the gap?
-  let after: Suggestion[] = [];
+  let after: Ranked[] = [];
   await log.step('examiner', home, 'Does the new page close the gap?', async (tools) => {
     const { page } = await readPage(added as unknown as Page, model);
     pages = [...pages, { ...page, added: true }];
@@ -256,7 +242,7 @@ export async function runCase(file: CaseFile, options: RunOptions): Promise<Case
         }),
       ),
     ]);
-    after = missingPages(archive, topicId, kindsShown(pages));
+    after = (await tools.count(ledger.rank(topicId, kindsShown(pages)))).ranked;
     const closed = kindsShown(pages).has(kind);
     if (!closed) throw new Error(`${page.id} does not prove ${kind}: ${JSON.stringify(page.proves)}`);
     return {
@@ -269,35 +255,21 @@ export async function runCase(file: CaseFile, options: RunOptions): Promise<Case
   // 6. Writer: drafts the letter. Sentences without a matching source are refused.
   const sources: Source[] = [
     ...pages.map((page) => ({ id: page.id, text: `${page.title} ${page.from} ${page.stamp} ${page.text}` })),
-    ...precedents
-      .slice(0, 3)
-      .map((item) => ({ id: item.id, text: `${item.year} ${item.condition}. The reviewer wrote: ${item.quote}` })),
+    ...[...lostLikeThis.slice(0, 2), ...wonLikeThis.slice(0, 2)].map(decisionSource),
   ];
   let letter: CheckedSentence[] = [];
-  const refused: CheckedSentence[] = [];
+  let refused: CheckedSentence[] = [];
   let packetHash: string | null = null;
   await log.step('writer', home, 'Write the appeal', async (tools) => {
-    const listed = sources.map((source) => `[${source.id}]\n${source.text}`).join('\n\n');
-    let feedback = '';
-    for (let round = 0; round < 3; round += 1) {
-      const draft = await chatJson<{ sentences?: Sentence[] }>({
-        model,
-        system: WRITE_LETTER,
-        user: `Patient: ${file.person}. Plan: ${file.plan}. Treatment: ${file.request}. The page that was missing before: ${(added as unknown as Page).id}.\n\nSources:\n${listed}${feedback}`,
-        thinking: true,
-        maxTokens: 7000,
-        accept: (value) => isObject(value) && Array.isArray((value as { sentences?: unknown }).sentences),
-      });
-      const checked = checkLetter(
-        (draft.sentences ?? []).map((item) => ({ text: String(item.text), sources: (item.sources ?? []).map(String) })),
-        sources,
-      );
-      letter = checked.filter((item) => item.ok);
-      const bad = checked.filter((item) => !item.ok);
-      refused.push(...bad);
-      if (bad.length === 0) break;
-      feedback = `\n\nYour last draft had sentences that were refused:\n${bad.map((item) => `- "${item.text}": ${item.problem}`).join('\n')}\nWrite the whole letter again.`;
-    }
+    const missing = (added as unknown as Page).id;
+    const written = await writeLetter({
+      about: `Patient: ${file.person}. Plan: ${file.plan}. Treatment: ${file.request}.`,
+      added: missing,
+      sources,
+      model,
+    });
+    letter = written.letter;
+    refused = written.refused;
     const packet = [
       `# Appeal: ${file.request} for ${file.person}`,
       '',
@@ -377,7 +349,15 @@ export async function runCase(file: CaseFile, options: RunOptions): Promise<Case
     pages,
     before,
     after,
-    gap: { kind, ask: EVIDENCE[kind].ask, askWhom, because, precedents },
+    gap: {
+      kind,
+      ask: EVIDENCE[kind].ask,
+      askWhom,
+      lost,
+      lostWithout: before[0].lostWithout,
+      lostLikeThis,
+      wonLikeThis,
+    },
     request_: { to: file.clinic, text: request },
     search,
     helpedBy,

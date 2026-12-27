@@ -45,7 +45,9 @@ const curve = [2003, 2005, 2007, 2009, 2011, 2013, 2015, 2017, 2019, 2021, 2023]
 });
 results.curve = curve;
 
-if (args.model) {
+// Answers already recorded are scored again without a call.
+const model = args.model ?? 'qwen4-max';
+{
   const system = `A patient's health plan denied a treatment and the patient lost the appeal, because the file did not document something the reviewer needed. From the request and what the file did show, name the kinds of evidence most likely to have been missing.
 
 Kinds:
@@ -54,25 +56,25 @@ ${EVIDENCE_KINDS.filter((kind) => !MEDICINE_KINDS.includes(kind))
   .join('\n')}
 
 Return JSON: {"missing": ["kind", "kind", "kind"]}, the most likely first, exactly three, none that the file already shows.`;
-  const cacheFile = `data/eval/${args.model}.json`;
+  const cacheFile = `data/eval/${model}.json`;
   mkdirSync('data/eval', { recursive: true });
   const answers: Record<string, EvidenceKind[]> = existsSync(cacheFile)
     ? JSON.parse(readFileSync(cacheFile, 'utf8'))
     : {};
-  const key = ({ decision }: Case) => (decision as unknown as { key: string }).key;
+  const key = ({ decision }: Case) => decision.key;
   // Every n-th case, so the sample covers all years and treatments.
   const step = Math.max(1, test.length / Number(args.sample));
   const asked = Array.from(
     { length: Math.min(test.length, Number(args.sample)) },
     (_, index) => test[Math.floor(index * step)],
   );
-  const waiting = asked.filter((item) => !answers[key(item)]);
+  const waiting = args.model ? asked.filter((item) => !answers[key(item)]) : [];
   await Promise.all(
     Array.from({ length: Number(args.concurrency) }, async () => {
       for (let item = waiting.pop(); item; item = waiting.pop()) {
         const { decision, shown } = item;
         const reply = await chatJson<{ missing: unknown[] }>({
-          model: args.model,
+          model,
           system,
           user: `Request: ${decision.treatment} (${decision.group})\nCondition: ${decision.condition}\nThe file shows: ${decision.present.map((fact) => `${fact.kind}: ${fact.detail}`).join('; ') || 'nothing in particular'}`,
           thinking: true,
@@ -86,10 +88,10 @@ Return JSON: {"missing": ["kind", "kind", "kind"]}, the most likely first, exact
   writeFileSync(cacheFile, JSON.stringify(answers));
   const answered = asked.filter((item) => answers[key(item)]);
   const alone = score(answered, (item) => answers[key(item)]);
-  show(`${args.model}, no shared memory`, alone);
+  show(`${model}, no shared memory`, alone);
   const same = score(answered, byCounting(archive));
   show('shared memory on the same cases', same);
-  results.modelAlone = { model: args.model, ...alone, memoryOnSameCases: same };
+  results.modelAlone = { model, ...alone, memoryOnSameCases: same };
   console.log(usage);
 }
 writeFileSync('web/public/data/evaluation.json', `${JSON.stringify(results, null, 2)}\n`);

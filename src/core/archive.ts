@@ -66,6 +66,12 @@ export function buildArchive(decisions: readonly Decision[], map: TopicMap = bui
   return { map, counts, all };
 }
 
+export function topicOfDecision(archive: Archive, decision: Decision): Topic {
+  const topic = archive.map.topics.get(topicOf(archive.map, decision));
+  if (!topic) throw new Error(`no topic for decision ${decision.key}`);
+  return topic;
+}
+
 /** From the most specific level to the whole archive: this treatment, its group, everything. */
 export function levels(archive: Archive, topicId: string): TopicCount[] {
   const found: TopicCount[] = [];

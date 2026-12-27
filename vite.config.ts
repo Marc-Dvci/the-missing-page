@@ -6,5 +6,5 @@ export default defineConfig({
   publicDir: 'public',
   plugins: [preact()],
   build: { outDir: '../dist', emptyOutDir: true, target: 'es2022' },
-  server: { port: 5178 },
+  server: { port: 5178, proxy: { '/api': 'http://127.0.0.1:8080' } },
 });

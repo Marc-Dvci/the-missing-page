@@ -22,7 +22,7 @@ if (import.meta.main) {
     const rows = readFileSync('raw/extracted.jsonl', 'utf8')
       .split('\n')
       .filter(Boolean)
-      .map((line) => JSON.parse(line) as Decision & { key: string });
+      .map((line) => JSON.parse(line) as Decision);
     rows.sort((a, b) => a.year - b.year || a.key.localeCompare(b.key));
     writeFileSync(EVIDENCE, gzipSync(rows.map((row) => JSON.stringify(row)).join('\n'), { level: 9 }));
   }

@@ -4,8 +4,8 @@
   "cases": 650,
   "memory": {
     "cases": 650,
-    "first": 0.36923076923076925,
-    "firstThree": 0.6353846153846154
+    "first": 0.37384615384615383,
+    "firstThree": 0.6323076923076923
   },
   "habit": {
     "cases": 650,
@@ -25,20 +25,20 @@
       "decisions": 3208,
       "cases": 650,
       "first": 0.2553846153846154,
-      "firstThree": 0.5169230769230769
+      "firstThree": 0.52
     },
     {
       "year": 2007,
       "decisions": 5630,
       "cases": 650,
-      "first": 0.3,
-      "firstThree": 0.5307692307692308
+      "first": 0.30923076923076925,
+      "firstThree": 0.54
     },
     {
       "year": 2009,
       "decisions": 8583,
       "cases": 650,
-      "first": 0.2969230769230769,
+      "first": 0.2953846153846154,
       "firstThree": 0.5415384615384615
     },
     {
@@ -46,20 +46,20 @@
       "decisions": 11471,
       "cases": 650,
       "first": 0.30923076923076925,
-      "firstThree": 0.5953846153846154
+      "firstThree": 0.5876923076923077
     },
     {
       "year": 2013,
       "decisions": 13871,
       "cases": 650,
-      "first": 0.32,
-      "firstThree": 0.5861538461538461
+      "first": 0.3230769230769231,
+      "firstThree": 0.58
     },
     {
       "year": 2015,
       "decisions": 17383,
       "cases": 650,
-      "first": 0.34923076923076923,
+      "first": 0.35384615384615387,
       "firstThree": 0.5938461538461538
     },
     {
@@ -67,14 +67,14 @@
       "decisions": 23392,
       "cases": 650,
       "first": 0.3507692307692308,
-      "firstThree": 0.62
+      "firstThree": 0.6184615384615385
     },
     {
       "year": 2019,
       "decisions": 28406,
       "cases": 650,
-      "first": 0.3630769230769231,
-      "firstThree": 0.6184615384615385
+      "first": 0.36153846153846153,
+      "firstThree": 0.6153846153846154
     },
     {
       "year": 2021,
@@ -87,8 +87,8 @@
       "year": 2023,
       "decisions": 36758,
       "cases": 650,
-      "first": 0.36923076923076925,
-      "firstThree": 0.6353846153846154
+      "first": 0.37384615384615383,
+      "firstThree": 0.6323076923076923
     }
   ],
   "modelAlone": {
@@ -99,7 +99,7 @@
     "memoryOnSameCases": {
       "cases": 400,
       "first": 0.3725,
-      "firstThree": 0.6525
+      "firstThree": 0.6475
     }
   }
 }

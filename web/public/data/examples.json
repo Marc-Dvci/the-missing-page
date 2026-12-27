@@ -1,0 +1,29 @@
+[
+ {
+  "id": "mri",
+  "label": "MRI for back pain",
+  "pages": [
+   "PACIFIC CREST HEALTH\nUtilization Management\n\nNovember 20, 2026\n\nElena Moreau\nMember ID PC 7743 0192\n\nRe: MRI of the lumbar spine without contrast\n\nDear Elena Moreau,\n\nYour doctor asked us to approve an MRI of your lower back. We cannot approve it. The records we received do not meet our criteria for advanced imaging.\n\nYou may appeal within 180 days and send any records you want us to consider.",
+   "WILLOW FAMILY MEDICINE\nVisit note, November 12, 2026\n\nElena Moreau, 46. Low back pain since August, worse on the left, with pain down the back of the left leg to the ankle.\nCannot sit for more than 20 minutes. Missed three shifts as a bus driver this month.\nExamination: straight leg raise positive on the left at 40 degrees. Strength and reflexes normal.\nAssessment: lumbar radiculopathy.\nPlan: MRI lumbar spine.\n\nHannah Brandt, MD"
+  ],
+  "answer": "HARBOR POINT PHYSICAL THERAPY\nAttendance record\n\nElena Moreau\nReferred by Hannah Brandt, MD, for low back pain with left leg pain\n\nFirst session: September 8, 2026\nLast session: October 23, 2026\nSessions attended: 12 of 12 over 6 weeks, with a daily home exercise program\n\nDischarge note, October 23, 2026: no lasting improvement. Leg pain unchanged at 7 out of 10. Returned to referring doctor."
+ },
+ {
+  "id": "botox",
+  "label": "Botox for migraine",
+  "pages": [
+   "SUMMIT VALLEY INSURANCE\nPharmacy Benefits\n\nDecember 3, 2026\n\nTomas Lindqvist\nMember ID SV-220-8841\n\nRe: Botox (onabotulinumtoxinA) 155 units every 12 weeks\n\nDear Tomas Lindqvist,\n\nWe have denied coverage of Botox for chronic migraine. The request does not show that our medical necessity criteria are met.\n\nYou have the right to appeal this decision.",
+   "NORTH PIER NEUROLOGY\nConsultation, November 18, 2026\n\nTomas Lindqvist, 39. Chronic migraine without aura.\nHeadache diary for August to October: 19 headache days a month, 11 of them migraine, lasting 8 hours on average.\nNeurological examination normal. MRI brain 2025 normal.\nHe has cut his working week to three days.\nPlan: onabotulinumtoxinA 155 units every 12 weeks.\n\nAda Whitcombe, MD, neurology"
+  ],
+  "answer": "PIER STREET PHARMACY\nFill history, January 1, 2025 to November 18, 2026\n\nPatient: Tomas Lindqvist\n\nPropranolol 80 mg, twice daily       Jan 14 2025, Feb 12 2025, Mar 13 2025, Apr 11 2025\nTopiramate 100 mg, daily             Jun 02 2025, Jul 01 2025, Jul 30 2025, Aug 28 2025\nSumatriptan 50 mg, as needed         Jan 14 2025 to Nov 03 2026\n\nPharmacist's note, May 6, 2025: propranolol stopped after 16 weeks, no change in headache days.\nPharmacist's note, September 22, 2025: topiramate stopped after 16 weeks, word-finding difficulty, no change in headache days."
+ },
+ {
+  "id": "growth",
+  "label": "Growth hormone for a child",
+  "pages": [
+   "BLUE HARBOR HEALTH PLAN\nSpecialty Pharmacy Review\n\nDecember 10, 2026\n\nTo the parents of Noah Petrov\nMember ID BH 5512 3307\n\nRe: Genotropin (somatropin) 1.2 mg daily\n\nWe are unable to approve growth hormone for Noah. The information provided does not establish medical necessity.\n\nYou may ask for an appeal on Noah's behalf.",
+   "CEDAR CHILDREN'S ENDOCRINOLOGY\nVisit note, November 26, 2026\n\nNoah Petrov, 9 years old. Referred for short stature.\nHeight 119.5 cm, below the 1st percentile. Growth over the last 12 months: 3.4 cm.\nWeight at the 5th percentile. Prepubertal. Mother 164 cm, father 178 cm.\nBone age X-ray, November 20: 7 years.\nImpression: suspected growth hormone deficiency.\nPlan: start Genotropin.\n\nSamuel Oduya, MD, pediatric endocrinology"
+  ],
+  "answer": "CHILDREN'S REFERENCE LABORATORY\nGrowth hormone stimulation test, collected October 14, 2026\n\nPatient: Noah Petrov\nOrdered by: Samuel Oduya, MD\n\nArginine and clonidine, two stimulants\nPeak growth hormone       4.1 ng/mL     (expected: above 10)\nIGF-1                      62 ng/mL     (reference for age: 80 to 233)\nTSH and free T4           normal"
+ }
+]

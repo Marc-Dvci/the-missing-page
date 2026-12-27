@@ -1,75 +1,26 @@
 /** One patient's appeal, from the denial to the page that was missing. */
 import { useEffect, useRef, useState } from 'preact/hooks';
-import type { CaseRun, Page } from '../../src/agents/run-log.ts';
+import type { CaseRun } from '../../src/agents/run-log.ts';
 import { EVIDENCE } from '../../src/core/evidence.ts';
-import { useRun, useTopic } from './data.ts';
-import { AlsoWorth, faxNumber, Highlighted, Hole, Loading, percent, Quote, Sheet, Steps, Tally } from './parts.tsx';
+import { useRun } from './data.ts';
+import { LetterText } from './letter.tsx';
+import { Hole, Loading, OpenPage, Pair, Sheet, Steps, Tally } from './parts.tsx';
 
 type Stage = 'gap' | 'asked' | 'closed' | 'letter';
 
-function OpenPage({ page, index, total }: { page: Page; index: number; total: number }) {
-  return (
-    <div class="opened">
-      <article class="paper" aria-label={page.title}>
-        <div class="fax">
-          <span>{page.stamp}</span>
-          <span>{page.from.toUpperCase()}</span>
-          <span>{faxNumber(index, total)}</span>
-        </div>
-        <pre class="typed">
-          <Highlighted text={page.text} quotes={page.proves.map((item) => item.quote)} />
-        </pre>
-      </article>
-      <div>
-        <h3>What this page proves</h3>
-        {page.proves.length === 0 ? (
-          <p class="soft">Nothing about the patient’s health. It counts as no evidence.</p>
-        ) : (
-          <ul class="facts">
-            {page.proves.map((item) => (
-              <li key={item.kind}>
-                <strong>{EVIDENCE[item.kind].label}</strong>
-                <br />
-                <span class="soft">{item.detail}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-    </div>
-  );
-}
-
 function Why({ run }: { run: CaseRun }) {
-  const topic = useTopic(run.topic);
-  if (!topic.value) return <Loading error={topic.error} />;
-  const { lost, won, kinds, name } = topic.value;
-  const facts = kinds.find((item) => item.kind === run.gap.kind);
-  if (!facts) return null;
+  const { lost, lostWithout, lostLikeThis, wonLikeThis } = run.gap;
+  const first = run.person.split(' ')[0];
   return (
     <section>
       <h2>Why this page</h2>
-      <div class="why">
-        <div>
-          <p>
-            <strong>
-              {facts.lostWithout} of the {lost} lost appeals for {name}
-            </strong>{' '}
-            had the same hole. The independent reviewer wrote that the file did not show it.
-          </p>
-          <Tally gone={facts.lostWithout} total={lost} />
-          <p class="soft">
-            Reviewers pointed to it in {percent(facts.wonShown, won)} of the {won} appeals that won, and in{' '}
-            {percent(facts.lostShown, lost)} of those that lost.
-          </p>
-        </div>
-        <div>
-          {run.gap.precedents.slice(0, 2).map((item) => (
-            <Quote key={item.id} text={item.quote} id={item.id} year={item.year} about={item.condition} />
-          ))}
-          <AlsoWorth rest={run.before.slice(1, 3)} />
-        </div>
-      </div>
+      <p>
+        Of the {lost} lost appeals for {run.topicName}, <strong>{lostWithout} had the same hole</strong>: the
+        independent reviewer wrote that the file did not show it.
+      </p>
+      <Tally gone={lostWithout} total={lost} />
+      <h3 style="margin-top:34px">The two decisions closest to {first}’s file</h3>
+      <Pair lost={lostLikeThis[0]} won={wonLikeThis[0]} />
     </section>
   );
 }
@@ -83,14 +34,7 @@ function Letter({ run }: { run: CaseRun }) {
         Each sentence stands on a page of the file or on a real decision. A sentence without a source is refused before
         anyone reads it.
       </p>
-      <ol>
-        {run.letter.map((sentence) => (
-          <li key={sentence.text}>
-            <span class="typed">{sentence.text}</span>
-            <span class="sources">{sentence.sources.map(title).join(', ')}</span>
-          </li>
-        ))}
-      </ol>
+      <LetterText letter={run.letter} nameOf={title} />
     </section>
   );
 }
@@ -207,6 +151,9 @@ export function CaseScreen({ id, next }: { id: string; next: { label: string; go
               index={index}
               total={total}
               fresh={page.added}
+              quotes={
+                page.added ? page.proves.filter((item) => item.kind === run.gap.kind).map((item) => item.quote) : []
+              }
               open={open === page.id}
               onOpen={() => setOpen(open === page.id ? null : page.id)}
             />
@@ -259,7 +206,9 @@ export function CaseScreen({ id, next }: { id: string; next: { label: string; go
       <Why run={run} />
       <section>
         <h2>What the agents did</h2>
-        <p>Each step is a turn in Meko, with its reason, its sources and its cost.</p>
+        <p>
+          Each step is a turn in Meko, with its reason, its sources and its cost. Open one to read its decision trace.
+        </p>
         <Steps steps={run.steps} />
       </section>
     </>

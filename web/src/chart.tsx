@@ -27,6 +27,16 @@ export function LearningChart({ evaluation }: { evaluation: Evaluation }) {
       ? [{ label: `${modelAlone.model} without`, second: 'the shared memory', value: modelAlone.firstThree }]
       : []),
   ];
+  // The three labels sit beside their lines, at least 40 units apart.
+  const placed = [
+    { key: 'memory', at: y(last.firstThree) },
+    ...levels.map((level) => ({ key: level.label, at: y(level.value) })),
+  ].sort((a, b) => a.at - b.at);
+  const middle = placed[Math.floor(placed.length / 2)].at;
+  const labelAt = (key: string): number => {
+    const index = placed.findIndex((label) => label.key === key);
+    return middle + (index - Math.floor(placed.length / 2)) * 46;
+  };
   const show = (value: number) => `${Math.round(value * 100)}%`;
   const picked = at === null ? null : curve[at];
   const move = (event: PointerEvent) => {
@@ -85,9 +95,14 @@ export function LearningChart({ evaluation }: { evaluation: Evaluation }) {
               stroke-width="1.6"
               stroke-dasharray="5 4"
             />
-            <text x={W - RIGHT + 14} y={y(level.value) - 3} font-size="14.5" fill="#59616d">
+            <path
+              d={`M${W - RIGHT + 2} ${y(level.value)}L${W - RIGHT + 12} ${labelAt(level.label)}`}
+              stroke="#8a929e"
+              fill="none"
+            />
+            <text x={W - RIGHT + 18} y={labelAt(level.label) - 3} font-size="14.5" fill="#59616d">
               {level.label}
-              <tspan x={W - RIGHT + 14} dy="17">
+              <tspan x={W - RIGHT + 18} dy="17">
                 {level.second}: {show(level.value)}
               </tspan>
             </text>
@@ -108,9 +123,14 @@ export function LearningChart({ evaluation }: { evaluation: Evaluation }) {
             stroke-width="2"
           />
         ))}
-        <text x={W - RIGHT + 14} y={y(last.firstThree) - 3} font-size="15.5" font-weight="700" fill="#14171c">
+        <path
+          d={`M${W - RIGHT + 8} ${y(last.firstThree)}L${W - RIGHT + 14} ${labelAt('memory')}`}
+          stroke="#1b4fd6"
+          fill="none"
+        />
+        <text x={W - RIGHT + 18} y={labelAt('memory') - 3} font-size="15.5" font-weight="700" fill="#14171c">
           With the shared
-          <tspan x={W - RIGHT + 14} dy="18">
+          <tspan x={W - RIGHT + 18} dy="18">
             memory: {show(last.firstThree)}
           </tspan>
         </text>

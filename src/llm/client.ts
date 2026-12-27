@@ -4,6 +4,8 @@ export interface ChatRequest {
   model?: string;
   system: string;
   user: string;
+  /** A picture to read along with the text, as a data URL. */
+  image?: string;
   maxTokens?: number;
   /** Lets the model reason before it answers. Slower and better. */
   thinking?: boolean;
@@ -45,7 +47,15 @@ export async function chatJson<T>(request: ChatRequest, config: ModelConfig = co
           model: request.model ?? config.model,
           messages: [
             { role: 'system', content: request.system },
-            { role: 'user', content: request.user },
+            {
+              role: 'user',
+              content: request.image
+                ? [
+                    { type: 'image_url', image_url: { url: request.image } },
+                    { type: 'text', text: request.user },
+                  ]
+                : request.user,
+            },
           ],
           response_format: { type: 'json_object' },
           temperature: attempt === 0 ? 0 : 0.3,

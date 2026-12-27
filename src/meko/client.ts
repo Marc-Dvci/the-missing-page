@@ -154,7 +154,7 @@ export class Meko {
       const form = new FormData();
       for (const [name, value] of Object.entries(ticket.fields ?? {})) form.append(name, value);
       form.append('file', new Blob([bytes]), filename);
-      const stored = await this.fetch(ticket.url, { method: 'POST', body: form });
+      const stored = await this.send(ticket.url, { method: 'POST', body: form });
       if (!stored.ok) throw new MekoError('UPLOAD', `storage answered ${stored.status}`);
     }
     return ticket.key;

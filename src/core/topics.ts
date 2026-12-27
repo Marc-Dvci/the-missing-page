@@ -3,6 +3,7 @@
  * "wegovy", "semaglutide [wegovy]" and "semaglutide 2.4 mg injection" are one topic.
  */
 import type { Decision } from './evidence.ts';
+import { OTHER_NAMES, sameTreatment, shownGroup, shownName } from './names.ts';
 
 /** The smallest number of decisions a topic needs before it may speak for itself. */
 export const MIN_TOPIC = 25;
@@ -24,7 +25,7 @@ function cleanName(value: string): string {
 export function treatmentNames(value: string): string[] {
   const inside = [...value.matchAll(/[[(]([^\])]+)[\])]/g)].flatMap((match) => match[1].split(/[,;/]/));
   const names = [value.replace(/[[(][^\])]*[\])]?/g, ' '), ...inside].map(cleanName);
-  return [...new Set(names.filter((name) => name.length >= 3))];
+  return [...new Set(names.filter((name) => name.length >= 3).map(sameTreatment))];
 }
 
 export interface Topic {
@@ -50,8 +51,6 @@ const slug = (value: string): string =>
     .replace(/^-|-$/g, '');
 
 export const groupId = (group: string): string => `group-${slug(group)}`;
-
-const title = (value: string): string => value.replace(/(^|[\s-])[a-z]/g, (letter) => letter.toUpperCase());
 
 /** Follows spelling links to one representative. */
 class Links {
@@ -115,7 +114,7 @@ export function buildTopics(decisions: readonly Named[]): TopicMap {
   const lookup = new Map<string, string>();
   for (const { group } of decisions) {
     const id = groupId(group);
-    if (!topics.has(id)) topics.set(id, { id, name: group.replace(' / ', ': '), names: [], group, parent: null });
+    if (!topics.has(id)) topics.set(id, { id, name: shownGroup(group), names: [], group, parent: null });
   }
   for (const [root, names] of members) {
     if ((size.get(root) ?? 0) < MIN_TOPIC) continue;
@@ -126,7 +125,7 @@ export function buildTopics(decisions: readonly Named[]): TopicMap {
     const id = slug(first);
     topics.set(id, {
       id,
-      name: second && (count.get(second) ?? 0) >= 5 ? `${title(first)} (${title(second)})` : title(first),
+      name: shownName(id, first, second && (count.get(second) ?? 0) >= 5 ? second : undefined),
       names: byUse,
       group,
       parent: groupId(group),
@@ -143,4 +142,20 @@ export function topicOf(map: TopicMap, { treatment, group }: Named): string {
     if (id) return id;
   }
   return groupId(group);
+}
+
+/**
+ * The topic of a treatment written in anyone's words, such as "MRI of the lumbar spine without contrast": an exact
+ * spelling first, then the longest known spelling inside it. Null when nothing matches.
+ */
+export function findTopic(map: TopicMap, treatment: string): string | null {
+  const names = treatmentNames(treatment);
+  for (const name of names) {
+    const id = map.lookup.get(name);
+    if (id) return id;
+  }
+  const inside = [...map.lookup.keys(), ...OTHER_NAMES.keys()]
+    .filter((known) => names.some((name) => ` ${name} `.includes(` ${known} `)))
+    .sort((a, b) => b.length - a.length);
+  return inside.length > 0 ? (map.lookup.get(sameTreatment(inside[0])) ?? null) : null;
 }

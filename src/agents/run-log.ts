@@ -4,7 +4,9 @@ import type { EvidenceKind } from '../core/evidence.ts';
 import type { Suggestion } from '../core/gap.ts';
 import type { Leak } from '../core/lesson.ts';
 import type { CheckedSentence } from '../core/letter.ts';
+import type { Alike, Statement } from '../db/ledger.ts';
 import type { PackName } from '../meko/client.ts';
+import type { Learned } from './learn.ts';
 
 export type AgentName = 'reader' | 'librarian' | 'examiner' | 'clinic' | 'writer' | 'learner';
 
@@ -18,7 +20,8 @@ export const MAY_OPEN: Record<AgentName, readonly PackName[]> = {
   learner: ['patient', 'next-patient', 'decisions'],
 };
 
-export interface MekoCall {
+/** One call to a Meko tool, or one statement on YugabyteDB. */
+export interface Call {
   tool: string;
   pack: PackName;
   ms: number;
@@ -27,6 +30,19 @@ export interface MekoCall {
   hint?: string;
   results?: { source: string; text: string; score?: number }[];
   note?: string;
+  statement?: Statement;
+}
+
+/** The decision trace of one step, read back from Meko after the run. */
+export interface Recorded {
+  plan: string[];
+  /** Each phase Meko logged, with its own timing. */
+  phases: { name: string; ms: number; detail: string }[];
+  /** Documents its search returned, with their scores. */
+  found: { document: string; score: number }[];
+  /** Statements Meko itself ran on YugabyteDB for this step. */
+  queries: number;
+  queryMs: number;
 }
 
 export interface Step {
@@ -35,10 +51,11 @@ export interface Step {
   /** One or two sentences a patient can read. */
   summary: string;
   reasoning: string;
-  calls: MekoCall[];
+  calls: Call[];
   tokens: { input: number; output: number };
   /** Where this step is recorded in Meko. */
   trace?: { conversation: string; message: string; pack: PackName };
+  recorded?: Recorded;
 }
 
 export interface Page {
@@ -52,13 +69,7 @@ export interface Page {
   added?: boolean;
 }
 
-export interface Precedent {
-  id: string;
-  year: number;
-  condition: string;
-  quote: string;
-  page?: string;
-}
+export type Precedent = Alike;
 
 export interface CaseRun {
   id: string;
@@ -74,15 +85,19 @@ export interface CaseRun {
   pages: Page[];
   before: Suggestion[];
   after: Suggestion[];
-  gap: { kind: EvidenceKind; ask: string; askWhom: string; because: string; precedents: Precedent[] };
-  request_: { to: string; text: string };
-  search: {
-    query: string;
-    before: string;
-    after: string | null;
-    outcome: string | null;
-    scores: [number, number] | null;
+  gap: {
+    kind: EvidenceKind;
+    ask: string;
+    askWhom: string;
+    /** Lost appeals for this treatment, and how many of them had the same hole. */
+    lost: number;
+    lostWithout: number;
+    /** Files like this one that lost without the page, and that won with it. */
+    lostLikeThis: Precedent[];
+    wonLikeThis: Precedent[];
   };
+  request_: { to: string; text: string };
+  search: { query: string; before: string } & Partial<Learned>;
   /** A lesson another patient shared, when one fits. */
   helpedBy: { lesson: string } | null;
   letter: CheckedSentence[];

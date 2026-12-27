@@ -1,17 +1,15 @@
 /** The site on Cloudflare: static files plus the small API. Counts live in one Durable Object, so limits hold. */
 import { DurableObject } from 'cloudflare:workers';
 import type { Archive } from '../src/core/archive.ts';
+import type { TopicSummary } from '../src/core/card.ts';
 import { type PackedArchive, unpackArchive } from '../src/core/store.ts';
 import { Budget, Meko } from '../src/meko/client.ts';
 import { type Counter, createApp } from '../src/server/app.ts';
-import { readWithModel } from '../src/server/model.ts';
+import { type ModelEnv, modelsFrom } from '../src/server/model.ts';
 
-interface Env {
+interface Env extends ModelEnv {
   ASSETS: Fetcher;
   COUNTS: DurableObjectNamespace<Counts>;
-  MODEL_API_KEY?: string;
-  MODEL_BASE_URL?: string;
-  MODEL_NAME?: string;
   MEKO_API_KEY?: string;
   MEKO_DECISIONS?: string;
 }
@@ -46,7 +44,7 @@ export default {
     const counter: Counter = {
       add: (name, seconds) => env.COUNTS.get(env.COUNTS.idFromName('all')).add(name, seconds),
     };
-    const limits = { turns: 0, memoryAdds: 0, contextSearches: 1, memorySearches: 0, knowledgeSearches: 0 };
+    const limits = { turns: 0, memoryAdds: 0, contextSearches: 3, memorySearches: 0, knowledgeSearches: 0 };
     const app = createApp({
       counter,
       archive: () => {
@@ -55,7 +53,9 @@ export default {
           .then(unpackArchive);
         return archive;
       },
-      ...(env.MODEL_API_KEY ? { read: readWithModel({ ...env }) } : {}),
+      topic: async (id) =>
+        (await env.ASSETS.fetch(new URL(`/data/topics/${id}.json`, request.url))).json<TopicSummary>(),
+      ...(env.MODEL_API_KEY ? modelsFrom({ ...env }) : {}),
       ...(env.MEKO_API_KEY && env.MEKO_DECISIONS
         ? {
             meko: {

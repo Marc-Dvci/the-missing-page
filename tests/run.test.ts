@@ -3,15 +3,16 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { FIND_PAGE, PLAN_SEARCH, READ_PAGE, WRITE_LESSON, WRITE_LETTER } from '../src/agents/prompts.ts';
 import { type CaseFile, runCase } from '../src/agents/run.ts';
 import { buildArchive } from '../src/core/archive.ts';
-import { groupByTopic, summarise } from '../src/core/card.ts';
+import { cardQuestion, groupByTopic, summarise } from '../src/core/card.ts';
 import { Budget, Meko, type PackName } from '../src/meko/client.ts';
-import { decision, many } from './helpers.ts';
+import { decision, ledgerOf, many } from './helpers.ts';
 
 const decisions = [
   ...many(20, () => decision('won', { present: ['tried_failed', 'lab'] })),
   ...many(20, () => decision('lost', { present: ['lab'], missing: ['tried_failed'] })),
 ];
 const archive = buildArchive(decisions);
+const { ledger } = await ledgerOf(decisions, archive);
 const summaries = new Map(
   [...groupByTopic(archive, decisions)].map(([id, list]) => [id, summarise(archive, id, list)]),
 );
@@ -47,6 +48,10 @@ interface Script {
   drafts?: string[];
   letter?: unknown[];
   quality?: string[];
+  /** Whether the shared memory holds the card of this treatment. */
+  known?: boolean;
+  /** How many looks at the search log come back without the new search. */
+  lag?: number;
 }
 
 /** Stands in for the two services this project does not own. */
@@ -55,6 +60,8 @@ function network({
   drafts = ['A pharmacy record proves an earlier treatment.'],
   letter,
   quality = ['low'],
+  known = true,
+  lag = 0,
 }: Script) {
   const tools: { name: string; args: Record<string, unknown> }[] = [];
   const letters = [...(letter ?? [[{ text: 'My LDL was 128 mg/dL.', sources: ['lab'] }]])];
@@ -78,9 +85,17 @@ function network({
     if (name === 'conversation_create') return { id: `conversation-${tools.length}` };
     if (name === 'conversation_add_message') return { message_id: `message-${tools.length}` };
     if (name === 'context_search')
-      return { match_quality: grades.shift() ?? 'high', results: { knowledge_base: [{ chunk_text: 'passage' }] } };
-    if (name === 'selflearning_query_log')
-      return { rows: [{ id: 'log-1', query: tools.find((tool) => tool.name === 'context_search')?.args.query }] };
+      return {
+        match_quality: grades.shift() ?? 'high',
+        results: { knowledge_base: [{ chunk_text: known ? `# ${args.query}` : 'another card' }] },
+      };
+    if (name === 'selflearning_query_log') {
+      const asked = tools.filter((tool) => tool.name === 'selflearning_query_log').length;
+      const query = tools.find((tool) => tool.name === 'context_search')?.args.query;
+      const row = (id: string, at: number) => ({ id, query, searched_at: new Date(at).toISOString() });
+      // The log lags behind, and already holds the same words from an hour ago.
+      return { rows: [...(asked > lag ? [row('log-now', Date.now())] : []), row('log-old', Date.now() - 3_600_000)] };
+    }
     if (name === 'selflearning_verify')
       return { outcome: 'improved', before: { best_score: 0.2 }, after: { band: 'high', best_score: 0.9 } };
     if (name === 'memory_get_all') return { promoted_memories: lessons.map((data) => ({ data })) };
@@ -119,6 +134,7 @@ const run = (share = true, file = FILE) =>
     }),
     packs: PACKS,
     archive,
+    ledger,
     summaries,
     model: 'test-model',
     share: async () => share,
@@ -159,9 +175,44 @@ describe('a whole case', () => {
     expect(tools.filter((tool) => tool.name === 'selflearning_verify')).toHaveLength(1);
   });
 
+  it('waits for the search log, and never replays an older search', async () => {
+    const tools = network({ lag: 3 });
+    await run();
+    expect(tools.find((tool) => tool.name === 'selflearning_verify')?.args.log_id).toBe('log-now');
+  });
+
+  it('is not fooled by a strong match on another treatment’s card', async () => {
+    const tools = network({ quality: ['high'], known: false });
+    await run();
+    expect(tools.some((tool) => tool.name === 'selflearning_verify')).toBe(true);
+  });
+
+  it('stores the SQL behind every count in the decision trace', async () => {
+    const tools = network({});
+    const result = await run();
+    const turn = tools.find(
+      (tool) => tool.name === 'conversation_add_message' && tool.args.input === 'Which page is missing?',
+    );
+    const { sql } = JSON.parse(String(turn?.args.metadata)) as { sql: { purpose: string; text: string }[] };
+    expect(sql.map((item) => item.purpose)).toEqual([
+      'count what lost files lacked',
+      'find lost files with the same hole',
+      'find won files that had the page',
+    ]);
+    expect(sql[0].text).toContain('FROM finding');
+    expect(result.gap).toMatchObject({ lost: 20, lostWithout: 20 });
+  });
+
+  it('shows one file that lost without the page and one that won with it', async () => {
+    network({});
+    const { gap } = await run();
+    expect(gap.lostLikeThis[0].quote).toMatch(/no documentation of tried_failed/);
+    expect(gap.wonLikeThis[0]).toMatchObject({ won: true });
+  });
+
   it('writes no card when the memory already knows the treatment', async () => {
     const tools = network({ quality: ['high'] });
-    expect((await run()).search).toMatchObject({ before: 'high', after: null });
+    expect((await run()).search).toEqual({ before: 'high', query: cardQuestion('Evolocumab (Repatha)') });
     expect(tools.some((tool) => tool.name === 'selflearning_verify')).toBe(false);
   });
 

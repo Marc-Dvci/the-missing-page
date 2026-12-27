@@ -20,7 +20,7 @@ describe('summarise', () => {
   });
 
   it('keeps a few decisions as examples, with the page that would have helped', () => {
-    expect(summary.kinds[0].gaps).toHaveLength(4);
+    expect(summary.kinds[0].gaps).toHaveLength(12);
     expect(summary.kinds[0].gaps[0]).toMatchObject({ page: 'a note on tried_failed', year: 2022 });
   });
 
@@ -38,7 +38,9 @@ describe('writeCard', () => {
 
   it('gives each count with a real decision number and the reviewer’s words', () => {
     expect(card).toMatch(/missing in 12 of 20 lost appeals \(60%\)/);
-    expect(card).toMatch(/Decision MN22-\d+ \(2022\): "there is no documentation of tried_failed in the record"/);
+    expect(card).toMatch(
+      /Decision MN22-\d+ \(2022\): "there is no documentation of tried_failed in the record submitted for this review"/,
+    );
   });
 
   it('lists the guidelines reviewers relied on', () => {

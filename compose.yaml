@@ -1,0 +1,16 @@
+name: the-missing-page
+
+services:
+  db:
+    image: yugabytedb/yugabyte:2025.2.9.1-b3
+    command: ["bin/yugabyted", "start", "--background=false", "--ui=false"]
+    ports: ["127.0.0.1:5433:5433"]
+    volumes: ["db:/root/var"]
+    healthcheck:
+      test: ["CMD-SHELL", "bin/ysqlsh -h $$(hostname) -c 'SELECT 1'"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  db:

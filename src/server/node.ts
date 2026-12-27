@@ -2,10 +2,11 @@
 import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize, resolve } from 'node:path';
+import type { TopicSummary } from '../core/card.ts';
 import { type PackedArchive, unpackArchive } from '../core/store.ts';
 import { Budget, Meko } from '../meko/client.ts';
 import { ALLOWANCE, type Counter, createApp } from './app.ts';
-import { readWithModel } from './model.ts';
+import { modelsFrom } from './model.ts';
 
 const ROOT = resolve('dist');
 const TYPES: Record<string, string> = {
@@ -33,14 +34,15 @@ const archive = unpackArchive(JSON.parse(readFileSync(join(ROOT, 'data/archive.j
 const limits = {
   turns: 0,
   memoryAdds: 0,
-  contextSearches: ALLOWANCE.asksForEver,
+  contextSearches: ALLOWANCE.ask.ever + 3 * ALLOWANCE.learn.ever,
   memorySearches: 0,
   knowledgeSearches: 0,
 };
 const app = createApp({
   archive: async () => archive,
+  topic: async (id) => JSON.parse(readFileSync(join(ROOT, `data/topics/${id}.json`), 'utf8')) as TopicSummary,
   counter: memoryCounter(),
-  ...(MODEL_API_KEY ? { read: readWithModel(process.env) } : {}),
+  ...(MODEL_API_KEY ? modelsFrom(process.env) : {}),
   ...(MEKO_API_KEY && MEKO_DECISIONS
     ? { meko: { client: new Meko({ apiKey: MEKO_API_KEY, budget: new Budget(limits) }), decisions: MEKO_DECISIONS } }
     : {}),
@@ -53,6 +55,7 @@ createServer(async (request, response) => {
     for await (const chunk of request) chunks.push(chunk as Buffer);
     const answer = await app.request(url.pathname, {
       method: request.method ?? 'GET',
+      headers: { 'content-type': request.headers['content-type'] ?? 'text/plain' },
       ...(chunks.length > 0 ? { body: Buffer.concat(chunks) } : {}),
     });
     response.writeHead(answer.status, Object.fromEntries(answer.headers));

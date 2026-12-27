@@ -48,13 +48,13 @@ export const EVIDENCE = {
   },
   conservative: {
     label: 'Simpler care tried first, with dates',
-    ask: 'the therapy, exercise or programme records, with start and end dates',
-    from: 'the therapist or programme that provided it',
+    ask: 'the therapy, exercise or program records, with start and end dates',
+    from: 'the therapist or program that provided it',
   },
   lower_level: {
     label: 'Why a less intensive setting is not enough',
     ask: 'a statement of what outpatient care was tried and why it failed or was unsafe',
-    from: 'the outpatient therapist or programme',
+    from: 'the outpatient therapist or program',
   },
   safety: {
     label: 'The danger without it',
@@ -89,7 +89,7 @@ export const EVIDENCE = {
   plan: {
     label: 'A treatment plan with goals',
     ask: 'a plan stating the goal, how progress is measured and how long it will last',
-    from: 'the treating doctor or programme',
+    from: 'the treating doctor or program',
   },
   dose: {
     label: 'Why this dose or quantity',
@@ -166,6 +166,9 @@ export interface Gap extends Finding {
 
 /** One real appeal decision, read into evidence. */
 export interface Decision {
+  /** Unique. A few decisions share a published number. */
+  key: string;
+  /** The number the state publishes. */
   id: string;
   year: number;
   outcome: Outcome;

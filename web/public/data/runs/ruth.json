@@ -1,0 +1,1212 @@
+{
+ "id": "ruth",
+ "person": "Ruth Alvarez",
+ "age": 61,
+ "request": "Repatha",
+ "topic": "evolocumab",
+ "topicName": "Evolocumab (Repatha)",
+ "plan": "Westmere Health Plan",
+ "clinic": "Harbor Street Cardiology",
+ "ranAt": "2026-12-27T17:26:30.247Z",
+ "model": "qwen4-max",
+ "pages": [
+  {
+   "file": "01-denial.md",
+   "title": "Denial letter",
+   "from": "Westmere Health Plan",
+   "stamp": "DEC 08 2026 16:12",
+   "id": "01-denial",
+   "text": "WESTMERE HEALTH PLAN\nPharmacy Review Department\n\nDecember 8, 2026\n\nRuth Alvarez\nMember ID WHP-4471-0926\n\nRe: Repatha (evolocumab) 140 mg/mL SureClick, one injection every 2 weeks\n\nDear Ruth Alvarez,\n\nWe have denied the request for the medicine named above. After review, our medical director found that it is not medically necessary. The information we received does not show that our criteria for this medicine are met.\n\nIf you disagree, you or your doctor may send us an appeal with any additional information within 180 days. You may also ask for an Independent Medical Review.\n\nPharmacy Review Department\nWestmere Health Plan",
+   "proves": []
+  },
+  {
+   "file": "02-doctor-letter.md",
+   "title": "Letter from the cardiologist",
+   "from": "Harbor Street Cardiology",
+   "stamp": "NOV 10 2026 09:41",
+   "id": "02-doctor-letter",
+   "text": "HARBOR STREET CARDIOLOGY\n\nNovember 10, 2026\n\nTo: Westmere Health Plan, Pharmacy Review\nRe: Ruth Alvarez, Repatha (evolocumab)\n\nI am the treating cardiologist for Ruth Alvarez, age 61. She had a heart attack in June 2026 and received a stent in the left anterior descending artery. She has established atherosclerotic cardiovascular disease.\n\nHer LDL cholesterol was 128 mg/dL on October 28, 2026, on atorvastatin 80 mg daily. For a patient at this level of risk it should be below 70 mg/dL.\n\nI am requesting Repatha 140 mg every 2 weeks to reduce her risk of another heart attack.\n\nNgozi Okafor, MD, FACC",
+   "proves": [
+    {
+     "kind": "history",
+     "detail": "June 2026 myocardial infarction with LAD stent placement",
+     "quote": "She had a heart attack in June 2026 and received a stent in the left anterior descending artery."
+    },
+    {
+     "kind": "lab",
+     "detail": "LDL 128 mg/dL on 10/28/2026 despite atorvastatin 80 mg",
+     "quote": "Her LDL cholesterol was 128 mg/dL on October 28, 2026, on atorvastatin 80 mg daily."
+    },
+    {
+     "kind": "diagnosis",
+     "detail": "Established atherosclerotic cardiovascular disease confirmed by treating cardiologist",
+     "quote": "She has established atherosclerotic cardiovascular disease."
+    },
+    {
+     "kind": "specialist",
+     "detail": "Treating cardiologist Ngozi Okafor, MD, FACC, manages her care",
+     "quote": "I am the treating cardiologist for Ruth Alvarez, age 61."
+    }
+   ]
+  },
+  {
+   "file": "03-discharge.md",
+   "title": "Hospital discharge summary",
+   "from": "St. Brendan Hospital",
+   "stamp": "JUN 17 2026 11:05",
+   "id": "03-discharge",
+   "text": "ST. BRENDAN HOSPITAL\nDischarge summary\n\nPatient: Ruth Alvarez, 61, female\nAdmitted June 14, 2026. Discharged June 17, 2026.\n\nDiagnosis: ST-elevation myocardial infarction. Coronary artery disease.\nProcedure: Drug-eluting stent to the left anterior descending artery, June 14, 2026.\nOther conditions: hypertension. Family history: father died of a heart attack at 54.\n\nDischarge medicines: aspirin 81 mg, ticagrelor 90 mg twice daily, atorvastatin 80 mg, metoprolol 50 mg.\nFollow-up: cardiology within two weeks.",
+   "proves": [
+    {
+     "kind": "diagnosis",
+     "detail": "STEMI and coronary artery disease diagnosed during June 2026 admission",
+     "quote": "Diagnosis: ST-elevation myocardial infarction. Coronary artery disease."
+    },
+    {
+     "kind": "visit_notes",
+     "detail": "Admitted June 14–17, 2026; drug-eluting stent placed in LAD",
+     "quote": "Procedure: Drug-eluting stent to the left anterior descending artery, June 14, 2026."
+    },
+    {
+     "kind": "comorbidity",
+     "detail": "Coexisting hypertension complicates coronary disease",
+     "quote": "Other conditions: hypertension."
+    },
+    {
+     "kind": "history",
+     "detail": "Father died of myocardial infarction at age 54",
+     "quote": "Family history: father died of a heart attack at 54."
+    }
+   ]
+  },
+  {
+   "file": "04-lipid-panel.md",
+   "title": "Cholesterol blood test",
+   "from": "Harbor Street Cardiology",
+   "stamp": "OCT 29 2026 08:20",
+   "id": "04-lipid-panel",
+   "text": "LABORATORY REPORT\nOrdered by: Ngozi Okafor, MD\n\nPatient: Ruth Alvarez\nCollected: October 28, 2026, 07:55, fasting\n\nTotal cholesterol     204 mg/dL\nHDL cholesterol        46 mg/dL\nLDL cholesterol       128 mg/dL     (high)\nTriglycerides         150 mg/dL",
+   "proves": [
+    {
+     "kind": "lab",
+     "detail": "Fasting lipid panel 10/28/2026: LDL 128 mg/dL flagged high, total 204",
+     "quote": "LDL cholesterol       128 mg/dL     (high)"
+    }
+   ]
+  },
+  {
+   "file": "05-visit-note.md",
+   "title": "Visit note",
+   "from": "Harbor Street Cardiology",
+   "stamp": "NOV 03 2026 15:37",
+   "id": "05-visit-note",
+   "text": "HARBOR STREET CARDIOLOGY\nVisit note, November 3, 2026\n\nRuth Alvarez, 61. Four and a half months after myocardial infarction with stent.\nFeels well. Walks 30 minutes a day. No chest pain. Blood pressure 124/78.\nTakes atorvastatin 80 mg every evening, no missed doses. No muscle pain.\nLDL 128 mg/dL on October 28. Target is below 70.\nPlan: request Repatha. Repeat lipid panel in 12 weeks.\n\nNgozi Okafor, MD",
+   "proves": [
+    {
+     "kind": "lab",
+     "detail": "LDL 128 mg/dL on Oct 28, 2026; target below 70",
+     "quote": "LDL 128 mg/dL on October 28. Target is below 70."
+    },
+    {
+     "kind": "history",
+     "detail": "Myocardial infarction with stent placement about 4.5 months before visit",
+     "quote": "Four and a half months after myocardial infarction with stent."
+    },
+    {
+     "kind": "visit_notes",
+     "detail": "Nov 3, 2026 cardiology visit: asymptomatic, BP 124/78, walks daily",
+     "quote": "Feels well. Walks 30 minutes a day. No chest pain. Blood pressure 124/78."
+    }
+   ]
+  },
+  {
+   "file": "06-medication-list.md",
+   "title": "Medication list",
+   "from": "Harbor Street Cardiology",
+   "stamp": "NOV 03 2026 15:38",
+   "id": "06-medication-list",
+   "text": "HARBOR STREET CARDIOLOGY\nCurrent medicines, November 3, 2026\n\nRuth Alvarez\n\nAspirin 81 mg, once daily\nTicagrelor 90 mg, twice daily\nAtorvastatin 80 mg, once daily in the evening\nMetoprolol succinate 50 mg, once daily",
+   "proves": []
+  },
+  {
+   "file": "clinic/pharmacy-history.md",
+   "title": "Pharmacy fill history",
+   "from": "Alder Pharmacy",
+   "stamp": "JUN 24 2026 10:02",
+   "id": "pharmacy-history",
+   "text": "ALDER PHARMACY\nFill history, January 1 to June 24, 2026\n\nPatient: Ruth Alvarez\n\nAtorvastatin 80 mg, 30 tablets       Jan 6, Feb 5, Mar 7, Apr 6, May 6, Jun 5\nEzetimibe 10 mg, 30 tablets          Jan 6, Feb 5, Mar 7, Apr 6\nMetoprolol succinate 50 mg           Jun 18\n\nPharmacist's note, May 6: ezetimibe stopped by the prescriber, Dr. Paul Reyes. LDL 121 mg/dL after 16 weeks of ezetimibe together with atorvastatin 80 mg; target not reached.",
+   "proves": [
+    {
+     "kind": "tried_failed",
+     "detail": "Ezetimibe 10 mg stopped after 16 weeks; LDL target not reached",
+     "quote": "ezetimibe stopped by the prescriber, Dr. Paul Reyes. LDL 121 mg/dL after 16 weeks of ezetimibe together with atorvastatin 80 mg; target not reached."
+    },
+    {
+     "kind": "lab",
+     "detail": "LDL 121 mg/dL on atorvastatin 80 mg plus ezetimibe",
+     "quote": "LDL 121 mg/dL after 16 weeks of ezetimibe together with atorvastatin 80 mg; target not reached."
+    }
+   ],
+   "added": true
+  }
+ ],
+ "before": [
+  {
+   "kind": "tried_failed",
+   "share": 0.3904205615281404,
+   "lostWithout": 31
+  },
+  {
+   "kind": "cannot_take",
+   "share": 0.0895276616355913,
+   "lostWithout": 7
+  },
+  {
+   "kind": "baseline",
+   "share": 0.024018550582628594,
+   "lostWithout": 2
+  },
+  {
+   "kind": "conservative",
+   "share": 0.01714743036572262,
+   "lostWithout": 1
+  },
+  {
+   "kind": "dose",
+   "share": 0.012513125149623923,
+   "lostWithout": 1
+  },
+  {
+   "kind": "severity",
+   "share": 0.010456137225318317,
+   "lostWithout": 0
+  },
+  {
+   "kind": "benefit",
+   "share": 0.0067543718022236195,
+   "lostWithout": 0
+  },
+  {
+   "kind": "alternatives",
+   "share": 0.005410401019948,
+   "lostWithout": 0
+  },
+  {
+   "kind": "imaging",
+   "share": 0.0031700785560386823,
+   "lostWithout": 0
+  },
+  {
+   "kind": "function",
+   "share": 0.002402333854813297,
+   "lostWithout": 0
+  },
+  {
+   "kind": "plan",
+   "share": 0.001820540372013785,
+   "lostWithout": 0
+  },
+  {
+   "kind": "safety",
+   "share": 0.0007432481335285636,
+   "lostWithout": 0
+  },
+  {
+   "kind": "lower_level",
+   "share": 0.0004927150548110702,
+   "lostWithout": 0
+  },
+  {
+   "kind": "emergency",
+   "share": 0.0002644515830906874,
+   "lostWithout": 0
+  },
+  {
+   "kind": "network",
+   "share": 0.00004453921399422103,
+   "lostWithout": 0
+  }
+ ],
+ "after": [
+  {
+   "kind": "cannot_take",
+   "share": 0.0895276616355913,
+   "lostWithout": 7
+  },
+  {
+   "kind": "baseline",
+   "share": 0.024018550582628594,
+   "lostWithout": 2
+  },
+  {
+   "kind": "conservative",
+   "share": 0.01714743036572262,
+   "lostWithout": 1
+  },
+  {
+   "kind": "dose",
+   "share": 0.012513125149623923,
+   "lostWithout": 1
+  },
+  {
+   "kind": "severity",
+   "share": 0.010456137225318317,
+   "lostWithout": 0
+  },
+  {
+   "kind": "benefit",
+   "share": 0.0067543718022236195,
+   "lostWithout": 0
+  },
+  {
+   "kind": "alternatives",
+   "share": 0.005410401019948,
+   "lostWithout": 0
+  },
+  {
+   "kind": "imaging",
+   "share": 0.0031700785560386823,
+   "lostWithout": 0
+  },
+  {
+   "kind": "function",
+   "share": 0.002402333854813297,
+   "lostWithout": 0
+  },
+  {
+   "kind": "plan",
+   "share": 0.001820540372013785,
+   "lostWithout": 0
+  },
+  {
+   "kind": "safety",
+   "share": 0.0007432481335285636,
+   "lostWithout": 0
+  },
+  {
+   "kind": "lower_level",
+   "share": 0.0004927150548110702,
+   "lostWithout": 0
+  },
+  {
+   "kind": "emergency",
+   "share": 0.0002644515830906874,
+   "lostWithout": 0
+  },
+  {
+   "kind": "network",
+   "share": 0.00004453921399422103,
+   "lostWithout": 0
+  }
+ ],
+ "gap": {
+  "kind": "tried_failed",
+  "ask": "a note listing each treatment tried, the dates, and why it was stopped",
+  "askWhom": "the prescribing doctor",
+  "lost": 70,
+  "lostWithout": 31,
+  "lostLikeThis": [
+   {
+    "id": "MN19-30486",
+    "year": 2019,
+    "won": false,
+    "condition": "coronary artery disease",
+    "quote": "This patient's records do not document an adequate trial of multi-drug therapy with maximal statin and ezetimibe",
+    "inCommon": 2
+   },
+   {
+    "id": "MN18-28036",
+    "year": 2018,
+    "won": false,
+    "condition": "coronary artery disease",
+    "quote": "the records do not document a trial of adding ezetimibe, which has been shown to be safe and effective",
+    "inCommon": 2,
+    "page": "note showing ezetimibe was tried and failed to reach LDL goal"
+   },
+   {
+    "id": "MN18-27824",
+    "year": 2018,
+    "won": false,
+    "condition": "coronary artery disease with hyperlipidemia",
+    "quote": "other statin medications, such as pitavastatin and fluvastatin, have lower side effect profiles and have not been documented to be tried or not tolerated",
+    "inCommon": 2,
+    "page": "note documenting trials of pitavastatin and fluvastatin"
+   }
+  ],
+  "wonLikeThis": [
+   {
+    "id": "MN21-35304",
+    "year": 2021,
+    "won": true,
+    "condition": "high cholesterol (established coronary artery disease)",
+    "quote": "He had attempted combination therapy with atorvastatin/ezetimibe at highest doses, but his LDL level did not reach goal.",
+    "inCommon": 2
+   },
+   {
+    "id": "MN19-30856",
+    "year": 2019,
+    "won": true,
+    "condition": "coronary artery disease",
+    "quote": "This patient had tried first line treatments and had significant risk factors that support the use of Repatha.",
+    "inCommon": 2
+   },
+   {
+    "id": "MN18-29632",
+    "year": 2018,
+    "won": true,
+    "condition": "obstructive coronary disease with hyperlipidemia",
+    "quote": "despite maximally tolerated statin medication and a trial of ezetimibe",
+    "inCommon": 2
+   }
+  ]
+ },
+ "request_": {
+  "to": "Harbor Street Cardiology",
+  "text": "Please send one document from the chart of Ruth Alvarez: a note listing each treatment tried, the dates, and why it was stopped. It is needed for the appeal of Repatha."
+ },
+ "search": {
+  "query": "Evolocumab (Repatha) denied by the health plan: what was missing from the files that lost the appeal, and what did winning files show?",
+  "before": "low",
+  "after": "high",
+  "outcome": "improved",
+  "scores": [
+   0,
+   0.8691
+  ]
+ },
+ "helpedBy": null,
+ "letter": [
+  {
+   "text": "I am appealing the December 8, 2026 denial of my request for Repatha 140 mg every two weeks.",
+   "sources": [
+    "01-denial"
+   ],
+   "ok": true
+  },
+  {
+   "text": "The pharmacy fill history, missing before, is attached now; it shows ezetimibe 10 mg filled January through April 2026 alongside atorvastatin 80 mg.",
+   "sources": [
+    "pharmacy-history"
+   ],
+   "ok": true
+  },
+  {
+   "text": "The pharmacist noted my LDL was 121 mg/dL after 16 weeks of ezetimibe with atorvastatin 80 mg, and Dr. Reyes stopped ezetimibe on May 6.",
+   "sources": [
+    "pharmacy-history"
+   ],
+   "ok": true
+  },
+  {
+   "text": "In June 2026 I had a heart attack and received a drug-eluting stent in my left anterior descending artery.",
+   "sources": [
+    "03-discharge",
+    "02-doctor-letter"
+   ],
+   "ok": true
+  },
+  {
+   "text": "On October 28, 2026, my LDL was 128 mg/dL while taking atorvastatin 80 mg every evening with no missed doses; my target is below 70.",
+   "sources": [
+    "04-lipid-panel",
+    "05-visit-note"
+   ],
+   "ok": true
+  },
+  {
+   "text": "In decision MN18-28036, another patient's appeal was lost, the reviewer writing that records \"do not document a trial of adding ezetimibe\"; mine documents four ezetimibe fills.",
+   "sources": [
+    "MN18-28036",
+    "pharmacy-history"
+   ],
+   "ok": true
+  },
+  {
+   "text": "In decision MN21-35304, another patient's appeal was won, and the reviewer wrote that he attempted combination atorvastatin/ezetimibe at highest doses but LDL did not reach goal.",
+   "sources": [
+    "MN21-35304"
+   ],
+   "ok": true
+  },
+  {
+   "text": "My file shows that same pattern: LDL 121 mg/dL on both drugs, and 128 mg/dL on atorvastatin 80 mg alone.",
+   "sources": [
+    "pharmacy-history",
+    "04-lipid-panel",
+    "02-doctor-letter"
+   ],
+   "ok": true
+  },
+  {
+   "text": "Please reconsider my request for Repatha 140 mg every two weeks, which my cardiologist asked for on November 10, 2026.",
+   "sources": [
+    "02-doctor-letter",
+    "01-denial"
+   ],
+   "ok": true
+  }
+ ],
+ "refused": [],
+ "lesson": {
+  "drafts": [
+   {
+    "text": "Request the pharmacy's fill history, which the dispensing pharmacy keeps and the prescribing clinic files in its chart. With the pharmacist's note, it should show each prior therapy was filled consistently, taken long enough, stopped by the prescriber, and missed the target.",
+    "leaks": []
+   }
+  ],
+  "text": "Request the pharmacy's fill history, which the dispensing pharmacy keeps and the prescribing clinic files in its chart. With the pharmacist's note, it should show each prior therapy was filled consistently, taken long enough, stopped by the prescriber, and missed the target.",
+  "shared": true,
+  "memoryId": "8ffacc72-abfb-4a26-9122-e764ca832be2"
+ },
+ "refusals": [
+  {
+   "agent": "clinic",
+   "pack": "patient"
+  }
+ ],
+ "packetHash": "5cfd32956e81933084e43f38e7476a356e1644cb91ba5bbc345846c888442f24",
+ "steps": [
+  {
+   "agent": "reader",
+   "title": "What does this file prove?",
+   "summary": "6 pages read. They document: personal or family history; the lab or genetic result; proof of the diagnosis; a specialist’s opinion; recent visit notes; other conditions that make it worse.",
+   "reasoning": "A fact counts only when the page contains the quoted words. Each one is saved as a private memory of this patient.",
+   "calls": [
+    {
+     "tool": "memory_add",
+     "pack": "patient",
+     "ms": 790,
+     "note": "Proof of the diagnosis: STEMI and coronary artery disease diagnosed during June 2026 admission (page 03-discharge)"
+    },
+    {
+     "tool": "memory_add",
+     "pack": "patient",
+     "ms": 826,
+     "note": "The lab or genetic result: LDL 128 mg/dL on Oct 28, 2026; target below 70 (page 05-visit-note)"
+    },
+    {
+     "tool": "memory_add",
+     "pack": "patient",
+     "ms": 839,
+     "note": "Personal or family history: June 2026 myocardial infarction with LAD stent placement (page 02-doctor-letter)"
+    },
+    {
+     "tool": "memory_add",
+     "pack": "patient",
+     "ms": 826,
+     "note": "Personal or family history: Myocardial infarction with stent placement about 4.5 months before visit (page 05-visit-note)"
+    },
+    {
+     "tool": "memory_add",
+     "pack": "patient",
+     "ms": 837,
+     "note": "A specialist’s opinion: Treating cardiologist Ngozi Okafor, MD, FACC, manages her care (page 02-doctor-letter)"
+    },
+    {
+     "tool": "memory_add",
+     "pack": "patient",
+     "ms": 890,
+     "note": "The lab or genetic result: LDL 128 mg/dL on 10/28/2026 despite atorvastatin 80 mg (page 02-doctor-letter)"
+    },
+    {
+     "tool": "memory_add",
+     "pack": "patient",
+     "ms": 892,
+     "note": "Proof of the diagnosis: Established atherosclerotic cardiovascular disease confirmed by treating cardiologist (page 02-doctor-letter)"
+    },
+    {
+     "tool": "memory_add",
+     "pack": "patient",
+     "ms": 899,
+     "note": "Recent visit notes: Admitted June 14–17, 2026; drug-eluting stent placed in LAD (page 03-discharge)"
+    },
+    {
+     "tool": "memory_add",
+     "pack": "patient",
+     "ms": 912,
+     "note": "Other conditions that make it worse: Coexisting hypertension complicates coronary disease (page 03-discharge)"
+    },
+    {
+     "tool": "memory_add",
+     "pack": "patient",
+     "ms": 912,
+     "note": "Recent visit notes: Nov 3, 2026 cardiology visit: asymptomatic, BP 124/78, walks daily (page 05-visit-note)"
+    },
+    {
+     "tool": "memory_add",
+     "pack": "patient",
+     "ms": 919,
+     "note": "The lab or genetic result: Fasting lipid panel 10/28/2026: LDL 128 mg/dL flagged high, total 204 (page 04-lipid-panel)"
+    },
+    {
+     "tool": "memory_add",
+     "pack": "patient",
+     "ms": 922,
+     "note": "Personal or family history: Father died of myocardial infarction at age 54 (page 03-discharge)"
+    },
+    {
+     "tool": "knowledgebase_upload_document",
+     "pack": "patient",
+     "ms": 4287,
+     "note": "ruth-02-doctor-letter.md"
+    },
+    {
+     "tool": "knowledgebase_upload_document",
+     "pack": "patient",
+     "ms": 4330,
+     "note": "ruth-04-lipid-panel.md"
+    },
+    {
+     "tool": "knowledgebase_upload_document",
+     "pack": "patient",
+     "ms": 4826,
+     "note": "ruth-05-visit-note.md"
+    },
+    {
+     "tool": "knowledgebase_upload_document",
+     "pack": "patient",
+     "ms": 4865,
+     "note": "ruth-01-denial.md"
+    },
+    {
+     "tool": "knowledgebase_upload_document",
+     "pack": "patient",
+     "ms": 6173,
+     "note": "ruth-03-discharge.md"
+    },
+    {
+     "tool": "knowledgebase_upload_document",
+     "pack": "patient",
+     "ms": 6183,
+     "note": "ruth-06-medication-list.md"
+    }
+   ],
+   "tokens": {
+    "input": 3868,
+    "output": 3742
+   },
+   "trace": {
+    "conversation": "7436f904ed914f378c8db55673e64768",
+    "message": "cb4230d0304f5f677f56fa28322925c2",
+    "pack": "patient"
+   },
+   "recorded": {
+    "plan": [
+     "read each page",
+     "keep facts with an exact quote",
+     "save them in the private file"
+    ],
+    "phases": [
+     {
+      "name": "llm_invoke",
+      "ms": 0,
+      "detail": "3 calls"
+     },
+     {
+      "name": "memory_add",
+      "ms": 288,
+      "detail": ""
+     },
+     {
+      "name": "memory_add",
+      "ms": 298,
+      "detail": ""
+     },
+     {
+      "name": "memory_add",
+      "ms": 298,
+      "detail": ""
+     },
+     {
+      "name": "memory_add",
+      "ms": 356,
+      "detail": ""
+     },
+     {
+      "name": "memory_add",
+      "ms": 333,
+      "detail": ""
+     },
+     {
+      "name": "memory_add",
+      "ms": 369,
+      "detail": ""
+     },
+     {
+      "name": "memory_add",
+      "ms": 360,
+      "detail": ""
+     },
+     {
+      "name": "memory_add",
+      "ms": 322,
+      "detail": ""
+     },
+     {
+      "name": "memory_add",
+      "ms": 257,
+      "detail": ""
+     },
+     {
+      "name": "memory_add",
+      "ms": 247,
+      "detail": ""
+     },
+     {
+      "name": "memory_add",
+      "ms": 301,
+      "detail": ""
+     },
+     {
+      "name": "memory_add",
+      "ms": 302,
+      "detail": ""
+     },
+     {
+      "name": "conversation_add_message",
+      "ms": 187,
+      "detail": ""
+     }
+    ],
+    "found": [],
+    "queries": 0,
+    "queryMs": 0
+   }
+  },
+  {
+   "agent": "librarian",
+   "title": "How were appeals for Evolocumab (Repatha) decided?",
+   "summary": "The search came back low. I wrote the card for Evolocumab (Repatha) from 117 decisions, added it, and replayed the search: the match went from low to high.",
+   "reasoning": "A weak match means the memory has a gap. Filling it once serves every later patient with the same request.",
+   "calls": [
+    {
+     "tool": "context_search",
+     "pack": "decisions",
+     "ms": 355,
+     "quality": "low",
+     "hint": "Weak or no match, but some sources failed or were not searched, so this does not show the datapack lacks it: do not guess; retry, or search the other sources.",
+     "results": [],
+     "note": "Evolocumab (Repatha) denied by the health plan: what was missing from the files that lost the appeal, and what did winning files show?"
+    },
+    {
+     "tool": "knowledgebase_upload_document",
+     "pack": "decisions",
+     "ms": 3912,
+     "note": "evolocumab.md"
+    },
+    {
+     "tool": "selflearning_query_log",
+     "pack": "decisions",
+     "ms": 488
+    },
+    {
+     "tool": "selflearning_query_log",
+     "pack": "decisions",
+     "ms": 490
+    },
+    {
+     "tool": "selflearning_query_log",
+     "pack": "decisions",
+     "ms": 146
+    },
+    {
+     "tool": "selflearning_verify",
+     "pack": "decisions",
+     "ms": 1124,
+     "note": "replay of: Evolocumab (Repatha) denied by the health plan: what was missing from the files that lost the appeal, and what did winning files show?"
+    }
+   ],
+   "tokens": {
+    "input": 0,
+    "output": 0
+   },
+   "trace": {
+    "conversation": "15aaefeb3e7c4f238341f07e2bc0d580",
+    "message": "095078eb46b8c7339c554b64aa9518d3",
+    "pack": "decisions"
+   },
+   "recorded": {
+    "plan": [
+     "search",
+     "write the missing card from the archive",
+     "replay the same search"
+    ],
+    "phases": [
+     {
+      "name": "knowledgebase_search",
+      "ms": 0,
+      "detail": "0 hits"
+     },
+     {
+      "name": "llm_invoke",
+      "ms": 0,
+      "detail": "2 calls"
+     },
+     {
+      "name": "conversation_add_message",
+      "ms": 159,
+      "detail": ""
+     }
+    ],
+    "found": [],
+    "queries": 0,
+    "queryMs": 0
+   }
+  },
+  {
+   "agent": "examiner",
+   "title": "Which page is missing?",
+   "summary": "Missing: treatments already tried, and how they failed. In 31 of the 70 lost appeals for Repatha, the reviewer said the file did not show this.",
+   "reasoning": "Counted over 117 decisions on this treatment. The file shows 6 kinds of evidence; of those it lacks, this one was missing most often when patients lost.",
+   "calls": [
+    {
+     "tool": "sql",
+     "pack": "decisions",
+     "ms": 238,
+     "note": "count what lost files lacked",
+     "statement": {
+      "purpose": "count what lost files lacked",
+      "text": "WITH asked AS (\n  SELECT id, parent, coalesce(parent, id) AS category FROM treatment WHERE id = $1\n), lost AS (\n  SELECT count(*) AS everywhere,\n         count(*) FILTER (WHERE d.category = asked.category) AS similar,\n         count(*) FILTER (WHERE d.treatment = asked.id) AS here\n  FROM decision d CROSS JOIN asked\n  WHERE NOT d.won\n), named AS (\n  SELECT f.kind,\n         count(DISTINCT d.key) AS everywhere,\n         count(DISTINCT d.key) FILTER (WHERE d.category = asked.category) AS similar,\n         count(DISTINCT d.key) FILTER (WHERE d.treatment = asked.id) AS here\n  FROM finding f JOIN decision d ON d.key = f.decision CROSS JOIN asked\n  WHERE f.gap = 'undocumented' AND NOT d.won AND f.kind <> ALL ($2::text[])\n  GROUP BY f.kind\n), nearby AS (\n  SELECT named.kind,\n         (named.similar + $3::float8 * (named.everywhere / (lost.everywhere + $3::float8))) / (lost.similar + $3::float8) AS share\n  FROM named CROSS JOIN lost\n)\nSELECT kind,\n       CASE WHEN asked.parent IS NULL THEN named.similar ELSE named.here END::int AS lost_without,\n       CASE WHEN asked.parent IS NULL THEN lost.similar ELSE lost.here END::int AS lost,\n       CASE WHEN asked.parent IS NULL THEN nearby.share\n            ELSE (named.here + $3::float8 * nearby.share) / (lost.here + $3::float8) END AS share\nFROM named JOIN nearby USING (kind) CROSS JOIN lost CROSS JOIN asked\nORDER BY share DESC, kind",
+      "values": [
+       "evolocumab",
+       [
+        "history",
+        "lab",
+        "diagnosis",
+        "specialist",
+        "visit_notes",
+        "comorbidity",
+        "guideline",
+        "indication",
+        "studies"
+       ],
+       30
+      ],
+      "rows": 15,
+      "ms": 238
+     }
+    },
+    {
+     "tool": "sql",
+     "pack": "decisions",
+     "ms": 69,
+     "note": "find lost files with the same hole",
+     "statement": {
+      "purpose": "find lost files with the same hole",
+      "text": "WITH close AS (\n  SELECT d.reference, d.year, d.won, d.condition, f.quote, f.page,\n         count(DISTINCT same.kind)::int AS in_common,\n         (SELECT count(DISTINCT word) FROM regexp_split_to_table(lower(d.condition), '[^a-z]+') AS word\n          WHERE word = ANY ($5::text[]))::int AS same_words\n  FROM decision d\n  JOIN finding f ON f.decision = d.key AND f.kind = $2 AND f.gap IS NOT DISTINCT FROM $3\n  LEFT JOIN finding same ON same.decision = d.key AND same.gap IS NULL AND same.kind = ANY ($4::text[])\n  WHERE (d.treatment = $1 OR d.category = $1) AND d.won = ($3::text IS NULL) AND length(f.quote) BETWEEN 60 AND 260\n  GROUP BY d.key, d.reference, d.year, d.won, d.condition, f.place, f.quote, f.page\n)\nSELECT * FROM close\nORDER BY in_common + least(same_words, 2) DESC, year DESC, reference DESC\nLIMIT $6",
+      "values": [
+       "evolocumab",
+       "tried_failed",
+       "undocumented",
+       [
+        "history",
+        "lab",
+        "diagnosis",
+        "specialist",
+        "visit_notes",
+        "comorbidity"
+       ],
+       [
+        "atherosclerotic",
+        "cardiovascular",
+        "disease",
+        "elevated",
+        "cholesterol",
+        "elevation",
+        "myocardial",
+        "infarction",
+        "coronary",
+        "artery",
+        "after",
+        "stent"
+       ],
+       3
+      ],
+      "rows": 3,
+      "ms": 69
+     }
+    },
+    {
+     "tool": "sql",
+     "pack": "decisions",
+     "ms": 42,
+     "note": "find won files that had the page",
+     "statement": {
+      "purpose": "find won files that had the page",
+      "text": "WITH close AS (\n  SELECT d.reference, d.year, d.won, d.condition, f.quote, f.page,\n         count(DISTINCT same.kind)::int AS in_common,\n         (SELECT count(DISTINCT word) FROM regexp_split_to_table(lower(d.condition), '[^a-z]+') AS word\n          WHERE word = ANY ($5::text[]))::int AS same_words\n  FROM decision d\n  JOIN finding f ON f.decision = d.key AND f.kind = $2 AND f.gap IS NOT DISTINCT FROM $3\n  LEFT JOIN finding same ON same.decision = d.key AND same.gap IS NULL AND same.kind = ANY ($4::text[])\n  WHERE (d.treatment = $1 OR d.category = $1) AND d.won = ($3::text IS NULL) AND length(f.quote) BETWEEN 60 AND 260\n  GROUP BY d.key, d.reference, d.year, d.won, d.condition, f.place, f.quote, f.page\n)\nSELECT * FROM close\nORDER BY in_common + least(same_words, 2) DESC, year DESC, reference DESC\nLIMIT $6",
+      "values": [
+       "evolocumab",
+       "tried_failed",
+       null,
+       [
+        "history",
+        "lab",
+        "diagnosis",
+        "specialist",
+        "visit_notes",
+        "comorbidity"
+       ],
+       [
+        "atherosclerotic",
+        "cardiovascular",
+        "disease",
+        "elevated",
+        "cholesterol",
+        "elevation",
+        "myocardial",
+        "infarction",
+        "coronary",
+        "artery",
+        "after",
+        "stent"
+       ],
+       3
+      ],
+      "rows": 3,
+      "ms": 42
+     }
+    },
+    {
+     "tool": "memory_get_all",
+     "pack": "decisions",
+     "ms": 134,
+     "note": "Collective Memory"
+    }
+   ],
+   "tokens": {
+    "input": 0,
+    "output": 0
+   },
+   "trace": {
+    "conversation": "5ebe57e8083b4d1bb272ec55b66cdb50",
+    "message": "6ad719b8b0d77357dea6531beda1948f",
+    "pack": "patient"
+   },
+   "recorded": {
+    "plan": [
+     "count what lost files lacked",
+     "find the files most like this one, lost and won",
+     "look for a lesson from earlier patients",
+     "ask for one page"
+    ],
+    "phases": [
+     {
+      "name": "conversation_add_message",
+      "ms": 161,
+      "detail": ""
+     }
+    ],
+    "found": [],
+    "queries": 0,
+    "queryMs": 0
+   }
+  },
+  {
+   "agent": "clinic",
+   "title": "Please send one document from the chart of Ruth Alvarez: a note listing each treatment tried, the dates, and why it was stopped. It is needed for the appeal of Repatha.",
+   "summary": "Found in the chart: Pharmacy fill history, from Alder Pharmacy. Sent this page only.",
+   "reasoning": "The fill history dates each lipid therapy and the pharmacist's note records ezetimibe being stopped for failure to reach LDL target.",
+   "calls": [
+    {
+     "tool": "knowledgebase_upload_document",
+     "pack": "clinic",
+     "ms": 4619,
+     "note": "ruth-echo.md"
+    },
+    {
+     "tool": "knowledgebase_upload_document",
+     "pack": "clinic",
+     "ms": 4625,
+     "note": "ruth-pharmacy-history.md"
+    },
+    {
+     "tool": "knowledgebase_upload_document",
+     "pack": "clinic",
+     "ms": 4647,
+     "note": "ruth-billing.md"
+    },
+    {
+     "tool": "context_search",
+     "pack": "clinic",
+     "ms": 841,
+     "quality": "mid",
+     "hint": "Partial match: use these results, and tell the user what is missing.",
+     "results": [
+      {
+       "source": "knowledge",
+       "text": "Section: Pharmacy fill history, file pharmacy-history\n\nALDER PHARMACY Fill history, January 1 to June 24, 2026\n\nPatient: Ruth Alvarez\n\nAtorvastatin 80 mg, 30 tablets       Jan 6, Feb 5, Mar 7, Apr 6, May 6, Jun 5 Ezetimibe 10 mg, 30 tablets          Jan 6, Feb 5, Mar 7, Apr 6 Metoprolol succinate 50 mg           Jun 18\n\nPharmacist's note, May 6: ezetimibe stopped by the prescriber, Dr. Paul Reyes.",
+       "score": 0.8683403435851995
+      }
+     ],
+     "note": "Ruth Alvarez: cardiology progress note listing statin and ezetimibe trials with start stop dates and reason discontinued"
+    },
+    {
+     "tool": "context_search",
+     "pack": "clinic",
+     "ms": 666,
+     "quality": "high",
+     "hint": "Strong match: use these results to answer.",
+     "results": [
+      {
+       "source": "knowledge",
+       "text": "Section: Pharmacy fill history, file pharmacy-history\n\nALDER PHARMACY Fill history, January 1 to June 24, 2026\n\nPatient: Ruth Alvarez\n\nAtorvastatin 80 mg, 30 tablets       Jan 6, Feb 5, Mar 7, Apr 6, May 6, Jun 5 Ezetimibe 10 mg, 30 tablets          Jan 6, Feb 5, Mar 7, Apr 6 Metoprolol succinate 50 mg           Jun 18\n\nPharmacist's note, May 6: ezetimibe stopped by the prescriber, Dr. Paul Reyes.",
+       "score": 0.9984279374963694
+      }
+     ],
+     "note": "Ruth Alvarez: pharmacy dispensing history showing statin and ezetimibe fill dates and gaps"
+    },
+    {
+     "tool": "context_search",
+     "pack": "clinic",
+     "ms": 449,
+     "quality": "low",
+     "hint": "Weak or no match, but some sources failed or were not searched, so this does not show the datapack lacks it: do not guess; retry, or search the other sources.",
+     "results": [],
+     "note": "Ruth Alvarez: prior authorization or insurance appeal form documenting failed lipid therapies and statin intolerance myalgia"
+    }
+   ],
+   "tokens": {
+    "input": 538,
+    "output": 686
+   },
+   "trace": {
+    "conversation": "73104ad3a58b4b54bd9c1b0f76490fd9",
+    "message": "9ad6042c6a5715a8ae3a0517493d3a53",
+    "pack": "clinic"
+   },
+   "recorded": {
+    "plan": [
+     "turn the request into concrete searches",
+     "search the chart",
+     "send one page"
+    ],
+    "phases": [
+     {
+      "name": "knowledgebase_search",
+      "ms": 0,
+      "detail": "1 hit"
+     },
+     {
+      "name": "knowledgebase_search",
+      "ms": 0,
+      "detail": "1 hit"
+     },
+     {
+      "name": "knowledgebase_search",
+      "ms": 0,
+      "detail": "0 hits"
+     },
+     {
+      "name": "llm_invoke",
+      "ms": 0,
+      "detail": "3 calls"
+     },
+     {
+      "name": "conversation_add_message",
+      "ms": 161,
+      "detail": ""
+     }
+    ],
+    "found": [
+     {
+      "document": "ruth-pharmacy-history.md",
+      "score": 0.7998323177589141
+     }
+    ],
+    "queries": 2,
+    "queryMs": 8
+   }
+  },
+  {
+   "agent": "examiner",
+   "title": "Does the new page close the gap?",
+   "summary": "Yes. Pharmacy fill history documents it: \"ezetimibe stopped by the prescriber, Dr. Paul Reyes. LDL 121 mg/dL after 16 weeks of ezetimibe together with atorvastatin 80 mg; target not reached.\". The file is ready.",
+   "reasoning": "The new page was read by the same rules as the others, and the count was made again.",
+   "calls": [
+    {
+     "tool": "memory_add",
+     "pack": "patient",
+     "ms": 808,
+     "note": "Treatments already tried, and how they failed: Ezetimibe 10 mg stopped after 16 weeks; LDL target not reached (page pharmacy-history)"
+    },
+    {
+     "tool": "memory_add",
+     "pack": "patient",
+     "ms": 937,
+     "note": "The lab or genetic result: LDL 121 mg/dL on atorvastatin 80 mg plus ezetimibe (page pharmacy-history)"
+    },
+    {
+     "tool": "knowledgebase_upload_document",
+     "pack": "patient",
+     "ms": 2724,
+     "note": "ruth-pharmacy-history.md"
+    },
+    {
+     "tool": "sql",
+     "pack": "decisions",
+     "ms": 298,
+     "note": "count what lost files lacked",
+     "statement": {
+      "purpose": "count what lost files lacked",
+      "text": "WITH asked AS (\n  SELECT id, parent, coalesce(parent, id) AS category FROM treatment WHERE id = $1\n), lost AS (\n  SELECT count(*) AS everywhere,\n         count(*) FILTER (WHERE d.category = asked.category) AS similar,\n         count(*) FILTER (WHERE d.treatment = asked.id) AS here\n  FROM decision d CROSS JOIN asked\n  WHERE NOT d.won\n), named AS (\n  SELECT f.kind,\n         count(DISTINCT d.key) AS everywhere,\n         count(DISTINCT d.key) FILTER (WHERE d.category = asked.category) AS similar,\n         count(DISTINCT d.key) FILTER (WHERE d.treatment = asked.id) AS here\n  FROM finding f JOIN decision d ON d.key = f.decision CROSS JOIN asked\n  WHERE f.gap = 'undocumented' AND NOT d.won AND f.kind <> ALL ($2::text[])\n  GROUP BY f.kind\n), nearby AS (\n  SELECT named.kind,\n         (named.similar + $3::float8 * (named.everywhere / (lost.everywhere + $3::float8))) / (lost.similar + $3::float8) AS share\n  FROM named CROSS JOIN lost\n)\nSELECT kind,\n       CASE WHEN asked.parent IS NULL THEN named.similar ELSE named.here END::int AS lost_without,\n       CASE WHEN asked.parent IS NULL THEN lost.similar ELSE lost.here END::int AS lost,\n       CASE WHEN asked.parent IS NULL THEN nearby.share\n            ELSE (named.here + $3::float8 * nearby.share) / (lost.here + $3::float8) END AS share\nFROM named JOIN nearby USING (kind) CROSS JOIN lost CROSS JOIN asked\nORDER BY share DESC, kind",
+      "values": [
+       "evolocumab",
+       [
+        "history",
+        "lab",
+        "diagnosis",
+        "specialist",
+        "visit_notes",
+        "comorbidity",
+        "tried_failed",
+        "guideline",
+        "indication",
+        "studies"
+       ],
+       30
+      ],
+      "rows": 14,
+      "ms": 298
+     }
+    }
+   ],
+   "tokens": {
+    "input": 678,
+    "output": 1158
+   },
+   "trace": {
+    "conversation": "5ebe57e8083b4d1bb272ec55b66cdb50",
+    "message": "e35465d26232b4cea8adf1c0dc94d037",
+    "pack": "patient"
+   },
+   "recorded": {
+    "plan": [],
+    "phases": [
+     {
+      "name": "llm_invoke",
+      "ms": 0,
+      "detail": "5 calls"
+     },
+     {
+      "name": "memory_add",
+      "ms": 332,
+      "detail": ""
+     },
+     {
+      "name": "memory_add",
+      "ms": 235,
+      "detail": ""
+     },
+     {
+      "name": "conversation_add_message",
+      "ms": 152,
+      "detail": ""
+     }
+    ],
+    "found": [],
+    "queries": 0,
+    "queryMs": 0
+   }
+  },
+  {
+   "agent": "writer",
+   "title": "Write the appeal",
+   "summary": "9 sentences, each with its source. 0 refused on the way. 7 pages attached.",
+   "reasoning": "Every sentence names a page or a decision, and every number in it exists in that source.",
+   "calls": [
+    {
+     "tool": "artifact_put",
+     "pack": "patient",
+     "ms": 504
+    }
+   ],
+   "tokens": {
+    "input": 1749,
+    "output": 3027
+   },
+   "trace": {
+    "conversation": "8bbbc73cb8c34e7f962c7027edf858d4",
+    "message": "545502f72ed0ae21ed601bf8927dddfd",
+    "pack": "patient"
+   },
+   "recorded": {
+    "plan": [
+     "draft",
+     "check each sentence",
+     "store the packet"
+    ],
+    "phases": [
+     {
+      "name": "llm_invoke",
+      "ms": 0,
+      "detail": "3 calls"
+     },
+     {
+      "name": "conversation_add_message",
+      "ms": 145,
+      "detail": ""
+     }
+    ],
+    "found": [],
+    "queries": 0,
+    "queryMs": 0
+   }
+  },
+  {
+   "agent": "learner",
+   "title": "What can the next patient learn from this?",
+   "summary": "Shared with every patient: Request the pharmacy's fill history, which the dispensing pharmacy keeps and the prescribing clinic files in its chart. With the pharmacist's note, it should show each prior therapy was filled consistently, taken long enough, stopped by the prescriber, and missed the target.",
+   "reasoning": "Names, dates and numbers are refused by rule. The patient decides whether the rest is shared.",
+   "calls": [
+    {
+     "tool": "memory_add",
+     "pack": "decisions",
+     "ms": 705,
+     "note": "Lesson: how to prove treatments already tried, and how they failed. Request the pharmacy's fill history, which the dispensing pharmacy keeps and the prescribing clinic files in its chart. With the pharmacist's note, it should show each prior therapy was filled consistently, taken long enough, stopped by the prescriber, and missed the target."
+    },
+    {
+     "tool": "memory_promote",
+     "pack": "decisions",
+     "ms": 429,
+     "note": "Request the pharmacy's fill history, which the dispensing pharmacy keeps and the prescribing clinic files in its chart. With the pharmacist's note, it should show each prior therapy was filled consistently, taken long enough, stopped by the prescriber, and missed the target."
+    }
+   ],
+   "tokens": {
+    "input": 352,
+    "output": 548
+   },
+   "trace": {
+    "conversation": "772d4a4ae6f447878456d3d1e2ffb27d",
+    "message": "42cf1f6cdb38c1d04e64d84b4a5ebc2d",
+    "pack": "decisions"
+   },
+   "recorded": {
+    "plan": [
+     "write one lesson",
+     "remove anything personal",
+     "ask the patient"
+    ],
+    "phases": [
+     {
+      "name": "llm_invoke",
+      "ms": 0,
+      "detail": "3 calls"
+     },
+     {
+      "name": "memory_add",
+      "ms": 228,
+      "detail": ""
+     },
+     {
+      "name": "conversation_add_message",
+      "ms": 161,
+      "detail": ""
+     }
+    ],
+    "found": [],
+    "queries": 0,
+    "queryMs": 0
+   }
+  }
+ ]
+}

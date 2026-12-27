@@ -1,6 +1,7 @@
 /** Small pieces used on several screens. */
-import type { ComponentChildren } from 'preact';
-import type { MekoCall, Page, Step } from '../../src/agents/run-log.ts';
+import { type ComponentChildren, Fragment } from 'preact';
+import { useState } from 'preact/hooks';
+import type { Call, Page, Precedent, Step } from '../../src/agents/run-log.ts';
 import { EVIDENCE } from '../../src/core/evidence.ts';
 import type { Suggestion } from '../../src/core/gap.ts';
 import { normalise } from '../../src/core/text.ts';
@@ -31,6 +32,30 @@ export function Quote({ text, id, year, about }: { text: string; id: string; yea
         {about ? `, ${about}` : ''}
       </figcaption>
     </figure>
+  );
+}
+
+type Told = Pick<Precedent, 'id' | 'year' | 'condition' | 'quote' | 'won'>;
+
+/** Two real files like the patient's, side by side: the same treatment, without the page and with it. */
+export function Pair({ lost, won }: { lost?: Told; won?: Told }) {
+  return (
+    <div class="pair">
+      {[lost, won].map(
+        (item) =>
+          item && (
+            <figure key={item.id} class={item.won ? 'won' : 'lost'}>
+              <figcaption>
+                <strong>{item.won ? 'Won. The file had the page.' : 'Lost. The page was not in the file.'}</strong>
+              </figcaption>
+              <blockquote>“{item.quote}”</blockquote>
+              <p class="soft small">
+                The reviewer, in decision {item.id} ({item.year}, {item.condition})
+              </p>
+            </figure>
+          ),
+      )}
+    </div>
   );
 }
 
@@ -96,6 +121,40 @@ export function faxNumber(index: number, total: number): string {
   return `P. ${String(index + 1).padStart(2, '0')}/${String(total).padStart(2, '0')}`;
 }
 
+/** One page at reading size, with the words that count highlighted, and what they prove. */
+export function OpenPage({ page, index, total }: { page: Omit<Page, 'id'>; index: number; total: number }) {
+  return (
+    <div class="opened">
+      <article class="paper" aria-label={page.title}>
+        <div class="fax">
+          <span>{page.stamp}</span>
+          <span>{page.from.toUpperCase()}</span>
+          <span>{faxNumber(index, total)}</span>
+        </div>
+        <pre class="typed">
+          <Highlighted text={page.text} quotes={page.proves.map((item) => item.quote)} />
+        </pre>
+      </article>
+      <div>
+        <h3>What this page proves</h3>
+        {page.proves.length === 0 ? (
+          <p class="soft">Nothing about the patient’s health. It counts as no evidence.</p>
+        ) : (
+          <ul class="facts">
+            {page.proves.map((item) => (
+              <li key={item.kind}>
+                <strong>{EVIDENCE[item.kind].label}</strong>
+                <br />
+                <span class="soft">{item.detail}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export function Sheet({
   page,
   index,
@@ -103,13 +162,16 @@ export function Sheet({
   open,
   onOpen,
   fresh,
+  quotes = [],
 }: {
-  page: Page;
+  page: Pick<Page, 'title' | 'stamp' | 'text'>;
   index: number;
   total: number;
   open: boolean;
   onOpen: () => void;
   fresh?: boolean;
+  /** Words to highlight on the small page. */
+  quotes?: string[];
 }) {
   return (
     <button type="button" class={`sheet${fresh ? ' arrive' : ''}`} aria-expanded={open} onClick={onOpen}>
@@ -118,7 +180,7 @@ export function Sheet({
         <span>{faxNumber(index, total)}</span>
       </span>
       <span class="typed" aria-hidden="true" style="display:block">
-        {page.text}
+        <Highlighted text={page.text} quotes={quotes} />
       </span>
       <span class="name">{page.title}</span>
     </button>
@@ -144,39 +206,134 @@ const AGENT: Record<Step['agent'], string> = {
   learner: 'Learner',
 };
 
-const PACK: Record<MekoCall['pack'], string> = {
+const PACK: Record<Call['pack'], string> = {
   decisions: 'Appeal decisions',
   patient: 'Ruth’s file',
   'next-patient': 'Daniel’s file',
   clinic: 'Clinic charts',
 };
 
-/** Every agent step as Meko recorded it. */
+/** The same calls on one line, with how Meko graded each search. */
+function Tools({ calls }: { calls: Call[] }) {
+  const groups = new Map<string, { times: number; bands: string[] }>();
+  for (const call of calls) {
+    const name = call.tool === 'sql' ? 'SQL · YugabyteDB' : `${call.tool} · ${PACK[call.pack]}`;
+    const group = groups.get(name) ?? { times: 0, bands: [] };
+    group.times += 1;
+    if (call.quality) group.bands.push(call.quality);
+    groups.set(name, group);
+  }
+  return (
+    <>
+      {[...groups].map(([name, { times, bands }]) => (
+        <div key={name}>
+          <code>{name}</code>
+          {times > 1 ? ` × ${times}` : ''}
+          {bands.map((band, at) => (
+            <span key={at} class={`band ${band}`}>
+              {' '}
+              {band}
+            </span>
+          ))}
+        </div>
+      ))}
+    </>
+  );
+}
+
+const seconds = (ms: number): string => (ms < 1000 ? `${Math.round(ms)} ms` : `${(ms / 1000).toFixed(1)} s`);
+
+/** Meko's own record of a step, and any statement the agent ran on the archive. */
+function Trace({ step }: { step: Step }) {
+  const { recorded, trace, calls } = step;
+  const statements = calls.flatMap((call) => call.statement ?? []);
+  return (
+    <div class="trace">
+      <div>
+        {recorded && recorded.plan.length > 0 && (
+          <>
+            <h3>Its plan</h3>
+            <ol>
+              {recorded.plan.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ol>
+          </>
+        )}
+        {recorded && recorded.found.length > 0 && (
+          <>
+            <h3>What its searches found</h3>
+            <ul class="facts">
+              {recorded.found.slice(0, 5).map((item) => (
+                <li key={item.document}>
+                  <code>{item.document}</code> <span class="soft">match {item.score.toFixed(2)}</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        {recorded && (
+          <p class="soft small">
+            {recorded.queries > 0 &&
+              `To answer, Meko ran ${recorded.queries} statements on YugabyteDB in ${seconds(recorded.queryMs)}. `}
+            Trace {trace?.conversation.slice(0, 8)}, turn {trace?.message.slice(0, 8)}.
+          </p>
+        )}
+      </div>
+      <div>
+        {statements.map((statement) => (
+          <div key={statement.purpose}>
+            <h3>
+              SQL: {statement.purpose}{' '}
+              <span class="soft">
+                {statement.rows} rows, {seconds(statement.ms)}
+              </span>
+            </h3>
+            <pre class="sql">{statement.text}</pre>
+          </div>
+        ))}
+        {statements.length === 0 && recorded && (
+          <>
+            <h3>What Meko logged</h3>
+            <ul class="facts">
+              {recorded.phases.map((phase, at) => (
+                <li key={at}>
+                  <code>{phase.name}</code>{' '}
+                  <span class="soft">
+                    {[phase.detail, phase.ms > 0 && seconds(phase.ms)].filter(Boolean).join(', ')}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** Every agent step as Meko recorded it. A row opens to its decision trace. */
 export function Steps({ steps }: { steps: Step[] }) {
+  const [open, setOpen] = useState<number | null>(null);
   return (
     <div class="table-wrap">
       <table class="steps">
         <thead>
           <tr>
             <th>Agent</th>
-            <th>What it did</th>
-            <th>In Meko</th>
-            <th>Search match</th>
+            <th>What it did, and why</th>
+            <th>What it used</th>
             <th class="num">Tokens</th>
           </tr>
         </thead>
         <tbody>
-          {steps.map((step, index) => {
-            const tools = new Map<string, number>();
-            for (const call of step.calls) {
-              const name = `${call.tool} · ${PACK[call.pack]}`;
-              tools.set(name, (tools.get(name) ?? 0) + 1);
-            }
-            const quality = step.calls.flatMap((call) => call.quality ?? []);
-            return (
-              <tr key={index}>
+          {steps.map((step, index) => (
+            <Fragment key={index}>
+              <tr class="pick" onClick={() => setOpen(open === index ? null : index)}>
                 <td>
-                  <strong>{AGENT[step.agent]}</strong>
+                  <button type="button" class="link" aria-expanded={open === index}>
+                    {AGENT[step.agent]}
+                  </button>
                 </td>
                 <td>
                   {step.summary}
@@ -184,28 +341,19 @@ export function Steps({ steps }: { steps: Step[] }) {
                   <span class="soft">{step.reasoning}</span>
                 </td>
                 <td>
-                  {[...tools].map(([name, times]) => (
-                    <div key={name}>
-                      <code>{name}</code>
-                      {times > 1 ? ` × ${times}` : ''}
-                    </div>
-                  ))}
-                </td>
-                <td>
-                  {quality.length ? (
-                    quality.map((band, at) => (
-                      <div key={at} class={`band ${band}`}>
-                        {band}
-                      </div>
-                    ))
-                  ) : (
-                    <span class="soft">no search</span>
-                  )}
+                  <Tools calls={step.calls} />
                 </td>
                 <td class="num">{count(step.tokens.input + step.tokens.output)}</td>
               </tr>
-            );
-          })}
+              {open === index && (
+                <tr class="row-open">
+                  <td colSpan={4}>
+                    <Trace step={step} />
+                  </td>
+                </tr>
+              )}
+            </Fragment>
+          ))}
         </tbody>
       </table>
     </div>

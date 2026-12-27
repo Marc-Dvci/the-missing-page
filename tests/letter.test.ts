@@ -3,7 +3,11 @@ import { checkLetter, numbersIn, type Source } from '../src/core/letter.ts';
 
 const sources: Source[] = [
   { id: 'p4', text: 'LDL cholesterol 128 mg/dL, collected October 28, 2026' },
-  { id: 'MN25-43575', text: '2025. The reviewer wrote: there is no documentation of a trial with ezetimibe' },
+  {
+    id: 'MN25-43575',
+    decision: true,
+    text: '2025. The reviewer wrote: there is no documentation of a trial with ezetimibe',
+  },
 ];
 const check = (text: string, ids: string[]) => checkLetter([{ text, sources: ids }], sources)[0];
 
@@ -25,6 +29,19 @@ describe('checkLetter', () => {
     );
   });
 
+  it.each([
+    'In my appeal MN25-43575 the reviewer found no documentation.',
+    'I lost appeal MN25-43575 for want of a trial with ezetimibe.',
+  ])('refuses to turn another patient’s appeal into the patient’s own: %s', (text) =>
+    expect(check(text, ['MN25-43575']).problem).toBe('this decision is about another patient'),
+  );
+
+  it('lets “attached” be said only of the page that was found', () => {
+    const text = 'The page that was missing is now attached.';
+    expect(check(text, ['p4']).ok).toBe(false);
+    expect(checkLetter([{ text, sources: ['p4'] }], sources, 'p4')[0].ok).toBe(true);
+  });
+
   it('does not treat “one injection” as a figure to verify', () => {
     expect(check('I am asking for one injection.', ['p4']).ok).toBe(true);
   });
@@ -33,5 +50,9 @@ describe('checkLetter', () => {
 describe('numbersIn', () => {
   it('reads digits, decimals, thousands and number words', () => {
     expect(numbersIn('1,234 patients, 0.05% ointment, twelve weeks')).toEqual(['1234', '0.05', '12']);
+  });
+
+  it('reads “Jan 08” and “January 8” as the same day', () => {
+    expect(numbersIn('Jan 08 2026')).toEqual(numbersIn('January 8, 2026'));
   });
 });

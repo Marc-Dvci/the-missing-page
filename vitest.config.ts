@@ -7,7 +7,15 @@ export default defineConfig({
     sequence: { shuffle: true },
     coverage: {
       provider: 'v8',
-      include: ['src/core/**', 'src/meko/**', 'src/agents/**', 'src/llm/**', 'src/server/**', 'pipeline/read.ts'],
+      include: [
+        'src/core/**',
+        'src/meko/**',
+        'src/agents/**',
+        'src/llm/**',
+        'src/server/**',
+        'src/db/**/*.ts',
+        'pipeline/read.ts',
+      ],
       // The browser tests start and drive this one.
       exclude: ['src/server/node.ts'],
       reporter: ['text', 'json-summary'],
