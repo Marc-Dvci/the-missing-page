@@ -21,7 +21,7 @@ import { missingPages } from '../core/gap.ts';
 import type { CheckedSentence, Source } from '../core/letter.ts';
 import { findTopic, type Topic } from '../core/topics.ts';
 import type { ModelConfig } from '../llm/client.ts';
-import { Access, type Meko } from '../meko/client.ts';
+import { Access, type Meko, type Meter } from '../meko/client.ts';
 import { seal, sealed } from './seal.ts';
 
 /** Counts that survive between requests: one number per name. */
@@ -73,6 +73,15 @@ export const ALLOWANCE = {
   learn: { visitor: 3, day: 15, ever: 40 },
   lesson: { visitor: 3, day: 20, ever: 80 },
 } as const;
+
+/** The same limits in Meko's own meters, as a second lock. Learning takes a search, its replay and a few looks. */
+export const liveLimits: Record<Meter, number> = {
+  turns: ALLOWANCE.ask.ever,
+  memoryAdds: ALLOWANCE.lesson.ever,
+  contextSearches: ALLOWANCE.ask.ever + 5 * ALLOWANCE.learn.ever,
+  memorySearches: 0,
+  knowledgeSearches: 0,
+};
 
 type Spending = keyof typeof ALLOWANCE;
 

@@ -1,10 +1,11 @@
 /** The site on Cloudflare: static files plus the small API. Counts live in one Durable Object, so limits hold. */
 import { DurableObject } from 'cloudflare:workers';
+import type { Hono } from 'hono';
 import type { Archive } from '../src/core/archive.ts';
 import type { TopicSummary } from '../src/core/card.ts';
 import { type PackedArchive, unpackArchive } from '../src/core/store.ts';
 import { Budget, Meko } from '../src/meko/client.ts';
-import { type Counter, createApp } from '../src/server/app.ts';
+import { createApp, liveLimits } from '../src/server/app.ts';
 import { type ModelEnv, modelsFrom } from '../src/server/model.ts';
 
 interface Env extends ModelEnv {
@@ -37,35 +38,38 @@ export class Counts extends DurableObject<Env> {
   }
 }
 
-let archive: Promise<Archive> | null = null;
+/** Static files are asked for by path; the host in this address is never used. */
+const FILES = 'https://files.invalid/data';
+
+function open(env: Env): Hono {
+  let archive: Promise<Archive> | null = null;
+  const file = async <T>(path: string) => (await env.ASSETS.fetch(`${FILES}/${path}`)).json<T>();
+  return createApp({
+    counter: { add: (name, seconds) => env.COUNTS.get(env.COUNTS.idFromName('all')).add(name, seconds) },
+    archive: () => {
+      archive ??= file<PackedArchive>('archive.json').then(unpackArchive);
+      return archive;
+    },
+    topic: (id) => file<TopicSummary>(`topics/${id}.json`),
+    ...(env.MODEL_API_KEY ? { models: modelsFrom({ ...env }) } : {}),
+    ...(env.MEKO_API_KEY && env.MEKO_DECISIONS
+      ? {
+          meko: {
+            client: new Meko({ apiKey: env.MEKO_API_KEY, budget: new Budget(liveLimits) }),
+            decisions: env.MEKO_DECISIONS,
+            secret: env.MEKO_API_KEY,
+          },
+        }
+      : {}),
+  });
+}
+
+/** One app for as long as this copy of the worker lives, so that a card read once is not asked for again. */
+let app: Hono | null = null;
 
 export default {
   fetch(request, env) {
-    const counter: Counter = {
-      add: (name, seconds) => env.COUNTS.get(env.COUNTS.idFromName('all')).add(name, seconds),
-    };
-    const limits = { turns: 1, memoryAdds: 1, contextSearches: 4, memorySearches: 0, knowledgeSearches: 10 };
-    const app = createApp({
-      counter,
-      archive: () => {
-        archive ??= env.ASSETS.fetch(new URL('/data/archive.json', request.url))
-          .then((response) => response.json<PackedArchive>())
-          .then(unpackArchive);
-        return archive;
-      },
-      topic: async (id) =>
-        (await env.ASSETS.fetch(new URL(`/data/topics/${id}.json`, request.url))).json<TopicSummary>(),
-      ...(env.MODEL_API_KEY ? { models: modelsFrom({ ...env }) } : {}),
-      ...(env.MEKO_API_KEY && env.MEKO_DECISIONS
-        ? {
-            meko: {
-              client: new Meko({ apiKey: env.MEKO_API_KEY, budget: new Budget(limits) }),
-              decisions: env.MEKO_DECISIONS,
-              secret: env.MEKO_API_KEY,
-            },
-          }
-        : {}),
-    });
+    app ??= open(env);
     return app.fetch(request);
   },
 } satisfies ExportedHandler<Env>;

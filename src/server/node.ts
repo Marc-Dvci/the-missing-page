@@ -5,7 +5,7 @@ import { extname, join, resolve } from 'node:path';
 import type { TopicSummary } from '../core/card.ts';
 import { type PackedArchive, unpackArchive } from '../core/store.ts';
 import { Budget, Meko } from '../meko/client.ts';
-import { ALLOWANCE, type Counter, createApp } from './app.ts';
+import { type Counter, createApp, liveLimits } from './app.ts';
 import { fileFor } from './files.ts';
 import { modelsFrom } from './model.ts';
 
@@ -34,13 +34,6 @@ export function memoryCounter(): Counter {
 
 const { MODEL_API_KEY, MEKO_API_KEY, MEKO_DECISIONS, PORT = '8080', HOST = '127.0.0.1' } = process.env;
 const archive = unpackArchive(JSON.parse(readFileSync(join(ROOT, 'data/archive.json'), 'utf8')) as PackedArchive);
-const limits = {
-  turns: ALLOWANCE.ask.ever,
-  memoryAdds: ALLOWANCE.lesson.ever,
-  contextSearches: ALLOWANCE.ask.ever + 3 * ALLOWANCE.learn.ever,
-  memorySearches: 0,
-  knowledgeSearches: 3 * ALLOWANCE.learn.ever,
-};
 const app = createApp({
   archive: async () => archive,
   topic: async (id) => JSON.parse(readFileSync(join(ROOT, `data/topics/${id}.json`), 'utf8')) as TopicSummary,
@@ -49,7 +42,7 @@ const app = createApp({
   ...(MEKO_API_KEY && MEKO_DECISIONS
     ? {
         meko: {
-          client: new Meko({ apiKey: MEKO_API_KEY, budget: new Budget(limits) }),
+          client: new Meko({ apiKey: MEKO_API_KEY, budget: new Budget(liveLimits) }),
           decisions: MEKO_DECISIONS,
           secret: MEKO_API_KEY,
         },
