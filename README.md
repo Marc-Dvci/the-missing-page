@@ -148,7 +148,7 @@ node --env-file=.env pipeline/run.ts daniel       # starts with Ruth's lesson
 
 ## Tests
 
-`npm test` runs 255 tests in a few seconds, with no key and no network. Meko is replaced by a small working memory, so the agents still have to hand over through it. The SQL runs on real Postgres inside the
+`npm test` runs 257 tests in a few seconds, with no key and no network. Meko is replaced by a small working memory, so the agents still have to hand over through it. The SQL runs on real Postgres inside the
 tests, and again on YugabyteDB in CI, where 960 questions on 160 treatments have to get the same answer as the browser's own counting. `npm run e2e` drives every screen in a real browser at five window sizes,
 with the axe accessibility rules.
 
