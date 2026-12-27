@@ -1,0 +1,22 @@
+{
+  "id": "daniel",
+  "pack": "next-patient",
+  "person": "Daniel Cho",
+  "age": 34,
+  "request": "Otezla",
+  "plan": "Northgate Health",
+  "clinic": "Lakeside Dermatology",
+  "names": ["Daniel Cho", "Northgate Health", "Lakeside Dermatology", "Priya Raman", "Corner Drug", "Miguel Santos", "Bright Oven Bakery"],
+  "pages": [
+    { "file": "01-denial.md", "title": "Denial letter", "from": "Northgate Health", "stamp": "DEC 15 2026 10:26" },
+    { "file": "02-doctor-letter.md", "title": "Letter from the dermatologist", "from": "Lakeside Dermatology", "stamp": "DEC 02 2026 13:08" },
+    { "file": "03-visit-note.md", "title": "Visit note", "from": "Lakeside Dermatology", "stamp": "NOV 24 2026 16:44" },
+    { "file": "04-biopsy.md", "title": "Skin biopsy report", "from": "Lakeside Dermatology", "stamp": "MAR 19 2025 09:15" },
+    { "file": "05-work-note.md", "title": "Note from his employer", "from": "Bright Oven Bakery", "stamp": "NOV 30 2026 07:52" }
+  ],
+  "clinicPages": [
+    { "file": "clinic/fill-history.md", "title": "Pharmacy fill history", "from": "Corner Drug", "stamp": "NOV 24 2026 16:02" },
+    { "file": "clinic/intake-form.md", "title": "New patient form", "from": "Lakeside Dermatology", "stamp": "MAR 11 2025 08:58" },
+    { "file": "clinic/insurance-card.md", "title": "Insurance card copy", "from": "Lakeside Dermatology", "stamp": "MAR 11 2025 08:59" }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "ruth",
+  "pack": "patient",
+  "person": "Ruth Alvarez",
+  "age": 61,
+  "request": "Repatha",
+  "plan": "Westmere Health Plan",
+  "clinic": "Harbor Street Cardiology",
+  "names": ["Ruth Alvarez", "Westmere Health Plan", "Harbor Street Cardiology", "Ngozi Okafor", "Alder Pharmacy", "St. Brendan Hospital", "Paul Reyes"],
+  "pages": [
+    { "file": "01-denial.md", "title": "Denial letter", "from": "Westmere Health Plan", "stamp": "DEC 08 2026 16:12" },
+    { "file": "02-doctor-letter.md", "title": "Letter from the cardiologist", "from": "Harbor Street Cardiology", "stamp": "NOV 10 2026 09:41" },
+    { "file": "03-discharge.md", "title": "Hospital discharge summary", "from": "St. Brendan Hospital", "stamp": "JUN 17 2026 11:05" },
+    { "file": "04-lipid-panel.md", "title": "Cholesterol blood test", "from": "Harbor Street Cardiology", "stamp": "OCT 29 2026 08:20" },
+    { "file": "05-visit-note.md", "title": "Visit note", "from": "Harbor Street Cardiology", "stamp": "NOV 03 2026 15:37" },
+    { "file": "06-medication-list.md", "title": "Medication list", "from": "Harbor Street Cardiology", "stamp": "NOV 03 2026 15:38" }
+  ],
+  "clinicPages": [
+    { "file": "clinic/pharmacy-history.md", "title": "Pharmacy fill history", "from": "Alder Pharmacy", "stamp": "JUN 24 2026 10:02" },
+    { "file": "clinic/echo.md", "title": "Echocardiogram", "from": "Harbor Street Cardiology", "stamp": "SEP 09 2026 14:10" },
+    { "file": "clinic/billing.md", "title": "Billing sheet", "from": "Harbor Street Cardiology", "stamp": "NOV 03 2026 15:52" }
+  ]
+}

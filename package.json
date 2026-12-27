@@ -1,0 +1,40 @@
+{
+  "name": "the-missing-page",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Finds the one document your health insurance appeal is missing, from 42,749 real appeal decisions.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "node src/server/node.ts",
+    "check": "biome check . && tsc --noEmit",
+    "test": "vitest run --coverage",
+    "e2e": "playwright test",
+    "archive": "node pipeline/build.ts",
+    "evaluate": "node pipeline/evaluate.ts"
+  },
+  "dependencies": {
+    "@fontsource/courier-prime": "^6.0.0",
+    "@fontsource/public-sans": "^6.0.1",
+    "hono": "^5.0.6",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@biomejs/biome": "^2.6.12",
+    "@playwright/test": "^1.66.1",
+    "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "fast-check": "^5.0.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}
