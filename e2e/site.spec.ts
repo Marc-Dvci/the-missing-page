@@ -108,6 +108,16 @@ test.describe('your own denial', () => {
     await expect(page.locator('h1')).toHaveText('Check your own denial.');
   });
 
+  test('says so when the file already has the page reviewers miss most', async ({ page }) => {
+    for (const { text } of recorded.read) {
+      await page.getByLabel('Text of the page').fill(text);
+      await page.getByRole('button', { name: 'Read this page' }).click();
+      await expect(page.locator('.hole.reading')).toHaveCount(0);
+    }
+    await expect(page.locator('h1')).toHaveText('Your file has the page reviewers miss most.');
+    await expect(page.getByRole('button', { name: 'Write the letter' })).toBeVisible();
+  });
+
   test('shows the memory learning a treatment nobody had asked about', async ({ page }) => {
     await page.getByLabel('What was refused?').fill('taltz');
     await page.getByRole('button', { name: /Ixekizumab \(Taltz\)/ }).click();

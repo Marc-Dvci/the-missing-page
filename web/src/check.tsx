@@ -76,8 +76,8 @@ function Letter({
   topicId: string;
   kind: EvidenceKind;
   condition: string;
-  /** The page that was missing, "p3". */
-  added: string;
+  /** The page that was missing, "p3", or null when the file had it from the start. */
+  added: string | null;
   pages: ReadPage[];
 }) {
   const [state, setState] = useState<'idle' | 'writing' | 'done'>('idle');
@@ -204,7 +204,9 @@ export function CheckScreen() {
     best && topic.value
       ? `I am appealing a denied request (${topic.value.name}). Please send me ${EVIDENCE[best.kind].ask}.`
       : '';
-  const answered = asked === null ? -1 : pages.findIndex((page) => page.proves.some((item) => item.kind === asked));
+  // The page the visitor waited for, or the one reviewers miss most for this treatment when the file had it all along.
+  const wanted = asked ?? (topicId ? missingPages(file.archive, topicId, [])[0]?.kind : null) ?? null;
+  const answered = pages.findIndex((page) => page.proves.some((item) => item.kind === wanted));
   const complete = answered >= 0;
   const total = pages.length + (complete ? 0 : 1);
   const condition = pages.map((page) => page.condition).join(' ');
@@ -213,12 +215,19 @@ export function CheckScreen() {
 
   return (
     <>
-      {complete && topic.value && asked ? (
+      {complete && topic.value && wanted ? (
         <>
-          <h1>Your file is ready to send.</h1>
+          <h1>{asked ? 'Your file is ready to send.' : 'Your file has the page reviewers miss most.'}</h1>
           <p class="lead">
-            It now shows <strong>{EVIDENCE[asked].label.toLowerCase()}</strong>: “
-            {inline(pages[answered].proves.find((item) => item.kind === asked)?.quote)}”.
+            It {asked && 'now '}shows <strong>{EVIDENCE[wanted].label.toLowerCase()}</strong>: “
+            {inline(pages[answered].proves.find((item) => item.kind === wanted)?.quote)}”.
+            {!asked && best && facts && facts.lostWithout > 0 && (
+              <>
+                {' '}
+                If you can, also ask for {EVIDENCE[best.kind].ask}: it was missing in {facts.lostWithout} of the{' '}
+                {topic.value.lost} lost appeals.
+              </>
+            )}
           </p>
         </>
       ) : best && topic.value ? (
@@ -285,7 +294,7 @@ export function CheckScreen() {
                 index={index}
                 total={total}
                 fresh
-                quotes={index === answered ? [page.proves.find((item) => item.kind === asked)?.quote ?? ''] : []}
+                quotes={index === answered ? [page.proves.find((item) => item.kind === wanted)?.quote ?? ''] : []}
                 open={open === index}
                 onOpen={() => setOpen(open === index ? null : index)}
               />
@@ -315,13 +324,13 @@ export function CheckScreen() {
         </section>
       )}
 
-      {topicId && topic.value && pages.length > 1 && complete && asked && (
+      {topicId && topic.value && pages.length > 1 && complete && wanted && (
         <Letter
           key={pages.length}
           topicId={topicId}
-          kind={asked}
+          kind={wanted}
           condition={condition}
-          added={`p${answered + 1}`}
+          added={asked ? `p${answered + 1}` : null}
           pages={pages}
         />
       )}
