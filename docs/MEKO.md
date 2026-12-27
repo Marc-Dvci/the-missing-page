@@ -48,7 +48,7 @@ one from Meko, sit next to each other.
 `pipeline/learn.ts` runs the loop over 40 of the most appealed treatments and records both grades and both scores in
 [`learning.json`](../web/public/data/learning.json). 2 were found at the first search, 40 of 40 on replay, and the median best match went from 0.70 to 0.87.
 
-The same loop runs on the site. Under "Check any denial", a visitor who asks about a treatment nobody has asked about sees the first grade, the new card and the second grade, in a few seconds.
+The same loop runs on the site. Under "Check any denial", a visitor who asks about a treatment nobody has asked about sees the first grade, the new card and the second grade. The four times it was recorded, that took 4 to 12 seconds.
 What the visitor pasted never goes into a card, because cards are written from the public archive only.
 
 ## Collective memory between patients

@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/node-24-3c873a" alt="Node 24">
 </p>
 
-<p align="center"><a href="#see-it-work">See it work</a> · <a href="#how-it-works">How it works</a> · <a href="#how-it-uses-meko">Meko</a> · <a href="#does-it-find-the-right-page">Evidence</a> · <a href="#run-it">Run it</a></p>
+<p align="center"><a href="#see-it-work">See it work</a> · <a href="#how-it-works">How it works</a> · <a href="#how-it-uses-meko">Meko</a> · <a href="#evidence">Evidence</a> · <a href="#run-it">Run it</a></p>
 
 ![Ruth's file as seven small pages. The seventh is a yellow hole: treatments already tried, and how they failed.](docs/ruth.png)
 
@@ -47,6 +47,8 @@ In audits in the financial sector, a note written on the day counts for more tha
 beside her statin. In 31 of the 70 lost Repatha appeals, that is what the reviewer missed. Her agent asks the clinic for one page, the clinic's own agent finds a pharmacy record
 in its chart, and the letter quotes it.
 
+![The agent asks the clinic, and the yellow hole becomes a pharmacy record.](docs/ruth.gif)
+
 | Lost: decision MN19-30486 | Won: decision MN21-35304 |
 |---|---|
 | "This patient's records do not document an adequate trial of multi-drug therapy with maximal statin and ezetimibe" | "He had attempted combination therapy with atorvastatin/ezetimibe at highest doses, but his LDL level did not reach goal." |
@@ -57,6 +59,10 @@ before it writes to his dermatologist, so the first search goes straight to the 
 **Then your own denial.** Paste the letter, photograph it, or open the PDF. Three example letters are one click away.
 
 ![A denied MRI: the message to send to the therapist, and the hole in the file.](docs/check.png)
+
+**The memory learns in front of you.** Ask about a treatment nobody has asked about yet, and watch it write the missing card and pass the same search.
+
+![A search graded mid, a card written from 67 decisions, and the same search graded high.](docs/learn.gif)
 
 ## How it works
 
@@ -89,7 +95,7 @@ every count opens to the decisions behind it.
 Meko finds by meaning. **YugabyteDB** answers what needs an exact count: 42,749 decisions and 193,685 findings, a median of 85 ms per question on one node. The statement, its values and its
 row count go into the decision trace of the agent that asked. [docs/MEKO.md](docs/MEKO.md) has the details.
 
-## Does it find the right page?
+## Evidence
 
 The test takes appeals that were lost, hides the reviewer's reasons, and asks what was missing from the file. The memory holds only decisions from before.
 
