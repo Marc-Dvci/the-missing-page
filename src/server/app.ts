@@ -66,8 +66,8 @@ export interface ServerOptions {
 
 /** What a public page may spend: per visitor and day, per day, and in all. */
 export const ALLOWANCE = {
-  read: { visitor: 40, day: 500, ever: 6000 },
-  decide: { visitor: 30, day: 300, ever: 3000 },
+  read: { visitor: 40, day: 400, ever: 3000 },
+  decide: { visitor: 30, day: 200, ever: 1500 },
   letter: { visitor: 4, day: 40, ever: 300 },
   ask: { visitor: 12, day: 80, ever: 300 },
   learn: { visitor: 3, day: 15, ever: 40 },
