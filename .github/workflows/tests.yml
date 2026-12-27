@@ -17,7 +17,6 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx wrangler types worker/runtime.d.ts
       - run: npm run check
       - run: npm test
       - name: The evaluation gives the published numbers
