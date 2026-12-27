@@ -16,6 +16,9 @@ A denial letter says that the criteria were not met. It rarely says what was mis
 publishes every decision. I read all of them: patients lost 20,304 appeals, and in 8,088 of those the reviewer named something the file did not show. Often it existed all
 along, in a pharmacy's records or a therapist's drawer.
 
+Tools that write appeal letters already exist. A better letter doesn't help when the proof isn't attached, and fewer than one denied claim in a hundred is appealed at
+all[^1], so the few people who try should know what the reviewer will look for.
+
 The Missing Page reads the denial and the file, counts what similar files lacked when they lost, and tells the patient which page to ask for and whom to ask. Once the page is
 in, it writes the appeal, with a source beside every sentence.
 
@@ -162,3 +165,5 @@ to get the same answer as the browser's own counting. `npm run e2e` drives every
 
 Decisions: [Independent Medical Review determinations](https://data.chhs.ca.gov/dataset/independent-medical-review-imr-determinations-trend), California Department of Managed Health Care.
 Code: [MIT](LICENSE).
+
+[^1]: KFF, [Claims Denials and Appeals in ACA Marketplace Plans in 2024](https://www.kff.org/affordable-care-act/claims-denials-and-appeals-in-aca-marketplace-plans-in-2024/), on HealthCare.gov insurers.

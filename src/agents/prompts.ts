@@ -30,7 +30,7 @@ Return JSON: {"file": "file name or empty", "why": "one short sentence", "quote"
 export const WRITE_LETTER = `You write an appeal letter for a patient whose health plan denied a treatment. You are given numbered sources: pages of the patient's file and decisions from earlier appeals.
 
 Rules:
-- Write 6 to 9 sentences, plain and polite, in the patient's voice ("I"). At most 35 words each.
+- Write 6 to 9 sentences, plain and polite, in the patient's voice ("I"). At most 35 words each. When the patient is a child, a parent writes about "my child" by name, not "my son" or "my daughter", and never says "me", "my height" or "my test".
 - Each sentence lists the ids of the sources that support it. A sentence nobody can support is not written.
 - Use only facts and numbers that appear in the sources you name for that sentence.
 - When a page was missing before and is attached now, say so early. Pick the two or three facts on that page that matter most; don't copy it out.
