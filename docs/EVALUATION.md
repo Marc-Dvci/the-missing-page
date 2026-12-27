@@ -34,7 +34,7 @@ steps, from the whole archive to similar treatments, then to this one:
 $$share = \frac{lost\ without\ it + 30 \times share\ one\ level\ above}{lost + 30}$$
 
 The 30 was chosen on appeals lost from 2021 to 2023. The formula exists twice, in SQL ([`ledger.ts`](../src/db/ledger.ts)) for the agents and in TypeScript ([`gap.ts`](../src/core/gap.ts)) for the
-browser. [`agree.ts`](../pipeline/agree.ts) asks both the same 320 questions on 160 treatments, and CI fails on a single different answer.
+browser. [`agree.ts`](../pipeline/agree.ts) asks both the same 960 questions on 160 treatments, 320 rankings and 640 counts of a name, and CI fails on a single different answer.
 
 The Examiner, a language model, reads the card and the file and gives its own three kinds, each with the exact document. [`combine`](../src/core/gap.ts) sets that reading beside the count: the Examiner's first answer
 stands unless reviewers missed another kind much more often. Its weights were chosen on 2021 to 2023 too.
@@ -114,8 +114,8 @@ For the patients who had somebody before them:
 | With the lessons of the patients before | 23 | 17 | 35 |
 
 The lesson changes where the agent starts. Hugo Brandt was refused Xeljanz and needs a score for his arthritis. Without a lesson the agent searched for "rheumatoid arthritis disease activity score DAS28" and had not found
-the page after six searches. An earlier patient's depression score had been on a waiting-room form, so with that lesson it searched for "questionnaire scored total photocopy clinic", and there it was. Over the 24, the
-lessons saved searches nine times and cost some four times. The two rounds left 10 lessons and 21 confirmations; every search is in [`lessons.json`](../data/eval/lessons.json).
+the page after six searches. An earlier patient's depression score had been on a waiting-room form, so with that lesson it searched for "questionnaire scored total photocopy clinic", and there it was. Nine of the 24 needed
+fewer searches with the lessons and four needed more, which makes 13 fewer in all. The two rounds left 10 lessons and 21 confirmations; every search is in [`lessons.json`](../data/eval/lessons.json).
 
 ## One node, one question
 

@@ -1,5 +1,6 @@
 /** Asks YugabyteDB and the browser's counting the same questions about every treatment. One difference fails the run. */
 import { buildArchive } from '../src/core/archive.ts';
+import { groupByTopic, namedIn, summarise } from '../src/core/card.ts';
 import type { EvidenceKind } from '../src/core/evidence.ts';
 import { missingPages } from '../src/core/gap.ts';
 import { Ledger } from '../src/db/ledger.ts';
@@ -7,7 +8,10 @@ import { loadDecisions } from './build.ts';
 import { openDatabase } from './database.ts';
 
 const FILES: EvidenceKind[][] = [[], ['diagnosis', 'lab', 'visit_notes']];
-const archive = buildArchive(loadDecisions());
+const NAMES = ['physical therapy', 'trial', 'mg', 'scan'];
+const decisions = loadDecisions();
+const archive = buildArchive(decisions);
+const grouped = groupByTopic(archive, decisions);
 const { query, close } = await openDatabase();
 const ledger = new Ledger(query);
 const treatments = [...archive.map.topics.values()].filter((topic) => topic.parent !== null).map((topic) => topic.id);
@@ -30,9 +34,19 @@ await Promise.all(
     }
   }),
 );
+// How many reviewers named a thing: asked about the gap reviewers wrote down most often for each treatment.
+let names = 0;
+for (const id of treatments) {
+  const summary = summarise(archive, id, grouped.get(id) ?? []);
+  const [most] = [...summary.kinds].sort((a, b) => b.lostWithout - a.lostWithout);
+  if (!most) continue;
+  const counted = await Promise.all(NAMES.map(async (name) => (await ledger.naming(id, most.kind, name)).times));
+  names += counted.length;
+  if (counted.some((times, index) => times !== namedIn(summary, most.kind, NAMES[index]))) different.push(id);
+}
 await close();
 times.sort((a, b) => a - b);
 console.log(
-  `${asked} questions on ${treatments.length} treatments, ${different.length} different answers, median ${times[times.length >> 1]} ms, slowest ${times.at(-1)} ms`,
+  `${asked} rankings and ${names} counts of a name on ${treatments.length} treatments, ${different.length} different answers, median ${times[times.length >> 1]} ms, slowest ${times.at(-1)} ms`,
 );
 if (different.length > 0) throw new Error(`different answers for ${different.join(', ')}`);

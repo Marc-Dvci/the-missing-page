@@ -910,6 +910,10 @@ p + h3 {
   margin-top: 4px;
 }
 
+.live .sql {
+  background: var(--desk);
+}
+
 .live summary {
   font-weight: 400;
   color: var(--act);

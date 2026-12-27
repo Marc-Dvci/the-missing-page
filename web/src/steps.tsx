@@ -1,12 +1,12 @@
 /** What the agents do while the visitor waits, one line each. A line opens to what it rests on. */
 
 import type { Run } from './live.ts';
-import { count } from './parts.tsx';
+import { count, Sql, seconds } from './parts.tsx';
 
 export const time = (ms: number): string => `${(ms / 1000).toFixed(1)} s`;
 
 export function LiveSteps({ run, name, decided, facts }: { run: Run; name: string; decided: number; facts: number }) {
-  const { found, trace, state } = run;
+  const { found, trace, state, statements = [] } = run;
   if (state === 'idle') return null;
   return (
     <ol class="live" aria-live="polite">
@@ -58,6 +58,22 @@ export function LiveSteps({ run, name, decided, facts }: { run: Run; name: strin
               {' '}
               Trace {trace.conversation.slice(0, 8)}, turn {trace.message.slice(0, 8)}.
             </span>
+          )}
+          {statements.length > 0 && (
+            <details>
+              <summary>
+                YugabyteDB counted for it: {statements.length} {statements.length === 1 ? 'statement' : 'statements'} in{' '}
+                {seconds(statements.reduce((sum, statement) => sum + statement.ms, 0))}
+              </summary>
+              {statements.map((statement) => (
+                <div key={statement.purpose}>
+                  <p class="soft small">
+                    {statement.purpose}, {seconds(statement.ms)}
+                  </p>
+                  <Sql purpose={statement.purpose} text={statement.text} />
+                </div>
+              ))}
+            </details>
           )}
         </li>
       )}

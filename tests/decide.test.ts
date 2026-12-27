@@ -3,7 +3,7 @@ import { decide } from '../src/agents/decide.ts';
 import { modelAnswer } from './stand-in.ts';
 
 /** The Examiner asks for a record that carries this name; the archive answers with these counts. */
-function deciding(term: string, reviewers: Record<string, number>) {
+function deciding(term: string, reviewers: Record<string, number> | ((kind: string, name: string) => Promise<number>)) {
   const ranked = [{ kind: 'tried_failed', document: 'The pharmacy record.', term, why: 'It shows the trial.' }];
   vi.stubGlobal('fetch', async (_: string, init?: RequestInit) => modelAnswer(init, () => ({ notes: '', ranked })));
   return decide({
@@ -12,7 +12,7 @@ function deciding(term: string, reviewers: Record<string, number>) {
     facts: [],
     model: 'test-model',
     counts: [{ kind: 'tried_failed', share: 0.25, lostWithout: 58 }],
-    naming: async (_, name) => reviewers[name] ?? 0,
+    naming: typeof reviewers === 'function' ? reviewers : async (_, name) => reviewers[name] ?? 0,
   });
 }
 
@@ -42,6 +42,12 @@ describe('the name reviewers used', () => {
   it('never takes an adjective or the illness for the name of a treatment', async () => {
     const reviewers = { 'preventive migraine medication': 1, preventive: 13, migraine: 40, medication: 60 };
     expect(await deciding('preventive migraine medication', reviewers)).toMatchObject({ term: '', named: 0 });
+  });
+
+  it('counts each name once', async () => {
+    const naming = vi.fn(async () => 1);
+    await deciding('topiramate', naming);
+    expect(naming).toHaveBeenCalledOnce();
   });
 
   it('keeps the document, without its full stop, when nobody named it', async () => {

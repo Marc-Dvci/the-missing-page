@@ -64,7 +64,7 @@
    "quality": "high",
    "known": true,
    "score": 0.99793184195946,
-   "ms": 1836,
+   "ms": 1813,
    "card": "Section: Appeals for Growth hormone (somatropin, Genotropin)\n\nGrowth hormone (somatropin, Genotropin) (also written nutropin aq nuspin, humatrope, omnitrope, norditropin, nutropin) was refused and appealed 629 times between 2002 and 2026. Patients won 263 and lost 366. In 123 of the lost appeals, the reviewer named something the file did not show. What the lost files did not show:\n\nThe lab or genetic result [lab]: missing in 46 of 366 lost appeals (13%). In 3 of those, the step had never been taken. Decision MN24-41402 (2024): \"a lack of documentation indicating that the patient underwent karyotype testing to exclude Turner syndrome\" Other reviewers: No growth hormone provocative testing documented (MN23-39300); Abnormal CBC levels not explained or documented as resolved (MN23-39914); Actual growth measurements not documented, only reported velocity (MN25-46263); No karyotype testing to exclude mosaic Turner syndrome (MN20-34237); No evidence of GH deficiency documented in records (MN19-31550); No GH stimulation test documented with results consistent with deficiency (MN19-31980).Proof of the diagnosis [diagnosis]: missing in 36 of 366 lost appeals (10%). In 1 of those, the step had never been taken. Decision MN25-45019 (2025): \"there is a lack of evidence in the records that the patient currently meets the criteria for human immunodeficiency virus wasting syndrome\" Other reviewers: Provider did not state underlying diagnosis for GH therapy request (MN25-46263); No accepted indication for growth hormone therapy documented (MN24-42660); Height Z-scores at or below -2.25 SD not demonstrated (MN22-37639); No evidence of morphological abnormality of pituitary gland documented (EI20-32705); No FDA-approved indication for somatotropin supported by documentation (MN19-31586); No evidence patient is growth hormone deficient (MN18-27372).The starting point, before treatment began [baseline]: missing in 21 of 366 lost appeals (6%). Decision MN20-33478 (2020): \"There is no documentation to support that this patient is growing below her genetic potential.\" Other reviewers: No longitudinal height data prior to 2018 provided (MN19-30348); No growth chart provided before GH initiation (MN19-31509); No height, weight trajectory, or predicted adult height documented (MN18-27372); No adult height prediction possible; bone age under 6 years (MN18-29918); No height velocity data prior to age 14 provided (MN17-24686); No growth curve provided in the records (MN17-25154).The imaging report [imaging]: missing in 14 of 366 lost appeals (4%). In 4 of those, the step had never been taken. Decision MN23-39076 (2023): \"The medical record does not include magnetic resonance imaging (MRI) of the patient's hypothalamic and pituitary anatomy\" Other reviewers: Normal brain MRI with and without contrast not documented (MN22-37639); No brain MRI documented before growth hormone therapy initiation (MN22-37961); No pituitary/hypothalamic MRI with and without contrast documented (MN21-34942); Brain MRI with gadolinium not provided for review (MN21-35608); No brain MRI with or without gadolinium contrast on file (MN21-35450); No recent bone age to estimate adult predicted height (MN19-31980).How severe it is, as a number [severity]: missing in 12 of 366 lost appeals (3%). Decision MN22-37228 (2022): \"the records did not document that the patient's height was at or below -2.25 SD prior to initiation of growth hormone therapy\" Other reviewers: No evidence of decreased growth velocity documented (MN19-31509); No longitudinal growth chart or documented poor growth velocity (MN15-20316); No documentation of short stature, poor growth velocity, or predicted height (MN15-20443); Current growth rate not documented in records (MN10-10592); No documented evidence over time of abnormally low growth rate (MN10-11088); Bone age not documented (MN07-7365). What the winning files showed:Proof of the diagnosis [diagnosis]: cited in 78% of the 263 appeals that won and 30% of those that lost. Decision MN26-46510 (2026): \"This patient's presentation reveals a slow growth velocity, and the patient has not responded to their pubertal hormones to improve growth.\"How severe it is, as a number [severity]: cited in 64% of the 263 appeals that won and 20% of those that lost. Decision MN26-46414 (2026): \"height and height velocity persistently below the third percentile for age and sex\"The lab or genetic result [lab]: cited in 36% of the 263 appeals that won and 19% of those that lost. Decision MN26-46510 (2026): \"The patient's bone age study is slightly delayed, and their predicted adult height is short based on their genetic mid-parental height.\"Proof that the treatment is working [benefit]: cited in 32% of the 263 appeals that won and 6% of those that lost. Decision MN26-46516 (2026): \"the patient has shown appropriate growth, with substantial improvements in height percentile and growth velocity\" In 154 of the 366 lost appeals, the reviewer found too little medical evidence for the treatment itself. No page of the file changes that; a published study may. Guidelines the reviewers relied on:Decision MN26-46967 (2026): \"Medical literature supports growth hormone therapy for children with idiopathic short stature\"Decision MN25-44596 (2025): \"Growth hormone, such as Genotropin, has been shown to be effective for the treatment of pediatric patients with both idiopathic and organic growth hormone deficiency\""
   },
   {
@@ -74,10 +74,10 @@
    "step": "decided",
    "decided": {
     "kind": "lab",
-    "document": "GH stimulation test report (e.g., arginine/clonidine) stating peak GH level and confirming deficiency",
+    "document": "Growth hormone stimulation test report (e.g., arginine/clonidine or glucagon) stating peak GH level and whether it is deficient",
     "term": "stimulation test",
     "named": 3,
-    "why": "The reviewer needs a stimulation test showing the body does not make enough growth hormone.",
+    "why": "Shows the reviewer that testing confirmed growth hormone deficiency rather than only suspected it.",
     "next": [
      "severity",
      "visit_notes"
@@ -85,12 +85,38 @@
     "asked": false
    },
    "lessons": [],
-   "ms": 2250
+   "statements": [
+    {
+     "purpose": "count what lost files lacked",
+     "text": "WITH asked AS (\n  SELECT id, parent, coalesce(parent, id) AS category FROM treatment WHERE id = $1\n), lost AS (\n  SELECT count(*) AS everywhere,\n         count(*) FILTER (WHERE d.category = asked.category) AS similar,\n         count(*) FILTER (WHERE d.treatment = asked.id) AS here\n  FROM decision d CROSS JOIN asked\n  WHERE NOT d.won\n), named AS (\n  SELECT f.kind,\n         count(DISTINCT d.key) AS everywhere,\n         count(DISTINCT d.key) FILTER (WHERE d.category = asked.category) AS similar,\n         count(DISTINCT d.key) FILTER (WHERE d.treatment = asked.id) AS here,\n         count(DISTINCT d.key) FILTER (WHERE f.fix = 'step' AND d.category = asked.category) AS similar_never,\n         count(DISTINCT d.key) FILTER (WHERE f.fix = 'step' AND d.treatment = asked.id) AS here_never\n  FROM finding f JOIN decision d ON d.key = f.decision CROSS JOIN asked\n  WHERE f.gap = 'undocumented' AND NOT d.won AND f.kind <> ALL ($2::text[])\n  GROUP BY f.kind\n), nearby AS (\n  SELECT named.kind,\n         (named.similar + $3::float8 * (named.everywhere / (lost.everywhere + $3::float8))) / (lost.similar + $3::float8) AS share\n  FROM named CROSS JOIN lost\n)\nSELECT kind,\n       CASE WHEN asked.parent IS NULL THEN named.similar ELSE named.here END::int AS lost_without,\n       CASE WHEN asked.parent IS NULL THEN named.similar_never ELSE named.here_never END::int AS never,\n       CASE WHEN asked.parent IS NULL THEN lost.similar ELSE lost.here END::int AS lost,\n       CASE WHEN asked.parent IS NULL THEN nearby.share\n            ELSE (named.here + $3::float8 * nearby.share) / (lost.here + $3::float8) END AS share\nFROM named JOIN nearby USING (kind) CROSS JOIN lost CROSS JOIN asked\nORDER BY share DESC, kind",
+     "rows": 17,
+     "ms": 194
+    },
+    {
+     "purpose": "count the reviewers who named “growth hormone stimulation test”",
+     "text": "SELECT count(DISTINCT d.key)::int AS times\nFROM decision d\nJOIN finding f ON f.decision = d.key AND f.kind = $2 AND f.gap = 'undocumented'\nWHERE (d.treatment = $1 OR d.category = $1) AND NOT d.won\n  AND strpos(lower(f.quote), lower($3::text)) > 0",
+     "rows": 1,
+     "ms": 11
+    },
+    {
+     "purpose": "count the reviewers who named “hormone stimulation test”",
+     "text": "SELECT count(DISTINCT d.key)::int AS times\nFROM decision d\nJOIN finding f ON f.decision = d.key AND f.kind = $2 AND f.gap = 'undocumented'\nWHERE (d.treatment = $1 OR d.category = $1) AND NOT d.won\n  AND strpos(lower(f.quote), lower($3::text)) > 0",
+     "rows": 1,
+     "ms": 82
+    },
+    {
+     "purpose": "count the reviewers who named “stimulation test”",
+     "text": "SELECT count(DISTINCT d.key)::int AS times\nFROM decision d\nJOIN finding f ON f.decision = d.key AND f.kind = $2 AND f.gap = 'undocumented'\nWHERE (d.treatment = $1 OR d.category = $1) AND NOT d.won\n  AND strpos(lower(f.quote), lower($3::text)) > 0",
+     "rows": 1,
+     "ms": 82
+    }
+   ],
+   "ms": 2832
   },
   {
    "step": "trace",
-   "conversation": "de1486272616463890cd23fbfc6564d6",
-   "message": "a0e3fab09a96485bc9cd4b68f4a58ab9"
+   "conversation": "71edc27196cc4ad8abec36d8973fdb98",
+   "message": "2ca16d6f9ac7c8ac3971444fd2b9da91"
   }
  ],
  "letter": {

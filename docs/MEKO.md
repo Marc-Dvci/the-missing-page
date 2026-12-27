@@ -13,7 +13,7 @@ their hash; what one patient learns reaches the next one through Collective Memo
 | Clinic charts: Harbor Street Cardiology, Lakeside Dermatology | what each clinic keeps | | | | its own | | |
 
 A case is given three datapack ids: the shared memory, its own patient and that patient's clinic. In Ruth's run, no agent has a name for Daniel's file. Inside the case, each agent has a list
-([`run-log.ts`](../src/agents/run-log.ts)) that [`client.ts`](../src/meko/client.ts) enforces before a request leaves the app. In both runs the clinic's agent also tries to read the patient's file. The attempt is
+([`run-log.ts`](../src/agents/run-log.ts)) that [`client.ts`](../src/meko/client.ts) enforces before a request leaves the app, so Meko never sees the attempt. In both runs the clinic's agent also tries to read the patient's file. The attempt is
 refused and written down.
 
 ## One case, step by step
@@ -87,7 +87,9 @@ Visitors of the site can leave a lesson as well. The server drafts it from the p
 ## The live run
 
 On the site, `POST /api/decide` ([`app.ts`](../src/server/app.ts)) runs the Librarian and the Examiner on Meko for a visitor's own denial and sends each step to the page as it happens. The memory is asked about a
-treatment and a condition; nothing else of the visitor's file reaches it. The run ends with a turn in Meko, and the page shows its trace number.
+treatment and a condition; nothing else of the visitor's file reaches it. With `DATABASE_URL` set, on Node or on a Cloudflare worker, its counts are the same SQL on YugabyteDB
+([`counting.ts`](../src/server/counting.ts)). The page shows each statement, and the turn in Meko stores it without its values, which would say what the visitor's file shows. The run ends with that turn, and the page
+shows its trace number.
 
 ## Staying inside the plan
 

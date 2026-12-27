@@ -3,9 +3,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { storedLesson } from '../src/agents/lessons.ts';
 import { buildArchive } from '../src/core/archive.ts';
 import { cardTitle, groupByTopic, summarise, type TopicSummary, writeCard } from '../src/core/card.ts';
+import type { Database } from '../src/db/open.ts';
 import { ALLOWANCE, type Counter, createApp, type Live, type Models, type Reading } from '../src/server/app.ts';
 import { seal, sealed } from '../src/server/seal.ts';
-import { decision, many } from './helpers.ts';
+import { decision, ledgerOf, many } from './helpers.ts';
 import { type MekoScript, MekoStandIn, modelAnswer } from './stand-in.ts';
 
 const decisions = [
@@ -43,15 +44,17 @@ interface Setup {
   change?: Partial<Models> | null;
   counts?: Counter;
   memory?: MekoScript | null;
+  database?: () => Promise<Database>;
 }
 
-function open({ change = {}, counts = counter(), memory = {} }: Setup = {}) {
+function open({ change = {}, counts = counter(), memory = {}, database }: Setup = {}) {
   const meko = new MekoStandIn(memory ?? {});
   const app = createApp({
     archive: async () => archive,
     topic: async (id) => summary(id),
     counter: counts,
     today: () => '2027-01-10',
+    ...(database ? { database } : {}),
     ...(change ? { models: models(change) } : {}),
     ...(memory ? { meko: { client: meko.client(), decisions: 'D', secret: 'secret' } } : {}),
   });
@@ -211,6 +214,66 @@ describe('POST /api/decide, the live run', () => {
     const lines = await open(setup).live(request);
     expect(step(lines, 'found')).toMatchObject({ from: 'archive', card: writeCard(summary(topic)) });
     expect(step(lines, 'decided').decided.kind).toBe('tried_failed');
+  });
+
+  describe('with the archive in a database', () => {
+    const opened = async (broken?: RegExp) => {
+      const { query } = await ledgerOf(decisions, archive);
+      const close = vi.fn(async () => undefined);
+      const database = async () => ({
+        close,
+        query: async (text: string, values: unknown[]) => {
+          if (broken?.test(text)) throw new Error('the connection dropped');
+          return query(text, values);
+        },
+      });
+      return { database, close };
+    };
+    const purposes = (lines: Live[]) => step(lines, 'decided').statements.map((item) => item.purpose);
+
+    it('counts in SQL, shows the statements and stores them in the trace', async () => {
+      const { database, close } = await opened();
+      const { live, meko } = open({ database });
+      const lines = await live(request);
+      expect(step(lines, 'decided').decided).toMatchObject({ kind: 'tried_failed', term: 'submitted', named: 30 });
+      expect(purposes(lines)).toEqual(['count what lost files lacked', 'count the reviewers who named “submitted”']);
+      const { sql } = JSON.parse(String(meko.calls.at(-1)?.args.metadata));
+      expect(sql[0].text).toContain('FROM finding');
+      expect(close).toHaveBeenCalledOnce();
+    });
+
+    it('gives the same answer as the archive file', async () => {
+      const { database } = await opened();
+      const facts = [{ kind: 'lab', detail: 'LDL 128', quote: 'x' }];
+      const [withSql, without] = await Promise.all([
+        open({ database }).live({ ...request, facts }),
+        open().live({ ...request, facts }),
+      ]);
+      expect(step(withSql, 'decided').decided).toEqual(step(without, 'decided').decided);
+      expect(purposes(without)).toEqual([]);
+    });
+
+    it('never tells Meko which pages the file has, or the name it looked for', async () => {
+      const { database } = await opened();
+      const { live, meko } = open({ database });
+      ranked = [{ kind: 'tried_failed', document: 'the record of Ruth Alvarez', term: 'Alvarez' }];
+      await live({ ...request, facts: [{ kind: 'lab', detail: 'LDL 128', quote: 'x' }] });
+      const { sql } = JSON.parse(String(meko.calls.at(-1)?.args.metadata));
+      expect(sql.map((item: { purpose: string }) => item.purpose)).toContain(
+        'count the reviewers who named the document',
+      );
+      expect(JSON.stringify(sql)).not.toMatch(/Alvarez|values/);
+    });
+
+    it.each([
+      ['it cannot be opened', async () => ({ database: async () => Promise.reject(new Error('no route')) }), []],
+      ['the first count fails', () => opened(/FROM finding/), []],
+      ['a later count fails', () => opened(/AS times/), ['count what lost files lacked']],
+    ])('counts in the archive file when %s', async (_why, setup, ran) => {
+      const lines = await open({ database: (await setup()).database }).live(request);
+      expect(step(lines, 'decided').decided).toMatchObject({ kind: 'tried_failed', term: 'submitted', named: 30 });
+      expect(purposes(lines)).toEqual(ran);
+    });
   });
 
   it('says so when the Examiner does not finish', async () => {
@@ -393,7 +456,12 @@ describe('the seal', () => {
 describe('the rest', () => {
   it('reports what is switched on', async () => {
     const off = open({ change: null, memory: null });
-    expect(await (await off.app.request('/api/health')).json()).toEqual({ ok: true, models: false, memory: false });
+    expect(await (await off.app.request('/api/health')).json()).toEqual({
+      ok: true,
+      models: false,
+      memory: false,
+      database: false,
+    });
   });
 
   it('answers unknown paths with 404', async () => {

@@ -176,6 +176,15 @@ test.describe('your own denial', () => {
     await expect(page.locator('h1')).toHaveText('Check your own denial.');
   });
 
+  test('opens the SQL that YugabyteDB ran for the answer', async ({ page }) => {
+    await page.getByRole('button', { name: 'Growth hormone for a child' }).click();
+    await page.getByText('YugabyteDB counted for it').click();
+    await expect(page.getByText('count what lost files lacked')).toBeVisible();
+    await expect(page.locator('.live .sql').first()).toContainText('FROM finding');
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(violations.map((item) => `${item.id}: ${item.nodes[0].target}`)).toEqual([]);
+  });
+
   test('says what to do when the step was never taken', async ({ page }) => {
     await page.getByRole('button', { name: 'Growth hormone for a child' }).click();
     await page.getByRole('button', { name: 'It never happened' }).click();

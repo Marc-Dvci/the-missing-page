@@ -314,7 +314,15 @@ function Tools({ calls, person }: { calls: Call[]; person: string }) {
   );
 }
 
-const seconds = (ms: number): string => (ms < 1000 ? `${Math.round(ms)} ms` : `${(ms / 1000).toFixed(1)} s`);
+export const seconds = (ms: number): string => (ms < 1000 ? `${Math.round(ms)} ms` : `${(ms / 1000).toFixed(1)} s`);
+
+/** A statement as it ran. The box scrolls, so the keyboard has to reach it. */
+export const Sql = ({ purpose, text }: { purpose: string; text: string }) => (
+  // biome-ignore lint/a11y/noNoninteractiveTabindex: a box that scrolls takes the focus, or its end cannot be read
+  <section class="sql" aria-label={`SQL: ${purpose}`} tabIndex={0}>
+    {text}
+  </section>
+);
 
 /** Meko's own record of a step, and any statement the agent ran on the archive. */
 function Trace({ step }: { step: Step }) {
@@ -362,7 +370,7 @@ function Trace({ step }: { step: Step }) {
                 {statement.rows} {statement.rows === 1 ? 'row' : 'rows'}, {seconds(statement.ms)}
               </span>
             </h3>
-            <pre class="sql">{statement.text}</pre>
+            <Sql purpose={statement.purpose} text={statement.text} />
           </div>
         ))}
         {statements.length === 0 && recorded && (

@@ -4,6 +4,7 @@ import type { Hono } from 'hono';
 import type { Archive } from '../src/core/archive.ts';
 import type { TopicSummary } from '../src/core/card.ts';
 import { type PackedArchive, unpackArchive } from '../src/core/store.ts';
+import { connecting } from '../src/db/open.ts';
 import { Budget, Meko } from '../src/meko/client.ts';
 import { createApp, liveLimits } from '../src/server/app.ts';
 import { type ModelEnv, modelsFrom } from '../src/server/model.ts';
@@ -13,6 +14,8 @@ interface Env extends ModelEnv {
   COUNTS: DurableObjectNamespace<Counts>;
   MEKO_API_KEY?: string;
   MEKO_DECISIONS?: string;
+  /** The archive in YugabyteDB. */
+  DATABASE_URL?: string;
 }
 
 export class Counts extends DurableObject<Env> {
@@ -51,6 +54,7 @@ function open(env: Env): Hono {
       return archive;
     },
     topic: (id) => file<TopicSummary>(`topics/${id}.json`),
+    ...(env.DATABASE_URL ? { database: connecting(env.DATABASE_URL) } : {}),
     ...(env.MODEL_API_KEY ? { models: modelsFrom({ ...env }) } : {}),
     ...(env.MEKO_API_KEY && env.MEKO_DECISIONS
       ? {

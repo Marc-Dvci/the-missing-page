@@ -6,6 +6,8 @@ services:
     build: .
     ports: ["127.0.0.1:8080:8080"]
     env_file: [{ path: .env, required: false }]
+    # Live answers count in the database below when it runs, and in the archive file when it doesn't.
+    environment: { DATABASE_URL: "postgresql://yugabyte@db:5433/yugabyte" }
 
   # The archive: docker compose up -d --wait db && node pipeline/load.ts
   db:

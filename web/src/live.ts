@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Decided } from '../../src/agents/decide.ts';
 import type { SharedLesson } from '../../src/agents/lessons.ts';
 import type { Live } from '../../src/server/app.ts';
+import type { Asked } from '../../src/server/counting.ts';
 import type { ReadPage } from './pages.ts';
 
 export type Found = Extract<Live, { step: 'found' }>;
@@ -13,6 +14,8 @@ export interface Run {
   found?: Found;
   decided?: Decided;
   lessons: SharedLesson[];
+  /** What YugabyteDB was asked. */
+  statements?: Asked[];
   ms?: number;
   trace?: { conversation: string; message: string };
   error?: string;
@@ -23,8 +26,10 @@ const NOTHING: Run = { state: 'idle', lessons: [] };
 const after = (run: Run, line: Live): Run => {
   if (line.step === 'librarian') return { ...run, query: line.query };
   if (line.step === 'found') return { ...run, found: line };
-  if (line.step === 'decided')
-    return { ...run, state: 'done', decided: line.decided, lessons: line.lessons, ms: line.ms };
+  if (line.step === 'decided') {
+    const { decided, lessons, statements, ms } = line;
+    return { ...run, state: 'done', decided, lessons, statements, ms };
+  }
   if (line.step === 'trace') return { ...run, trace: line };
   if (line.step === 'failed') return { ...run, state: 'failed', error: line.error };
   return run;

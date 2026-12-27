@@ -15,13 +15,14 @@ import { decisionSource } from '../agents/letter.ts';
 import { AgentTools } from '../agents/recorder.ts';
 import type { Call } from '../agents/run-log.ts';
 import type { Archive } from '../core/archive.ts';
-import { cardName, closest, memoryQuestion, namedIn, type TopicSummary, writeCard } from '../core/card.ts';
+import { cardName, closest, memoryQuestion, type TopicSummary, writeCard } from '../core/card.ts';
 import { EVIDENCE, type EvidenceKind, isEvidenceKind } from '../core/evidence.ts';
-import { missingPages } from '../core/gap.ts';
 import type { CheckedSentence, Source } from '../core/letter.ts';
 import { findTopic, type Topic } from '../core/topics.ts';
+import type { Database } from '../db/open.ts';
 import type { ModelConfig } from '../llm/client.ts';
 import { Access, type Meko, type Meter } from '../meko/client.ts';
+import { type Asked, countingFor, forTrace } from './counting.ts';
 import { seal, sealed } from './seal.ts';
 
 /** Counts that survive between requests: one number per name. */
@@ -61,6 +62,8 @@ export interface ServerOptions {
   /** Absent when no key is set. */
   models?: Models;
   meko?: { client: Meko; decisions: string; secret: string };
+  /** The archive in YugabyteDB, opened for one live run. Without it the counts come from the archive file. */
+  database?: () => Promise<Database>;
   today?: () => string;
 }
 
@@ -110,7 +113,7 @@ export type Live =
   | { step: 'librarian'; query: string }
   | ({ step: 'found'; from: 'meko' | 'archive' } & Recall)
   | { step: 'examiner' }
-  | { step: 'decided'; decided: Decided; lessons: SharedLesson[]; ms: number }
+  | { step: 'decided'; decided: Decided; lessons: SharedLesson[]; statements: Asked[]; ms: number }
   | { step: 'trace'; conversation: string; message: string }
   | { step: 'failed'; error: string };
 
@@ -121,7 +124,7 @@ const list = (value: unknown): Record<string, unknown>[] =>
   Array.isArray(value) ? value.slice(0, 40).map(object) : [];
 
 export function createApp(options: ServerOptions): Hono {
-  const { archive, topic, counter, models, meko } = options;
+  const { archive, topic, counter, models, meko, database } = options;
   const today = options.today ?? (() => new Date().toISOString().slice(0, 10));
   const app = new Hono();
 
@@ -137,7 +140,9 @@ export function createApp(options: ServerOptions): Hono {
     );
   };
 
-  app.get('/api/health', (c) => c.json({ ok: true, models: Boolean(models), memory: Boolean(meko) }));
+  app.get('/api/health', (c) =>
+    c.json({ ok: true, models: Boolean(models), memory: Boolean(meko), database: Boolean(database) }),
+  );
 
   /** Reads one page: the treatment, what the page documents, and what a denial letter itself asks for. */
   app.post('/api/read', async (c) => {
@@ -235,6 +240,7 @@ export function createApp(options: ServerOptions): Hono {
     const condition = text(body.condition, 160);
     return stream(c, async (out) => {
       const say = (line: Live) => out.write(`${JSON.stringify(line)}\n`);
+      const opened = (await database?.().catch(() => null)) ?? null;
       try {
         const summary = await topic(known.id);
         const query = memoryQuestion(treatment, condition, known.parent === null ? known.name : '');
@@ -246,10 +252,8 @@ export function createApp(options: ServerOptions): Hono {
         await say({ step: 'found', from, ...found });
         await say({ step: 'examiner' });
         const started = Date.now();
-        const counts = missingPages(await archive(), known.id, new Set(facts.map((fact) => fact.kind))).map((row) => ({
-          ...row,
-          lostWithout: summary.kinds.find((item) => item.kind === row.kind)?.lostWithout ?? 0,
-        }));
+        const shown = new Set(facts.map((fact) => fact.kind));
+        const { counts, naming, asked } = await countingFor(summary, shown, archive, opened);
         const decided = await decide({
           request: treatment,
           condition,
@@ -257,13 +261,13 @@ export function createApp(options: ServerOptions): Hono {
           asks: kinds(body.asks),
           card,
           counts,
-          naming: async (kind, term) => namedIn(summary, kind, term),
+          naming,
           config: models.config,
         });
         const lessons = agent
           ? (await lessonsNow(agent.tools).catch(() => [])).filter((lesson) => lesson.kind === decided.kind)
           : [];
-        await say({ step: 'decided', decided, lessons, ms: Date.now() - started });
+        await say({ step: 'decided', decided, lessons, statements: asked(), ms: Date.now() - started });
         if (agent) {
           const { kind, term, named } = decided;
           const turn = await agent.access.tool('decisions', 'conversation_add_message', {
@@ -273,7 +277,11 @@ export function createApp(options: ServerOptions): Hono {
             reasoning:
               from === 'meko' ? 'Decided from the card this search brought back.' : 'Decided from the archive.',
             plan: ['search the shared memory', 'choose the document that fits', 'count who asked for it'],
-            metadata: JSON.stringify({ sources: [cardName(summary)], calls: calls.map((call) => call.tool) }),
+            metadata: JSON.stringify({
+              sources: [cardName(summary)],
+              calls: calls.map((call) => call.tool),
+              sql: forTrace(asked()),
+            }),
           });
           await say({
             step: 'trace',
@@ -283,6 +291,8 @@ export function createApp(options: ServerOptions): Hono {
         }
       } catch {
         await say({ step: 'failed', error: 'The agents did not finish. The count on this page still works.' });
+      } finally {
+        await opened?.close().catch(() => undefined);
       }
     });
   });
