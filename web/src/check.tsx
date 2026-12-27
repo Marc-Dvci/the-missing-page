@@ -9,7 +9,7 @@ import { type ArchiveFile, useArchive, useFile, useTopic } from './data.ts';
 import { LetterText } from './letter.tsx';
 import { LiveMemory } from './live.tsx';
 import { ask, pageTitle, picturesOf, type ReadPage, readPage } from './pages.ts';
-import { AlsoWorth, count, Hole, Loading, OpenPage, Pair, percent, Sheet, Tally } from './parts.tsx';
+import { AlsoWorth, count, Hole, inline, Loading, OpenPage, Pair, percent, Sheet, Tally } from './parts.tsx';
 
 interface Example {
   id: string;
@@ -218,7 +218,7 @@ export function CheckScreen() {
           <h1>Your file is ready to send.</h1>
           <p class="lead">
             It now shows <strong>{EVIDENCE[asked].label.toLowerCase()}</strong>: “
-            {pages[answered].proves.find((item) => item.kind === asked)?.quote}”.
+            {inline(pages[answered].proves.find((item) => item.kind === asked)?.quote)}”.
           </p>
         </>
       ) : best && topic.value ? (
@@ -277,7 +277,7 @@ export function CheckScreen() {
 
       {(pages.length > 0 || reading > 0) && (
         <section class="desk" aria-label="Your file">
-          <div class="pages">
+          <div class="pages" style={`--pages:${total + reading}`}>
             {pages.map((page, index) => (
               <Sheet
                 key={index}

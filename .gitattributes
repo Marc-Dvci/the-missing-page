@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.gz binary
+web/public/data/** linguist-generated
+data/** linguist-documentation
+e2e/recorded.json linguist-generated

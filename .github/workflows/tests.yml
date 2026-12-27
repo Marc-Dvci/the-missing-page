@@ -1,0 +1,71 @@
+# On every push: lint, types, unit tests with coverage, the SQL on a real YugabyteDB node, the site in a real browser,
+# and the Docker image, started and asked for its page. Nothing here writes to the repository.
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx wrangler types worker/runtime.d.ts
+      - run: npm run check
+      - run: npm test
+      - name: The evaluation gives the published numbers
+        run: |
+          npm run evaluate
+          git diff --exit-code web/public/data/evaluation.json
+      - run: node scripts/check-links.mjs
+      - name: Summary on the run page
+        if: always()
+        run: node scripts/summary.mjs >> "$GITHUB_STEP_SUMMARY"
+
+  yugabytedb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: docker compose up -d --wait db
+      - run: node pipeline/load.ts
+      - name: SQL and the browser's counting agree on every treatment
+        run: node pipeline/agree.ts
+
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium-headless-shell
+      - run: npm run e2e
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t the-missing-page .
+      - run: docker run -d --name site -p 127.0.0.1:8080:8080 the-missing-page
+      - name: The API and the page answer
+        run: |
+          for i in $(seq 1 30); do curl -fs http://127.0.0.1:8080/api/health > /dev/null && break; sleep 1; done
+          curl -fs http://127.0.0.1:8080/api/health | grep -q '"ok":true'
+          curl -fs http://127.0.0.1:8080/ | grep -q '<title>The Missing Page'
+          curl -fs http://127.0.0.1:8080/data/runs/ruth.json | grep -q '"person"'
+      - if: failure()
+        run: docker logs site

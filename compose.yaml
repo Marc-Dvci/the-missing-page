@@ -1,6 +1,13 @@
 name: the-missing-page
 
 services:
+  # The site. Without keys it shows both patients, the archive and the test. Keys in .env switch on the live parts.
+  site:
+    build: .
+    ports: ["127.0.0.1:8080:8080"]
+    env_file: [{ path: .env, required: false }]
+
+  # The archive: docker compose up -d --wait db && node pipeline/load.ts
   db:
     image: yugabytedb/yugabyte:2025.2.9.1-b3
     command: ["bin/yugabyted", "start", "--background=false", "--ui=false"]

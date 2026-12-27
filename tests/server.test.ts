@@ -102,6 +102,15 @@ describe('POST /api/read', () => {
     expect(await response.json()).toMatchObject({ topic: null, proves: [] });
   });
 
+  it('keeps nothing of the page: only counts are stored, and Meko is not told', async () => {
+    const stored: string[] = [];
+    const counts: Counter = { add: async (name) => stored.push(name) && 1 };
+    const { post, asked } = open({ read, counter: counts, tools: {} });
+    await post('/api/read', { text: LETTER });
+    expect(stored).toEqual(['read:2027-01-10:local', 'read:2027-01-10', 'read']);
+    expect(asked).toEqual([]);
+  });
+
   it.each([
     [400, { text: 'short' }],
     [400, 'not json'],

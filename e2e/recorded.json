@@ -1,0 +1,149 @@
+{
+ "read": [
+  {
+   "text": "BLUE HARBOR HEALTH PLAN\nSpecialty Pharmacy Review\n\nDecember 10, 2026\n\nTo the parents of Noah Petrov\nMember ID BH 5512 3307\n\nRe: Genotropin (somatropin) 1.2 mg daily\n\nWe are unable to approve growth hormone for Noah. The information provided does not establish medical necessity.\n\nYou may ask for an appeal on Noah's behalf.",
+   "treatment": "somatropin [Genotropin]",
+   "condition": "",
+   "topic": "somatropin",
+   "proves": []
+  },
+  {
+   "text": "CEDAR CHILDREN'S ENDOCRINOLOGY\nVisit note, November 26, 2026\n\nNoah Petrov, 9 years old. Referred for short stature.\nHeight 119.5 cm, below the 1st percentile. Growth over the last 12 months: 3.4 cm.\nWeight at the 5th percentile. Prepubertal. Mother 164 cm, father 178 cm.\nBone age X-ray, November 20: 7 years.\nImpression: suspected growth hormone deficiency.\nPlan: start Genotropin.\n\nSamuel Oduya, MD, pediatric endocrinology",
+   "treatment": "somatropin [Genotropin]",
+   "condition": "suspected growth hormone deficiency",
+   "topic": "somatropin",
+   "proves": [
+    {
+     "kind": "diagnosis",
+     "detail": "Suspected growth hormone deficiency in a 9-year-old boy.",
+     "quote": "Impression: suspected growth hormone deficiency."
+    },
+    {
+     "kind": "baseline",
+     "detail": "Height below 1st percentile; growth velocity only 3.4 cm/year.",
+     "quote": "Height 119.5 cm, below the 1st percentile. Growth over the last 12 months: 3.4 cm."
+    },
+    {
+     "kind": "imaging",
+     "detail": "Bone age X-ray shows skeletal maturity of 7 years at age 9.",
+     "quote": "Bone age X-ray, November 20: 7 years."
+    },
+    {
+     "kind": "history",
+     "detail": "Parental heights recorded for genetic potential assessment.",
+     "quote": "Mother 164 cm, father 178 cm."
+    }
+   ]
+  },
+  {
+   "text": "CHILDREN'S REFERENCE LABORATORY\nGrowth hormone stimulation test, collected October 14, 2026\n\nPatient: Noah Petrov\nOrdered by: Samuel Oduya, MD\n\nArginine and clonidine, two stimulants\nPeak growth hormone       4.1 ng/mL     (expected: above 10)\nIGF-1                      62 ng/mL     (reference for age: 80 to 233)\nTSH and free T4           normal",
+   "treatment": "growth hormone",
+   "condition": "growth hormone deficiency",
+   "topic": "somatropin",
+   "proves": [
+    {
+     "kind": "lab",
+     "detail": "Peak GH only 4.1 ng/mL after dual stimulation; expected above 10.",
+     "quote": "Peak growth hormone       4.1 ng/mL     (expected: above 10)"
+    }
+   ]
+  }
+ ],
+ "letter": {
+  "letter": [
+   {
+    "text": "I am appealing the December 10, 2026 decision that declined Genotropin for me, and a laboratory page that was missing before is attached now.",
+    "sources": [
+     "p1",
+     "p3"
+    ],
+    "ok": true
+   },
+   {
+    "text": "On October 14, 2026, I had a growth hormone stimulation test using arginine and clonidine, which are two stimulants.",
+    "sources": [
+     "p3"
+    ],
+    "ok": true
+   },
+   {
+    "text": "My peak growth hormone was 4.1 ng/mL, and the expected result on that test was above 10.",
+    "sources": [
+     "p3"
+    ],
+    "ok": true
+   },
+   {
+    "text": "My IGF-1 was 62 ng/mL, below the age reference range of 80 to 233, while TSH and free T4 were normal.",
+    "sources": [
+     "p3"
+    ],
+    "ok": true
+   },
+   {
+    "text": "Dr. Samuel Oduya referred me for short stature, with height 119.5 cm below the 1st percentile and growth of 3.4 cm over 12 months.",
+    "sources": [
+     "p2"
+    ],
+    "ok": true
+   },
+   {
+    "text": "My bone age was 7 years, I am prepubertal, and the impression was suspected growth hormone deficiency with a plan to start Genotropin.",
+    "sources": [
+     "p2"
+    ],
+    "ok": true
+   },
+   {
+    "text": "In decision MN25-45648, another patient's appeal was lost, and the reviewer wrote that no appropriate testing had been performed to confirm the suspicion.",
+    "sources": [
+     "MN25-45648"
+    ],
+    "ok": true
+   },
+   {
+    "text": "In decision MN25-43868, another patient's appeal was won, and the reviewer wrote that the patient failed a two-agent GH stimulation test.",
+    "sources": [
+     "MN25-43868"
+    ],
+    "ok": true
+   },
+   {
+    "text": "This file shows the same two-agent stimulation testing was done for me, and my peak growth hormone was 4.1 ng/mL.",
+    "sources": [
+     "p3",
+     "MN25-43868"
+    ],
+    "ok": true
+   }
+  ],
+  "refused": []
+ },
+ "memory": {
+  "quality": "mid",
+  "known": false,
+  "ms": 819,
+  "query": "Ixekizumab (Taltz) denied by the health plan: what was missing from the files that lost the appeal, and what did winning files show?",
+  "passages": [
+   {
+    "source": "knowledge",
+    "text": "Section: Apremilast (Otezla) denied by the health plan: what was missing from the files that lost the appeal, and what did winning files show?\n\nApremilast (Otezla) was denied and appealed 155 times between 2015 and 2026. Patients won 83 and lost 72. In 55 of the 72 lost appeals, the reviewer named something the file did not show.",
+    "score": 0.9986187155899406
+   },
+   {
+    "source": "knowledge",
+    "text": "Section: Evolocumab (Repatha) denied by the health plan: what was missing from the files that lost the appeal, and what did winning files show?\n\nEvolocumab (Repatha) was denied and appealed 117 times between 2016 and 2026. Patients won 47 and lost 70. In 57 of the 70 lost appeals, the reviewer named something the file did not show.",
+    "score": 0.9980900140442708
+   }
+  ]
+ },
+ "learned": {
+  "after": "high",
+  "outcome": "improved",
+  "scores": [
+   0.697,
+   0.8916
+  ],
+  "ms": 4419
+ }
+}

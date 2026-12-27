@@ -12,9 +12,10 @@
     "dev": "vite",
     "build": "vite build",
     "start": "node src/server/node.ts",
-    "check": "biome check . && tsc --noEmit",
+    "check": "biome check --error-on-warnings . && tsc --noEmit",
     "test": "vitest run --coverage",
     "e2e": "playwright test",
+    "load": "node pipeline/load.ts",
     "archive": "node pipeline/build.ts",
     "evaluate": "node pipeline/evaluate.ts"
   },

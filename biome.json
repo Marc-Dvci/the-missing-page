@@ -1,7 +1,18 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "files": {
-    "includes": ["src/**", "pipeline/**", "tests/**", "web/src/**", "worker/**", "*.config.ts", "!worker/runtime.d.ts"]
+    "includes": [
+      "src/**",
+      "pipeline/**",
+      "tests/**",
+      "e2e/**",
+      "scripts/**",
+      "web/src/**",
+      "worker/**",
+      "*.config.ts",
+      "!worker/runtime.d.ts",
+      "!e2e/recorded.json"
+    ]
   },
   "formatter": {
     "indentStyle": "space",
@@ -16,7 +27,13 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true
+      "preset": "recommended",
+      "style": {
+        "noDescendingSpecificity": "off"
+      },
+      "complexity": {
+        "noImportantStyles": "off"
+      }
     }
   }
 }

@@ -74,7 +74,7 @@ a {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 0 10px 22px;
+  padding: 0 10px 8px;
   font-weight: 700;
   font-size: 18px;
   line-height: 1.15;
@@ -115,9 +115,8 @@ a {
   font-size: 14px;
 }
 
-.menu .foot {
-  margin-top: auto;
-  padding: 0 12px;
+.menu .purpose {
+  padding: 0 12px 8px;
   color: var(--soft);
   font-size: 13.5px;
   line-height: 1.45;
@@ -237,7 +236,7 @@ mark {
 
 .pages {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(118px, 160px));
+  grid-template-columns: repeat(max(var(--pages, 6), 6), minmax(0, 160px));
   gap: 16px;
   max-width: 1120px;
 }
@@ -268,6 +267,7 @@ mark {
 }
 
 .sheet .fax {
+  flex: none;
   display: flex;
   justify-content: space-between;
   gap: 4px;
@@ -275,6 +275,19 @@ mark {
   font: 700 8px / 1.2 var(--typed);
   white-space: nowrap;
   overflow: hidden;
+}
+
+.sheet .fax span:first-child {
+  overflow: hidden;
+}
+
+.sheet .fax span:last-child {
+  flex: none;
+}
+
+.sheet.found .name span {
+  background: var(--mark);
+  box-shadow: 0 0 0 3px var(--mark);
 }
 
 .sheet .typed {
@@ -412,6 +425,31 @@ mark {
   font: 400 17px / 1.5 var(--typed);
 }
 
+.tally i.here {
+  background: linear-gradient(var(--mark), var(--mark)) 3px 7px / 8px 3px no-repeat var(--paper);
+  outline: 1.4px solid var(--ink);
+  outline-offset: -1.4px;
+}
+
+.row-of-pages {
+  margin: 20px 0 0;
+}
+
+.row-of-pages .tally {
+  margin: 8px 0 0;
+  max-width: 860px;
+}
+
+.slip {
+  max-width: 760px;
+  padding: 22px 26px;
+}
+
+.slip .typed {
+  margin: 0;
+  padding: 0;
+}
+
 /* The same treatment twice: lost without the page, won with it */
 .pair {
   display: grid;
@@ -425,6 +463,7 @@ mark {
   margin: 0;
   display: grid;
   grid-template-columns: 46px minmax(0, 1fr);
+  align-content: start;
   column-gap: 18px;
 }
 
@@ -633,6 +672,7 @@ code {
 }
 
 .table-wrap {
+  margin: 0;
   overflow-x: auto;
   max-width: 100%;
 }
@@ -729,7 +769,7 @@ tr.pick:hover td {
 
 @media (max-width: 900px) {
   .shell {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .menu {
@@ -745,8 +785,7 @@ tr.pick:hover td {
     padding-bottom: 8px;
   }
 
-  .menu .group,
-  .menu .foot {
+  .menu .group {
     display: none;
   }
 

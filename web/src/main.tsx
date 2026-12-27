@@ -62,6 +62,7 @@ function App() {
           <Mark />
           The Missing Page
         </a>
+        <span class="purpose">Finds the one document your health insurance appeal is missing.</span>
         <span class="group">Two patients</span>
         {item('ruth')}
         {item('daniel')}
@@ -70,7 +71,6 @@ function App() {
         <span class="group">The memory</span>
         {item('archive')}
         {item('memory')}
-        <span class="foot">Finds the one document a health insurance appeal is missing.</span>
       </nav>
       <main>
         {screen === 'ruth' && (

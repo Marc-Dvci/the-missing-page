@@ -4,7 +4,7 @@ import { useMemo, useState } from 'preact/hooks';
 import { EVIDENCE } from '../../src/core/evidence.ts';
 import { missingPages } from '../../src/core/gap.ts';
 import { useArchive, useTopic } from './data.ts';
-import { count, DECISION_SEARCH, Loading, percent, Quote } from './parts.tsx';
+import { count, DECISION_SEARCH, Loading, percent, Quote, Table } from './parts.tsx';
 
 function Detail({ id }: { id: string }) {
   const { value: topic, error } = useTopic(id);
@@ -71,7 +71,7 @@ export function ArchiveScreen() {
           onInput={(event) => setFilter(event.currentTarget.value)}
         />
       </div>
-      <div class="table-wrap">
+      <Table label="Every treatment in the archive">
         <table class="steps">
           <thead>
             <tr>
@@ -107,7 +107,7 @@ export function ArchiveScreen() {
             ))}
           </tbody>
         </table>
-      </div>
+      </Table>
       {!all && !wanted && found.length > visible.length && (
         <div class="actions">
           <button type="button" class="quiet" onClick={() => setAll(true)}>

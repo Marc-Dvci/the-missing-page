@@ -94,6 +94,28 @@ export function AlsoWorth({ rest }: { rest: Suggestion[] }) {
   );
 }
 
+/** A table that scrolls sideways on a narrow screen, also from the keyboard. */
+export function Table({ label, children }: { label: string; children: ComponentChildren }) {
+  return (
+    // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrolling region has to be reachable with the keyboard
+    <section class="table-wrap" aria-label={label} tabIndex={0}>
+      {children}
+    </section>
+  );
+}
+
+/** A typed slip of paper, for a lesson or a message. */
+export function Slip({ children }: { children: ComponentChildren }) {
+  return (
+    <div class="paper slip">
+      <p class="typed">{children}</p>
+    </div>
+  );
+}
+
+/** A quote inside a sentence, without its own full stop. */
+export const inline = (quote = ''): string => quote.replace(/[.,;]+$/, '');
+
 /** Marks the quoted words inside a page, whatever the typography. */
 export function Highlighted({ text, quotes }: { text: string; quotes: string[] }) {
   const ranges: [number, number][] = [];
@@ -174,7 +196,12 @@ export function Sheet({
   quotes?: string[];
 }) {
   return (
-    <button type="button" class={`sheet${fresh ? ' arrive' : ''}`} aria-expanded={open} onClick={onOpen}>
+    <button
+      type="button"
+      class={`sheet${fresh ? ' arrive' : ''}${quotes.length > 0 ? ' found' : ''}`}
+      aria-expanded={open}
+      onClick={onOpen}
+    >
       <span class="fax" aria-hidden="true">
         <span>{page.stamp}</span>
         <span>{faxNumber(index, total)}</span>
@@ -182,7 +209,9 @@ export function Sheet({
       <span class="typed" aria-hidden="true" style="display:block">
         <Highlighted text={page.text} quotes={quotes} />
       </span>
-      <span class="name">{page.title}</span>
+      <span class="name">
+        <span>{page.title}</span>
+      </span>
     </button>
   );
 }
@@ -316,7 +345,7 @@ function Trace({ step }: { step: Step }) {
 export function Steps({ steps }: { steps: Step[] }) {
   const [open, setOpen] = useState<number | null>(null);
   return (
-    <div class="table-wrap">
+    <Table label="What each agent did">
       <table class="steps">
         <thead>
           <tr>
@@ -356,6 +385,6 @@ export function Steps({ steps }: { steps: Step[] }) {
           ))}
         </tbody>
       </table>
-    </div>
+    </Table>
   );
 }

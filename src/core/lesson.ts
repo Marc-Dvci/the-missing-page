@@ -19,7 +19,7 @@ const PATTERNS: [Leak['what'], RegExp][] = [
       'gi',
     ),
   ],
-  ['number', /\b(?=\w*\d)(?=\w*[a-z])\w{6,}\b|\b\d{5,}\b/gi],
+  ['number', /\b\w*\d\w*\b/g],
 ];
 
 /** Finds what would identify someone. `names` holds the people, clinics and plans that appear in the case. */

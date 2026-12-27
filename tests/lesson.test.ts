@@ -18,6 +18,7 @@ describe('findLeaks', () => {
     ['contact', 'Call 555 013 4477 to get it.', '555 013 4477'],
     ['contact', 'Write to ruth@example.org.', 'ruth@example.org'],
     ['number', 'Quote member WHP44710926.', 'WHP44710926'],
+    ['number', 'It took 16 weeks.', '16'],
   ])('refuses a %s: %s', (what, lesson, text) => expect(findLeaks(lesson, names)).toContainEqual({ what, text }));
 
   it('does not mistake the word “street” for the clinic’s name', () => {

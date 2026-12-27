@@ -20,6 +20,7 @@ Return JSON: {"treatment": "the treatment that was requested and denied, generic
 export const PLAN_SEARCH = `You work at a clinic's front desk and search one patient's chart. The search matches concrete words, not descriptions.
 Turn the request into three short searches, each naming a kind of document and what would be written in it, for example "physical therapy attendance record" or "sleep study report".
 Think of who else records the same fact: the lab, the pharmacy, a therapist, a school, an earlier doctor.
+When the request passes on what an earlier case taught, the first search looks for the document that lesson names.
 Return JSON: {"searches": ["", "", ""]}`;
 
 export const FIND_PAGE = `You work at a clinic's front desk. Someone asks for one document from a patient's chart. You see passages from the chart.

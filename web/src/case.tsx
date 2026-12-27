@@ -4,7 +4,7 @@ import type { CaseRun } from '../../src/agents/run-log.ts';
 import { EVIDENCE } from '../../src/core/evidence.ts';
 import { useRun } from './data.ts';
 import { LetterText } from './letter.tsx';
-import { Hole, Loading, OpenPage, Pair, Sheet, Steps, Tally } from './parts.tsx';
+import { Hole, inline, Loading, OpenPage, Pair, Sheet, Slip, Steps, Tally } from './parts.tsx';
 
 type Stage = 'gap' | 'asked' | 'closed' | 'letter';
 
@@ -53,11 +53,7 @@ function Lesson({ run, next }: { run: CaseRun; next: { label: string; go: () => 
           patient’s file.
         </p>
       )}
-      <div class="paper" style="max-width:760px;padding:22px 26px">
-        <p class="typed" style="padding:0;margin:0">
-          {run.lesson.text}
-        </p>
-      </div>
+      <Slip>{run.lesson.text}</Slip>
       <div class="actions">
         {shared ? (
           <>
@@ -84,7 +80,6 @@ export function CaseScreen({ id, next }: { id: string; next: { label: string; go
   const [open, setOpen] = useState<string | null>(null);
   const answer = useRef<HTMLHeadingElement>(null);
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: a new patient starts from the first stage
   useEffect(() => {
     setStage('gap');
     setOpen(null);
@@ -111,7 +106,7 @@ export function CaseScreen({ id, next }: { id: string; next: { label: string; go
       {complete ? (
         <p class="lead">
           {added?.title} from {added?.from} shows what the reviewer will look for: “
-          {added?.proves.find((item) => item.kind === run.gap.kind)?.quote}”.
+          {inline(added?.proves.find((item) => item.kind === run.gap.kind)?.quote)}”.
         </p>
       ) : (
         <p class="lead">
@@ -143,7 +138,7 @@ export function CaseScreen({ id, next }: { id: string; next: { label: string; go
       </div>
 
       <section class="desk" aria-label={`${first}’s file`}>
-        <div class="pages">
+        <div class="pages" style={`--pages:${total}`}>
           {pages.map((page, index) => (
             <Sheet
               key={page.id}
@@ -190,13 +185,10 @@ export function CaseScreen({ id, next }: { id: string; next: { label: string; go
       {run.helpedBy && (
         <section>
           <h2>Helped by an earlier patient</h2>
-          <div class="paper" style="max-width:760px;padding:22px 26px">
-            <p class="typed" style="padding:0;margin:0">
-              {run.helpedBy.lesson}
-            </p>
-          </div>
+          <Slip>{run.helpedBy.lesson}</Slip>
           <p class="soft small" style="margin-top:12px">
-            {first} never meets that patient, and the lesson says nothing about them.
+            {first} never meets that patient, and the lesson says nothing about them. It went to the clinic with the
+            request, so the first search looked for the right kind of document.
           </p>
         </section>
       )}

@@ -11,6 +11,20 @@ export interface Learned {
   scores: [number, number];
 }
 
+/** What the learning round recorded about one treatment. */
+export interface Lesson extends Learned {
+  id: string;
+  name: string;
+  decisions: number;
+  /** How Meko graded the first search, and whether it had found this treatment's card. */
+  before: string;
+  known: boolean;
+  /** Length of the card in characters. */
+  card: number;
+  /** Length of the decisions it stands for. */
+  read?: number;
+}
+
 interface Replay {
   indexing?: boolean;
   outcome?: string;
