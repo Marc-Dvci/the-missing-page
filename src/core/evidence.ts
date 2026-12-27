@@ -38,7 +38,7 @@ export const EVIDENCE = {
   },
   imaging: {
     label: 'The imaging report',
-    ask: 'the written report of the scan, not only the images',
+    ask: 'the written report of any X-ray or scan already done, not only the images',
     from: 'the radiology department',
   },
   lab: {
