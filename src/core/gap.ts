@@ -9,7 +9,7 @@ import { EVIDENCE_KINDS, type EvidenceKind, MEDICINE_KINDS } from './evidence.ts
  * How many lost appeals a treatment needs before its own count outweighs that of similar treatments.
  * Chosen on appeals from 2021 to 2023, before the test on later ones.
  */
-export const PRIOR = 20;
+export const PRIOR = 30;
 
 export interface Suggestion {
   kind: EvidenceKind;

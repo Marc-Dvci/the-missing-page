@@ -14,7 +14,11 @@ import { loadDecisions } from './build.ts';
 
 const TEST_FROM = 2024;
 const { values: args } = parseArgs({
-  options: { model: { type: 'string' }, concurrency: { type: 'string', default: '40' } },
+  options: {
+    model: { type: 'string' },
+    sample: { type: 'string', default: '400' },
+    concurrency: { type: 'string', default: '40' },
+  },
 });
 
 const show = (name: string, { cases, first, firstThree }: Score) =>
@@ -56,7 +60,13 @@ Return JSON: {"missing": ["kind", "kind", "kind"]}, the most likely first, exact
     ? JSON.parse(readFileSync(cacheFile, 'utf8'))
     : {};
   const key = ({ decision }: Case) => (decision as unknown as { key: string }).key;
-  const waiting = test.filter((item) => !answers[key(item)]);
+  // Every n-th case, so the sample covers all years and treatments.
+  const step = Math.max(1, test.length / Number(args.sample));
+  const asked = Array.from(
+    { length: Math.min(test.length, Number(args.sample)) },
+    (_, index) => test[Math.floor(index * step)],
+  );
+  const waiting = asked.filter((item) => !answers[key(item)]);
   await Promise.all(
     Array.from({ length: Number(args.concurrency) }, async () => {
       for (let item = waiting.pop(); item; item = waiting.pop()) {
@@ -74,10 +84,12 @@ Return JSON: {"missing": ["kind", "kind", "kind"]}, the most likely first, exact
     }),
   );
   writeFileSync(cacheFile, JSON.stringify(answers));
-  const answered = test.filter((item) => answers[key(item)]);
+  const answered = asked.filter((item) => answers[key(item)]);
   const alone = score(answered, (item) => answers[key(item)]);
   show(`${args.model}, no shared memory`, alone);
-  results.modelAlone = { model: args.model, ...alone };
+  const same = score(answered, byCounting(archive));
+  show('shared memory on the same cases', same);
+  results.modelAlone = { model: args.model, ...alone, memoryOnSameCases: same };
   console.log(usage);
 }
 writeFileSync('web/public/data/evaluation.json', `${JSON.stringify(results, null, 2)}\n`);

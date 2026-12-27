@@ -1,0 +1,1 @@
+{"id":"group-dme-h-wave-device","name":"DME: H-wave Device","names":[],"group":"DME / H-wave Device","parent":null,"won":0,"lost":2,"years":[2006,2017],"lostWithGap":0,"kinds":[{"kind":"diagnosis","wonShown":0,"lostShown":1,"lostWithout":0,"gaps":[],"wins":[]},{"kind":"tried_failed","wonShown":0,"lostShown":1,"lostWithout":0,"gaps":[],"wins":[]}],"guidelines":[]}
