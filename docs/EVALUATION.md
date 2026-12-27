@@ -69,7 +69,7 @@ The model answers in about 150 words. qwen4-max, a much larger model, reasoned a
 | 2011 | 11,471 | 25.7% | 54.3% |
 | 2015 | 17,383 | 34.0% | 56.3% |
 | 2019 | 28,406 | 39.0% | 61.7% |
-| 2021 | 33,045 | 40.3% | 64.3% |
+| 2021 | 32,736 | 40.3% | 64.3% |
 | 2023 | 36,758 | 42.3% | 63.3% |
 
 ## A second reader
@@ -89,33 +89,35 @@ The two disagree most often on which of two close kinds a remark belongs to, and
 
 ## Learning a treatment
 
-For {COUNT} of the most appealed treatments, a first patient asks the shared memory in the words of the newest real appeal. When the treatment's card doesn't come back, the Librarian writes it and has Meko replay the same
+For 36 of the most appealed treatments, a first patient asks the shared memory in the words of the newest real appeal. When the treatment's card doesn't come back, the Librarian writes it and has Meko replay the same
 search. Then a second patient asks about the same treatment, with the treatment and the condition written another way.
 
 | | |
 |---|---|
-| The card was there for the first patient | {KNOWN} of {COUNT} |
-| The card came back for the second patient, at the first search | {LATER} of {COUNT} |
-| Median time of that search | {LATERMS} s |
+| The card was there for the first patient | 2 of 36 |
+| The card came back for the second patient, at the first search | 35 of 36 |
+| Median time of that search | 1.5 s |
 
-The {COUNT} cards hold {CARDCHARS} characters and the {DECISIONS} decisions behind them {READCHARS}, so an agent reads a page and still gets counts over all of them.
+The 36 cards hold 171,384 characters and the 15,896 decisions behind them 31,460,588, so an agent reads a page and still gets counts over all of them.
 
 ## What lessons change
 
 Sixteen patients each need one page from a clinic archive of 224 pages ([`data/charts`](../data/charts/patients.json)). In each chart, thirteen pages mention the case and one proves it, which a separate check confirms.
-The clinic's agent looks for the page twice: once with no lessons, and once with whatever the patients before left in Meko. Whoever finds the page leaves a lesson or confirms an earlier one.
+The page has the name a clinic would give it: a pharmacy's fill history, an attendance sheet, a report from a school, a form filled in while waiting that names neither the illness nor the score. The clinic's agent has
+six searches. It looks once with no lessons, and once with whatever the patients before left in Meko, and whoever finds the page leaves a lesson or confirms an earlier one. The whole round was run twice.
 
-| | Pages found | Searches |
-|---|---|---|
-| Without lessons | 15 of 16 | 33 |
-| With the lessons of the patients before | 16 of 16 | 29 |
+For the patients who had somebody before them:
 
-Most pages turn up at the first search either way. The lessons settle the hard ones. Hugo needs a score of how active his arthritis is, and it sits on a questionnaire he filled in while waiting: six searches
-without a lesson, one with it, because an earlier patient's score had been on the same kind of sheet. Grace needs a description of what she can no longer do at home. Without lessons her page was never found. With
-those of two children whose schools had written the description, the agent kept looking for someone outside the clinic, and found a therapist's report of a home visit. The sixteen lessons came down to
-{LESSONS} texts, confirmed ten times ([`lessons.json`](../data/eval/lessons.json)).
+| 24 later patients | Pages found | At the first search | Searches in all |
+|---|---|---|---|
+| Without lessons | 22 | 13 | 48 |
+| With the lessons of the patients before | 23 | 17 | 35 |
+
+The lesson changes where the agent starts. Hugo Brandt was refused Xeljanz and needs a score for his arthritis. Without a lesson the agent searched for "rheumatoid arthritis disease activity score DAS28" and had not found
+the page after six searches. An earlier patient's depression score had been on a waiting-room form, so with that lesson it searched for "questionnaire scored total photocopy clinic", and there it was. Over the 24, the
+lessons saved searches nine times and cost some four times. The two rounds left 10 lessons and 21 confirmations; every search is in [`lessons.json`](../data/eval/lessons.json).
 
 ## One node, one question
 
-On one YugabyteDB 2025.2 node in Docker, ranking what is missing for a treatment over 42,749 decisions and 193,685 findings takes a median of {MEDIAN} ms, and {SLOWEST} ms at most, with four questions at a time.
+On one YugabyteDB 2025.2 node in Docker, ranking what is missing for a treatment over 42,749 decisions and 193,685 findings takes a median of 123 ms, and 427 ms at most, with four questions at a time.
 Loading the whole archive takes about 16 seconds.

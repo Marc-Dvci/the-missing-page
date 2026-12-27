@@ -87,12 +87,12 @@ letters are one click away, and so are Ruth's and Daniel's files.
 | Memory | The facts of a file, each with its quote and page. The Reader writes them and the Examiner works from what comes back |
 | Knowledge base | One card per treatment, written from its decisions, every count followed by real decision numbers. Also each clinic's charts |
 | Context search and its grades | Searches in the patient's words. Meko grades the match, and the agent checks whose card it is |
-| Self-learning | `selflearning_query_log` finds the search that missed and `selflearning_verify` replays it. {LEARNED} |
+| Self-learning | `selflearning_query_log` finds the search that missed and `selflearning_verify` replays it. Of 36 common treatments, 2 had a card when the first patient asked. After the Librarian's work, 35 came back at once for a second patient who asked in other words |
 | Collective Memory | Lessons, promoted when a patient says yes, and confirmed by later patients. Visitors of the site can leave one too |
 | Conversations and decision traces | One turn per agent step with its plan, its reason, its sources, its tokens and the SQL it ran. The site reads each trace back from Meko and shows it |
 | Artifacts | Every page of the file, stored exactly and read back by its hash when the letter is written, and the finished packet |
 
-Meko finds by meaning. **YugabyteDB** answers what needs an exact count: 42,749 decisions and 193,685 findings, a median of {MEDIAN} ms per question on one node. The SQL, its values and its
+Meko finds by meaning. **YugabyteDB** answers what needs an exact count: 42,749 decisions and 193,685 findings, a median of 123 ms per question on one node. The SQL, its values and its
 row count go into the decision trace of the agent that asked. [docs/MEKO.md](docs/MEKO.md) has the details.
 
 ## Evidence
@@ -147,7 +147,7 @@ node --env-file=.env pipeline/run.ts daniel       # starts with Ruth's lesson
 
 ## Tests
 
-`npm test` runs {TESTS} tests in a few seconds, with no key and no network. Meko is replaced by a small working memory, so the agents still have to hand over through it. The SQL runs on real Postgres inside the
+`npm test` runs 243 tests in a few seconds, with no key and no network. Meko is replaced by a small working memory, so the agents still have to hand over through it. The SQL runs on real Postgres inside the
 tests, and again on YugabyteDB in CI, where 320 questions on 160 treatments have to get the same answer as the browser's own counting. `npm run e2e` drives every screen in a real browser at five window sizes,
 with the axe accessibility rules.
 

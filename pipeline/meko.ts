@@ -8,7 +8,7 @@ const STATE = 'raw/meko.json';
 export const LIMITS: Record<Meter, number> = {
   turns: 450,
   memoryAdds: 2000,
-  contextSearches: 500,
+  contextSearches: 540,
   memorySearches: 100,
   knowledgeSearches: 900,
 };

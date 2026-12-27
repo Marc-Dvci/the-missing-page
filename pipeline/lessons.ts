@@ -105,6 +105,11 @@ for (const round of rounds) {
 const order = new Map(patients.map(({ id }, index) => [id, index]));
 results.alone.sort((a, b) => a.round - b.round || (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0));
 save();
+writeFileSync('web/public/data/lessons.json', JSON.stringify(results));
+writeFileSync(
+  'web/public/data/patients.json',
+  JSON.stringify(patients.map(({ id, person, request }) => ({ id, person, request }))),
+);
 for (const [name, rows] of Object.entries(results)) {
   const total = rows.reduce((sum, row) => sum + row.searches.length, 0);
   console.log(

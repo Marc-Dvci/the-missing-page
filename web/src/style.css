@@ -870,12 +870,6 @@ p + h3 {
   margin-top: 28px;
 }
 
-.hunts td,
-.hunts th {
-  padding-right: 8px;
-  white-space: nowrap;
-}
-
 .source-line {
   display: block;
 }
