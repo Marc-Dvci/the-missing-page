@@ -115,7 +115,16 @@ export interface Evaluation {
   asked: number;
   cardFound: number;
   larger: { model: string; alone: Score; withMemory: Score };
-  reader: { decisions: number; agree: number; ours: Score; theirs: Score };
+  reader: {
+    decisions: number;
+    agree: number;
+    kinds: number;
+    kindsShared: number;
+    judged: number;
+    judgedAlike: number;
+    ours: Score;
+    theirs: Score;
+  };
   curve: (Score & { year: number; decisions: number })[];
 }
 

@@ -62,7 +62,7 @@ const larger = {
 };
 
 // A second reader, from another model family, named what was missing in 200 of the appeals without seeing our labels.
-const second = open<Record<string, { kind: string; also: string }[]>>('data/eval/second-reader.json');
+const second = open<Record<string, { kind: string; also: string; fix: string }[]>>('data/eval/second-reader.json');
 const read = new Set(Object.keys(second));
 const others = casesFrom(decisions, { from: TEST.from }).filter((item) => read.has(key(item)));
 const theirs = others
@@ -74,11 +74,23 @@ const theirs = others
       .filter((kind) => !item.shown.includes(kind)),
   }))
   .filter((item) => item.truth.length > 0);
+// Side by side, one kind of evidence at a time: did the second reader name it too, and would a document have answered?
+const pairs = decisions
+  .filter((item) => read.has(item.key))
+  .map((item) =>
+    item.missing
+      .filter((gap) => gap.reason === 'undocumented')
+      .map((gap) => ({ gap, same: second[item.key].find(({ kind, also }) => [kind, also].includes(gap.kind)) })),
+  );
+const shared = pairs.flat().filter(({ same }) => same);
+const judged = shared.filter(({ gap }) => gap.fix);
 const reader = {
   decisions: read.size,
-  agree: others.filter((item) =>
-    item.truth.some((kind) => theirs.find((other) => key(other) === key(item))?.truth.includes(kind)),
-  ).length,
+  agree: pairs.filter((gaps) => gaps.some(({ same }) => same)).length,
+  kinds: pairs.flat().length,
+  kindsShared: shared.length,
+  judged: judged.length,
+  judgedAlike: judged.filter(({ gap, same }) => gap.fix === same?.fix).length,
   ours: keep('counting, our labels on the second reader’s part', score(others, byCounting(archive))),
   theirs: keep('counting, the second reader’s labels', score(theirs, byCounting(archive))),
 };
@@ -100,6 +112,6 @@ const results = {
   curve,
 };
 console.log(
-  `the right card came back for ${results.cardFound} of ${results.asked} questions; second reader agrees on ${reader.agree} of ${others.length}`,
+  `the right card came back for ${results.cardFound} of ${results.asked} questions; the second reader shares a kind in ${reader.agree} of ${reader.decisions} decisions, names ${reader.kindsShared} of our ${reader.kinds} kinds, and judges ${reader.judgedAlike} of ${reader.judged} alike`,
 );
 writeFileSync('web/public/data/evaluation.json', `${JSON.stringify(results, null, 2)}\n`);

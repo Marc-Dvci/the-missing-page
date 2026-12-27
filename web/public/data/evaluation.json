@@ -40,7 +40,11 @@
   },
   "reader": {
     "decisions": 200,
-    "agree": 147,
+    "agree": 148,
+    "kinds": 267,
+    "kindsShared": 186,
+    "judged": 186,
+    "judgedAlike": 144,
     "ours": {
       "cases": 192,
       "first": 0.3645833333333333,
