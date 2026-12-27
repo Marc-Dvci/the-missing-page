@@ -1,0 +1,282 @@
+[
+ {
+  "id": "residential-center",
+  "quality": "high",
+  "known": true,
+  "score": 0.9999399266923614,
+  "ms": 1950
+ },
+ {
+  "id": "hyaluronic-acid",
+  "quality": "high",
+  "known": true,
+  "score": 0.9999051522361984,
+  "ms": 1388
+ },
+ {
+  "id": "semaglutide",
+  "quality": "high",
+  "known": true,
+  "score": 0.9999253047179608,
+  "ms": 1255
+ },
+ {
+  "id": "tirzepatide",
+  "quality": "high",
+  "known": true,
+  "score": 0.9999343859894405,
+  "ms": 1266
+ },
+ {
+  "id": "speech",
+  "quality": "high",
+  "known": true,
+  "score": 0.9999007593929422,
+  "ms": 1156
+ },
+ {
+  "id": "breast-tomosynthesis",
+  "quality": "high",
+  "known": true,
+  "score": 0.9999131954473055,
+  "ms": 1118
+ },
+ {
+  "id": "ledipasvir-sofosbuvir",
+  "quality": "high",
+  "known": true,
+  "score": 0.9999102001738841,
+  "ms": 1212
+ },
+ {
+  "id": "applied-behavioral-analysis",
+  "quality": "high",
+  "known": true,
+  "score": 0.9999320790018535,
+  "ms": 997
+ },
+ {
+  "id": "epclusa",
+  "quality": "high",
+  "known": true,
+  "score": 0.9998988777766825,
+  "ms": 1155
+ },
+ {
+  "id": "intensive-outpatient-program",
+  "quality": "high",
+  "known": true,
+  "score": 0.9999367446283971,
+  "ms": 1033
+ },
+ {
+  "id": "emergency-room",
+  "quality": "high",
+  "known": true,
+  "score": 0.9999220708755845,
+  "ms": 1086
+ },
+ {
+  "id": "immunoglobulin",
+  "quality": "high",
+  "known": true,
+  "score": 0.9999145536611452,
+  "ms": 1155
+ },
+ {
+  "id": "partial-hospitalization-program",
+  "quality": "high",
+  "known": true,
+  "score": 0.9999327501156813,
+  "ms": 957
+ },
+ {
+  "id": "transcranial-magnetic-stimulation",
+  "quality": "high",
+  "known": true,
+  "score": 0.9999382591467061,
+  "ms": 1142
+ },
+ {
+  "id": "proton-beam-radiation",
+  "quality": "high",
+  "known": true,
+  "score": 0.9999330452984885,
+  "ms": 1062
+ },
+ {
+  "id": "positron-emission-tomography-scan",
+  "quality": "high",
+  "known": true,
+  "score": 0.9999260183561973,
+  "ms": 1170
+ },
+ {
+  "id": "inpatient-psychiatric-hospitalization",
+  "quality": "high",
+  "known": true,
+  "score": 0.9999317496270704,
+  "ms": 1099
+ },
+ {
+  "id": "physical",
+  "quality": "high",
+  "known": true,
+  "score": 0.9999355939766458,
+  "ms": 1073
+ },
+ {
+  "id": "acetaminophen-oxycodone",
+  "quality": "high",
+  "known": true,
+  "score": 0.9998880918442015,
+  "ms": 1145
+ },
+ {
+  "id": "gastric-bypass-surgery",
+  "quality": "high",
+  "known": true,
+  "score": 0.9999314733075644,
+  "ms": 1081
+ },
+ {
+  "id": "skilled-nursing-facility",
+  "quality": "high",
+  "known": true,
+  "score": 0.9999430766722475,
+  "ms": 995
+ },
+ {
+  "id": "radiofrequency-ablation",
+  "quality": "high",
+  "known": true,
+  "score": 0.9999145471424155,
+  "ms": 1030
+ },
+ {
+  "id": "acupuncture",
+  "quality": "high",
+  "known": true,
+  "score": 0.9999271690716887,
+  "ms": 1163
+ },
+ {
+  "id": "modafinil",
+  "quality": "high",
+  "known": true,
+  "score": 0.9999145186171247,
+  "ms": 1187
+ },
+ {
+  "id": "pregabalin",
+  "quality": "high",
+  "known": true,
+  "score": 0.9999099767391549,
+  "ms": 1201
+ },
+ {
+  "id": "occupational",
+  "quality": "high",
+  "known": true,
+  "score": 0.9999203645134693,
+  "ms": 1059
+ },
+ {
+  "id": "apremilast",
+  "quality": "high",
+  "known": true,
+  "score": 0.9999061092614172,
+  "ms": 1202
+ },
+ {
+  "id": "dupilumab",
+  "quality": "high",
+  "known": true,
+  "score": 0.9999242751140981,
+  "ms": 1215
+ },
+ {
+  "id": "rituximab",
+  "quality": "high",
+  "known": true,
+  "score": 0.9999122020393797,
+  "ms": 1179
+ },
+ {
+  "id": "monitored-anesthesia-care",
+  "quality": "high",
+  "known": true,
+  "score": 0.9999260328173645,
+  "ms": 1037
+ },
+ {
+  "id": "panniculectomy",
+  "quality": "high",
+  "known": true,
+  "score": 0.9999182733996539,
+  "ms": 1135
+ },
+ {
+  "id": "platelet-rich-plasma",
+  "quality": "high",
+  "known": true,
+  "score": 0.9999379079511216,
+  "ms": 1076
+ },
+ {
+  "id": "basivertebral-nerve-ablation",
+  "quality": "high",
+  "known": true,
+  "score": 0.9999194242576331,
+  "ms": 1117
+ },
+ {
+  "id": "bevacizumab",
+  "quality": "high",
+  "known": true,
+  "score": 0.9999255922869609,
+  "ms": 1167
+ },
+ {
+  "id": "laparoscopic-adjustable-gastric-banding",
+  "quality": "high",
+  "known": true,
+  "score": 0.9998964905423856,
+  "ms": 1124
+ },
+ {
+  "id": "wearable-cardioverter-defibrillator",
+  "quality": "high",
+  "known": true,
+  "score": 0.9999105332629378,
+  "ms": 1159
+ },
+ {
+  "id": "adalimumab",
+  "quality": "high",
+  "known": true,
+  "score": 0.9999216208782441,
+  "ms": 1184
+ },
+ {
+  "id": "advanced-lipoprotein-testing",
+  "quality": "high",
+  "known": true,
+  "score": 0.9999280940813627,
+  "ms": 1092
+ },
+ {
+  "id": "intensity-modulated-radiation",
+  "quality": "high",
+  "known": true,
+  "score": 0.9999240334710747,
+  "ms": 998
+ },
+ {
+  "id": "evolocumab",
+  "quality": "high",
+  "known": true,
+  "score": 0.9999099212661097,
+  "ms": 1187
+ }
+]

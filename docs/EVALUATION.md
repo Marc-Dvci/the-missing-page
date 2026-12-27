@@ -63,6 +63,9 @@ For 40 of the most appealed treatments, the Librarian searched the shared memory
 
 6 first searches were graded "high" on the card of a neighbouring treatment. The Librarian checks whose card it is, so it wrote the right one anyway.
 
+Asked the same 40 questions again afterwards, as the next patients would, the memory found all 40 at the first search, in a median of 1.1 seconds
+([`recall.ts`](../pipeline/recall.ts), [`recall.json`](../data/eval/recall.json)).
+
 **Reading saved.** The 40 cards hold 111,426 characters and the 14,779 decisions behind them 29,871,769, so an agent reads 268 times less, and still gets counts over all of them.
 
 ## What one shared lesson changes
