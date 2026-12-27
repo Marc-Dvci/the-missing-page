@@ -66,9 +66,9 @@ whole, so that is how [`writeCard`](../src/core/card.ts) writes it.
 
 `pipeline/learn.ts` ran the loop over 36 of the most appealed treatments, each asked about in the words of a real appeal ([`learning.json`](../web/public/data/learning.json)). Of 36 common treatments, 2 had a card when the first patient asked. After the Librarian's work, 35 came back at once for a second patient who asked in other words
 
-Meko's portal draws the same record:
+Meko's portal draws the loop as well. This is Otezla, Daniel's drug, in the first round:
 
-![Meko's self-learning tab: the best match before the card and after it.](meko-portal.png)
+![Meko's self-learning tab: best-hit score 0.69 as asked, 0.88 at run 1, now High.](meko-portal.png)
 
 ## Collective memory between patients
 

@@ -172,9 +172,14 @@ export function CheckScreen({ file: caseId }: { file: string | null }) {
   const won = topic.value?.won ?? 0;
   const share = facts ? facts.lostWithout / Math.max(1, lost) : 0;
   const theirWords = pages.flatMap((page) => page.asks).find((item) => item.kind === kind)?.quote;
+  // The letter's own words for the treatment, with the brand in round brackets.
+  const inTheirWords = pages
+    .find((page) => page.topic === topicId)
+    ?.treatment.replace(/\[/g, '(')
+    .replace(/\]/g, ')');
   const message =
     kind && topic.value
-      ? `I am appealing the refusal of ${topic.value.name}. Please send me this document: ${inline(document)}.`
+      ? `I am appealing the refusal of ${inTheirWords ?? topic.value.name}. Please send me this document: ${inline(document)}.`
       : '';
   const answered = asked ? pages.findIndex((page) => page.proves.some((item) => item.kind === asked.kind)) : -1;
   const complete = answered >= 0;

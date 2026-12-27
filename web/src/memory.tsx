@@ -57,7 +57,7 @@ function Teach({ holds, refresh }: { holds: Holds; refresh: () => void }) {
   const { learned } = answer?.recall ?? {};
   return (
     <>
-      <h3>Teach it one now</h3>
+      <h3 style="margin-top:30px">Teach it one now</h3>
       <p>
         The live memory holds cards for {holds.known} treatments. Nobody has asked about these yet. Pick one, and the
         search will miss, the Librarian will write the card, and Meko will replay the same search.
