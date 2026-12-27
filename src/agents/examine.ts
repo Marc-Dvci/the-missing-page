@@ -18,7 +18,7 @@ Rules:
 - Rank exactly three kinds, the most likely first, none that the file already shows.
 - "document": for each kind, the one record to ask for, never two, at most 22 words: which medicine, test, scan or program, and what the record must state. Take the names from the decisions when they fit this patient. Never ask again for what the file shows.
 - "term": the one medicine, test, scan or program that names it, as a reviewer would write it, for example "ezetimibe". Only the name, never "trial" or "record". Empty when there is none.
-- "why": for each kind, one sentence of at most 25 words, for the patient. No numbers.
+- "why": for each kind, one sentence of at most 25 words, for the patient: what the record would show the reviewer about their case. No numbers, and nothing about how often others were refused.
 - "notes" comes first: at most 60 words on what this file lacks, how often that was missing in lost appeals, and what fits this patient.
 Return JSON: {"notes": "", "ranked": [{"kind": "", "document": "", "term": "", "why": ""}]}`;
 
