@@ -36,6 +36,22 @@ for (const screen of SCREENS) {
   });
 }
 
+test('the missing page stays as tall as the pages beside it, whatever the window', async ({ page }) => {
+  for (const screen of ['ruth', 'daniel']) {
+    await page.goto(`/#/${screen}`);
+    await expect(page.locator('h1')).toContainText(screen, { ignoreCase: true });
+    await expect(page.locator('.pages .hole')).toBeVisible();
+    for (const width of [1100, 1200, 1280, 1366, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 800 });
+      const heights = await page
+        .locator('.pages .sheet, .pages .hole')
+        .evaluateAll((all) => all.map((e) => e.clientHeight + e.clientTop * 2));
+      expect(heights.length).toBeGreaterThan(5);
+      expect(Math.max(...heights) - Math.min(...heights), `${screen}, ${width} px wide`).toBeLessThanOrEqual(1);
+    }
+  }
+});
+
 test('Ruth: from the hole in the file to the letter, the lesson and Daniel', async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 650 });
   await page.goto('/');

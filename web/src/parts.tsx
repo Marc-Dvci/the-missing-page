@@ -95,11 +95,14 @@ export function Tally({ gone, total }: { gone: number; total: number }) {
   const all = Math.round(total / scale);
   const missing = Math.round(gone / scale);
   return (
-    <div class="tally" role="img" aria-label={`${gone} of ${total} lost appeals lacked this page`}>
-      {Array.from({ length: all }, (_, index) => (
-        <i key={index} class={index < missing ? 'gone' : ''} />
-      ))}
-    </div>
+    <>
+      <div class="tally" role="img" aria-label={`${gone} of ${total} lost appeals lacked this page`}>
+        {Array.from({ length: all }, (_, index) => (
+          <i key={index} class={index < missing ? 'gone' : ''} />
+        ))}
+      </div>
+      {scale > 1 && <p class="soft">Each mark stands for {scale} lost appeals.</p>}
+    </>
   );
 }
 
@@ -356,7 +359,7 @@ function Trace({ step }: { step: Step }) {
             <h3>
               SQL: {statement.purpose}{' '}
               <span class="soft">
-                {statement.rows} rows, {seconds(statement.ms)}
+                {statement.rows} {statement.rows === 1 ? 'row' : 'rows'}, {seconds(statement.ms)}
               </span>
             </h3>
             <pre class="sql">{statement.text}</pre>

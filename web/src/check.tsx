@@ -454,8 +454,9 @@ export function CheckScreen({ file: caseId }: { file: string | null }) {
               {facts && facts.lostWithout > 0 && (
                 <>
                   {' '}
-                  Reviewers cited {EVIDENCE[kind].label.toLowerCase()} in {percent(facts.wonShown, won)} of the appeals
-                  that won, and missed it in {percent(facts.lostWithout, lost)} of those that were lost.
+                  Reviewers cited {EVIDENCE[kind].label.toLowerCase()}
+                  {EVIDENCE[kind].label.includes(',') ? ',' : ''} in {percent(facts.wonShown, won)} of the appeals that
+                  won, and missed it in {percent(facts.lostWithout, lost)} of those that were lost.
                 </>
               )}
               {topic.value.unproven / Math.max(1, lost) >= 0.4 && (

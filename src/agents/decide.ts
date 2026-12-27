@@ -16,7 +16,7 @@ export interface Decided {
   kind: EvidenceKind;
   /** The exact document to ask for. */
   document: string;
-  /** What names it, such as a medicine or a test. Empty when no reviewer named it. */
+  /** What names it, such as a medicine or a test. Empty when fewer than two reviewers named it. */
   term: string;
   /** Lost appeals for this treatment where the reviewer named it. */
   named: number;
@@ -36,15 +36,22 @@ export interface Decision extends Examination {
 
 /** Words that name no medicine and no test, whatever stands beside them. */
 const GENERAL =
-  /^(trials?|records?|notes?|reports?|results?|therap(y|ies)|treatments?|medications?|medicines?|documentation|failure|history|tests?|dose|prior|with|from)$/i;
+  /^(trials?|records?|notes?|reports?|results?|therap(y|ies)|treatments?|medications?|medicines?|drugs?|agents?|documentation|failures?|history|tests?|scores?|doses?|prior|with|from|two|three|multiple|preventi(ve|ves|on|ative)|prophylactics?|standard|conservative|alternatives?|adequate|formal|recent|first-line|oral|topical|generic)$/i;
+
+const WORD = /[^\p{L}\p{N}-]+/u;
+
+/** One reviewer is an anecdote: a name counts once two of them wrote it. */
+const ENOUGH = 2;
 
 /**
  * The name reviewers used. The Examiner may write "ezetimibe", "ezetimibe trial" or "ezetimibe and bempedoic acid":
- * the whole term first, then its parts, then its single words. None when no reviewer used any.
+ * the whole term first, then its parts, then its single words. None when fewer than two reviewers used any.
  */
-async function mostNamed(term: string, naming: (name: string) => Promise<number>) {
+async function mostNamed(term: string, condition: string, naming: (name: string) => Promise<number>) {
   const parts = term.split(/\s*(?:,|\/|\bor\b|\band\b|[()])\s*/);
-  const words = term.split(/[^\p{L}\p{N}-]+/u).filter((word) => word.length >= 4 && !GENERAL.test(word));
+  // A single word has to be a name: "preventive" describes a medicine, and "migraine" is why the patient takes it.
+  const illness = new Set(condition.toLowerCase().split(WORD));
+  const words = term.split(WORD).filter((word) => word.length >= 4 && !illness.has(word.toLowerCase()));
   // "Growth hormone stimulation test" may stand in the decisions as "stimulation test".
   const said = term.split(' ');
   const endings = said.slice(0, -1).map((_, index) => said.slice(index).join(' '));
@@ -52,7 +59,7 @@ async function mostNamed(term: string, naming: (name: string) => Promise<number>
     const wanted = [...new Set(names)].filter((name) => name.length >= 3 && !GENERAL.test(name)).slice(0, 5);
     const counted = await Promise.all(wanted.map(async (name) => ({ term: name, named: await naming(name) })));
     const best = counted.sort((x, y) => y.named - x.named)[0];
-    if (best && best.named > 0) return best;
+    if (best && best.named >= ENOUGH) return best;
   }
   return { term: '', named: 0 };
 }
@@ -71,7 +78,7 @@ export async function decide({ counts, naming, ...asked }: Decision): Promise<De
   );
   const [kind, ...next] = [...new Set([...letter, ...ranked])];
   const choice = choices.find((item) => item.kind === kind && item.document !== '');
-  const { term, named } = await mostNamed(choice?.term ?? '', (name) => naming(kind, name));
+  const { term, named } = await mostNamed(choice?.term ?? '', asked.condition, (name) => naming(kind, name));
   return {
     kind,
     document: withoutStop(choice?.document ?? EVIDENCE[kind].ask),

@@ -64,7 +64,7 @@ whole, so that is how [`writeCard`](../src/core/card.ts) writes it.
 3. Otherwise the Librarian writes the card from the archive, uploads it, and waits until it is indexed.
 4. It finds its own search in Meko's log, by the words and the time, and asks Meko to replay it. A datapack keeps fifty replays; after that, the Librarian makes the same search again itself.
 
-`pipeline/learn.ts` ran the loop over 36 of the most appealed treatments, each asked about in the words of a real appeal ([`learning.json`](../web/public/data/learning.json)). Of 36 common treatments, 2 had a card when the first patient asked. After the Librarian's work, 35 came back at once for a second patient who asked in other words
+`pipeline/learn.ts` ran the loop over 36 of the most appealed treatments, each asked about in the words of a real appeal ([`learning.json`](../web/public/data/learning.json)). Of 36 common treatments, 2 had a card when the first patient asked. After the Librarian's work, 35 came back at once for a second patient who asked in other words.
 
 Meko's portal draws the loop as well. This is Otezla, Daniel's drug, in the first round:
 

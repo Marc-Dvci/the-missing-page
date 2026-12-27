@@ -305,7 +305,9 @@ mark {
   font: 600 13.5px / 1.25 var(--sans);
 }
 
+/* Its words shrink with the page, so the hole keeps the height of the pages beside it. */
 .hole {
+  container-type: inline-size;
   aspect-ratio: 8.5 / 11;
   border: 3px dashed var(--ink);
   background: var(--mark);
@@ -321,8 +323,12 @@ mark {
 }
 
 .hole strong {
-  font-size: 14.5px;
-  line-height: 1.22;
+  font-size: min(14.5px, 14.4cqi);
+  line-height: 1.2;
+}
+
+.hole .small {
+  font-size: min(14px, 13.4cqi);
 }
 
 .arrive {
