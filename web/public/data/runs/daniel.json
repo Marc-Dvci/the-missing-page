@@ -236,7 +236,7 @@
   },
   {
    "kind": "network",
-   "share": 0.000022924595438202,
+   "share": 2.2924595438202e-05,
    "lostWithout": 0,
    "never": 0
   }
@@ -316,7 +316,7 @@
   },
   {
    "kind": "network",
-   "share": 0.000022924595438202,
+   "share": 2.2924595438202e-05,
    "lostWithout": 0,
    "never": 0
   }
@@ -445,7 +445,7 @@
     "fill-history"
    ],
    "words": [
-    "This page was missing from the file before, and it is attached to this appeal."
+    ""
    ],
    "ok": true
   },

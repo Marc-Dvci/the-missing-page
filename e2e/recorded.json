@@ -5,7 +5,8 @@
    "treatment": "somatropin [Genotropin]",
    "condition": "",
    "topic": "somatropin",
-   "proves": []
+   "proves": [],
+   "asks": []
   },
   {
    "text": "CEDAR CHILDREN'S ENDOCRINOLOGY\nVisit note, November 26, 2026\n\nNoah Petrov, 9 years old. Referred for short stature.\nHeight 119.5 cm, below the 1st percentile. Growth over the last 12 months: 3.4 cm.\nWeight at the 5th percentile. Prepubertal. Mother 164 cm, father 178 cm.\nBone age X-ray, November 20: 7 years.\nImpression: suspected growth hormone deficiency.\nPlan: start Genotropin.\n\nSamuel Oduya, MD, pediatric endocrinology",
@@ -25,15 +26,16 @@
     },
     {
      "kind": "imaging",
-     "detail": "Bone age X-ray shows skeletal maturity of 7 years at age 9.",
+     "detail": "Bone age X-ray shows delayed skeletal maturation (7 years at age 9).",
      "quote": "Bone age X-ray, November 20: 7 years."
     },
     {
      "kind": "history",
-     "detail": "Parental heights recorded for genetic potential assessment.",
+     "detail": "Mother 164 cm, father 178 cm — parental heights noted.",
      "quote": "Mother 164 cm, father 178 cm."
     }
-   ]
+   ],
+   "asks": []
   },
   {
    "text": "CHILDREN'S REFERENCE LABORATORY\nGrowth hormone stimulation test, collected October 14, 2026\n\nPatient: Noah Petrov\nOrdered by: Samuel Oduya, MD\n\nArginine and clonidine, two stimulants\nPeak growth hormone       4.1 ng/mL     (expected: above 10)\nIGF-1                      62 ng/mL     (reference for age: 80 to 233)\nTSH and free T4           normal",
@@ -43,107 +45,235 @@
    "proves": [
     {
      "kind": "lab",
-     "detail": "Peak GH only 4.1 ng/mL after dual stimulation; expected above 10.",
+     "detail": "Peak GH on stimulation test was critically low.",
      "quote": "Peak growth hormone       4.1 ng/mL     (expected: above 10)"
     }
-   ]
+   ],
+   "asks": []
+  }
+ ],
+ "decide": [
+  {
+   "step": "librarian",
+   "query": "A health plan refused somatropin [Genotropin] for suspected growth hormone deficiency. What did the files that lost their appeal not show?"
+  },
+  {
+   "step": "found",
+   "from": "meko",
+   "query": "A health plan refused somatropin [Genotropin] for suspected growth hormone deficiency. What did the files that lost their appeal not show?",
+   "quality": "high",
+   "known": true,
+   "score": 0.99793184195946,
+   "ms": 1836,
+   "card": "Section: Appeals for Growth hormone (somatropin, Genotropin)\n\nGrowth hormone (somatropin, Genotropin) (also written nutropin aq nuspin, humatrope, omnitrope, norditropin, nutropin) was refused and appealed 629 times between 2002 and 2026. Patients won 263 and lost 366. In 123 of the lost appeals, the reviewer named something the file did not show. What the lost files did not show:\n\nThe lab or genetic result [lab]: missing in 46 of 366 lost appeals (13%). In 3 of those, the step had never been taken. Decision MN24-41402 (2024): \"a lack of documentation indicating that the patient underwent karyotype testing to exclude Turner syndrome\" Other reviewers: No growth hormone provocative testing documented (MN23-39300); Abnormal CBC levels not explained or documented as resolved (MN23-39914); Actual growth measurements not documented, only reported velocity (MN25-46263); No karyotype testing to exclude mosaic Turner syndrome (MN20-34237); No evidence of GH deficiency documented in records (MN19-31550); No GH stimulation test documented with results consistent with deficiency (MN19-31980).Proof of the diagnosis [diagnosis]: missing in 36 of 366 lost appeals (10%). In 1 of those, the step had never been taken. Decision MN25-45019 (2025): \"there is a lack of evidence in the records that the patient currently meets the criteria for human immunodeficiency virus wasting syndrome\" Other reviewers: Provider did not state underlying diagnosis for GH therapy request (MN25-46263); No accepted indication for growth hormone therapy documented (MN24-42660); Height Z-scores at or below -2.25 SD not demonstrated (MN22-37639); No evidence of morphological abnormality of pituitary gland documented (EI20-32705); No FDA-approved indication for somatotropin supported by documentation (MN19-31586); No evidence patient is growth hormone deficient (MN18-27372).The starting point, before treatment began [baseline]: missing in 21 of 366 lost appeals (6%). Decision MN20-33478 (2020): \"There is no documentation to support that this patient is growing below her genetic potential.\" Other reviewers: No longitudinal height data prior to 2018 provided (MN19-30348); No growth chart provided before GH initiation (MN19-31509); No height, weight trajectory, or predicted adult height documented (MN18-27372); No adult height prediction possible; bone age under 6 years (MN18-29918); No height velocity data prior to age 14 provided (MN17-24686); No growth curve provided in the records (MN17-25154).The imaging report [imaging]: missing in 14 of 366 lost appeals (4%). In 4 of those, the step had never been taken. Decision MN23-39076 (2023): \"The medical record does not include magnetic resonance imaging (MRI) of the patient's hypothalamic and pituitary anatomy\" Other reviewers: Normal brain MRI with and without contrast not documented (MN22-37639); No brain MRI documented before growth hormone therapy initiation (MN22-37961); No pituitary/hypothalamic MRI with and without contrast documented (MN21-34942); Brain MRI with gadolinium not provided for review (MN21-35608); No brain MRI with or without gadolinium contrast on file (MN21-35450); No recent bone age to estimate adult predicted height (MN19-31980).How severe it is, as a number [severity]: missing in 12 of 366 lost appeals (3%). Decision MN22-37228 (2022): \"the records did not document that the patient's height was at or below -2.25 SD prior to initiation of growth hormone therapy\" Other reviewers: No evidence of decreased growth velocity documented (MN19-31509); No longitudinal growth chart or documented poor growth velocity (MN15-20316); No documentation of short stature, poor growth velocity, or predicted height (MN15-20443); Current growth rate not documented in records (MN10-10592); No documented evidence over time of abnormally low growth rate (MN10-11088); Bone age not documented (MN07-7365). What the winning files showed:Proof of the diagnosis [diagnosis]: cited in 78% of the 263 appeals that won and 30% of those that lost. Decision MN26-46510 (2026): \"This patient's presentation reveals a slow growth velocity, and the patient has not responded to their pubertal hormones to improve growth.\"How severe it is, as a number [severity]: cited in 64% of the 263 appeals that won and 20% of those that lost. Decision MN26-46414 (2026): \"height and height velocity persistently below the third percentile for age and sex\"The lab or genetic result [lab]: cited in 36% of the 263 appeals that won and 19% of those that lost. Decision MN26-46510 (2026): \"The patient's bone age study is slightly delayed, and their predicted adult height is short based on their genetic mid-parental height.\"Proof that the treatment is working [benefit]: cited in 32% of the 263 appeals that won and 6% of those that lost. Decision MN26-46516 (2026): \"the patient has shown appropriate growth, with substantial improvements in height percentile and growth velocity\" In 154 of the 366 lost appeals, the reviewer found too little medical evidence for the treatment itself. No page of the file changes that; a published study may. Guidelines the reviewers relied on:Decision MN26-46967 (2026): \"Medical literature supports growth hormone therapy for children with idiopathic short stature\"Decision MN25-44596 (2025): \"Growth hormone, such as Genotropin, has been shown to be effective for the treatment of pediatric patients with both idiopathic and organic growth hormone deficiency\""
+  },
+  {
+   "step": "examiner"
+  },
+  {
+   "step": "decided",
+   "decided": {
+    "kind": "lab",
+    "document": "GH stimulation test report (e.g., arginine/clonidine) stating peak GH level and confirming deficiency",
+    "term": "stimulation test",
+    "named": 3,
+    "why": "The reviewer needs a stimulation test showing the body does not make enough growth hormone.",
+    "next": [
+     "severity",
+     "visit_notes"
+    ],
+    "asked": false
+   },
+   "lessons": [],
+   "ms": 2250
+  },
+  {
+   "step": "trace",
+   "conversation": "de1486272616463890cd23fbfc6564d6",
+   "message": "a0e3fab09a96485bc9cd4b68f4a58ab9"
   }
  ],
  "letter": {
   "letter": [
    {
-    "text": "I am appealing the December 10, 2026 decision that declined Genotropin for me, and a laboratory page that was missing before is attached now.",
+    "text": "I am appealing Blue Harbor Health Plan's December 10, 2026 denial of Genotropin (somatropin) 1.2 mg daily for my child, Noah Petrov.",
+    "sources": [
+     "p1"
+    ],
+    "words": [
+     "We are unable to approve growth hormone for Noah"
+    ],
+    "ok": true
+   },
+   {
+    "text": "The growth hormone stimulation test page was missing from the file before, and it is attached to this appeal now.",
+    "sources": [
+     "p3"
+    ],
+    "words": [
+     ""
+    ],
+    "ok": true
+   },
+   {
+    "text": "Noah, 9 years old, was referred for short stature, and the impression was suspected growth hormone deficiency.",
+    "sources": [
+     "p2"
+    ],
+    "words": [
+     "Noah Petrov, 9 years old. Referred for short stature."
+    ],
+    "ok": true
+   },
+   {
+    "text": "The attached test page shows that Samuel Oduya, MD, ordered arginine and clonidine, two stimulants, and that Noah's peak growth hormone was 4.1 ng/mL, with 10 expected.",
+    "sources": [
+     "p3"
+    ],
+    "words": [
+     "Ordered by: Samuel Oduya, MD"
+    ],
+    "ok": true
+   },
+   {
+    "text": "The same page shows IGF-1 at 62 ng/mL, with a reference for age of 80 to 233.",
+    "sources": [
+     "p3"
+    ],
+    "words": [
+     "IGF-1 62 ng/mL (reference for age: 80 to 233)"
+    ],
+    "ok": true
+   },
+   {
+    "text": "In decision MN19-31980, another patient's appeal was lost, and the reviewer wrote that the records did not document a GH stimulation test with results consistent with GH deficiency.",
+    "sources": [
+     "MN19-31980"
+    ],
+    "words": [
+     "The records do not document that the patient has undergone a GH stimulation test with results consistent with GH deficiency."
+    ],
+    "ok": true
+   },
+   {
+    "text": "In decision MN25-43868, another patient's appeal was won, and the reviewer wrote that the patient failed a two-agent GH stimulation test, which is diagnostic for GH deficiency.",
+    "sources": [
+     "MN25-43868"
+    ],
+    "words": [
+     "the patient failed a two-agent GH stimulation test, which is diagnostic for GH deficiency"
+    ],
+    "ok": true
+   },
+   {
+    "text": "I ask that the plan review the attached test page and approve Genotropin for Noah.",
     "sources": [
      "p1",
      "p3"
     ],
-    "ok": true
-   },
-   {
-    "text": "On October 14, 2026, I had a growth hormone stimulation test using arginine and clonidine, which are two stimulants.",
-    "sources": [
-     "p3"
-    ],
-    "ok": true
-   },
-   {
-    "text": "My peak growth hormone was 4.1 ng/mL, and the expected result on that test was above 10.",
-    "sources": [
-     "p3"
-    ],
-    "ok": true
-   },
-   {
-    "text": "My IGF-1 was 62 ng/mL, below the age reference range of 80 to 233, while TSH and free T4 were normal.",
-    "sources": [
-     "p3"
-    ],
-    "ok": true
-   },
-   {
-    "text": "Dr. Samuel Oduya referred me for short stature, with height 119.5 cm below the 1st percentile and growth of 3.4 cm over 12 months.",
-    "sources": [
-     "p2"
-    ],
-    "ok": true
-   },
-   {
-    "text": "My bone age was 7 years, I am prepubertal, and the impression was suspected growth hormone deficiency with a plan to start Genotropin.",
-    "sources": [
-     "p2"
-    ],
-    "ok": true
-   },
-   {
-    "text": "In decision MN25-45648, another patient's appeal was lost, and the reviewer wrote that no appropriate testing had been performed to confirm the suspicion.",
-    "sources": [
-     "MN25-45648"
-    ],
-    "ok": true
-   },
-   {
-    "text": "In decision MN25-43868, another patient's appeal was won, and the reviewer wrote that the patient failed a two-agent GH stimulation test.",
-    "sources": [
-     "MN25-43868"
-    ],
-    "ok": true
-   },
-   {
-    "text": "This file shows the same two-agent stimulation testing was done for me, and my peak growth hormone was 4.1 ng/mL.",
-    "sources": [
-     "p3",
-     "MN25-43868"
+    "words": [
+     "You may ask for an appeal on Noah's behalf.",
+     ""
     ],
     "ok": true
    }
   ],
   "refused": []
  },
+ "lesson": {
+  "lesson": "A lab or genetic result held by the testing laboratory can prove the point; it must show the specific test performed and the measured values against the stated reference range.",
+  "same": null,
+  "refused": [],
+  "seal": "3bdf8f7e903228ed75629fec952ef8f3b39b4bf507b4a05b78b51807ac54cc12"
+ },
  "memory": {
-  "quality": "mid",
-  "known": false,
-  "ms": 819,
-  "query": "Ixekizumab (Taltz) denied by the health plan: what was missing from the files that lost the appeal, and what did winning files show?",
-  "passages": [
+  "lessons": [
    {
-    "source": "knowledge",
-    "text": "Section: Apremilast (Otezla) denied by the health plan: what was missing from the files that lost the appeal, and what did winning files show?\n\nApremilast (Otezla) was denied and appealed 155 times between 2015 and 2026. Patients won 83 and lost 72. In 55 of the 72 lost appeals, the reviewer named something the file did not show.",
-    "score": 0.9986187155899406
+    "id": "d5709a4e-acf4-4cb9-acec-c2e15d054063",
+    "kind": "tried_failed",
+    "text": "A pharmacy fill history, held by the pharmacy, can document which treatments were tried and how they failed if it shows the stopped drug and the prescriber's note that it did not work.",
+    "confirmed": 1
+   }
+  ],
+  "known": 38,
+  "unknown": [
+   {
+    "id": "bevacizumab",
+    "name": "Bevacizumab (Avastin)",
+    "decided": 127
    },
    {
-    "source": "knowledge",
-    "text": "Section: Evolocumab (Repatha) denied by the health plan: what was missing from the files that lost the appeal, and what did winning files show?\n\nEvolocumab (Repatha) was denied and appealed 117 times between 2016 and 2026. Patients won 47 and lost 70. In 57 of the 70 lost appeals, the reviewer named something the file did not show.",
-    "score": 0.9980900140442708
+    "id": "laparoscopic-adjustable-gastric-banding",
+    "name": "Adjustable gastric band (Lap-Band)",
+    "decided": 126
+   },
+   {
+    "id": "wearable-cardioverter-defibrillator",
+    "name": "Wearable cardioverter defibrillator (Lifevest)",
+    "decided": 125
+   },
+   {
+    "id": "adalimumab",
+    "name": "Adalimumab (Humira)",
+    "decided": 121
+   },
+   {
+    "id": "advanced-lipoprotein-testing",
+    "name": "Advanced lipoprotein testing",
+    "decided": 121
+   },
+   {
+    "id": "intensity-modulated-radiation",
+    "name": "Intensity-modulated radiation (IMRT)",
+    "decided": 120
+   },
+   {
+    "id": "rifaximin",
+    "name": "Rifaximin (Xifaxan)",
+    "decided": 116
+   },
+   {
+    "id": "repository-corticotropin",
+    "name": "Corticotropin (Acthar)",
+    "decided": 115
+   },
+   {
+    "id": "linx",
+    "name": "LINX reflux device",
+    "decided": 115
+   },
+   {
+    "id": "tofacitinib",
+    "name": "Tofacitinib (Xeljanz)",
+    "decided": 113
+   },
+   {
+    "id": "elbasvir-grazoprevir",
+    "name": "Elbasvir and grazoprevir (Zepatier)",
+    "decided": 109
+   },
+   {
+    "id": "oxycodone",
+    "name": "Oxycodone (Oxycontin)",
+    "decided": 107
    }
   ]
  },
  "learned": {
-  "after": "high",
-  "outcome": "improved",
-  "scores": [
-   0.697,
-   0.8916
-  ],
-  "ms": 4419
+  "query": "A health plan refused Hysterectomy. What did the files that lost their appeal not show?",
+  "quality": "mid",
+  "known": false,
+  "score": 0.9619934748858846,
+  "ms": 1425,
+  "card": "Section: Appeals for Hysterectomy\n\nHysterectomy was refused and appealed 25 times between 2003 and 2025. Patients won 10 and lost 15. In 9 of the lost appeals, the reviewer named something the file did not show. What the lost files did not show:\n\nSimpler care tried first, with dates [conservative]: missing in 4 of 15 lost appeals (27%). Decision MN21-35853 (2021): \"a lack of documentation addressing why the patient has declined medical therapy, or if she has any contraindications to hormones\" Other reviewers: No trial of conservative bleeding or pain management options (MN21-36098); No documentation that medical management was offered and failed (MN18-28972); No record that standard therapies like physical therapy were tried (MN17-27001).The lab or genetic result [lab]: missing in 3 of 15 lost appeals (20%). Decision MN21-35853 (2021): \"there is no evidence of anemia from her periods to indicate definitive surgery as the next step\" Other reviewers: No endometrial biopsy to rule out malignancy documented (MN21-36098); No endometrial biopsy to rule out malignancy performed (MN18-29250).Proof of the diagnosis [diagnosis]: missing in 3 of 15 lost appeals (20%). Decision MN24-41920 (2024): \"It is unclear from the records why the patient, a postmenopausal woman, was placed on such a medication.\" Other reviewers: Indication for hysterectomy not clearly established (MN21-36098); No documentation linking ovarian cyst diagnosis to hysterectomy necessity (MN03-3228).The imaging report [imaging]: missing in 2 of 15 lost appeals (13%). Decision MN18-28972 (2018): \"there is no notation that fibroids were seen, nor changes suggestive of getting magnetic resonance imaging\" Other reviewers: No imaging findings supporting surgical intervention provided (MN03-3228).How severe it is, as a number [severity]: missing in 2 of 15 lost appeals (13%). Decision MN21-35853 (2021): \"no clinical documentation to describe her bleeding pattern, assess severity, acuity, or impact of her bleeding on her quality of life\" Other reviewers: Pain intensity, quality, and duration not described (MN04-3937). What the winning files showed:Proof of the diagnosis [diagnosis]: cited in 70% of the 10 appeals that won and 40% of those that lost. Decision MN25-44887 (2025): \"the patient presented with chronic pelvic pain and menorrhagia\"How severe it is, as a number [severity]: cited in 50% of the 10 appeals that won and 13% of those that lost. Decision MN18-27854 (2018): \"the patient's cervix is described as at the introitus and the provider noted a grade two prolapse\"Why the plan’s alternative will not do [alternatives]: cited in 50% of the 10 appeals that won and 0% of those that lost. Decision MN18-27382 (2018): \"A myomectomy is typically reserved for women who desire a fertility sparing procedure.\"Other conditions that make it worse [comorbidity]: cited in 40% of the 10 appeals that won and 0% of those that lost. Decision MN18-27854 (2018): \"several risk factors including morbid obesity, chronic cough, and four previous vaginal deliveries\" In 5 of the 15 lost appeals, the reviewer found too little medical evidence for the treatment itself. No page of the file changes that; a published study may. Guidelines the reviewers relied on:Decision MN17-26747 (2017): \"The American College of Obstetrics and Gynecology (ACOG) supports a hysterectomy in patients who decline the use of a pessary\"Decision MN17-26754 (2017): \"Currently, hysterectomy remains the standard of care for surgical treatment for leiomyomas because it is the only definitive treatment\"",
+  "learned": {
+   "after": "mid",
+   "outcome": "improved",
+   "scores": [
+    0.5685,
+    0.7028
+   ]
+  },
+  "took": 16442
  }
 }

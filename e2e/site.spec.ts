@@ -39,7 +39,7 @@ for (const screen of SCREENS) {
 test('Ruth: from the hole in the file to the letter, the lesson and Daniel', async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 650 });
   await page.goto('/');
-  await expect(page.locator('h1')).toHaveText('One page is missing from Ruth’s appeal.');
+  await expect(page.locator('h1')).toHaveText('One document is missing from Ruth’s appeal.');
   await expect(page.locator('.hole')).toBeInViewport();
   const ask = page.getByRole('button', { name: 'Ask Harbor Street Cardiology for it' });
   await expect(ask).toBeInViewport();
@@ -48,7 +48,8 @@ test('Ruth: from the hole in the file to the letter, the lesson and Daniel', asy
   await expect(page.locator('.hole')).toHaveCount(0);
   await expect(page.locator('.sheet mark').first()).toBeVisible();
   await page.getByRole('button', { name: 'Write the appeal' }).click();
-  expect(await page.locator('.letter li').count()).toBeGreaterThanOrEqual(6);
+  await expect(page.getByRole('heading', { name: 'The appeal letter' })).toBeInViewport();
+  expect(await page.locator('.letter ol li').count()).toBeGreaterThanOrEqual(6);
   for (const source of await page.locator('.letter .sources').allTextContents()) expect(source).not.toBe('');
   await page.getByRole('button', { name: 'Share this lesson' }).click();
   await page.getByRole('button', { name: 'See what it changes for Daniel' }).click();
@@ -65,9 +66,9 @@ test('a page opens under the row, with the words that prove something highlighte
 
 test('a quoted decision opens to the reviewer’s full text, with the quoted words highlighted', async ({ page }) => {
   await page.goto('/#/ruth');
-  await page.getByRole('button', { name: 'decision MN19-30486' }).click();
-  await expect(page.locator('.ruling')).toContainText('the Health Plan’s denial should be upheld');
-  await expect(page.locator('.ruling mark')).toContainText('do not document an adequate trial of multi-drug therapy');
+  await page.getByRole('button', { name: 'decision MN22-37104' }).click();
+  await expect(page.locator('.ruling')).toContainText('Health Plan’s denial should be upheld');
+  await expect(page.locator('.ruling mark')).toContainText('an adequate trial of treatment with ezetimibe');
 });
 
 test('every agent step opens to its decision trace, with the SQL it ran', async ({ page }) => {
@@ -75,61 +76,133 @@ test('every agent step opens to its decision trace, with the SQL it ran', async 
   await page.getByRole('button', { name: 'Examiner' }).first().click();
   await expect(page.locator('.trace .sql').first()).toContainText('FROM finding');
   await expect(page.locator('.trace')).toContainText('count what lost files lacked');
+});
+
+test('a recorded run shows its date, and only the steps that have happened so far', async ({ page }) => {
+  await page.goto('/#/ruth');
+  await expect(page.getByRole('link', { name: /^Recorded on 27 December 2026/ })).toHaveAttribute(
+    'href',
+    '#/check/ruth',
+  );
+  await expect(page.locator('tr.pick')).toHaveCount(3);
+  await page.getByRole('button', { name: /^Ask Harbor/ }).click();
+  await expect(page.locator('tr.pick')).toHaveCount(5, { timeout: 6000 });
   await page.getByRole('button', { name: 'Clinic', exact: true }).click();
-  await expect(page.locator('.trace')).toContainText('ruth-pharmacy-history.md');
+  await expect(page.locator('.trace')).toContainText('pharmacy-history.md');
 });
 
 test('the archive filters, and a treatment opens to its real decisions', async ({ page }) => {
   await page.goto('/#/archive');
+  await page.getByLabel('Filter treatments').fill('back mri');
+  await expect(page.locator('tr.pick').first()).toContainText('MRI');
+  await page.getByLabel('Filter treatments').fill('growth');
+  await expect(page.locator('tr.pick').first()).toContainText('Growth hormone');
   await page.getByLabel('Filter treatments').fill('repatha');
   await expect(page.locator('tr.pick')).toHaveCount(1);
   await page.getByRole('button', { name: 'Evolocumab (Repatha)' }).click();
   await expect(page.locator('.row-open')).toContainText(/decision MN\d\d-\d+/);
 });
 
-test.describe('your own denial', () => {
+/** Answers the live parts from recordings of the real API. `decide` is the stream, line by line. */
+async function replay(page: Page) {
   const recorded = JSON.parse(readFileSync(new URL('./recorded.json', import.meta.url), 'utf8'));
+  await page.route('**/api/read', async (route) => {
+    const { text } = route.request().postDataJSON();
+    const answer = recorded.read.find((item: { text: string }) => item.text === text.trim());
+    await route.fulfill(answer ? { json: answer } : { status: 502, json: { error: 'This page could not be read.' } });
+  });
+  await page.route('**/api/decide', (route) =>
+    route.fulfill({ body: recorded.decide.map((line: unknown) => `${JSON.stringify(line)}\n`).join('') }),
+  );
+  await page.route('**/api/letter', (route) => route.fulfill({ json: recorded.letter }));
+  await page.route('**/api/lesson', (route) => route.fulfill({ json: recorded.lesson }));
+  await page.route('**/api/lesson/share', (route) => route.fulfill({ json: { shared: true, lessons: [] } }));
+  await page.route('**/api/memory', (route) => route.fulfill({ json: recorded.memory }));
+  await page.route('**/api/memory/*', (route) => route.fulfill({ json: recorded.learned }));
+  return recorded;
+}
 
+test('a visitor teaches the live memory a treatment nobody had asked about', async ({ page }) => {
+  const { memory } = await replay(page);
+  await page.goto('/#/memory');
+  await page.getByRole('button', { name: memory.unknown[0].name }).click();
+  await expect(page.locator('.live')).toContainText('The Librarian wrote the card');
+  await page.getByText('Read the new card').click();
+  await expect(page.locator('.card')).toContainText('What the lost files did not show');
+});
+
+test.describe('your own denial', () => {
+  let recorded: Awaited<ReturnType<typeof replay>>;
   test.beforeEach(async ({ page }) => {
-    await page.route('**/api/read', async (route) => {
-      const { text } = route.request().postDataJSON();
-      const answer = recorded.read.find((item: { text: string }) => item.text === text.trim());
-      await route.fulfill(answer ? { json: answer } : { status: 502, json: { error: 'This page could not be read.' } });
-    });
-    await page.route('**/api/letter', (route) => route.fulfill({ json: recorded.letter }));
-    await page.route('**/api/memory/*', (route) => route.fulfill({ json: recorded.memory }));
-    await page.route('**/api/memory/*/learn', (route) => route.fulfill({ json: recorded.learned }));
+    recorded = await replay(page);
     await page.goto('/#/check');
   });
 
-  test('goes from the letter to the missing page, and from the page to the appeal', async ({ page }) => {
+  test('goes from the letter to the document, the appeal and the lesson', async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 768 });
     await page.getByRole('button', { name: 'Growth hormone for a child' }).click();
-    await expect(page.locator('h1')).toHaveText('Add this page before you appeal.');
-    await expect(page.locator('.lead')).toContainText('the lab or genetic result');
+    await expect(page.locator('h1')).toHaveText('Start with this document.');
+    await expect(page.locator('.ask .typed')).toContainText('stimulation test');
+    await expect(page.locator('.hole')).toBeInViewport();
+    await expect(page.locator('.live')).toContainText('Examiner');
+    await page.getByText('Read the card', { exact: true }).click();
+    await expect(page.locator('.card')).toContainText('What the lost files did not show');
     await page.getByRole('button', { name: 'Copy this message' }).click();
     await page.getByRole('button', { name: 'Add the page that came back' }).click();
     await expect(page.locator('h1')).toHaveText('Your file is ready to send.');
     await page.getByRole('button', { name: 'Write the letter' }).click();
-    await expect(page.locator('.letter li').first()).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Your appeal letter' })).toBeInViewport();
+    await expect(page.locator('.letter ol li').first()).toBeVisible();
+    await page.getByRole('button', { name: 'Write the lesson' }).click();
+    await page.getByRole('button', { name: 'Share it with every patient' }).click();
+    await expect(page.getByText('The next patient’s agents read it from now on.')).toBeVisible();
     await page.getByRole('button', { name: 'Start again' }).click();
     await expect(page.locator('h1')).toHaveText('Check your own denial.');
   });
 
-  test('says so when the file already has the page reviewers miss most', async ({ page }) => {
-    for (const { text } of recorded.read) {
-      await page.getByLabel('Text of the page').fill(text);
-      await page.getByRole('button', { name: 'Read this page' }).click();
-      await expect(page.locator('.hole.reading')).toHaveCount(0);
-    }
-    await expect(page.locator('h1')).toHaveText('Your file has the page reviewers miss most.');
-    await expect(page.getByRole('button', { name: 'Write the letter' })).toBeVisible();
+  test('says what to do when the step was never taken', async ({ page }) => {
+    await page.getByRole('button', { name: 'Growth hormone for a child' }).click();
+    await page.getByRole('button', { name: 'It never happened' }).click();
+    await expect(page.getByText('the step comes before the appeal')).toBeVisible();
   });
 
-  test('shows the memory learning a treatment nobody had asked about', async ({ page }) => {
-    await page.getByLabel('What was refused?').fill('taltz');
-    await page.getByRole('button', { name: /Ixekizumab \(Taltz\)/ }).click();
-    await page.getByRole('button', { name: /^Ask Meko about/ }).click();
-    await expect(page.locator('.live')).toContainText('the match is now high');
+  test('puts the plan’s own words first when its letter says what is missing', async ({ page }) => {
+    const asks = [{ kind: 'lab', detail: '', quote: 'send the stimulation test' }];
+    await page.route('**/api/read', (route) => route.fulfill({ json: { ...recorded.read[0], asks } }));
+    await page.getByLabel('Text of the page').fill(recorded.read[0].text);
+    await page.getByRole('button', { name: 'Read this page' }).click();
+    await expect(page.locator('h1')).toHaveText('Your plan’s letter says what is missing.');
+    await expect(page.locator('.lead')).toContainText('“send the stimulation test”');
+  });
+
+  test('answers from the count when the agents are away', async ({ page }) => {
+    await page.route('**/api/decide', (route) =>
+      route.fulfill({ status: 503, json: { error: 'The agents are away.' } }),
+    );
+    await page.getByRole('button', { name: 'Growth hormone for a child' }).click();
+    await expect(page.getByText('The agents are away. The answer above comes from the count.')).toBeVisible();
+    await expect(page.locator('.ask .typed')).toContainText('the lab report with the value');
+  });
+
+  test('runs a patient’s own file live', async ({ page }) => {
+    const sent: string[] = [];
+    await page.route('**/api/read', (route) => {
+      sent.push(route.request().postDataJSON().text);
+      return route.fulfill({ json: recorded.read[1] });
+    });
+    await page.goto('/#/check/ruth');
+    await expect(page.locator('.sheet')).toHaveCount(6);
+    expect(sent.some((text) => text.includes('Ruth Alvarez'))).toBe(true);
+    expect(sent.some((text) => text.includes('ALDER PHARMACY'))).toBe(false);
+  });
+
+  test('asks which treatment it is when the archive has no such name', async ({ page }) => {
+    const unknown = { ...recorded.read[0], treatment: 'cochlear sound processor', topic: null };
+    await page.route('**/api/read', (route) => route.fulfill({ json: unknown }));
+    await page.getByLabel('Text of the page').fill(recorded.read[0].text);
+    await page.getByRole('button', { name: 'Read this page' }).click();
+    await expect(page.getByRole('status')).toContainText('The letter names “cochlear sound processor”');
+    await expect(page.getByLabel('What was refused?')).toBeVisible();
   });
 
   test('opens a PDF and a photo, and reads each page as a picture', async ({ page, browser }) => {
@@ -167,6 +240,9 @@ test.describe('your own denial', () => {
   });
 
   test('ticking what the file shows changes the answer', async ({ page }) => {
+    await page.route('**/api/decide', (route) =>
+      route.fulfill({ status: 503, json: { error: 'The agents are away.' } }),
+    );
     await page.getByLabel('What was refused?').fill('repatha');
     await page.getByRole('button', { name: /Evolocumab/ }).click();
     await expect(page.locator('.lead')).toContainText('proof of the diagnosis');

@@ -251,7 +251,7 @@
   },
   {
    "kind": "network",
-   "share": 0.00003897181224494341,
+   "share": 3.897181224494341e-05,
    "lostWithout": 0,
    "never": 0
   }
@@ -337,7 +337,7 @@
   },
   {
    "kind": "network",
-   "share": 0.00003897181224494341,
+   "share": 3.897181224494341e-05,
    "lostWithout": 0,
    "never": 0
   }
@@ -457,7 +457,7 @@
     "pharmacy-history"
    ],
    "words": [
-    "This page was missing from the file before, and it is attached to this appeal."
+    ""
    ],
    "ok": true
   },

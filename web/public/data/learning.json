@@ -1,0 +1,958 @@
+[
+ {
+  "id": "residential-center",
+  "name": "Residential mental health treatment",
+  "decisions": 2302,
+  "asked": {
+   "query": "A health plan refused residential treatment center services (asam level 3.1) for alcohol use disorder. What did the files that lost their appeal not show?",
+   "quality": "low",
+   "known": false,
+   "score": 0,
+   "ms": 860,
+   "learned": {
+    "after": "mid",
+    "outcome": "improved",
+    "scores": [
+     0,
+     0.6214
+    ]
+   }
+  },
+  "card": 5128,
+  "later": {
+   "query": "A health plan refused residential treatment center services for anxiety/stress disorder. What did the files that lost their appeal not show?",
+   "known": true,
+   "ms": 1489
+  },
+  "read": 7783923
+ },
+ {
+  "id": "hyaluronic-acid",
+  "name": "Hyaluronic acid knee injection (Orthovisc, Synvisc)",
+  "decisions": 1313,
+  "asked": {
+   "query": "A health plan refused hylan g-f 20 [synvisc one] for knee osteoarthritis. What did the files that lost their appeal not show?",
+   "quality": "mid",
+   "known": false,
+   "score": 0.0008821594627558658,
+   "ms": 564,
+   "learned": {
+    "after": "mid",
+    "outcome": "improved",
+    "scores": [
+     0.5149,
+     0.6843
+    ]
+   }
+  },
+  "card": 5486,
+  "later": {
+   "query": "A health plan refused hyaluronic acid, cross-linked [durolane] for osteoarthritis of the knee. What did the files that lost their appeal not show?",
+   "known": true,
+   "ms": 1431
+  },
+  "read": 2330100
+ },
+ {
+  "id": "semaglutide",
+  "name": "Semaglutide (Wegovy)",
+  "decisions": 884,
+  "asked": {
+   "query": "A health plan refused semaglutide [wegovy] for obesity. What did the files that lost their appeal not show?",
+   "quality": "mid",
+   "known": false,
+   "score": 0.6155725621598538,
+   "ms": 601,
+   "learned": {
+    "after": "mid",
+    "outcome": "improved",
+    "scores": [
+     0.5754,
+     0.673
+    ]
+   }
+  },
+  "card": 4747,
+  "later": {
+   "query": "A health plan refused semaglutide [ozempic] for type 2 diabetes. What did the files that lost their appeal not show?",
+   "known": true,
+   "ms": 1540
+  },
+  "read": 1915903
+ },
+ {
+  "id": "tirzepatide",
+  "name": "Tirzepatide (Zepbound)",
+  "decisions": 836,
+  "asked": {
+   "query": "A health plan refused tirzepatide [zepbound] for class 3 obesity with hypertension. What did the files that lost their appeal not show?",
+   "quality": "mid",
+   "known": false,
+   "score": 0.147447809802073,
+   "ms": 620,
+   "learned": {
+    "after": "mid",
+    "outcome": "improved",
+    "scores": [
+     0.5866,
+     0.7365
+    ]
+   }
+  },
+  "card": 5002,
+  "later": {
+   "query": "A health plan refused tirzepatide (mounjaro) for type 2 diabetes mellitus. What did the files that lost their appeal not show?",
+   "known": true,
+   "ms": 1555
+  },
+  "read": 1740852
+ },
+ {
+  "id": "speech",
+  "name": "Speech therapy",
+  "decisions": 818,
+  "asked": {
+   "query": "A health plan refused speech therapy for autism spectrum disorder with severe language delays. What did the files that lost their appeal not show?",
+   "quality": "mid",
+   "known": false,
+   "score": 0.8976316009981632,
+   "ms": 653,
+   "learned": {
+    "after": "mid",
+    "outcome": "improved",
+    "scores": [
+     0.5187,
+     0.6604
+    ]
+   }
+  },
+  "card": 5528,
+  "later": {
+   "query": "A health plan refused speech therapy (home-based and/or with behavioral professional accompaniment) for autism spectrum disorder. What did the files that lost their appeal not show?",
+   "known": true,
+   "ms": 1329
+  },
+  "read": 1139370
+ },
+ {
+  "id": "magnetic-resonance-imaging-lumbar-spine",
+  "name": "MRI scan",
+  "decisions": 785,
+  "asked": {
+   "query": "A health plan refused magnetic resonance imaging of the pelvis for suspected hamstring injury, possible tendonitis or bursitis. What did the files that lost their appeal not show?",
+   "quality": "mid",
+   "known": false,
+   "score": 0.0003428921187751728,
+   "ms": 685,
+   "learned": {
+    "after": "mid",
+    "outcome": "improved",
+    "scores": [
+     0.5299,
+     0.729
+    ]
+   }
+  },
+  "card": 5357,
+  "later": {
+   "query": "A health plan refused magnetic resonance imaging (mri) of the knees for chronic knee pain with suspected cartilage or soft tissue injury. What did the files that lost their appeal not show?",
+   "known": true,
+   "ms": 1389
+  },
+  "read": 1247915
+ },
+ {
+  "id": "breast-tomosynthesis",
+  "name": "3D mammogram (breast tomosynthesis)",
+  "decisions": 750,
+  "asked": {
+   "query": "A health plan refused digital breast tomosynthesis (3d mammogram) for heterogeneously dense breasts. What did the files that lost their appeal not show?",
+   "quality": "mid",
+   "known": false,
+   "score": 0.018410878500110455,
+   "ms": 777,
+   "learned": {
+    "after": "mid",
+    "outcome": "improved",
+    "scores": [
+     0.5344,
+     0.7447
+    ]
+   }
+  },
+  "card": 3152,
+  "later": {
+   "query": "A health plan refused breast tomosynthesis (3d mammography) for breast cancer surveillance, high risk. What did the files that lost their appeal not show?",
+   "known": true,
+   "ms": 1488
+  },
+  "read": 1209512
+ },
+ {
+  "id": "somatropin",
+  "name": "Growth hormone (somatropin, Genotropin)",
+  "decisions": 629,
+  "asked": {
+   "query": "A health plan refused somatropin [omnitrope] for growth hormone deficiency. What did the files that lost their appeal not show?",
+   "quality": "mid",
+   "known": false,
+   "score": 0.4112652234826571,
+   "ms": 869,
+   "learned": {
+    "after": "mid",
+    "outcome": "improved",
+    "scores": [
+     0.5453,
+     0.6983
+    ]
+   }
+  },
+  "card": 5464,
+  "later": {
+   "query": "A health plan refused somatropin [genotropin miniquick] for pediatric growth hormone deficiency / endocrine gland disorder. What did the files that lost their appeal not show?",
+   "known": true,
+   "ms": 1469
+  },
+  "read": 970285
+ },
+ {
+  "id": "ledipasvir-sofosbuvir",
+  "name": "Ledipasvir and sofosbuvir (Harvoni)",
+  "decisions": 628,
+  "asked": {
+   "query": "A health plan refused ledipasvir-sofobuvir [harvoni] for chronic hepatitis c virus infection. What did the files that lost their appeal not show?",
+   "quality": "mid",
+   "known": false,
+   "score": 0.005422284323835112,
+   "ms": 888,
+   "learned": {
+    "after": "high",
+    "outcome": "improved",
+    "scores": [
+     0.5541,
+     0.7735
+    ]
+   }
+  },
+  "card": 3737,
+  "later": {
+   "query": "A health plan refused ledipasvir/sofosbuvir [harvoni] for chronic hepatitis c. What did the files that lost their appeal not show?",
+   "known": true,
+   "ms": 1481
+  },
+  "read": 991645
+ },
+ {
+  "id": "onabotulinumtoxina",
+  "name": "Botox (onabotulinumtoxinA)",
+  "decisions": 560,
+  "asked": {
+   "query": "A health plan refused onabotulinumtoxina (botox) for severe refractory primary axillary hyperhidrosis. What did the files that lost their appeal not show?",
+   "quality": "mid",
+   "known": true,
+   "score": 0.9213191036032622,
+   "ms": 856
+  },
+  "card": 5338,
+  "later": {
+   "query": "A health plan refused botulinum toxin (botox) for chronic anal fissure. What did the files that lost their appeal not show?",
+   "known": true,
+   "ms": 1463
+  },
+  "read": 862973
+ },
+ {
+  "id": "applied-behavioral-analysis",
+  "name": "Applied behavior analysis (ABA)",
+  "decisions": 497,
+  "asked": {
+   "query": "A health plan refused applied behavior analysis (aba) in-home therapy, increased hours for autistic disorders. What did the files that lost their appeal not show?",
+   "quality": "mid",
+   "known": false,
+   "score": 0.1516025061820163,
+   "ms": 947,
+   "learned": {
+    "after": "mid",
+    "outcome": "worse",
+    "scores": [
+     0.5287,
+     0.5177
+    ]
+   }
+  },
+  "card": 5306,
+  "later": {
+   "query": "A health plan refused applied behavior analysis therapy (therapeutic behavioral services, mental health service for autism spectrum disorder. What did the files that lost their appeal not show?",
+   "known": true,
+   "ms": 1301
+  },
+  "read": 1046320
+ },
+ {
+  "id": "epclusa",
+  "name": "Sofosbuvir (Sovaldi, Epclusa)",
+  "decisions": 389,
+  "asked": {
+   "query": "A health plan refused epclusa (sofosbuvir/velpatasvir) for chronic hepatitis c, genotype 2 with compensated cirrhosis. What did the files that lost their appeal not show?",
+   "quality": "mid",
+   "known": false,
+   "score": 0.9468328008442163,
+   "ms": 941,
+   "learned": {
+    "after": "mid",
+    "outcome": "improved",
+    "scores": [
+     0.6376,
+     0.7092
+    ]
+   }
+  },
+  "card": 4055,
+  "later": {
+   "query": "A health plan refused peginterferon alfa-2a [pegasys] for localized right-sided pleural mesothelioma. What did the files that lost their appeal not show?",
+   "known": true,
+   "ms": 1520
+  },
+  "read": 589930
+ },
+ {
+  "id": "intensive-outpatient-program",
+  "name": "Intensive outpatient program (IOP)",
+  "decisions": 374,
+  "asked": {
+   "query": "A health plan refused intensive outpatient program (iop) services for mental disorder / depression. What did the files that lost their appeal not show?",
+   "quality": "mid",
+   "known": false,
+   "score": 0.874523154347105,
+   "ms": 976,
+   "learned": {
+    "after": "mid",
+    "outcome": "improved",
+    "scores": [
+     0.5648,
+     0.6872
+    ]
+   }
+  },
+  "card": 5045,
+  "later": {
+   "query": "A health plan refused intensive outpatient program (iop) for depression. What did the files that lost their appeal not show?",
+   "known": true,
+   "ms": 1350
+  },
+  "read": 1078123
+ },
+ {
+  "id": "emergency-room",
+  "name": "Emergency room visit",
+  "decisions": 357,
+  "asked": {
+   "query": "A health plan refused emergency medical services for colitis. What did the files that lost their appeal not show?",
+   "quality": "mid",
+   "known": false,
+   "score": 0.8940532259674964,
+   "ms": 959,
+   "learned": {
+    "after": "mid",
+    "outcome": "no_change",
+    "scores": [
+     0.5809,
+     0.5809
+    ]
+   }
+  },
+  "card": 4387,
+  "later": {
+   "query": "A health plan refused emergency services (hospital admission, endoscopy, colonoscopy, blood transfusions, intrav for acute lower gastrointestinal bleeding. What did the files that lost their appeal not show?",
+   "known": false,
+   "ms": 1437
+  },
+  "read": 479431
+ },
+ {
+  "id": "immunoglobulin",
+  "name": "Immunoglobulin infusion (IVIG)",
+  "decisions": 348,
+  "asked": {
+   "query": "A health plan refused immune globulin intravenous [gammagard] for necrotizing autoimmune myopathy. What did the files that lost their appeal not show?",
+   "quality": "low",
+   "known": false,
+   "score": 0,
+   "ms": 964,
+   "learned": {
+    "after": "mid",
+    "outcome": "improved",
+    "scores": [
+     0,
+     0.5334
+    ]
+   }
+  },
+  "card": 5170,
+  "later": {
+   "query": "A health plan refused immune globulin [gamunex-c] for small fiber polyneuropathy associated with sjögren's disease. What did the files that lost their appeal not show?",
+   "known": true,
+   "ms": 1736
+  },
+  "read": 610289
+ },
+ {
+  "id": "partial-hospitalization-program",
+  "name": "Partial hospitalization program (PHP)",
+  "decisions": 338,
+  "asked": {
+   "query": "A health plan refused partial hospitalization program services for mental behavioral disorder / anxiety or stress disorder. What did the files that lost their appeal not show?",
+   "quality": "mid",
+   "known": false,
+   "score": 0.9244648040384249,
+   "ms": 1146,
+   "learned": {
+    "after": "mid",
+    "outcome": "no_change",
+    "scores": [
+     0.6523,
+     0.6523
+    ]
+   }
+  },
+  "card": 4898,
+  "later": {
+   "query": "A health plan refused partial hospitalization services for mental behavioral neurodevelopmental or substance abuse disorder. What did the files that lost their appeal not show?",
+   "known": true,
+   "ms": 1374
+  },
+  "read": 842620
+ },
+ {
+  "id": "transcranial-magnetic-stimulation",
+  "name": "Transcranial magnetic stimulation (TMS)",
+  "decisions": 332,
+  "asked": {
+   "query": "A health plan refused transcranial magnetic stimulation for bipolar disorder. What did the files that lost their appeal not show?",
+   "quality": "mid",
+   "known": false,
+   "score": 0.7614217022261303,
+   "ms": 1077,
+   "learned": {
+    "after": "mid",
+    "outcome": "improved",
+    "scores": [
+     0.6118,
+     0.6573
+    ]
+   }
+  },
+  "card": 4952,
+  "later": {
+   "query": "A health plan refused transcranial magnetic stimulation (tms) for treatment-resistant major depressive disorder. What did the files that lost their appeal not show?",
+   "known": true,
+   "ms": 1464
+  },
+  "read": 553466
+ },
+ {
+  "id": "proton-beam-radiation",
+  "name": "Proton beam radiation",
+  "decisions": 325,
+  "asked": {
+   "query": "A health plan refused proton beam radiation therapy for head and neck cancer (melanoma/skin cancer). What did the files that lost their appeal not show?",
+   "quality": "mid",
+   "known": false,
+   "score": 0.06357018749161443,
+   "ms": 1140,
+   "learned": {
+    "after": "mid",
+    "outcome": "improved",
+    "scores": [
+     0.5384,
+     0.6702
+    ]
+   }
+  },
+  "card": 4403,
+  "later": {
+   "query": "A health plan refused proton beam therapy for anal/rectal cancer. What did the files that lost their appeal not show?",
+   "known": true,
+   "ms": 1455
+  },
+  "read": 630087
+ },
+ {
+  "id": "positron-emission-tomography-scan",
+  "name": "PET scan",
+  "decisions": 325,
+  "asked": {
+   "query": "A health plan refused positron emission tomography (pet) scan for prostate cancer. What did the files that lost their appeal not show?",
+   "quality": "mid",
+   "known": false,
+   "score": 0.8240791276908501,
+   "ms": 1105,
+   "learned": {
+    "after": "mid",
+    "outcome": "improved",
+    "scores": [
+     0.6089,
+     0.706
+    ]
+   }
+  },
+  "card": 4283,
+  "later": {
+   "query": "A health plan refused pet-ct (positron emission tomography with computed tomography) for left adrenal lesion. What did the files that lost their appeal not show?",
+   "known": true,
+   "ms": 1708
+  },
+  "read": 455228
+ },
+ {
+  "id": "inpatient-psychiatric-hospitalization",
+  "name": "Inpatient psychiatric care",
+  "decisions": 281,
+  "asked": {
+   "query": "A health plan refused inpatient psychiatric hospitalization services for mental disorder / substance use disorder. What did the files that lost their appeal not show?",
+   "quality": "mid",
+   "known": false,
+   "score": 0.9916921767177551,
+   "ms": 1236,
+   "learned": {
+    "after": "mid",
+    "outcome": "no_change",
+    "scores": [
+     0.673,
+     0.673
+    ]
+   }
+  },
+  "card": 4903,
+  "later": {
+   "query": "A health plan refused inpatient psychiatric hospitalization for depression. What did the files that lost their appeal not show?",
+   "known": true,
+   "ms": 1420
+  },
+  "read": 478088
+ },
+ {
+  "id": "physical",
+  "name": "Physical therapy",
+  "decisions": 279,
+  "asked": {
+   "query": "A health plan refused physical therapy (manual therapy, therapeutic exercises, therapeutic activities, vasopneum for full-thickness tear of the left supraspinatus. What did the files that lost their appeal not show?",
+   "quality": "mid",
+   "known": false,
+   "score": 0.0007360742033816381,
+   "ms": 1241,
+   "learned": {
+    "after": "mid",
+    "outcome": "worse",
+    "scores": [
+     0.5648,
+     0.5053
+    ]
+   }
+  },
+  "card": 5373,
+  "later": {
+   "query": "A health plan refused physical therapy for shoulder pathology, post rotator cuff repair. What did the files that lost their appeal not show?",
+   "known": true,
+   "ms": 1370
+  },
+  "read": 376800
+ },
+ {
+  "id": "acetaminophen-oxycodone",
+  "name": "Hydrocodone or oxycodone with acetaminophen (Norco)",
+  "decisions": 221,
+  "asked": {
+   "query": "A health plan refused hydrocodone/acetaminophen [norco] for back pain. What did the files that lost their appeal not show?",
+   "quality": "mid",
+   "known": false,
+   "score": 0.06881084235780563,
+   "ms": 1246,
+   "learned": {
+    "after": "mid",
+    "outcome": "improved",
+    "scores": [
+     0.5484,
+     0.676
+    ]
+   }
+  },
+  "card": 5690,
+  "later": {
+   "query": "A health plan refused hydrocodone acetaminophen [vicodin, lorcet] for chronic daily headaches. What did the files that lost their appeal not show?",
+   "known": true,
+   "ms": 1509
+  },
+  "read": 434134
+ },
+ {
+  "id": "gastric-bypass-surgery",
+  "name": "Gastric bypass surgery (Roux-en-Y)",
+  "decisions": 211,
+  "asked": {
+   "query": "A health plan refused gastric bypass surgery for post surgical complication / class one obesity with gerd and ibs. What did the files that lost their appeal not show?",
+   "quality": "mid",
+   "known": false,
+   "score": 0.04420723114551217,
+   "ms": 1335,
+   "learned": {
+    "after": "mid",
+    "outcome": "improved",
+    "scores": [
+     0.5497,
+     0.7055
+    ]
+   }
+  },
+  "card": 4607,
+  "later": {
+   "query": "A health plan refused roux-en-y gastric bypass for morbid obesity. What did the files that lost their appeal not show?",
+   "known": true,
+   "ms": 2045
+  },
+  "read": 185205
+ },
+ {
+  "id": "skilled-nursing-facility",
+  "name": "Skilled nursing facility stay",
+  "decisions": 202,
+  "asked": {
+   "query": "A health plan refused skilled nursing facility services for necrotizing fasciitis, diabetic foot wound status post left transtibial amputation. What did the files that lost their appeal not show?",
+   "quality": "mid",
+   "known": false,
+   "score": 0.000758503791571617,
+   "ms": 1228,
+   "learned": {
+    "after": "mid",
+    "outcome": "improved",
+    "scores": [
+     0.508,
+     0.6767
+    ]
+   }
+  },
+  "card": 4650,
+  "later": {
+   "query": "A health plan refused long-term care services (skilled nursing facility) for lumbar spinal stenosis, cervical spinal stenosis with myelopathy. What did the files that lost their appeal not show?",
+   "known": true,
+   "ms": 1451
+  },
+  "read": 319256
+ },
+ {
+  "id": "radiofrequency-ablation",
+  "name": "Radiofrequency ablation",
+  "decisions": 199,
+  "asked": {
+   "query": "A health plan refused radiofrequency ablation for bilateral thyroid nodules. What did the files that lost their appeal not show?",
+   "quality": "mid",
+   "known": false,
+   "score": 0.6315700472196474,
+   "ms": 1338,
+   "learned": {
+    "after": "mid",
+    "outcome": "improved",
+    "scores": [
+     0.6184,
+     0.6513
+    ]
+   }
+  },
+  "card": 5353,
+  "later": {
+   "query": "A health plan refused radiofrequency ablation (lumbar and sacral facet joint radiofrequency neurolysis) for degenerative disc disease with chronic back pain. What did the files that lost their appeal not show?",
+   "known": true,
+   "ms": 1637
+  },
+  "read": 343946
+ },
+ {
+  "id": "acupuncture",
+  "name": "Acupuncture",
+  "decisions": 198,
+  "asked": {
+   "query": "A health plan refused acupuncture for chronic neck and back pain. What did the files that lost their appeal not show?",
+   "quality": "mid",
+   "known": false,
+   "score": 0.9310414975038633,
+   "ms": 1254,
+   "learned": {
+    "after": "mid",
+    "outcome": "improved",
+    "scores": [
+     0.6017,
+     0.6607
+    ]
+   }
+  },
+  "card": 5154,
+  "later": {
+   "query": "A health plan refused acupuncture (including scalp acupuncture, \"jing zheng,\" traditional chinese medicine and c for stroke / flaccid hemiplegia. What did the files that lost their appeal not show?",
+   "known": true,
+   "ms": 1422
+  },
+  "read": 292452
+ },
+ {
+  "id": "modafinil",
+  "name": "Modafinil (Provigil)",
+  "decisions": 189,
+  "asked": {
+   "query": "A health plan refused modafinil for idiopathic hypersomnia with shift work sleep disorder. What did the files that lost their appeal not show?",
+   "quality": "mid",
+   "known": false,
+   "score": 0.1425159675375762,
+   "ms": 1357,
+   "learned": {
+    "after": "mid",
+    "outcome": "improved",
+    "scores": [
+     0.5575,
+     0.7329
+    ]
+   }
+  },
+  "card": 4898,
+  "later": {
+   "query": "A health plan refused modafinil [provigil] for idiopathic insomnia. What did the files that lost their appeal not show?",
+   "known": true,
+   "ms": 1495
+  },
+  "read": 214724
+ },
+ {
+  "id": "pregabalin",
+  "name": "Pregabalin (Lyrica)",
+  "decisions": 181,
+  "asked": {
+   "query": "A health plan refused pregabalin [lyrica] and rimegepant [nurtec odt] for fibromyalgia, complex regional pain syndrome with neuropathic pain, chronic migraine. What did the files that lost their appeal not show?",
+   "quality": "mid",
+   "known": false,
+   "score": 0.026985420703385207,
+   "ms": 1384,
+   "learned": {
+    "after": "mid",
+    "outcome": "improved",
+    "scores": [
+     0.5162,
+     0.7267
+    ]
+   }
+  },
+  "card": 4678,
+  "later": {
+   "query": "A health plan refused gabapentin and pregabalin [lyrica] for chronic pain syndrome with neuropathic leg pain. What did the files that lost their appeal not show?",
+   "known": true,
+   "ms": 1514
+  },
+  "read": 213371
+ },
+ {
+  "id": "occupational",
+  "name": "Occupational therapy",
+  "decisions": 172,
+  "asked": {
+   "query": "A health plan refused occupational therapy for autism spectrum disorder. What did the files that lost their appeal not show?",
+   "quality": "mid",
+   "known": false,
+   "score": 0.9973702464973586,
+   "ms": 1353,
+   "learned": {
+    "after": "mid",
+    "outcome": "improved",
+    "scores": [
+     0.6382,
+     0.6799
+    ]
+   }
+  },
+  "card": 3984,
+  "later": {
+   "query": "A health plan refused intensive therapy program (physiotherapy, occupational therapy, speech therapy) for cerebral palsy. What did the files that lost their appeal not show?",
+   "known": true,
+   "ms": 1270
+  },
+  "read": 239236
+ },
+ {
+  "id": "apremilast",
+  "name": "Apremilast (Otezla)",
+  "decisions": 155,
+  "asked": {
+   "query": "A health plan refused apremilast [otezla] for psoriasis. What did the files that lost their appeal not show?",
+   "quality": "mid",
+   "known": true,
+   "score": 0.994917506575222,
+   "ms": 1451
+  },
+  "card": 4409,
+  "later": {
+   "query": "A health plan refused guselkumab [tremfya] in combination with apremilast [otezla] for psoriatic arthritis. What did the files that lost their appeal not show?",
+   "known": true,
+   "ms": 1457
+  },
+  "read": 272784
+ },
+ {
+  "id": "dupilumab",
+  "name": "Dupilumab (Dupixent)",
+  "decisions": 151,
+  "asked": {
+   "query": "A health plan refused dupilumab [dupixent] for moderate-to-severe atopic dermatitis. What did the files that lost their appeal not show?",
+   "quality": "mid",
+   "known": false,
+   "score": 0.014550408631736678,
+   "ms": 1505,
+   "learned": {
+    "after": "mid",
+    "outcome": "improved",
+    "scores": [
+     0.5449,
+     0.6446
+    ]
+   }
+  },
+  "card": 3324,
+  "later": {
+   "query": "A health plan refused dupilumab [dupixent] in combination with omalizumab [xolair] for moderate to severe atopic dermatitis. What did the files that lost their appeal not show?",
+   "known": true,
+   "ms": 1393
+  },
+  "read": 287391
+ },
+ {
+  "id": "rituximab",
+  "name": "Rituximab (Rituxan)",
+  "decisions": 137,
+  "asked": {
+   "query": "A health plan refused rituximab for musculoskeletal / arthritis / other joint disorder. What did the files that lost their appeal not show?",
+   "quality": "mid",
+   "known": false,
+   "score": 0.06864722400900439,
+   "ms": 1339,
+   "learned": {
+    "after": "mid",
+    "outcome": "improved",
+    "scores": [
+     0.5828,
+     0.6101
+    ]
+   }
+  },
+  "card": 4047,
+  "later": {
+   "query": "A health plan refused rituximab-pvvr [ruxience] for autoimmune hepatitis with immunoglobulin (igg) deficiency. What did the files that lost their appeal not show?",
+   "known": true,
+   "ms": 1585
+  },
+  "read": 219195
+ },
+ {
+  "id": "monitored-anesthesia-care",
+  "name": "Monitored anesthesia care (MAC)",
+  "decisions": 137,
+  "asked": {
+   "query": "A health plan refused esophagogastroduodenoscopy with monitored anesthesia care [egd/mac] for gastroesophageal reflux disease. What did the files that lost their appeal not show?",
+   "quality": "mid",
+   "known": false,
+   "score": 0.003924226794093648,
+   "ms": 1556,
+   "learned": {
+    "after": "mid",
+    "outcome": "improved",
+    "scores": [
+     0.5015,
+     0.6804
+    ]
+   }
+  },
+  "card": 4666,
+  "later": {
+   "query": "A health plan refused monitored anesthesia care for obesity. What did the files that lost their appeal not show?",
+   "known": true,
+   "ms": 1432
+  },
+  "read": 246895
+ },
+ {
+  "id": "panniculectomy",
+  "name": "Panniculectomy",
+  "decisions": 134,
+  "asked": {
+   "query": "A health plan refused panniculectomy for skin subcutaneous / other skin/subcutaneous disorder (abdominal panniculus after massive w. What did the files that lost their appeal not show?",
+   "quality": "low",
+   "known": false,
+   "score": 0,
+   "ms": 1400,
+   "learned": {
+    "after": "mid",
+    "outcome": "improved",
+    "scores": [
+     0,
+     0.647
+    ]
+   }
+  },
+  "card": 5100,
+  "later": {
+   "query": "A health plan refused panniculectomy (lipectomy) for excess abdominal skin and lax tissue after weight loss. What did the files that lost their appeal not show?",
+   "known": true,
+   "ms": 1427
+  },
+  "read": 245221
+ },
+ {
+  "id": "platelet-rich-plasma",
+  "name": "Platelet-rich plasma injection (PRP)",
+  "decisions": 130,
+  "asked": {
+   "query": "A health plan refused platelet-rich plasma injection for degenerative lumbar spine condition / lumbar degenerative disc disease. What did the files that lost their appeal not show?",
+   "quality": "mid",
+   "known": false,
+   "score": 0.0046463271175787866,
+   "ms": 1580,
+   "learned": {
+    "after": "mid",
+    "outcome": "improved",
+    "scores": [
+     0.5554,
+     0.6338
+    ]
+   }
+  },
+  "card": 4331,
+  "later": {
+   "query": "A health plan refused platelet-rich plasma (prp) injection for left shoulder rotator cuff tear with supraspinatus tendinosis. What did the files that lost their appeal not show?",
+   "known": true,
+   "ms": 1449
+  },
+  "read": 275385
+ },
+ {
+  "id": "basivertebral-nerve-ablation",
+  "name": "Basivertebral nerve ablation (Intracept)",
+  "decisions": 129,
+  "asked": {
+   "query": "A health plan refused basivertebral nerve ablation [intracept] for chronic axial low back pain. What did the files that lost their appeal not show?",
+   "quality": "mid",
+   "known": false,
+   "score": 0.34371815550205176,
+   "ms": 1389,
+   "learned": {
+    "after": "high",
+    "outcome": "improved",
+    "scores": [
+     0.6074,
+     0.7685
+    ]
+   }
+  },
+  "card": 4779,
+  "later": {
+   "query": "A health plan refused intracept procedure (basivertebral nerve ablation) for isolated vertebrogenic low back pain. What did the files that lost their appeal not show?",
+   "known": true,
+   "ms": 1396
+  },
+  "read": 338533
+ }
+]

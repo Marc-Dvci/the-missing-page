@@ -316,7 +316,7 @@ export function createApp(options: ServerOptions): Hono {
   /** What the shared memory holds right now: the lessons patients left, and the treatments nobody has asked about. */
   let cardsThere: { at: number; ids: Set<string> } | null = null;
   app.get('/api/memory', async (c) => {
-    if (!meko) return c.json({ error: NO_MEMORY }, 503);
+    if (!meko) return c.json({ lessons: [], known: 0, unknown: [] });
     try {
       if (!cardsThere || Date.now() - cardsThere.at > BRIEFLY) {
         const there = await meko.client.documents(meko.decisions);

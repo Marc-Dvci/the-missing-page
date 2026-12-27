@@ -45,8 +45,11 @@ const GENERAL =
 async function mostNamed(term: string, naming: (name: string) => Promise<number>) {
   const parts = term.split(/\s*(?:,|\/|\bor\b|\band\b|[()])\s*/);
   const words = term.split(/[^\p{L}\p{N}-]+/u).filter((word) => word.length >= 4 && !GENERAL.test(word));
-  for (const names of [[term], parts, words]) {
-    const wanted = [...new Set(names)].filter((name) => name.length >= 3 && !GENERAL.test(name)).slice(0, 4);
+  // "Growth hormone stimulation test" may stand in the decisions as "stimulation test".
+  const said = term.split(' ');
+  const endings = said.slice(0, -1).map((_, index) => said.slice(index).join(' '));
+  for (const names of [[term, ...endings], parts, words]) {
+    const wanted = [...new Set(names)].filter((name) => name.length >= 3 && !GENERAL.test(name)).slice(0, 5);
     const counted = await Promise.all(wanted.map(async (name) => ({ term: name, named: await naming(name) })));
     const best = counted.sort((x, y) => y.named - x.named)[0];
     if (best && best.named > 0) return best;

@@ -96,7 +96,7 @@ const model =
           {
             kind: 'tried_failed',
             document: 'the ezetimibe record.',
-            term: 'documentation of tried_failed',
+            term: 'submitted',
             why: 'It is asked.',
           },
         ],
@@ -176,7 +176,7 @@ describe('a whole case', () => {
   });
 
   it('counts in SQL how many reviewers named the document, and says nothing when none did', async () => {
-    expect((await open().run()).gap).toMatchObject({ term: 'documentation of tried_failed', named: 20 });
+    expect((await open().run()).gap).toMatchObject({ term: 'submitted', named: 20 });
     const unheard = [{ kind: 'tried_failed', document: 'the moon dust record', term: 'moon dust' }];
     expect((await open({ examined: unheard }).run()).gap).toMatchObject({ term: '', named: 0 });
   });
@@ -184,7 +184,7 @@ describe('a whole case', () => {
   it('keeps the name most reviewers used when the Examiner gives several', async () => {
     const several = [{ kind: 'tried_failed', document: 'both records', term: 'moon dust and submitted' }];
     expect((await open({ examined: several }).run()).gap).toMatchObject({ term: 'submitted', named: 20 });
-    const wordy = [{ kind: 'tried_failed', document: 'it', term: 'submitted trial' }];
+    const wordy = [{ kind: 'tried_failed', document: 'it', term: 'the submitted trial' }];
     expect((await open({ examined: wordy }).run()).gap).toMatchObject({ term: 'submitted', named: 20 });
   });
 
@@ -202,7 +202,7 @@ describe('a whole case', () => {
     const { sql } = JSON.parse(String(turn?.args.metadata)) as { sql: { purpose: string; text: string }[] };
     expect(sql.map((item) => item.purpose)).toEqual([
       'count what lost files lacked',
-      'count the reviewers who named “documentation of tried_failed”',
+      'count the reviewers who named “submitted”',
       'find lost files with the same hole',
       'find won files that had the page',
     ]);

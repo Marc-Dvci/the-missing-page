@@ -20,8 +20,8 @@ export function LiveSteps({ run, name, decided, facts }: { run: Run; name: strin
           <b>Librarian</b>{' '}
           {found.learned ? (
             <>
-              found no card for {name}, so it wrote one from {count(decided)} decisions and had Meko replay the search:
-              best match {found.learned.scores[0].toFixed(2)}, then {found.learned.scores[1].toFixed(2)}.
+              found no card for {name}, so it wrote one from {count(decided)} decisions. Meko replayed the search, and
+              now it brings the card back.
             </>
           ) : found.from === 'meko' ? (
             <>

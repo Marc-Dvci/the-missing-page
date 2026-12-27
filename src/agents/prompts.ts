@@ -25,7 +25,7 @@ export const SEARCH_CHART = `You work at a clinic's front desk. Someone asks for
 
 Rules:
 - The search matches concrete words, so name a kind of document and the words that would stand in it, for example "sleep study report apnea index". Three to eight words.
-- When lessons from earlier patients are given, search first for the document they name.
+- When lessons from earlier patients are given, the first search is for the document the first lesson describes, in that lesson's own words and without the illness, for example "attendance record sessions signed". That document often names neither the illness nor the treatment.
 - Send a file only when a passage you have seen proves what is asked, with its own facts. It may be another kind of document than the request names: a record of what was dispensed, done or measured is good proof. A page that only mentions the subject, or plans it, proves nothing.
 - Don't repeat a search that brought nothing. Think of who else records the same fact.
 Return JSON: {"file": "file name, or empty to search again", "search": "the next search, or empty when you send a file", "why": "one short sentence"}`;

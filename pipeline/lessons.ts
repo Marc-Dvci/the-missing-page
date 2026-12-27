@@ -3,7 +3,7 @@
  * clinic's agent looks for it twice: once with no lessons, once with what the patients before left in Meko.
  *
  *   node --env-file=.env pipeline/lessons.ts      writes data/eval/lessons.json; restarts where it stopped
- *   ... --again                                   starts over, and withdraws the lessons of the last time
+ *   ... --again                                   starts over
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { huntPage, type Search } from '../src/agents/clinic.ts';
@@ -16,9 +16,12 @@ import { onlyPack, openMeko, packId } from './meko.ts';
 
 const OUT = 'data/eval/lessons.json';
 const MODEL = 'deepseek-v4.1-flash-1214';
+/** Every patient is looked at this many times in each way, since a model never searches quite the same twice. */
+const ROUNDS = 2;
 
 export interface Hunted {
   id: string;
+  round: number;
   searches: Search[];
   /** The page it sent, and whether it was the one that proves the point. */
   file: string;
@@ -40,11 +43,7 @@ const access = new Access('clinic', ['clinic'], meko, onlyPack('clinic', 'charts
 const conversation = await access.tool('clinic', 'conversation_create', { title: 'Sixteen patients, one page each' });
 const tools = new AgentTools(access, String(conversation.id), []);
 
-if (results.together.length === 0)
-  for (const { id } of await tools.memories('clinic', true))
-    await meko.rest('DELETE', `/promoted-memories/${id}?datapack_id=${packId('charts')}`);
-
-async function hunt(patient: ChartPatient, lessons: string[]): Promise<Hunted> {
+async function hunt(patient: ChartPatient, round: number, lessons: string[]): Promise<Hunted> {
   const pages = charts[patient.id];
   const found = await huntPage({
     request: `Please send one document from the chart of ${patient.person}: ${patient.document}. It is needed for the appeal of ${patient.request}.`,
@@ -56,47 +55,55 @@ async function hunt(patient: ChartPatient, lessons: string[]): Promise<Hunted> {
     model: MODEL,
   });
   const right = found.file === pages[0].id;
-  return { id: patient.id, searches: found.searches, file: found.file, right, lessons: lessons.length };
+  return { id: patient.id, round, searches: found.searches, file: found.file, right, lessons: lessons.length };
 }
 
-const alone = patients.filter(({ id }) => !results.alone.some((done) => done.id === id));
+const rounds = Array.from({ length: ROUNDS }, (_, index) => index + 1);
+const isDone = (rows: Hunted[], id: string, round: number) => rows.some((row) => row.id === id && row.round === round);
+
+const alone = rounds.flatMap((round) => patients.map((patient) => ({ patient, round })));
 await Promise.all(
   Array.from({ length: 4 }, async () => {
-    for (let patient = alone.shift(); patient; patient = alone.shift()) {
-      results.alone.push(await hunt(patient, []));
+    for (let next = alone.shift(); next; next = alone.shift()) {
+      if (isDone(results.alone, next.patient.id, next.round)) continue;
+      results.alone.push(await hunt(next.patient, next.round, []));
       save();
     }
   }),
 );
-for (const patient of patients.filter(({ id }) => !results.together.some((done) => done.id === id))) {
-  const known = readLessons(await tools.memories('clinic', true)).filter((lesson) => lesson.kind === patient.kind);
-  const hunted = await hunt(
-    patient,
-    known.map((lesson) => lesson.text),
-  );
-  if (hunted.right) {
-    const page = charts[patient.id][0];
-    const { text, same } = await draftLesson({
-      kind: patient.kind,
-      page: { title: patient.proof.title, text: page.text },
-      known,
-      names: [patient.person],
-      model: MODEL,
-    });
-    if (same || text) {
-      const memory = await tools.remember(
-        'clinic',
-        same ? storedConfirmation(same.id) : storedLesson(patient.kind, text),
-      );
-      await tools.call('clinic', 'memory_promote', { memory_ids: [memory] });
-      hunted.left = same ? 'confirmation' : 'lesson';
+for (const round of rounds) {
+  // Each round starts from a memory without lessons.
+  if (!results.together.some((row) => row.round === round))
+    for (const { id } of await tools.memories('clinic', true))
+      await meko.rest('DELETE', `/promoted-memories/${id}?datapack_id=${packId('charts')}`);
+  for (const patient of patients) {
+    if (isDone(results.together, patient.id, round)) continue;
+    const known = readLessons(await tools.memories('clinic', true)).filter((lesson) => lesson.kind === patient.kind);
+    const hunted = await hunt(
+      patient,
+      round,
+      known.map((lesson) => lesson.text),
+    );
+    if (hunted.right) {
+      const { text, same } = await draftLesson({
+        kind: patient.kind,
+        page: { title: patient.proof.title, text: charts[patient.id][0].text },
+        known,
+        names: [patient.person],
+        model: MODEL,
+      });
+      if (same || text) {
+        const stored = same ? storedConfirmation(same.id) : storedLesson(patient.kind, text);
+        await tools.call('clinic', 'memory_promote', { memory_ids: [await tools.remember('clinic', stored)] });
+        hunted.left = same ? 'confirmation' : 'lesson';
+      }
     }
+    results.together.push(hunted);
+    save();
   }
-  results.together.push(hunted);
-  save();
 }
 const order = new Map(patients.map(({ id }, index) => [id, index]));
-results.alone.sort((a, b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0));
+results.alone.sort((a, b) => a.round - b.round || (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0));
 save();
 for (const [name, rows] of Object.entries(results)) {
   const total = rows.reduce((sum, row) => sum + row.searches.length, 0);

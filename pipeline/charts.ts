@@ -51,10 +51,10 @@ const OTHERS = [
 const WRITE = `You write pages of one patient's chart at a clinic, as they would be typed in real life: letterhead, date, a few short lines, abbreviations here and there. 50 to 110 words a page.
 You get the patient, the request, one page that proves a point with its facts, and the titles of the other pages.
 Every other page may talk about the illness, the request and the point in general words ("several treatments tried", "has done exercises", "affects daily life", "symptoms significant"), and most should. None of them gives the facts that would prove it: no dates, doses, durations, results, scores or concrete examples about that point.
-Fill in every name, date and number of the letterhead yourself. Never leave a placeholder in brackets.
+Every clinic, school and pharmacy is in California, and every page is in English. Fill in every name, date and number of the letterhead yourself. Never leave a placeholder in brackets.
 Return JSON: {"pages": [{"title": "", "text": ""}]}, the page of proof first, then the others in the order given.`;
 
-const PROVES = `You read one page of a patient's chart. Does this page alone prove the point to a strict reviewer, with concrete facts (names with dates or durations and results, a score with its date, or concrete daily activities)? General words prove nothing.
+const PROVES = `You read one page of a patient's chart. Does this page alone prove the point to a strict reviewer, with concrete facts (names with dates or durations and results, a dated form with its total, or concrete daily activities)? A form counts for the illness this clinic treats, also when it doesn't name it. General words prove nothing.
 Return JSON: {"proves": true or false}`;
 
 const slug = (text: string): string => text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
@@ -78,7 +78,7 @@ async function write(patient: ChartPatient): Promise<FiledPage[]> {
         chatJson<{ proves: boolean }>({
           model: MODEL,
           system: PROVES,
-          user: `The point: ${patient.document}.\n\nPage:\n${text}`,
+          user: `The chart of ${patient.person} at ${patient.clinic}, for a request for ${patient.request}.\nThe point: ${patient.document}.\n\nPage:\n${text}`,
           maxTokens: 40,
         }),
       ),

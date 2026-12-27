@@ -292,23 +292,6 @@ export function CheckScreen({ file: caseId }: { file: string | null }) {
         </p>
       )}
 
-      {decided && !complete && run.lessons.length > 0 && (
-        <section class="tight">
-          <h2>What patients before you learned</h2>
-          {run.lessons.slice(0, 2).map((lesson) => (
-            <Slip key={lesson.id}>
-              {lesson.text}
-              {lesson.confirmed > 0 && (
-                <span class="soft">
-                  {' '}
-                  Confirmed by {lesson.confirmed === 1 ? 'one more patient' : `${lesson.confirmed} more patients`}.
-                </span>
-              )}
-            </Slip>
-          ))}
-        </section>
-      )}
-
       {thinking && steps}
       {run.state === 'failed' && !complete && (
         <p class="soft small">{run.error ?? 'The agents did not finish.'} The answer above comes from the count.</p>
@@ -352,6 +335,23 @@ export function CheckScreen({ file: caseId }: { file: string | null }) {
               total={total}
             />
           )}
+        </section>
+      )}
+
+      {decided && !complete && run.lessons.length > 0 && (
+        <section>
+          <h2>What patients before you learned</h2>
+          {run.lessons.slice(0, 2).map((lesson) => (
+            <Slip key={lesson.id}>
+              {lesson.text}
+              {lesson.confirmed > 0 && (
+                <span class="soft">
+                  {' '}
+                  Confirmed by {lesson.confirmed === 1 ? 'one more patient' : `${lesson.confirmed} more patients`}.
+                </span>
+              )}
+            </Slip>
+          ))}
         </section>
       )}
 

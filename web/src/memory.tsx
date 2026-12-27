@@ -75,9 +75,8 @@ function Teach({ holds, refresh }: { holds: Holds; refresh: () => void }) {
           <>
             <p>
               The first search brought back other treatments. The Librarian wrote the card for {answer.name} from{' '}
-              {count(answer.decided)} decisions. Replayed, the same search went from a best match of{' '}
-              {learned.scores[0].toFixed(2)} to <strong>{learned.scores[1].toFixed(2)}</strong>, which Meko grades{' '}
-              <span class={`band ${learned.after}`}>{learned.after}</span>. It took {time(answer.recall.took)}.
+              {count(answer.decided)} decisions, and the same search now brings it back. It took{' '}
+              {`${time(answer.recall.took)}, and the next person who asks gets it at once.`}
             </p>
             <details>
               <summary>Read the new card</summary>
@@ -135,6 +134,24 @@ function Hunts({ hunts }: { hunts: { alone: Hunted[]; together: Hunted[] } }) {
   );
 }
 
+/** Which patients the lessons made a difference for, in one sentence. */
+function Difference({ hunts }: { hunts: { alone: Hunted[]; together: Hunted[] } }) {
+  const told = hunts.together.flatMap((item, index) => {
+    const before = hunts.alone[index];
+    if (!item.right || item.lessons === 0) return [];
+    if (!before.right) return [`Patient ${index + 1}’s page was never found without them.`];
+    const [from, to] = [before.searches.length, item.searches.length];
+    return from - to >= 3
+      ? [`Patient ${index + 1}’s page took ${from} searches without them and ${to === 1 ? 'one' : to} with them.`]
+      : [];
+  });
+  return (
+    <p style="margin-top:16px">
+      Most pages turn up at the first search. The lessons settle the hard ones. {told.join(' ')}
+    </p>
+  );
+}
+
 export function MemoryScreen() {
   const { value: evaluation, error } = useFile<Evaluation>('evaluation.json');
   const learning = useFile<Lesson[]>('learning.json');
@@ -146,10 +163,9 @@ export function MemoryScreen() {
   useEffect(refresh, []);
   if (!evaluation) return <Loading error={error} />;
   const lessons = learning.value ?? [];
-  const firsts = hunts.value?.together.filter((item) => item.lessons === 0).length ?? 0;
   return (
     <>
-      <h1>The same model names the right document more often once it can read the memory.</h1>
+      <h1>The same model finds more missing documents with the memory.</h1>
       <p class="lead">
         The test: {count(evaluation.cases)} appeals lost since {evaluation.testFrom} that a document could have
         answered. The reviewer’s reasons are hidden, and the memory stops at the end of {evaluation.archiveUntil}. Was
@@ -188,10 +204,11 @@ export function MemoryScreen() {
         <>
           <p>
             Sixteen patients each need one page from a clinic archive of 224, where many pages mention their case and
-            one proves it. The first {firsts} had nobody to learn from. Each one who finds the page leaves a lesson, or
-            confirms an earlier one, and the clinic’s agent reads those before it searches.
+            one proves it. Whoever finds the page leaves a lesson, or confirms an earlier one, and the clinic’s agent
+            reads those before it searches for the next patient.
           </p>
           <Hunts hunts={hunts.value} />
+          <Difference hunts={hunts.value} />
         </>
       )}
       {holds && holds.lessons.length > 0 && (

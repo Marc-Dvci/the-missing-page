@@ -3,6 +3,7 @@ import { Fragment } from 'preact';
 import { useMemo, useState } from 'preact/hooks';
 import { EVIDENCE } from '../../src/core/evidence.ts';
 import { missingPages } from '../../src/core/gap.ts';
+import { findTopics } from './check.tsx';
 import { useArchive, useTopic } from './data.ts';
 import { count, DECISION_SEARCH, Loading, percent, Quote, Table } from './parts.tsx';
 
@@ -46,20 +47,20 @@ export function ArchiveScreen() {
       .sort((a, b) => b.won + b.lost - (a.won + a.lost));
   }, [file]);
   if (!file) return <Loading error={error} />;
-  const wanted = filter.toLowerCase().trim();
-  const found = rows.filter(
-    ({ topic }) =>
-      !wanted || topic.name.toLowerCase().includes(wanted) || topic.names.some((name) => name.includes(wanted)),
-  );
+  const wanted = filter.trim();
+  const named = new Set(findTopics(file, filter, rows.length).map((topic) => topic.id));
+  const found = wanted.length < 2 ? rows : rows.filter(({ topic }) => named.has(topic.id));
   const visible = all || wanted ? found : found.slice(0, 40);
   const { source } = file;
+  const { recent } = source;
   return (
     <>
       <h1>What decided {count(source.decisions)} appeals.</h1>
       <p class="lead">
         In California, a patient whose health plan refuses a treatment can ask an independent doctor to decide, and the
-        state publishes each decision. Of the {count(source.lost)} appeals that were lost, the reviewer said in{' '}
-        {percent(source.lostWithGap, source.lost)} that the file did not show something it needed.
+        state publishes each decision. In {count(recent.withGap)} of the {count(recent.lost)} appeals lost since{' '}
+        {recent.from}, the reviewer said that the file did not show something it needed. A document could have answered{' '}
+        {count(recent.fixable)} of them.
       </p>
       <div style="max-width:460px;margin:28px 0 18px">
         <input
@@ -78,7 +79,7 @@ export function ArchiveScreen() {
               <th>Treatment</th>
               <th class="num">Appeals</th>
               <th class="num">Won</th>
-              <th>Page most often missing</th>
+              <th>Most often missing</th>
               <th class="num">In lost files</th>
             </tr>
           </thead>

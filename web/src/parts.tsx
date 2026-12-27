@@ -43,18 +43,21 @@ function Source({ id, year, about, quote }: { id: string; year: number; about?: 
         <button type="button" class="link" aria-expanded={open} onClick={() => setOpen(!open)}>
           decision {id}
         </button>{' '}
-        ({[year, about].filter(Boolean).join(', ')})
+        ({[year, about?.replace(/\s*\(([^)]*)\)/g, ', $1')].filter(Boolean).join(', ')})
       </p>
       {open && <DecisionText id={id} quote={quote} />}
     </>
   );
 }
 
+/** A quote that starts in the middle of a sentence says so. */
+const opening = (quote: string): string => (/^[a-z]/.test(quote) ? `…${quote}` : quote);
+
 /** The reviewer's words, with the decision they come from. */
 export function Quote({ text, id, year, about }: { text: string; id: string; year: number; about?: string }) {
   return (
     <figure class="quote">
-      <blockquote>“{text}”</blockquote>
+      <blockquote>“{opening(text)}”</blockquote>
       <figcaption>
         <Source id={id} year={year} about={about} quote={text} />
       </figcaption>
@@ -75,7 +78,7 @@ export function Pair({ lost, won }: { lost?: Told; won?: Told }) {
               <figcaption>
                 <strong>{item.won ? 'Won. The file showed it.' : 'Lost. The file did not show it.'}</strong>
               </figcaption>
-              <blockquote>“{item.quote}”</blockquote>
+              <blockquote>“{opening(item.quote)}”</blockquote>
               <div>
                 <Source id={item.id} year={item.year} about={item.condition} quote={item.quote} />
               </div>
@@ -245,7 +248,7 @@ export function Sheet({
       onClick={onOpen}
     >
       <span class="fax" aria-hidden="true">
-        <span>{page.stamp}</span>
+        <span>{page.stamp.replace(/ \d\d:\d\d$/, '')}</span>
         <span>{faxNumber(index, total)}</span>
       </span>
       <span class="typed" aria-hidden="true" style="display:block">

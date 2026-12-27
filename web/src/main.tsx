@@ -44,11 +44,16 @@ function App() {
   const [screen, setScreen] = useState<Screen>(fromAddress);
   const [file, setFile] = useState(caseFromAddress);
   useEffect(() => {
-    const follow = () => {
+    const read = () => {
       setScreen(fromAddress());
       setFile(caseFromAddress());
+    };
+    const follow = () => {
+      read();
       window.scrollTo(0, 0);
     };
+    // The address may have changed between the first drawing and this line.
+    read();
     window.addEventListener('hashchange', follow);
     return () => window.removeEventListener('hashchange', follow);
   }, []);

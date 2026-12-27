@@ -59,6 +59,8 @@ export const sameTreatment = (name: string): string => STAYS.get(name) ?? name;
 
 /** What people see, for the names cleaning leaves too bare or too long. The key is the topic's id. */
 const SHOWN: Record<string, string> = {
+  somatropin: 'Growth hormone (somatropin, Genotropin)',
+  onabotulinumtoxina: 'Botox (onabotulinumtoxinA)',
   'residential-center': 'Residential mental health treatment',
   'residential-eating-disorder': 'Residential eating disorder treatment',
   'inpatient-psychiatric-hospitalization': 'Inpatient psychiatric care',

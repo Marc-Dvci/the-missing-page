@@ -1,5 +1,6 @@
 /** Drafts an appeal. Plain code checks each sentence, a second reader checks what it means, and refusals go back. */
 import { type CheckedSentence, checkLetter, type Sentence, type Source } from '../core/letter.ts';
+import { normalise } from '../core/text.ts';
 import { chatJson, type ModelConfig } from '../llm/client.ts';
 import { CHECK_LETTER, WRITE_LETTER } from './prompts.ts';
 
@@ -58,7 +59,12 @@ export async function writeLetter({ about, added, sources: given, model, config,
     if (bad.length === 0) break;
     feedback = `\n\nYour last draft had sentences that were refused:\n${bad.map((item) => `- "${item.text}": ${item.problem}`).join('\n')}\nWrite the whole letter again. Keep the sentences that were not refused, and copy every "words" from its source exactly as it stands there.`;
   }
-  return { letter, refused };
+  // That line is ours, so it is never shown as a quote from the page.
+  const ours = (words: string) => normalise(CAME_LATE).includes(normalise(words));
+  return {
+    letter: letter.map((item) => ({ ...item, words: item.words.map((words) => (ours(words) ? '' : words)) })),
+    refused,
+  };
 }
 
 /** Sees each sentence with its own sources only, and refuses what they do not say. */

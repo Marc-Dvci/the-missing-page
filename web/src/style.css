@@ -850,13 +850,12 @@ tr.pick:hover td {
 }
 
 .tally.small i.here {
-  background: #9aa4b2;
-  border-color: #9aa4b2;
+  background: #8791a0;
+  outline: 0;
 }
 
 .tally.small.strong i.here {
   background: var(--act);
-  border-color: var(--act);
 }
 
 .chips {
@@ -864,6 +863,11 @@ tr.pick:hover td {
   flex-wrap: wrap;
   gap: 10px;
   max-width: 900px;
+}
+
+.table-wrap + h3,
+p + h3 {
+  margin-top: 28px;
 }
 
 .hunts td,
@@ -909,10 +913,6 @@ tr.pick:hover td {
 .live summary {
   font-weight: 400;
   color: var(--act);
-}
-
-section.tight h2 {
-  margin-top: 26px;
 }
 
 .slip + .slip {

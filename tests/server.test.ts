@@ -308,7 +308,8 @@ describe('the live memory', () => {
   it('answers plainly when it is off, spent or refused', async () => {
     const path = `/api/memory/${topic}`;
     expect((await open({ memory: null }).post(path, {})).status).toBe(503);
-    expect((await open({ memory: null }).app.request('/api/memory')).status).toBe(503);
+    const off = await open({ memory: null }).app.request('/api/memory');
+    expect(await off.json()).toEqual({ lessons: [], known: 0, unknown: [] });
     expect((await open({ counts: counter(ALLOWANCE.ask.ever, /^ask$/) }).post(path, {})).status).toBe(429);
     expect((await open({ memory: { broken: ['context_search'] } }).post(path, {})).status).toBe(502);
     expect((await open({ memory: { broken: ['memory_get_all'] } }).app.request('/api/memory')).status).toBe(502);

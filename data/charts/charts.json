@@ -1,76 +1,4 @@
 {
- "c1": [
-  {
-   "id": "c1-report-from-her-school",
-   "title": "Report from her school, Maya Lindqvist",
-   "text": "Lindqvist, Maya — Grade 3\n\nTo Whom It May Concern:\n\nMaya's speech has changed a lot this year. When she talks to classmates, they understand about a third of what she says. She has stopped answering aloud in class and now writes or points instead. At lunch she eats alone, and she asks an adult to repeat her words for her. This is affecting her school day and friendships.\n\nPlease contact me with any questions.\n\nSincerely,\nE. Norén, Class Teacher"
-  },
-  {
-   "id": "c1-visit-note",
-   "title": "Visit note, Maya Lindqvist",
-   "text": "Pediatric clinic — visit note\n\nMaya Lindqvist, 9. Mother present. Concerns about speech and communication. Symptoms significant and affecting daily life. Several treatments tried at home without lasting benefit. Discussed options; family would like speech therapy. Plan: referral and school information requested. Return if symptoms worsen."
-  },
-  {
-   "id": "c1-earlier-visit-note",
-   "title": "Earlier visit note, Maya Lindqvist",
-   "text": "Pediatric clinic — earlier visit note\n\nMaya Lindqvist, 9. Mother reports ongoing speech concerns. Symptoms significant. Has done exercises at home. No acute illness today. Plan: monitor, follow up as needed."
-  },
-  {
-   "id": "c1-referral-letter",
-   "title": "Referral letter, Maya Lindqvist",
-   "text": "Dear Colleague,\n\nWe are referring Maya Lindqvist, 9, for speech therapy. She has had significant communication difficulties affecting daily life. Several treatments have been tried. School information is enclosed. Please assess and advise.\n\nKind regards,\nPediatric Clinic"
-  },
-  {
-   "id": "c1-phone-message",
-   "title": "Phone message, Maya Lindqvist",
-   "text": "Phone message — pediatric clinic\n\nCaller: Maya's mother. Request: speech therapy. Reports symptoms significant and affecting daily life. Several treatments tried. Asked for referral. Message passed to team."
-  },
-  {
-   "id": "c1-new-patient-form",
-   "title": "New patient form, Maya Lindqvist",
-   "text": "New patient form\n\nName: Maya Lindqvist. Age: 9. Reason for visit: speech concerns. Parent reports difficulties affecting daily life. Previous treatments tried. No known allergies. Consent to treat signed."
-  },
-  {
-   "id": "c1-medication-list",
-   "title": "Medication list, Maya Lindqvist",
-   "text": "Medication list — Maya Lindqvist\n\nNo regular medications. No known drug allergies. Family reports no changes recently."
-  },
-  {
-   "id": "c1-laboratory-report",
-   "title": "Laboratory report, Maya Lindqvist",
-   "text": "Laboratory report — Maya Lindqvist\n\nRoutine bloods within normal limits. No abnormalities noted. No action required."
-  },
-  {
-   "id": "c1-billing-sheet",
-   "title": "Billing sheet, Maya Lindqvist",
-   "text": "Billing sheet — pediatric clinic\n\nPatient: Maya Lindqvist. Visit and referral services billed. Insurance on file. Balance pending. No billing concerns noted."
-  },
-  {
-   "id": "c1-prior-authorization-form",
-   "title": "Prior authorization form, Maya Lindqvist",
-   "text": "Prior authorization request\n\nPatient: Maya Lindqvist, 9. Service: speech therapy. Symptoms significant and affecting daily life. Several treatments tried. Supporting documents enclosed. Requesting approval."
-  },
-  {
-   "id": "c1-consent-form",
-   "title": "Consent form, Maya Lindqvist",
-   "text": "Consent form\n\nI consent to assessment and treatment for Maya Lindqvist. I understand records may be shared for care coordination. Signed by parent/guardian."
-  },
-  {
-   "id": "c1-appointment-history",
-   "title": "Appointment history, Maya Lindqvist",
-   "text": "Appointment history — Maya Lindqvist\n\nMultiple pediatric visits for speech concerns. Follow-up arranged. Attendance consistent. No missed appointments noted."
-  },
-  {
-   "id": "c1-letter-to-another-doctor",
-   "title": "Letter to another doctor, Maya Lindqvist",
-   "text": "Dear Doctor,\n\nMaya Lindqvist, 9, continues to have significant speech difficulties affecting daily life. Several treatments tried. We have requested speech therapy and enclosed school information. Please share your thoughts.\n\nRegards,\nPediatric Clinic"
-  },
-  {
-   "id": "c1-specialist-consultation",
-   "title": "Specialist consultation, Maya Lindqvist",
-   "text": "Specialist consultation note\n\nMaya Lindqvist, 9. Reviewed history of speech concerns. Symptoms significant and affecting daily life. Several treatments tried. Agree with speech therapy referral. Awaiting school report."
-  }
- ],
  "c2": [
   {
    "id": "c2-report-from-his-school",
@@ -359,78 +287,6 @@
    "text": "Orthopaedic Consultation\nDate: 15/09/2026\nPatient: Tom Bauer\n\nSubjective: Low back pain, significant. Has done exercises. Several treatments tried.\nObjective: No neurological deficits. Range of motion mildly reduced.\nAssessment: Mechanical low back pain.\nPlan: Continue conservative care. Consider MRI if no improvement.\n\nDr. M. Lee"
   }
  ],
- "d4": [
-  {
-   "id": "d4-waiting-room-questionnaire",
-   "title": "Waiting room questionnaire, Carl Jensen",
-   "text": "SLEEP CLINIC — WAITING ROOM QUESTIONNAIRE\nPatient: Carl Jensen   DOB: 14/03/1964   Date: 27/10/2026\nCompleted by patient while waiting; ticked 8 situations, total 17 of 24. Initialled by front desk: J.M.\n\nSituation — ticked?\nReading in chair — yes\nWatching TV — yes\nSitting, inactive in public — yes\nPassenger in car — yes\nLying down to rest — yes\nSitting and talking — no\nDriving — no\nIn car stopped in traffic — no\n\nTotal score 17/24. Front desk initials: J.M. 27/10/2026\nFiled to chart."
-  },
-  {
-   "id": "d4-visit-note",
-   "title": "Visit note, Carl Jensen",
-   "text": "SLEEP CLINIC — VISIT NOTE\nPatient: Carl Jensen   Date: 27/10/2026\nSeen today re: sleep problems and request for CPAP.\nReports symptoms significant and affecting daily life. Several treatments tried without lasting benefit. Has done exercises and tried positional measures. Discussed options; patient keen to proceed with CPAP. Questionnaire completed in waiting room, filed. Plan: request CPAP, complete paperwork. Review after trial.\nSigned: Dr A. Patel"
-  },
-  {
-   "id": "d4-earlier-visit-note",
-   "title": "Earlier visit note, Carl Jensen",
-   "text": "SLEEP CLINIC — EARLIER VISIT NOTE\nPatient: Carl Jensen   Date: 12/08/2026\nInitial assessment. Reports long-standing sleep difficulties affecting daily life. Symptoms significant. Discussed general measures; advised exercises and sleep hygiene. Patient to return. No equipment issued at this visit.\nSigned: Dr A. Patel"
-  },
-  {
-   "id": "d4-referral-letter",
-   "title": "Referral letter, Carl Jensen",
-   "text": "REFERRAL LETTER\nTo: Sleep Clinic\nRe: Carl Jensen, 62\nDear Colleague,\nThank you for seeing this gentleman, who has had sleep problems for some time. Symptoms significant and affecting daily life. Several treatments tried in primary care. He has done exercises and would like consideration of CPAP. Please assess and manage as appropriate.\nYours sincerely,\nDr R. Holm"
-  },
-  {
-   "id": "d4-phone-message",
-   "title": "Phone message, Carl Jensen",
-   "text": "PHONE MESSAGE\nDate: 20/10/2026\nPatient: Carl Jensen\nCaller: patient\nMessage: Called to ask about progress of CPAP request. Says symptoms still significant and affecting daily life. Advised appointment booked and questionnaire to be completed on arrival. Message passed to Dr Patel.\nTaken by: L. Sørensen"
-  },
-  {
-   "id": "d4-new-patient-form",
-   "title": "New patient form, Carl Jensen",
-   "text": "NEW PATIENT FORM\nName: Carl Jensen   Age: 62\nAddress: on file\nGP: Dr R. Holm\nReason for attendance: sleep problems; requesting CPAP.\nSymptoms significant, affecting daily life. Several treatments tried. Has done exercises.\nConsent to share information: yes\nSigned: C. Jensen   Date: 12/08/2026"
-  },
-  {
-   "id": "d4-medication-list",
-   "title": "Medication list, Carl Jensen",
-   "text": "MEDICATION LIST\nPatient: Carl Jensen   Date: 27/10/2026\nCurrent medications: as recorded, reviewed today.\nAllergies: none known.\nNo changes made at this visit. Patient reports adherence to current list. Discussed that some medications may affect sleep; no alterations today.\nSigned: Dr A. Patel"
-  },
-  {
-   "id": "d4-laboratory-report",
-   "title": "Laboratory report, Carl Jensen",
-   "text": "LABORATORY REPORT\nPatient: Carl Jensen   Date: 27/10/2026\nRoutine bloods taken. Results within normal limits as reported. No action required. Copy filed to chart.\nReported by: Laboratory"
-  },
-  {
-   "id": "d4-billing-sheet",
-   "title": "Billing sheet, Carl Jensen",
-   "text": "BILLING SHEET\nPatient: Carl Jensen   Date: 27/10/2026\nConsultation — sleep clinic.\nQuestionnaire completed in waiting room.\nCPAP request paperwork initiated.\nInvoice to be sent. Signed: Admin."
-  },
-  {
-   "id": "d4-prior-authorization-form",
-   "title": "Prior authorization form, Carl Jensen",
-   "text": "PRIOR AUTHORIZATION FORM\nPatient: Carl Jensen   Date: 27/10/2026\nRequested item: CPAP machine.\nReason: sleep problems, symptoms significant, affecting daily life. Several treatments tried; exercises done.\nSupporting documents attached: visit note, questionnaire.\nRequested by: Dr A. Patel"
-  },
-  {
-   "id": "d4-consent-form",
-   "title": "Consent form, Carl Jensen",
-   "text": "CONSENT FORM\nPatient: Carl Jensen   Date: 27/10/2026\nConsent given for assessment, questionnaire, and request for CPAP. Patient understands purpose and alternatives. Questions answered.\nSigned: C. Jensen"
-  },
-  {
-   "id": "d4-appointment-history",
-   "title": "Appointment history, Carl Jensen",
-   "text": "APPOINTMENT HISTORY\nPatient: Carl Jensen\n12/08/2026 — Initial assessment, sleep clinic.\n20/10/2026 — Phone call from patient.\n27/10/2026 — Follow-up visit, sleep clinic.\nFuture: review after CPAP trial."
-  },
-  {
-   "id": "d4-letter-to-another-doctor",
-   "title": "Letter to another doctor, Carl Jensen",
-   "text": "LETTER TO ANOTHER DOCTOR\nTo: Dr R. Holm\nRe: Carl Jensen\nDear Dr Holm,\nThank you for referring this gentleman. He attended clinic; symptoms significant and affecting daily life. Several treatments tried; he has done exercises. We have initiated a request for CPAP and will review after trial. Questionnaire completed and filed.\nYours sincerely,\nDr A. Patel"
-  },
-  {
-   "id": "d4-specialist-consultation",
-   "title": "Specialist consultation, Carl Jensen",
-   "text": "SPECIALIST CONSULTATION\nPatient: Carl Jensen   Date: 27/10/2026\nSeen by Dr A. Patel. History of sleep problems, symptoms significant, affecting daily life. Several treatments tried; exercises done. Assessment: suitable to trial CPAP. Plan: request machine, review after trial. Questionnaire completed in waiting room and filed.\nSigned: Dr A. Patel"
-  }
- ],
  "a2": [
   {
    "id": "a2-pharmacy-fill-history",
@@ -645,150 +501,6 @@
    "id": "b3-specialist-consultation",
    "title": "Specialist consultation, Leo Martins",
    "text": "SPORTS MEDICINE CLINIC\nSpecialist Consultation\nDate: 28/07/2026\nPatient: Leo Martins\n\nHistory: shoulder symptoms ongoing, affecting daily life. Has tried simpler care, including therapy and exercises.\n\nExamination: shoulder movement limited; discomfort on testing. No acute findings.\n\nImpression: persistent shoulder problem despite conservative management.\n\nPlan: request MRI of the shoulder. Discussed rationale and expected next steps with patient. Follow-up after imaging."
-  }
- ],
- "d3": [
-  {
-   "id": "d3-waiting-room-questionnaire",
-   "title": "Waiting room questionnaire, Ines Moreau",
-   "text": "CLINIQUE NEUROLOGIE SAINTE-ANNE\nQuestionnaire salle d'attente\nPatient: Ines Moreau\nDate: 3 novembre 2026\n\n1. Combien de jours de migraine avez-vous eus au cours des 3 derniers mois? 34 jours perdus.\n2. Sur une échelle de 0 à 10, quelle est l'intensité de vos migraines? 8/10.\n3. À quelle fréquence prenez-vous des médicaments contre la migraine? 3 fois par semaine.\n4. Vos migraines affectent-elles vos activités quotidiennes? Oui, souvent.\n5. Avez-vous des nausées ou une sensibilité à la lumière? Oui.\n\nInitiales: IM\nReçu par: Bureau d'accueil, 3 nov. 2026"
-  },
-  {
-   "id": "d3-visit-note",
-   "title": "Visit note, Ines Moreau",
-   "text": "CLINIQUE NEUROLOGIE SAINTE-ANNE\nNote de consultation\nPatient: Ines Moreau\nDate: 3 novembre 2026\n\nMotif: Migraine sévère, demande de traitement par Botox.\n\nHistoire: Patiente de 27 ans suivie pour migraines depuis plusieurs années. Rapporte des céphalées fréquentes et invalidantes. Plusieurs traitements essayés sans soulagement durable. A déjà fait des exercices et des changements de mode de vie. Symptômes significatifs affectant la vie quotidienne.\n\nExamen: Examen neurologique normal. Pas de signes d'alarme.\n\nPlan: Discuter des options thérapeutiques, incluant la toxine botulique. Demande d'autorisation préalable à venir.\n\nDr. L. Tremblay"
-  },
-  {
-   "id": "d3-earlier-visit-note",
-   "title": "Earlier visit note, Ines Moreau",
-   "text": "CLINIQUE NEUROLOGIE SAINTE-ANNE\nNote de consultation antérieure\nPatient: Ines Moreau\nDate: 12 mai 2026\n\nMotif: Suivi pour migraines.\n\nLa patiente rapporte que ses migraines sont toujours présentes et affectent sa vie quotidienne. Plusieurs traitements ont été essayés avec peu de succès. Elle a essayé des exercices et des modifications de style de vie. Les symptômes restent significatifs.\n\nExamen: Normal.\n\nPlan: Poursuivre les mesures actuelles, envisager d'autres options si pas d'amélioration. Revoir dans quelques mois.\n\nDr. L. Tremblay"
-  },
-  {
-   "id": "d3-referral-letter",
-   "title": "Referral letter, Ines Moreau",
-   "text": "CLINIQUE NEUROLOGIE SAINTE-ANNE\nLettre de référence\nDate: 15 avril 2026\n\nÀ qui de droit,\n\nJe réfère Ines Moreau, 27 ans, pour évaluation de migraines sévères. Elle rapporte des céphalées fréquentes et invalidantes qui affectent sa vie quotidienne. Plusieurs traitements ont été essayés sans succès durable. Elle a également essayé des exercices et des changements de mode de vie. Les symptômes sont significatifs.\n\nMerci de votre évaluation.\n\nDr. A. Bouchard\nMédecin de famille"
-  },
-  {
-   "id": "d3-phone-message",
-   "title": "Phone message, Ines Moreau",
-   "text": "CLINIQUE NEUROLOGIE SAINTE-ANNE\nMessage téléphonique\nDate: 20 octobre 2026\n\nAppel de la patiente Ines Moreau. Elle demande si le Botox pour migraine est une option pour elle. Elle dit que ses migraines sont toujours très invalidantes et affectent sa vie quotidienne. Elle a essayé plusieurs traitements sans succès. Elle souhaite discuter des options lors de sa prochaine visite.\n\nMessage pris par: M. Côté\nÀ transmettre à: Dr. L. Tremblay"
-  },
-  {
-   "id": "d3-new-patient-form",
-   "title": "New patient form, Ines Moreau",
-   "text": "CLINIQUE NEUROLOGIE SAINTE-ANNE\nFormulaire nouveau patient\nDate: 10 avril 2026\n\nNom: Ines Moreau\nÂge: 27 ans\nMotif de consultation: Migraines sévères.\nAntécédents: Migraines depuis plusieurs années. Plusieurs traitements essayés. Symptômes significatifs affectant la vie quotidienne.\nMédicaments actuels: Voir liste séparée.\nAllergies: Aucune connue.\n\nSignature: Ines Moreau"
-  },
-  {
-   "id": "d3-medication-list",
-   "title": "Medication list, Ines Moreau",
-   "text": "CLINIQUE NEUROLOGIE SAINTE-ANNE\nListe de médicaments\nPatient: Ines Moreau\nDate: 3 novembre 2026\n\nMédicaments actuels:\n- Sumatriptan, tel que prescrit\n- Ibuprofène, au besoin\n- Autres médicaments essayés précédemment: plusieurs, sans soulagement durable.\n\nLa patiente rapporte avoir essayé plusieurs traitements préventifs et abortifs. Aucun n'a offert de soulagement satisfaisant. Elle est actuellement en attente d'une option plus efficace.\n\nDr. L. Tremblay"
-  },
-  {
-   "id": "d3-laboratory-report",
-   "title": "Laboratory report, Ines Moreau",
-   "text": "CLINIQUE NEUROLOGIE SAINTE-ANNE\nRapport de laboratoire\nPatient: Ines Moreau\nDate: 3 novembre 2026\n\nTests sanguins demandés dans le cadre de l'évaluation des migraines.\n\nRésultats: Dans les limites de la normale.\n\nAucune anomalie significative détectée. Les résultats ne contre-indiquent pas les options thérapeutiques envisagées.\n\nDr. L. Tremblay"
-  },
-  {
-   "id": "d3-billing-sheet",
-   "title": "Billing sheet, Ines Moreau",
-   "text": "CLINIQUE NEUROLOGIE SAINTE-ANNE\nFeuille de facturation\nPatient: Ines Moreau\nDate: 3 novembre 2026\n\nConsultation neurologique: 1\nQuestionnaire salle d'attente: 1\n\nTotal à facturer: selon tarif en vigueur.\n\nAssurance: RAMQ\nNuméro de dossier: [masqué]\n\nTraité par: Bureau d'accueil"
-  },
-  {
-   "id": "d3-prior-authorization-form",
-   "title": "Prior authorization form, Ines Moreau",
-   "text": "CLINIQUE NEUROLOGIE SAINTE-ANNE\nFormulaire d'autorisation préalable\nPatient: Ines Moreau\nDate: 3 novembre 2026\n\nMédicament demandé: Toxine botulique de type A (Botox) pour migraine chronique.\n\nJustification: Migraines sévères et invalidantes. Plusieurs traitements essayés sans succès. Symptômes significatifs affectant la vie quotidienne. La patiente a essayé des exercices et des changements de mode de vie.\n\nDemandé par: Dr. L. Tremblay\n\nSignature: Dr. L. Tremblay"
-  },
-  {
-   "id": "d3-consent-form",
-   "title": "Consent form, Ines Moreau",
-   "text": "CLINIQUE NEUROLOGIE SAINTE-ANNE\nFormulaire de consentement\nPatient: Ines Moreau\nDate: 3 novembre 2026\n\nJe consens à recevoir des informations sur le traitement par toxine botulique pour mes migraines. J'ai eu l'occasion de poser des questions et de discuter des risques et bénéfices potentiels. Je comprends que ce traitement peut ne pas être efficace pour moi.\n\nSignature: Ines Moreau\nTémoin: Dr. L. Tremblay"
-  },
-  {
-   "id": "d3-appointment-history",
-   "title": "Appointment history, Ines Moreau",
-   "text": "CLINIQUE NEUROLOGIE SAINTE-ANNE\nHistorique des rendez-vous\nPatient: Ines Moreau\n\n10 avril 2026: Nouveau patient, évaluation initiale.\n12 mai 2026: Suivi.\n20 octobre 2026: Appel téléphonique.\n3 novembre 2026: Consultation, questionnaire salle d'attente rempli.\n\nProchain rendez-vous: à planifier.\n\nNote: La patiente a manqué un rendez-vous en septembre 2026."
-  },
-  {
-   "id": "d3-letter-to-another-doctor",
-   "title": "Letter to another doctor, Ines Moreau",
-   "text": "CLINIQUE NEUROLOGIE SAINTE-ANNE\nLettre à un autre médecin\nDate: 3 novembre 2026\n\nCher collègue,\n\nJe vous écris au sujet de Ines Moreau, 27 ans, que j'ai vue aujourd'hui pour des migraines sévères. Elle rapporte des céphalées fréquentes et invalidantes qui affectent sa vie quotidienne. Plusieurs traitements ont été essayés sans succès durable. Elle a essayé des exercices et des changements de mode de vie. Les symptômes restent significatifs. Nous discutons actuellement des options, incluant la toxine botulique.\n\nCordialement,\nDr. L. Tremblay"
-  },
-  {
-   "id": "d3-specialist-consultation",
-   "title": "Specialist consultation, Ines Moreau",
-   "text": "CLINIQUE NEUROLOGIE SAINTE-ANNE\nConsultation spécialisée\nPatient: Ines Moreau\nDate: 3 novembre 2026\n\nConsultation en neurologie pour migraines sévères. La patiente rapporte des céphalées fréquentes et invalidantes. Plusieurs traitements ont été essayés sans succès. Elle a essayé des exercices et des changements de mode de vie. Les symptômes sont significatifs et affectent sa vie quotidienne.\n\nExamen neurologique normal. Pas de signes d'alarme.\n\nDiscussion: Options thérapeutiques, incluant la toxine botulique. Demande d'autorisation préalable en cours.\n\nDr. L. Tremblay"
-  }
- ],
- "d1": [
-  {
-   "id": "d1-waiting-room-questionnaire",
-   "title": "Waiting room questionnaire, Nina Patel",
-   "text": "Riverside Psychiatry Clinic\nDate: October 12, 2026\nPatient: Nina Patel\n\nQuestionnaire completed in waiting room. Patient ticked nine questions. Total score: 21 of 27. Initialled by front desk: JD.\n\nNote: Patient reports feeling low, trouble sleeping, and difficulty concentrating. No acute distress observed. Score recorded for clinician review."
-  },
-  {
-   "id": "d1-visit-note",
-   "title": "Visit note, Nina Patel",
-   "text": "Riverside Psychiatry Clinic\nDate: October 12, 2026\nPatient: Nina Patel\n\nFollow-up visit. Patient reports ongoing symptoms affecting daily life. Discussed treatment options. Several treatments tried with limited benefit. Patient expresses interest in TMS. Referral to specialist pending. Plan: continue current medication, consider TMS evaluation. Return in 4 weeks."
-  },
-  {
-   "id": "d1-earlier-visit-note",
-   "title": "Earlier visit note, Nina Patel",
-   "text": "Riverside Psychiatry Clinic\nDate: August 3, 2026\nPatient: Nina Patel\n\nInitial psychiatric evaluation. Patient describes persistent low mood, sleep disturbance, and reduced energy. Symptoms significant. Started on medication. Discussed therapy options. Follow-up scheduled."
-  },
-  {
-   "id": "d1-referral-letter",
-   "title": "Referral letter, Nina Patel",
-   "text": "Riverside Psychiatry Clinic\nDate: October 15, 2026\nTo: TMS Specialist\n\nRe: Nina Patel, 34\n\nThank you for seeing this patient. She has a history of treatment-resistant depression. Several treatments tried with limited response. She is interested in TMS. Please assess suitability. Records enclosed."
-  },
-  {
-   "id": "d1-phone-message",
-   "title": "Phone message, Nina Patel",
-   "text": "Riverside Psychiatry Clinic\nDate: October 14, 2026\n\nMessage from patient: Nina Patel called to ask about TMS appointment. She reports symptoms are significant and affecting daily life. Requested callback. Message taken by: RM."
-  },
-  {
-   "id": "d1-new-patient-form",
-   "title": "New patient form, Nina Patel",
-   "text": "Riverside Psychiatry Clinic\nDate: July 20, 2026\nPatient: Nina Patel\n\nNew patient intake form completed. Patient reports history of depression, anxiety. Current medications listed. No known allergies. Emergency contact provided. Consent for treatment signed."
-  },
-  {
-   "id": "d1-medication-list",
-   "title": "Medication list, Nina Patel",
-   "text": "Riverside Psychiatry Clinic\nDate: October 12, 2026\nPatient: Nina Patel\n\nCurrent medications: Sertraline 50 mg daily; Bupropion XL 150 mg daily. Past trials: Fluoxetine, Venlafaxine. No known drug allergies. Medication list reviewed with patient."
-  },
-  {
-   "id": "d1-laboratory-report",
-   "title": "Laboratory report, Nina Patel",
-   "text": "Riverside Psychiatry Clinic\nDate: September 5, 2026\nPatient: Nina Patel\n\nLab results: CBC, TSH, metabolic panel. All within normal limits. No abnormalities detected. Results reviewed with patient."
-  },
-  {
-   "id": "d1-billing-sheet",
-   "title": "Billing sheet, Nina Patel",
-   "text": "Riverside Psychiatry Clinic\nDate: October 12, 2026\nPatient: Nina Patel\n\nOffice visit, established patient. CPT 99214. Insurance billed. Patient copay collected. Balance: $0."
-  },
-  {
-   "id": "d1-prior-authorization-form",
-   "title": "Prior authorization form, Nina Patel",
-   "text": "Riverside Psychiatry Clinic\nDate: October 16, 2026\nPatient: Nina Patel\n\nRequest for prior authorization for TMS. Diagnosis: Major depressive disorder, recurrent. History of multiple medication trials. Symptoms significant. Attach supporting documentation."
-  },
-  {
-   "id": "d1-consent-form",
-   "title": "Consent form, Nina Patel",
-   "text": "Riverside Psychiatry Clinic\nDate: October 12, 2026\nPatient: Nina Patel\n\nConsent for treatment signed. Patient understands risks and benefits of TMS. Questions answered. Signed by patient and witness."
-  },
-  {
-   "id": "d1-appointment-history",
-   "title": "Appointment history, Nina Patel",
-   "text": "Riverside Psychiatry Clinic\nPatient: Nina Patel\n\nAppointment history: July 20, 2026 – New patient intake. August 3, 2026 – Follow-up. September 5, 2026 – Lab review. October 12, 2026 – Follow-up. October 15, 2026 – Referral to specialist."
-  },
-  {
-   "id": "d1-letter-to-another-doctor",
-   "title": "Letter to another doctor, Nina Patel",
-   "text": "Riverside Psychiatry Clinic\nDate: October 17, 2026\nTo: Dr. Smith\n\nRe: Nina Patel\n\nThank you for referring this patient. She continues to experience significant symptoms affecting daily life. Several treatments tried. She is being evaluated for TMS. Will keep you updated."
-  },
-  {
-   "id": "d1-specialist-consultation",
-   "title": "Specialist consultation, Nina Patel",
-   "text": "Riverside Psychiatry Clinic\nDate: October 20, 2026\nPatient: Nina Patel\n\nConsultation with TMS specialist. Reviewed history. Patient is a candidate for TMS. Discussed procedure and expectations. Scheduled for initiation. Follow-up arranged."
   }
  ],
  "a1": [
@@ -1007,78 +719,6 @@
    "text": "SPRINGFIELD PAIN CLINIC\n2100 Oak Avenue, Springfield, IL 62704\nTel: (217) 555-0199\n\nSPECIALIST CONSULTATION\nDate: 05/20/2026\nPatient: Carol Nguyen  DOB: 03/14/1960  MRN: 884512\nConsultant: Dr. A. Patel, MD\n\nReason for consultation: Chronic pain affecting daily life.\n\nHistory: Has tried several treatments and has done exercises. Symptoms significant.\n\nImpression: Chronic pain, conservative measures attempted.\n\nRecommendation: Consider epidural steroid injection. Prior authorization to be submitted.\n\nSigned: A. Patel, MD  05/20/2026"
   }
  ],
- "d2": [
-  {
-   "id": "d2-waiting-room-questionnaire",
-   "title": "Waiting room questionnaire, Hugo Brandt",
-   "text": "Rheinland Rheumatology Clinic\nKönigsallee 42, 40212 Düsseldorf\nTel: 0211 555 0142\n\nPatient: Hugo Brandt\nDOB: 14.03.1981\nDate: 21.09.2026\n\nRAPID3 (Routine Assessment of Patient Index Data 3)\nCompleted by patient in waiting room prior to consultation.\n\nPatient-reported items: physical function, pain, global health.\nTotal score: 19.3 of 30\nInterpretation: High activity (score >12)\n\nQuestionnaire reviewed and initialled by front desk: M.K.\n\nFiled in chart. No assistance required with completion."
-  },
-  {
-   "id": "d2-visit-note",
-   "title": "Visit note, Hugo Brandt",
-   "text": "Rheinland Rheumatology Clinic\nKönigsallee 42, 40212 Düsseldorf\n\nPatient: Hugo Brandt\nDate: 21.09.2026\n\nSubjective: Patient reports ongoing joint symptoms affecting daily life. Several treatments tried with limited benefit. Symptoms significant.\n\nObjective: General appearance stable. Joint examination performed.\n\nAssessment: Active inflammatory arthritis, currently not well controlled.\n\nPlan: Discussed treatment options including targeted therapy. Prior authorization to be initiated. Patient agreeable. Follow-up arranged."
-  },
-  {
-   "id": "d2-earlier-visit-note",
-   "title": "Earlier visit note, Hugo Brandt",
-   "text": "Rheinland Rheumatology Clinic\nKönigsallee 42, 40212 Düsseldorf\n\nPatient: Hugo Brandt\nDate: 12.05.2026\n\nSubjective: Patient reports persistent symptoms. Has done exercises as advised. Affects daily life.\n\nObjective: Examination performed. Findings consistent with active disease.\n\nAssessment: Inflammatory arthritis, suboptimal response to current regimen.\n\nPlan: Continue current management, review at next visit. Consider escalation if symptoms remain significant."
-  },
-  {
-   "id": "d2-referral-letter",
-   "title": "Referral letter, Hugo Brandt",
-   "text": "Rheinland Rheumatology Clinic\nKönigsallee 42, 40212 Düsseldorf\n\nPatient: Hugo Brandt\nDate: 03.02.2026\n\nDear Colleague,\n\nThank you for referring Mr Brandt for rheumatology assessment. He reports joint symptoms that affect daily life. Several treatments have been tried in primary care with limited benefit. Symptoms significant.\n\nWe will assess and initiate appropriate management. Please continue current care in the interim.\n\nYours sincerely,\nDr A. Weber\nRheinland Rheumatology Clinic"
-  },
-  {
-   "id": "d2-phone-message",
-   "title": "Phone message, Hugo Brandt",
-   "text": "Rheinland Rheumatology Clinic\nKönigsallee 42, 40212 Düsseldorf\n\nPatient: Hugo Brandt\nDate: 18.09.2026\n\nCaller: Patient\nMessage: Patient called to confirm appointment. Reports symptoms continue to affect daily life. Asked whether new treatment options are available. Several treatments tried previously.\n\nAction: Appointment confirmed. Message passed to clinician. Front desk to note questionnaire on arrival."
-  },
-  {
-   "id": "d2-new-patient-form",
-   "title": "New patient form, Hugo Brandt",
-   "text": "Rheinland Rheumatology Clinic\nKönigsallee 42, 40212 Düsseldorf\n\nPatient: Hugo Brandt\nDOB: 14.03.1981\nDate: 03.02.2026\n\nReason for visit: Joint symptoms affecting daily life.\nHistory: Symptoms significant. Several treatments tried.\nAllergies: None known.\nCurrent medications: See medication list.\nOccupation: Office-based.\nEmergency contact: Provided.\nConsent to treatment: Signed.\n\nForm completed by patient. Reviewed by front desk."
-  },
-  {
-   "id": "d2-medication-list",
-   "title": "Medication list, Hugo Brandt",
-   "text": "Rheinland Rheumatology Clinic\nKönigsallee 42, 40212 Düsseldorf\n\nPatient: Hugo Brandt\nDate: 21.09.2026\n\nCurrent medications:\n- Analgesic as needed\n- Anti-inflammatory agent, regular use\n- Supplement, daily\n\nPrevious treatments: Several tried, limited benefit.\nAllergies: None known.\n\nMedication list reviewed with patient. No changes made at this visit. Targeted therapy discussed as next option."
-  },
-  {
-   "id": "d2-laboratory-report",
-   "title": "Laboratory report, Hugo Brandt",
-   "text": "Rheinland Rheumatology Clinic\nKönigsallee 42, 40212 Düsseldorf\n\nPatient: Hugo Brandt\nDate: 21.09.2026\n\nSpecimen: Blood\n\nResults: Inflammatory markers elevated. Full blood count within acceptable range. Liver and kidney function acceptable. Screening tests negative.\n\nInterpretation: Findings consistent with active inflammatory disease. No contraindication identified for planned therapy.\n\nReported to clinician. Filed in chart."
-  },
-  {
-   "id": "d2-billing-sheet",
-   "title": "Billing sheet, Hugo Brandt",
-   "text": "Rheinland Rheumatology Clinic\nKönigsallee 42, 40212 Düsseldorf\n\nPatient: Hugo Brandt\nDate: 21.09.2026\n\nServices: Consultation, questionnaire review, laboratory tests.\nInsurance: Statutory.\nAuthorization: Pending for targeted therapy.\n\nBilling submitted. Patient informed of process. No payment due at visit."
-  },
-  {
-   "id": "d2-prior-authorization-form",
-   "title": "Prior authorization form, Hugo Brandt",
-   "text": "Rheinland Rheumatology Clinic\nKönigsallee 42, 40212 Düsseldorf\n\nPatient: Hugo Brandt\nDate: 21.09.2026\n\nRequested therapy: Xeljanz.\nDiagnosis: Inflammatory arthritis.\nJustification: Symptoms significant and affect daily life. Several treatments tried with limited benefit. Questionnaires and laboratory results attached.\n\nSubmitted to insurer. Awaiting decision. Clinic to follow up."
-  },
-  {
-   "id": "d2-consent-form",
-   "title": "Consent form, Hugo Brandt",
-   "text": "Rheinland Rheumatology Clinic\nKönigsallee 42, 40212 Düsseldorf\n\nPatient: Hugo Brandt\nDate: 21.09.2026\n\nConsent for treatment with targeted therapy discussed. Risks, benefits and alternatives explained. Patient questions answered. Patient agrees to proceed pending authorization.\n\nSigned: H. Brandt\nWitness: M. Klein\n\nFiled in chart."
-  },
-  {
-   "id": "d2-appointment-history",
-   "title": "Appointment history, Hugo Brandt",
-   "text": "Rheinland Rheumatology Clinic\nKönigsallee 42, 40212 Düsseldorf\n\nPatient: Hugo Brandt\n\nAppointments:\n03.02.2026 – New patient assessment\n12.05.2026 – Follow-up\n21.09.2026 – Follow-up\n\nAttendance: Regular. Cancellations: None.\n\nNext appointment to be arranged after authorization decision."
-  },
-  {
-   "id": "d2-letter-to-another-doctor",
-   "title": "Letter to another doctor, Hugo Brandt",
-   "text": "Rheinland Rheumatology Clinic\nKönigsallee 42, 40212 Düsseldorf\n\nPatient: Hugo Brandt\nDate: 22.09.2026\n\nDear Colleague,\n\nThank you for your continued involvement in Mr Brandt's care. He remains under our follow-up for inflammatory arthritis. Symptoms continue to affect daily life and several treatments have been tried. We have requested authorization for targeted therapy and will update you once a decision is received.\n\nYours sincerely,\nDr A. Weber"
-  },
-  {
-   "id": "d2-specialist-consultation",
-   "title": "Specialist consultation, Hugo Brandt",
-   "text": "Rheinland Rheumatology Clinic\nKönigsallee 42, 40212 Düsseldorf\n\nPatient: Hugo Brandt\nDate: 21.09.2026\n\nConsultation with rheumatologist. History reviewed. Symptoms significant and affect daily life. Several treatments tried. Examination performed. Assessment: active inflammatory arthritis. Plan: targeted therapy requested, pending authorization. Patient counselled. Follow-up arranged."
-  }
- ],
  "c3": [
   {
    "id": "c3-report-of-a-home-visit",
@@ -1149,6 +789,366 @@
    "id": "c3-specialist-consultation",
    "title": "Specialist consultation, Grace Obi",
    "text": "Riverside Neurology Associates\n3100 River Road, Riverside, CA 92501\nTel: (951) 555-0125\n\nPatient: Grace Obi | DOB: 03/14/1953 | MRN: 4471902\nDate: 08/14/2024\nConsultant: Dr. L. Moreno, MD\n\nReason for consult: Mobility difficulties.\n\nHistory: Symptoms significant and affect daily life. Several treatments tried; exercises done as advised.\n\nExam: General neurologic exam without acute findings.\n\nImpression: Mobility impairment, stable.\n\nRecommendations: Continue current management; consider equipment as needed. Follow up as directed.\n\nL. Moreno, MD"
+  }
+ ],
+ "c1": [
+  {
+   "id": "c1-report-from-her-school",
+   "title": "Report from her school, Maya Lindqvist",
+   "text": "Sunnyvale Elementary School\n1234 School Lane, Sunnyvale, CA 94086\nPhone: (408) 555-0123\n\nDate: March 15, 2025\n\nTo Whom It May Concern:\n\nMaya Lindqvist is a 9-year-old student in my third-grade class. Her classmates understand about one-third of what she says. She no longer answers aloud in class. She eats lunch alone and needs an adult to repeat her words for others to understand. These difficulties affect her participation and social interactions at school.\n\nSincerely,\nMs. Emily Carter\nThird Grade Teacher"
+  },
+  {
+   "id": "c1-visit-note",
+   "title": "Visit note, Maya Lindqvist",
+   "text": "Sunnyvale Pediatric Clinic\n123 Main Street, Sunnyvale, CA 94086\nPhone: (408) 555-0199\n\nDate: March 20, 2025\nPatient: Maya Lindqvist\nDOB: June 10, 2015\n\nChief Complaint: Speech difficulties.\n\nHistory: Maya is a 9-year-old female presenting with concerns about speech clarity and social withdrawal. Symptoms have been significant and affect daily life. Several treatments have been tried with limited success. She has done exercises as recommended.\n\nAssessment: Speech and language difficulties.\n\nPlan: Referral to speech therapy for further evaluation and management."
+  },
+  {
+   "id": "c1-earlier-visit-note",
+   "title": "Earlier visit note, Maya Lindqvist",
+   "text": "Sunnyvale Pediatric Clinic\n123 Main Street, Sunnyvale, CA 94086\nPhone: (408) 555-0199\n\nDate: January 10, 2025\nPatient: Maya Lindqvist\nDOB: June 10, 2015\n\nChief Complaint: Follow-up for speech concerns.\n\nHistory: Maya returns for follow-up. Parents report ongoing difficulties with speech that affect daily life. Symptoms remain significant. Several treatments have been tried. She has done exercises at home.\n\nAssessment: Speech difficulties persist.\n\nPlan: Continue current strategies and monitor. Consider referral to speech therapy if no improvement."
+  },
+  {
+   "id": "c1-referral-letter",
+   "title": "Referral letter, Maya Lindqvist",
+   "text": "Sunnyvale Pediatric Clinic\n123 Main Street, Sunnyvale, CA 94086\nPhone: (408) 555-0199\n\nDate: March 20, 2025\n\nTo: Speech Therapy Department\n\nRe: Maya Lindqvist, DOB: June 10, 2015\n\nDear Colleagues,\n\nI am referring Maya Lindqvist for speech therapy evaluation. She has had significant speech difficulties that affect her daily life. Several treatments have been tried, and she has done exercises, but concerns remain. Please assess and provide appropriate therapy.\n\nSincerely,\nDr. Sarah Johnson, MD"
+  },
+  {
+   "id": "c1-phone-message",
+   "title": "Phone message, Maya Lindqvist",
+   "text": "Sunnyvale Pediatric Clinic\n123 Main Street, Sunnyvale, CA 94086\nPhone: (408) 555-0199\n\nDate: March 18, 2025\nTime: 10:30 AM\n\nMessage for: Dr. Sarah Johnson\nFrom: Ms. Emily Carter, teacher\n\nMs. Carter called regarding Maya Lindqvist. She reports that Maya is having significant difficulties with speech at school that affect her daily life. She has tried several strategies and has done exercises, but is requesting additional support. Please call back at (408) 555-0123."
+  },
+  {
+   "id": "c1-new-patient-form",
+   "title": "New patient form, Maya Lindqvist",
+   "text": "Sunnyvale Pediatric Clinic\n123 Main Street, Sunnyvale, CA 94086\nPhone: (408) 555-0199\n\nDate: March 20, 2025\n\nPatient Information:\nName: Maya Lindqvist\nDOB: June 10, 2015\nAge: 9\nParent/Guardian: Anna Lindqvist\nPhone: (408) 555-0456\n\nChief Concern: Speech difficulties that affect daily life. Symptoms have been significant. Several treatments have been tried. She has done exercises.\n\nAllergies: None known.\nMedications: See medication list."
+  },
+  {
+   "id": "c1-medication-list",
+   "title": "Medication list, Maya Lindqvist",
+   "text": "Sunnyvale Pediatric Clinic\n123 Main Street, Sunnyvale, CA 94086\nPhone: (408) 555-0199\n\nDate: March 20, 2025\nPatient: Maya Lindqvist\nDOB: June 10, 2015\n\nCurrent Medications:\n- None.\n\nAllergies: None known.\n\nNote: No medications are currently prescribed for speech difficulties. Several treatments have been tried, and she has done exercises."
+  },
+  {
+   "id": "c1-laboratory-report",
+   "title": "Laboratory report, Maya Lindqvist",
+   "text": "Sunnyvale Pediatric Clinic\n123 Main Street, Sunnyvale, CA 94086\nPhone: (408) 555-0199\n\nDate: March 20, 2025\nPatient: Maya Lindqvist\nDOB: June 10, 2015\n\nTest: Hearing screening\nResult: Within normal limits.\n\nNote: Laboratory results do not explain speech difficulties. Symptoms remain significant and affect daily life. Several treatments have been tried."
+  },
+  {
+   "id": "c1-billing-sheet",
+   "title": "Billing sheet, Maya Lindqvist",
+   "text": "Sunnyvale Pediatric Clinic\n123 Main Street, Sunnyvale, CA 94086\nPhone: (408) 555-0199\n\nDate: March 20, 2025\nPatient: Maya Lindqvist\nDOB: June 10, 2015\n\nServices:\n- Office visit: $150\n- Hearing screening: $50\n\nTotal: $200\n\nInsurance: Blue Shield of California\nPolicy #: XYZ123456\n\nNote: Speech therapy referral pending prior authorization."
+  },
+  {
+   "id": "c1-prior-authorization-form",
+   "title": "Prior authorization form, Maya Lindqvist",
+   "text": "Sunnyvale Pediatric Clinic\n123 Main Street, Sunnyvale, CA 94086\nPhone: (408) 555-0199\n\nDate: March 20, 2025\nPatient: Maya Lindqvist\nDOB: June 10, 2015\n\nInsurance: Blue Shield of California\nPolicy #: XYZ123456\n\nRequest: Speech therapy evaluation and treatment.\n\nJustification: Significant speech difficulties affecting daily life. Several treatments have been tried. She has done exercises. Symptoms persist.\n\nRequesting provider: Dr. Sarah Johnson, MD"
+  },
+  {
+   "id": "c1-consent-form",
+   "title": "Consent form, Maya Lindqvist",
+   "text": "Sunnyvale Pediatric Clinic\n123 Main Street, Sunnyvale, CA 94086\nPhone: (408) 555-0199\n\nDate: March 20, 2025\nPatient: Maya Lindqvist\nDOB: June 10, 2015\n\nI, Anna Lindqvist, parent/guardian of Maya Lindqvist, consent to speech therapy evaluation and treatment. I understand that several treatments have been tried and that she has done exercises. I authorize release of information necessary for this referral.\n\nSignature: Anna Lindqvist\nDate: March 20, 2025"
+  },
+  {
+   "id": "c1-appointment-history",
+   "title": "Appointment history, Maya Lindqvist",
+   "text": "Sunnyvale Pediatric Clinic\n123 Main Street, Sunnyvale, CA 94086\nPhone: (408) 555-0199\n\nPatient: Maya Lindqvist\nDOB: June 10, 2015\n\nAppointment History:\n- January 10, 2025: Follow-up visit\n- March 20, 2025: Visit for speech concerns\n\nNote: Several treatments have been tried. She has done exercises. Symptoms significant and affect daily life."
+  },
+  {
+   "id": "c1-letter-to-another-doctor",
+   "title": "Letter to another doctor, Maya Lindqvist",
+   "text": "Sunnyvale Pediatric Clinic\n123 Main Street, Sunnyvale, CA 94086\nPhone: (408) 555-0199\n\nDate: March 20, 2025\n\nTo: Dr. Michael Lee, MD\n\nRe: Maya Lindqvist, DOB: June 10, 2015\n\nDear Dr. Lee,\n\nI am writing regarding Maya Lindqvist, who has significant speech difficulties affecting her daily life. Several treatments have been tried, and she has done exercises. I am referring her for speech therapy evaluation. Please share your findings.\n\nSincerely,\nDr. Sarah Johnson, MD"
+  },
+  {
+   "id": "c1-specialist-consultation",
+   "title": "Specialist consultation, Maya Lindqvist",
+   "text": "Sunnyvale Pediatric Clinic\n123 Main Street, Sunnyvale, CA 94086\nPhone: (408) 555-0199\n\nDate: March 20, 2025\nPatient: Maya Lindqvist\nDOB: June 10, 2015\n\nConsultation: Speech therapy evaluation requested.\n\nHistory: Maya has significant speech difficulties that affect daily life. Several treatments have been tried. She has done exercises. Symptoms persist.\n\nRecommendation: Speech therapy evaluation and treatment.\n\nConsultant: Dr. Sarah Johnson, MD"
+  }
+ ],
+ "d4": [
+  {
+   "id": "d4-waiting-room-questionnaire",
+   "title": "Waiting room questionnaire, Carl Jensen",
+   "text": "BAYVIEW SLEEP CLINIC\n2450 Harbor Blvd, Suite 210, Costa Mesa, CA 92626\nTel (714) 555-0182  Fax (714) 555-0183\n\nPatient: Carl Jensen   DOB: 03/14/1964   MRN: 4471902\nDate: 10/27/2026\n\nPlease circle how likely you are to doze off in each situation (0 = never, 1 = slight, 2 = moderate, 3 = high).\n\nSitting and reading — 2\nWatching TV — 3\nSitting inactive in a public place — 2\nAs a passenger in a car for an hour — 3\nLying down to rest in the afternoon — 2\nSitting and talking to someone — 1\nSitting quietly after lunch — 2\nIn a car, stopped for a few minutes in traffic — 2\n\nTotal: 17 / 24\n\nPatient signature: C. Jensen\nFront desk initials: JM   Date: 10/27/2026"
+  },
+  {
+   "id": "d4-visit-note",
+   "title": "Visit note, Carl Jensen",
+   "text": "BAYVIEW SLEEP CLINIC\n2450 Harbor Blvd, Suite 210, Costa Mesa, CA 92626\nTel (714) 555-0182\n\nPatient: Carl Jensen   DOB: 03/14/1964   MRN: 4471902\nDate of service: 10/27/2026\nProvider: Dr. A. Reyes, MD\n\nCC: Daytime sleepiness, loud snoring reported by spouse.\n\nHPI: 62-year-old man presents for evaluation of sleep-related symptoms that affect daily life. Reports several treatments tried without adequate relief. Has done exercises and lifestyle changes. Symptoms significant and persistent.\n\nROS: Positive for fatigue, unrefreshing sleep. Negative for chest pain.\n\nAssessment: Sleep-disordered breathing, severity to be confirmed.\n\nPlan: Review questionnaire, arrange testing, discuss PAP therapy. Return in 4 weeks."
+  },
+  {
+   "id": "d4-earlier-visit-note",
+   "title": "Earlier visit note, Carl Jensen",
+   "text": "BAYVIEW SLEEP CLINIC\n2450 Harbor Blvd, Suite 210, Costa Mesa, CA 92626\nTel (714) 555-0182\n\nPatient: Carl Jensen   DOB: 03/14/1964   MRN: 4471902\nDate of service: 09/15/2026\nProvider: Dr. A. Reyes, MD\n\nCC: Follow-up for sleep concerns.\n\nHPI: Patient returns to discuss ongoing sleep difficulties. Reports symptoms have been significant and affect daily life. Several treatments tried in the past with limited benefit. Has done exercises as recommended. Continues to feel tired during the day.\n\nAssessment: Sleep disorder, ongoing evaluation.\n\nPlan: Continue conservative measures, consider further workup. Discussed options. Return as scheduled."
+  },
+  {
+   "id": "d4-referral-letter",
+   "title": "Referral letter, Carl Jensen",
+   "text": "PACIFIC COAST PRIMARY CARE\n8800 Sunset Ave, Suite 105, Long Beach, CA 90804\nTel (562) 555-0147\n\nDate: 09/02/2026\n\nTo: Bayview Sleep Clinic\nRe: Carl Jensen, DOB 03/14/1964\n\nDear Colleagues,\n\nI am referring Mr. Jensen for evaluation of sleep-related complaints. He reports symptoms that are significant and affect his daily life. Several treatments have been tried without full relief, and he has done exercises and made lifestyle changes. I would appreciate your assessment and recommendations regarding further management.\n\nThank you for seeing him.\n\nSincerely,\nDr. M. Chen, MD\nPacific Coast Primary Care"
+  },
+  {
+   "id": "d4-phone-message",
+   "title": "Phone message, Carl Jensen",
+   "text": "BAYVIEW SLEEP CLINIC\n2450 Harbor Blvd, Suite 210, Costa Mesa, CA 92626\nTel (714) 555-0182\n\nPatient: Carl Jensen   MRN: 4471902\nDate: 10/20/2026   Time: 10:42 AM\nTaken by: L. Nguyen\n\nMessage: Patient called to confirm appointment and ask about paperwork. States symptoms continue to be significant and affect daily life. Mentions he has tried several treatments and has done exercises. Requests information about options discussed previously. Asked to arrive early for questionnaire. Call back if questions.\n\nReturn call: No"
+  },
+  {
+   "id": "d4-new-patient-form",
+   "title": "New patient form, Carl Jensen",
+   "text": "BAYVIEW SLEEP CLINIC\n2450 Harbor Blvd, Suite 210, Costa Mesa, CA 92626\nTel (714) 555-0182\n\nPatient: Carl Jensen   DOB: 03/14/1964   MRN: 4471902\nDate: 09/10/2026\n\nName: Carl Jensen\nAddress: 1428 Elm Street, Long Beach, CA 90813\nPhone: (562) 555-0198\nEmergency contact: Anna Jensen, spouse, (562) 555-0199\nPrimary care: Dr. M. Chen, Pacific Coast Primary Care\nPharmacy: Harbor Drug, 1200 E. 4th St, Long Beach, CA 90802\n\nReason for visit: Sleep concerns. Reports symptoms significant and affecting daily life. Several treatments tried; has done exercises.\n\nSignature: C. Jensen   Date: 09/10/2026"
+  },
+  {
+   "id": "d4-medication-list",
+   "title": "Medication list, Carl Jensen",
+   "text": "BAYVIEW SLEEP CLINIC\n2450 Harbor Blvd, Suite 210, Costa Mesa, CA 92626\nTel (714) 555-0182\n\nPatient: Carl Jensen   DOB: 03/14/1964   MRN: 4471902\nDate: 10/27/2026\n\nCurrent medications:\n- Lisinopril 10 mg daily\n- Atorvastatin 20 mg nightly\n- Ibuprofen 200 mg as needed\n\nAllergies: No known drug allergies.\n\nPharmacy: Harbor Drug, Long Beach, CA\n\nReviewed with patient. No changes today. Patient reports adherence. Symptoms remain significant and affect daily life; several treatments tried and exercises done per prior notes."
+  },
+  {
+   "id": "d4-laboratory-report",
+   "title": "Laboratory report, Carl Jensen",
+   "text": "COASTAL DIAGNOSTIC LABORATORY\n3100 Airport Way, Long Beach, CA 90806\nTel (562) 555-0160\n\nPatient: Carl Jensen   DOB: 03/14/1964   MRN: 4471902\nOrdering: Dr. A. Reyes, Bayview Sleep Clinic\nCollected: 10/27/2026   Reported: 10/28/2026\n\nTests: CBC, CMP, TSH, HbA1c\n\nResults: Within normal limits. No significant abnormalities detected.\n\nInterpretation: No laboratory explanation for reported symptoms. Clinical correlation recommended. Symptoms significant and affect daily life per chart; several treatments tried and exercises done.\n\nPathologist: R. Patel, MD"
+  },
+  {
+   "id": "d4-billing-sheet",
+   "title": "Billing sheet, Carl Jensen",
+   "text": "BAYVIEW SLEEP CLINIC\n2450 Harbor Blvd, Suite 210, Costa Mesa, CA 92626\nTel (714) 555-0182\n\nPatient: Carl Jensen   MRN: 4471902\nDate of service: 10/27/2026\n\nCPT 99214 — Established patient visit — $185.00\nCPT 95810 — Sleep study interpretation (pending) — $0.00\n\nInsurance: Blue Shield of California, PPO\nMember ID: BSC-884721\n\nTotal due: $185.00\nPatient responsibility: $35.00 copay\n\nNotes: Prior authorization may be required for PAP therapy. Symptoms significant and affect daily life; several treatments tried and exercises done. Billing office to follow up."
+  },
+  {
+   "id": "d4-prior-authorization-form",
+   "title": "Prior authorization form, Carl Jensen",
+   "text": "BAYVIEW SLEEP CLINIC\n2450 Harbor Blvd, Suite 210, Costa Mesa, CA 92626\nTel (714) 555-0182\n\nPatient: Carl Jensen   DOB: 03/14/1964   MRN: 4471902\nDate: 10/28/2026\n\nInsurance: Blue Shield of California\nRequest: CPAP machine\n\nClinical summary: Patient has sleep-related symptoms that are significant and affect daily life. Several treatments have been tried without adequate relief. Has done exercises and lifestyle modifications. Evaluation ongoing at sleep clinic. Requesting authorization for PAP therapy.\n\nAttachments: Visit note, questionnaire, medication list.\n\nProvider: Dr. A. Reyes, MD\nSignature: A. Reyes   Date: 10/28/2026"
+  },
+  {
+   "id": "d4-consent-form",
+   "title": "Consent form, Carl Jensen",
+   "text": "BAYVIEW SLEEP CLINIC\n2450 Harbor Blvd, Suite 210, Costa Mesa, CA 92626\nTel (714) 555-0182\n\nPatient: Carl Jensen   DOB: 03/14/1964   MRN: 4471902\nDate: 10/27/2026\n\nConsent for Evaluation and Treatment\n\nI consent to evaluation and treatment at Bayview Sleep Clinic. I understand that my symptoms are significant and affect daily life, and that several treatments have been tried and exercises done. I authorize release of information to my insurer and primary care provider as needed.\n\nSignature: C. Jensen   Date: 10/27/2026\nWitness: L. Nguyen"
+  },
+  {
+   "id": "d4-appointment-history",
+   "title": "Appointment history, Carl Jensen",
+   "text": "BAYVIEW SLEEP CLINIC\n2450 Harbor Blvd, Suite 210, Costa Mesa, CA 92626\nTel (714) 555-0182\n\nPatient: Carl Jensen   MRN: 4471902\n\nAppointment history:\n09/10/2026 — New patient visit — Dr. A. Reyes\n09/15/2026 — Follow-up — Dr. A. Reyes\n10/20/2026 — Phone contact — L. Nguyen\n10/27/2026 — Visit — Dr. A. Reyes\n11/24/2026 — Follow-up scheduled\n\nNotes: Patient reports symptoms significant and affect daily life. Several treatments tried; has done exercises. Attendance good."
+  },
+  {
+   "id": "d4-letter-to-another-doctor",
+   "title": "Letter to another doctor, Carl Jensen",
+   "text": "BAYVIEW SLEEP CLINIC\n2450 Harbor Blvd, Suite 210, Costa Mesa, CA 92626\nTel (714) 555-0182\n\nDate: 10/29/2026\n\nTo: Dr. M. Chen, Pacific Coast Primary Care\nRe: Carl Jensen, DOB 03/14/1964\n\nDear Dr. Chen,\n\nThank you for referring Mr. Jensen. He was seen on 10/27/2026. His sleep-related symptoms are significant and affect daily life. Several treatments have been tried, and he has done exercises and lifestyle changes. We are completing evaluation and have requested authorization for PAP therapy. We will keep you updated.\n\nSincerely,\nDr. A. Reyes, MD\nBayview Sleep Clinic"
+  },
+  {
+   "id": "d4-specialist-consultation",
+   "title": "Specialist consultation, Carl Jensen",
+   "text": "BAYVIEW SLEEP CLINIC\n2450 Harbor Blvd, Suite 210, Costa Mesa, CA 92626\nTel (714) 555-0182\n\nPatient: Carl Jensen   DOB: 03/14/1964   MRN: 4471902\nDate: 10/27/2026\nConsultant: Dr. A. Reyes, MD — Sleep Medicine\n\nReason for consultation: Evaluation of sleep-related symptoms.\n\nHistory: 62-year-old man with symptoms significant and affecting daily life. Several treatments tried without adequate relief. Has done exercises. No red flags reported.\n\nAssessment: Sleep-disordered breathing; severity to be determined by testing and questionnaire.\n\nRecommendations: Complete evaluation, consider PAP therapy, follow up in 4 weeks. Discussed with patient."
+  }
+ ],
+ "d1": [
+  {
+   "id": "d1-waiting-room-questionnaire",
+   "title": "Waiting room questionnaire, Nina Patel",
+   "text": "BAYVIEW PSYCHIATRY ASSOCIATES\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel (415) 555-0142  Fax (415) 555-0143\n\nPatient: Nina Patel   DOB: 03/14/1992   MRN: 884217\nDate: 10/12/2026\n\nWaiting Room Questionnaire (photocopy)\n\nPlease tick one box per question, thinking about the past 2 weeks.\n\n1. Little interest or pleasure in doing things — ticked: More than half the days\n2. Feeling down, depressed, or hopeless — ticked: Nearly every day\n3. Trouble falling or staying asleep, or sleeping too much — ticked: More than half the days\n4. Feeling tired or having little energy — ticked: Nearly every day\n5. Poor appetite or overeating — ticked: Several days\n6. Feeling bad about yourself — ticked: More than half the days\n7. Trouble concentrating on things — ticked: Nearly every day\n8. Moving or speaking slowly, or being fidgety — ticked: Several days\n9. Thoughts of self-harm — ticked: Not at all\n\nTotal: 21 of 27\n\nFront desk initials: J.R.   Received 10/12/2026 09:05"
+  },
+  {
+   "id": "d1-visit-note",
+   "title": "Visit note, Nina Patel",
+   "text": "BAYVIEW PSYCHIATRY ASSOCIATES\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel (415) 555-0142  Fax (415) 555-0143\n\nPatient: Nina Patel   DOB: 03/14/1992   MRN: 884217\nDate of service: 10/12/2026\nProvider: Dr. Alan Reyes, MD\n\nS: Patient reports ongoing symptoms that affect daily life and work. Several treatments tried over time with limited benefit. Has done exercises and other self-management. Symptoms significant.\n\nO: Alert, cooperative. Mood and affect as reported. No acute distress.\n\nA: Chronic condition, currently symptomatic.\n\nP: Continue current plan. Discussed options including neuromodulation. Referral and prior authorization to be initiated. Follow up in 4 weeks.\n\nElectronically signed: Alan Reyes, MD  10/12/2026"
+  },
+  {
+   "id": "d1-earlier-visit-note",
+   "title": "Earlier visit note, Nina Patel",
+   "text": "BAYVIEW PSYCHIATRY ASSOCIATES\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel (415) 555-0142  Fax (415) 555-0143\n\nPatient: Nina Patel   DOB: 03/14/1992   MRN: 884217\nDate of service: 08/03/2026\nProvider: Dr. Alan Reyes, MD\n\nS: Patient reports symptoms have been present for some time and affect daily life. Several treatments tried. Has done exercises. Symptoms significant.\n\nO: Alert, cooperative. No acute distress.\n\nA: Chronic condition, currently symptomatic.\n\nP: Continue current plan. Discussed options. Follow up in 6 weeks.\n\nElectronically signed: Alan Reyes, MD  08/03/2026"
+  },
+  {
+   "id": "d1-referral-letter",
+   "title": "Referral letter, Nina Patel",
+   "text": "BAYVIEW PSYCHIATRY ASSOCIATES\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel (415) 555-0142  Fax (415) 555-0143\n\nDate: 10/14/2026\n\nTo: Pacific Neuromodulation Center\n1200 Harbor Blvd, Suite 210, Oakland, CA 94607\n\nRe: Nina Patel, DOB 03/14/1992, MRN 884217\n\nDear Colleagues,\n\nI am referring Ms. Patel for evaluation for transcranial magnetic stimulation. She has a chronic condition with symptoms that affect daily life. Several treatments tried, with limited benefit. She has done exercises and other self-management. Symptoms significant.\n\nPlease assess suitability and contact our office with recommendations.\n\nSincerely,\nAlan Reyes, MD\nBayview Psychiatry Associates"
+  },
+  {
+   "id": "d1-phone-message",
+   "title": "Phone message, Nina Patel",
+   "text": "BAYVIEW PSYCHIATRY ASSOCIATES\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel (415) 555-0142  Fax (415) 555-0143\n\nPatient: Nina Patel   MRN: 884217\nDate: 10/15/2026   Time: 11:20 AM\nTaken by: L. Nguyen, MA\n\nCaller: Patient\n\nMessage: Patient called to ask about the referral for transcranial magnetic stimulation. She reports symptoms continue to affect daily life and asks how long the process will take. She has done exercises and several treatments tried. Symptoms significant. Requested a call back.\n\nAction: Message routed to Dr. Reyes. Call back requested.\n\nInitials: L.N."
+  },
+  {
+   "id": "d1-new-patient-form",
+   "title": "New patient form, Nina Patel",
+   "text": "BAYVIEW PSYCHIATRY ASSOCIATES\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel (415) 555-0142  Fax (415) 555-0143\n\nPatient: Nina Patel   DOB: 03/14/1992   MRN: 884217\nDate: 05/18/2026\n\nNew Patient Intake\n\nName: Nina Patel\nAddress: 1428 Valencia Street, Apt 5, San Francisco, CA 94110\nPhone: (415) 555-0198\nEmergency contact: Ravi Patel, (415) 555-0177\nPharmacy: Mission Wellness Pharmacy, 2800 Mission Street, San Francisco, CA 94110\n\nReason for visit: Patient reports symptoms that affect daily life. Several treatments tried. Has done exercises. Symptoms significant.\n\nSignature: Nina Patel   Date: 05/18/2026"
+  },
+  {
+   "id": "d1-medication-list",
+   "title": "Medication list, Nina Patel",
+   "text": "BAYVIEW PSYCHIATRY ASSOCIATES\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel (415) 555-0142  Fax (415) 555-0143\n\nPatient: Nina Patel   DOB: 03/14/1992   MRN: 884217\nDate: 10/12/2026\n\nCurrent Medications\n\n- Medication A — dose as directed\n- Medication B — dose as directed\n- Medication C — dose as directed\n\nAllergies: No known drug allergies\n\nPharmacy: Mission Wellness Pharmacy, 2800 Mission Street, San Francisco, CA 94110\n\nNote: Several treatments tried over time with limited benefit. Patient reports symptoms significant and affecting daily life. Has done exercises.\n\nReviewed with patient: Yes\n\nAlan Reyes, MD"
+  },
+  {
+   "id": "d1-laboratory-report",
+   "title": "Laboratory report, Nina Patel",
+   "text": "BAYVIEW PSYCHIATRY ASSOCIATES\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel (415) 555-0142  Fax (415) 555-0143\n\nPatient: Nina Patel   DOB: 03/14/1992   MRN: 884217\nDate: 10/09/2026\n\nLaboratory Report\n\nSpecimen: Blood\nCollected: 10/09/2026\n\nResults reviewed. No acute abnormalities noted. Values within expected range for age.\n\nClinical note: Patient reports symptoms significant and affecting daily life. Several treatments tried. Has done exercises.\n\nReviewed by: Alan Reyes, MD  10/09/2026"
+  },
+  {
+   "id": "d1-billing-sheet",
+   "title": "Billing sheet, Nina Patel",
+   "text": "BAYVIEW PSYCHIATRY ASSOCIATES\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel (415) 555-0142  Fax (415) 555-0143\n\nPatient: Nina Patel   DOB: 03/14/1992   MRN: 884217\nDate of service: 10/12/2026\n\nBilling Summary\n\nOffice visit — established patient\nDiagnosis: Chronic condition\n\nInsurance: Pacific Health Plan\nMember ID: PHP-4471902\n\nAmount billed: $185.00\nPatient responsibility: $25.00\n\nNote: Symptoms significant; affect daily life. Several treatments tried. Has done exercises.\n\nSubmitted: 10/13/2026"
+  },
+  {
+   "id": "d1-prior-authorization-form",
+   "title": "Prior authorization form, Nina Patel",
+   "text": "BAYVIEW PSYCHIATRY ASSOCIATES\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel (415) 555-0142  Fax (415) 555-0143\n\nPatient: Nina Patel   DOB: 03/14/1992   MRN: 884217\nDate: 10/16/2026\n\nPrior Authorization Request\n\nInsurance: Pacific Health Plan\nMember ID: PHP-4471902\nRequested service: Transcranial magnetic stimulation\n\nClinical summary: Chronic condition with symptoms significant and affecting daily life. Several treatments tried with limited benefit. Has done exercises and other self-management.\n\nAttachments: Referral letter, visit note, medication list.\n\nRequesting provider: Alan Reyes, MD\n\nSignature: Alan Reyes, MD  10/16/2026"
+  },
+  {
+   "id": "d1-consent-form",
+   "title": "Consent form, Nina Patel",
+   "text": "BAYVIEW PSYCHIATRY ASSOCIATES\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel (415) 555-0142  Fax (415) 555-0143\n\nPatient: Nina Patel   DOB: 03/14/1992   MRN: 884217\nDate: 10/12/2026\n\nConsent for Treatment\n\nI consent to evaluation and treatment at Bayview Psychiatry Associates. I understand that my condition may require ongoing care and that several treatments may be tried. I understand that symptoms can affect daily life and that exercises and self-management may be recommended.\n\nPatient signature: Nina Patel\nWitness: L. Nguyen, MA\n\nDate: 10/12/2026"
+  },
+  {
+   "id": "d1-appointment-history",
+   "title": "Appointment history, Nina Patel",
+   "text": "BAYVIEW PSYCHIATRY ASSOCIATES\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel (415) 555-0142  Fax (415) 555-0143\n\nPatient: Nina Patel   DOB: 03/14/1992   MRN: 884217\n\nAppointment History\n\n05/18/2026 — New patient visit — Dr. Reyes\n06/15/2026 — Follow-up — Dr. Reyes\n07/13/2026 — Follow-up — Dr. Reyes\n08/03/2026 — Follow-up — Dr. Reyes\n09/14/2026 — Follow-up — Dr. Reyes\n10/12/2026 — Follow-up — Dr. Reyes\n\nNote: Patient reports symptoms significant and affecting daily life. Several treatments tried. Has done exercises.\n\nPrinted: 10/16/2026"
+  },
+  {
+   "id": "d1-letter-to-another-doctor",
+   "title": "Letter to another doctor, Nina Patel",
+   "text": "BAYVIEW PSYCHIATRY ASSOCIATES\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel (415) 555-0142  Fax (415) 555-0143\n\nDate: 10/16/2026\n\nTo: Dr. Priya Shah, MD\nGolden Gate Internal Medicine\n500 Market Street, Suite 400, San Francisco, CA 94105\n\nRe: Nina Patel, DOB 03/14/1992, MRN 884217\n\nDear Dr. Shah,\n\nThank you for referring Ms. Patel. She continues to report symptoms that are significant and affect daily life. Several treatments tried, with limited benefit. She has done exercises and other self-management. We are pursuing neuromodulation options.\n\nPlease contact me with any questions.\n\nSincerely,\nAlan Reyes, MD"
+  },
+  {
+   "id": "d1-specialist-consultation",
+   "title": "Specialist consultation, Nina Patel",
+   "text": "PACIFIC NEUROMODULATION CENTER\n1200 Harbor Blvd, Suite 210, Oakland, CA 94607\nTel (510) 555-0166  Fax (510) 555-0167\n\nPatient: Nina Patel   DOB: 03/14/1992   MRN: 884217\nDate of service: 10/22/2026\nConsultant: Dr. Helen Park, MD\n\nS: Patient reports symptoms significant and affecting daily life. Several treatments tried. Has done exercises. Symptoms significant.\n\nO: Alert, cooperative. No acute distress.\n\nA: Chronic condition, currently symptomatic.\n\nP: Patient is a candidate for transcranial magnetic stimulation. Will coordinate with referring provider and insurance. Follow up after authorization.\n\nElectronically signed: Helen Park, MD  10/22/2026"
+  }
+ ],
+ "d2": [
+  {
+   "id": "d2-waiting-room-questionnaire",
+   "title": "Waiting room questionnaire, Hugo Brandt",
+   "text": "Bayview Rheumatology Associates\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel (415) 555-0142  Fax (415) 555-0143\n\nPatient: Hugo Brandt   DOB: 03/12/1981   Date: 09/21/2026\n\nPlease circle the number that best describes your experience today (0 = none, 10 = worst).\n\n1. Getting dressed this morning: 0 1 2 3 4 5 6 7 8 9 10\n   Marked: 6\n\n2. Pain right now: 0 1 2 3 4 5 6 7 8 9 10\n   Marked: 7\n\n3. The whole week: 0 1 2 3 4 5 6 7 8 9 10\n   Marked: 6.3\n\nTotal: 19.3 of 30\n\nPatient signature: H. Brandt\nInitialled by front desk: M.R. 09/21/2026"
+  },
+  {
+   "id": "d2-visit-note",
+   "title": "Visit note, Hugo Brandt",
+   "text": "Bayview Rheumatology Associates\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel (415) 555-0142  Fax (415) 555-0143\n\nPatient: Hugo Brandt   DOB: 03/12/1981   Date: 09/21/2026\nProvider: Dr. Elena Vasquez, MD\n\nCC: Follow-up for chronic joint condition.\n\nHPI: Patient reports ongoing symptoms affecting daily life. Several treatments tried with partial relief. Has done exercises as advised. Symptoms significant at times.\n\nROS: Positive for joint pain and stiffness. No acute complaints.\n\nExam: Vitals stable. Joint exam notable for tenderness and limited range of motion in affected areas.\n\nAssessment: Chronic inflammatory arthritis, active.\n\nPlan: Continue current regimen. Discussed advanced therapy options. Patient to complete paperwork for prior authorization. Return in 6 weeks."
+  },
+  {
+   "id": "d2-earlier-visit-note",
+   "title": "Earlier visit note, Hugo Brandt",
+   "text": "Bayview Rheumatology Associates\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel (415) 555-0142  Fax (415) 555-0143\n\nPatient: Hugo Brandt   DOB: 03/12/1981   Date: 06/15/2026\nProvider: Dr. Elena Vasquez, MD\n\nCC: Follow-up.\n\nHPI: Patient continues to report symptoms that affect daily activities. Has tried several treatments. Reports doing home exercises. Symptoms remain significant.\n\nExam: Stable vitals. Joint exam shows tenderness and some limitation.\n\nAssessment: Chronic inflammatory arthritis.\n\nPlan: Continue current therapy. Consider escalation if no improvement. Follow up in 3 months."
+  },
+  {
+   "id": "d2-referral-letter",
+   "title": "Referral letter, Hugo Brandt",
+   "text": "Bayview Rheumatology Associates\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel (415) 555-0142  Fax (415) 555-0143\n\nDate: 05/02/2026\n\nTo: Dr. Alan Chen, MD\nPacific Coast Medical Group\n1200 Harbor Blvd, Oakland, CA 94607\n\nRe: Hugo Brandt, DOB 03/12/1981\n\nDear Dr. Chen,\n\nThank you for referring Mr. Brandt for evaluation of chronic joint symptoms. He reports significant symptoms affecting daily life. Several treatments have been tried with limited success. He has done exercises as recommended.\n\nWe will evaluate and initiate appropriate management. Please continue to follow him for general medical care.\n\nSincerely,\nElena Vasquez, MD"
+  },
+  {
+   "id": "d2-phone-message",
+   "title": "Phone message, Hugo Brandt",
+   "text": "Bayview Rheumatology Associates\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel (415) 555-0142  Fax (415) 555-0143\n\nDate: 09/18/2026   Time: 10:45 AM\nPatient: Hugo Brandt\nCaller: Patient\n\nMessage: Patient called to ask about starting a new medication. Reports symptoms are significant and affecting daily life. Has tried several treatments. Front desk advised to discuss at upcoming appointment on 09/21/2026. Patient agreed.\n\nTaken by: J.L., Front Desk\nMessage relayed to: Dr. Vasquez"
+  },
+  {
+   "id": "d2-new-patient-form",
+   "title": "New patient form, Hugo Brandt",
+   "text": "Bayview Rheumatology Associates\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel (415) 555-0142  Fax (415) 555-0143\n\nPatient: Hugo Brandt   DOB: 03/12/1981   Date: 04/10/2026\n\nChief complaint: Joint pain and stiffness.\n\nHistory: Patient reports symptoms have been present for some time and affect daily life. Has tried several treatments. Has done exercises. Symptoms significant.\n\nAllergies: None known.\n\nCurrent medications: Listed on separate sheet.\n\nFamily history: Noncontributory.\n\nSocial: Works full-time. Non-smoker.\n\nSignature: H. Brandt"
+  },
+  {
+   "id": "d2-medication-list",
+   "title": "Medication list, Hugo Brandt",
+   "text": "Bayview Rheumatology Associates\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel (415) 555-0142  Fax (415) 555-0143\n\nPatient: Hugo Brandt   DOB: 03/12/1981   Date: 09/21/2026\n\nCurrent medications:\n- Methotrexate, as prescribed\n- Folic acid, daily\n- Ibuprofen, as needed\n- Omeprazole, daily\n\nAllergies: None known.\n\nNotes: Patient reports partial relief with current regimen. Several treatments tried over time. Adherence reported as good. No new medications started recently.\n\nReviewed by: Dr. Elena Vasquez"
+  },
+  {
+   "id": "d2-laboratory-report",
+   "title": "Laboratory report, Hugo Brandt",
+   "text": "Pacific Coast Laboratory\n1200 Harbor Blvd, Oakland, CA 94607\nTel (510) 555-0199\n\nPatient: Hugo Brandt   DOB: 03/12/1981   Date: 09/10/2026\nOrdered by: Dr. Elena Vasquez\n\nTests: CBC, CMP, inflammatory markers.\n\nResults: Within normal limits unless otherwise noted. No significant abnormalities detected. Liver and kidney function stable. No evidence of acute infection.\n\nInterpretation: Stable baseline. No contraindications identified for advanced therapy.\n\nPathologist: L. Nguyen, MD"
+  },
+  {
+   "id": "d2-billing-sheet",
+   "title": "Billing sheet, Hugo Brandt",
+   "text": "Bayview Rheumatology Associates\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel (415) 555-0142  Fax (415) 555-0143\n\nPatient: Hugo Brandt   DOB: 03/12/1981   Date of service: 09/21/2026\n\nServices:\n- Office visit, established patient\n- Joint exam\n- Counseling regarding advanced therapy\n\nInsurance: Blue Shield of California\nMember ID: XXXXXXXXX\n\nAmount billed: $XXX.XX\nPatient responsibility: $XX.XX\n\nNote: Prior authorization pending for new medication. Billing to follow once approved.\n\nSubmitted by: Billing Department"
+  },
+  {
+   "id": "d2-prior-authorization-form",
+   "title": "Prior authorization form, Hugo Brandt",
+   "text": "Bayview Rheumatology Associates\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel (415) 555-0142  Fax (415) 555-0143\n\nPatient: Hugo Brandt   DOB: 03/12/1981   Date: 09/22/2026\n\nRequested medication: Xeljanz\nDiagnosis: Chronic inflammatory arthritis\n\nSummary: Patient has significant symptoms affecting daily life. Several treatments tried with partial response. Has done exercises. Symptoms remain significant. Laboratory results stable. Requesting approval for advanced therapy.\n\nAttachments: Visit note, medication list, laboratory report.\n\nPhysician: Dr. Elena Vasquez, MD\nSignature: Elena Vasquez, MD"
+  },
+  {
+   "id": "d2-consent-form",
+   "title": "Consent form, Hugo Brandt",
+   "text": "Bayview Rheumatology Associates\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel (415) 555-0142  Fax (415) 555-0143\n\nPatient: Hugo Brandt   DOB: 03/12/1981   Date: 09/21/2026\n\nConsent for treatment with advanced therapy.\n\nI understand that my condition is chronic and that several treatments have been tried. I understand the risks and benefits of the proposed medication, including potential side effects. I have had the opportunity to ask questions. I agree to proceed with the recommended therapy and to follow up as advised.\n\nPatient signature: H. Brandt\nWitness: M.R.\nPhysician: Dr. Elena Vasquez"
+  },
+  {
+   "id": "d2-appointment-history",
+   "title": "Appointment history, Hugo Brandt",
+   "text": "Bayview Rheumatology Associates\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel (415) 555-0142  Fax (415) 555-0143\n\nPatient: Hugo Brandt   DOB: 03/12/1981\n\nAppointment history:\n- 04/10/2026: New patient visit\n- 06/15/2026: Follow-up\n- 09/21/2026: Follow-up\n- Next appointment: 11/02/2026\n\nNotes: Patient has attended all scheduled visits. Reports ongoing symptoms affecting daily life. Several treatments tried. Has done exercises. Symptoms significant.\n\nGenerated: 09/22/2026"
+  },
+  {
+   "id": "d2-letter-to-another-doctor",
+   "title": "Letter to another doctor, Hugo Brandt",
+   "text": "Bayview Rheumatology Associates\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel (415) 555-0142  Fax (415) 555-0143\n\nDate: 09/23/2026\n\nTo: Dr. Maria Lopez, MD\nGolden Gate Internal Medicine\n500 Market Street, San Francisco, CA 94105\n\nRe: Hugo Brandt, DOB 03/12/1981\n\nDear Dr. Lopez,\n\nI am writing to update you on Mr. Brandt's care. He continues to have significant symptoms affecting daily life. Several treatments have been tried with partial relief. He has done exercises as recommended. We are requesting approval for advanced therapy. Laboratory results are stable.\n\nPlease continue general medical care. I will keep you informed.\n\nSincerely,\nElena Vasquez, MD"
+  },
+  {
+   "id": "d2-specialist-consultation",
+   "title": "Specialist consultation, Hugo Brandt",
+   "text": "Bayview Rheumatology Associates\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel (415) 555-0142  Fax (415) 555-0143\n\nPatient: Hugo Brandt   DOB: 03/12/1981   Date: 09/21/2026\nConsultant: Dr. Elena Vasquez, MD\n\nReason for consultation: Evaluation for advanced therapy.\n\nHistory: Chronic joint condition with significant symptoms affecting daily life. Several treatments tried. Has done exercises. Symptoms remain significant.\n\nExam: Stable vitals. Joint tenderness and limited range of motion.\n\nImpression: Active chronic inflammatory arthritis.\n\nRecommendations: Proceed with prior authorization for Xeljanz. Continue current regimen. Follow up in 6 weeks."
+  }
+ ],
+ "d3": [
+  {
+   "id": "d3-waiting-room-questionnaire",
+   "title": "Waiting room questionnaire, Ines Moreau",
+   "text": "BAYVIEW NEUROLOGY ASSOCIATES\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel: (415) 555-0142 | Fax: (415) 555-0143\n\nDate: November 3, 2026\nPatient: Ines Moreau\n\nWaiting Room Questionnaire (photocopy)\n\n1. In the last three months, how many days did headaches keep you from work? 12\n2. How many days did headaches keep you from doing housework? 10\n3. How many days did headaches keep you from joining your family? 12\n4. Total days in the last three months you could not work, do housework, or join your family because of headaches: 34\n\nPatient initials: IM\nFront desk initials: KL"
+  },
+  {
+   "id": "d3-visit-note",
+   "title": "Visit note, Ines Moreau",
+   "text": "BAYVIEW NEUROLOGY ASSOCIATES\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel: (415) 555-0142 | Fax: (415) 555-0143\n\nDate: November 3, 2026\nPatient: Ines Moreau, 27\nProvider: Dr. Elena Vasquez, MD\n\nChief complaint: Follow-up for migraine.\n\nHistory: Patient reports ongoing headaches that affect daily life. She describes symptoms as significant and says they interfere with work and family activities. Several treatments have been tried with limited relief. She has done exercises and lifestyle changes as discussed.\n\nAssessment: Migraine, continuing to affect function.\n\nPlan: Discussed treatment options, including Botox for migraine. Patient wishes to proceed. Prior authorization to be initiated. Return in 12 weeks.\n\nE. Vasquez, MD"
+  },
+  {
+   "id": "d3-earlier-visit-note",
+   "title": "Earlier visit note, Ines Moreau",
+   "text": "BAYVIEW NEUROLOGY ASSOCIATES\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel: (415) 555-0142 | Fax: (415) 555-0143\n\nDate: August 12, 2026\nPatient: Ines Moreau, 27\nProvider: Dr. Elena Vasquez, MD\n\nChief complaint: Headaches.\n\nHistory: Patient reports recurrent headaches that affect daily life. Symptoms are significant. She has tried several treatments and has done exercises as recommended. She reports difficulty with work and family activities.\n\nAssessment: Migraine.\n\nPlan: Continue current management. Discussed options for further treatment. Follow up as needed.\n\nE. Vasquez, MD"
+  },
+  {
+   "id": "d3-referral-letter",
+   "title": "Referral letter, Ines Moreau",
+   "text": "BAYVIEW NEUROLOGY ASSOCIATES\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel: (415) 555-0142 | Fax: (415) 555-0143\n\nDate: July 15, 2026\nTo: Dr. Elena Vasquez, Bayview Neurology Associates\nFrom: Dr. Marcus Chen, Primary Care\n\nRe: Ines Moreau, 27\n\nDear Dr. Vasquez,\n\nI am referring Ms. Moreau for evaluation of migraine. Her headaches affect daily life and symptoms are significant. Several treatments have been tried, and she has done exercises and lifestyle measures. She reports ongoing interference with work and family activities. I would appreciate your assessment and recommendations for further management.\n\nThank you.\n\nSincerely,\nMarcus Chen, MD"
+  },
+  {
+   "id": "d3-phone-message",
+   "title": "Phone message, Ines Moreau",
+   "text": "BAYVIEW NEUROLOGY ASSOCIATES\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel: (415) 555-0142 | Fax: (415) 555-0143\n\nDate: October 20, 2026\nPatient: Ines Moreau\n\nPhone message: Patient called to ask about treatment options for migraine. She reports headaches continue to affect daily life and symptoms are significant. She has tried several treatments and has done exercises. She asks about Botox for migraine. Message relayed to Dr. Vasquez. Callback requested.\n\nStaff initials: RM"
+  },
+  {
+   "id": "d3-new-patient-form",
+   "title": "New patient form, Ines Moreau",
+   "text": "BAYVIEW NEUROLOGY ASSOCIATES\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel: (415) 555-0142 | Fax: (415) 555-0143\n\nDate: July 28, 2026\nPatient: Ines Moreau\n\nNew Patient Form\n\nName: Ines Moreau\nAge: 27\nReason for visit: Migraine. Headaches affect daily life; symptoms significant. Several treatments tried; has done exercises.\nAllergies: None known.\nMedications: See medication list.\nPharmacy: Mission Pharmacy, 1200 Valencia Street, San Francisco, CA 94110.\n\nPatient signature: Ines Moreau\nDate: July 28, 2026"
+  },
+  {
+   "id": "d3-medication-list",
+   "title": "Medication list, Ines Moreau",
+   "text": "BAYVIEW NEUROLOGY ASSOCIATES\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel: (415) 555-0142 | Fax: (415) 555-0143\n\nDate: November 3, 2026\nPatient: Ines Moreau\n\nMedication List\n\n- Sumatriptan as needed for migraine\n- Propranolol daily for migraine prevention\n- Topiramate daily for migraine prevention\n- Multivitamin daily\n\nPatient reports several treatments have been tried. She has done exercises and lifestyle changes. Headaches continue to affect daily life; symptoms significant.\n\nReviewed with patient. Ines Moreau"
+  },
+  {
+   "id": "d3-laboratory-report",
+   "title": "Laboratory report, Ines Moreau",
+   "text": "BAYVIEW NEUROLOGY ASSOCIATES\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel: (415) 555-0142 | Fax: (415) 555-0143\n\nDate: September 5, 2026\nPatient: Ines Moreau\n\nLaboratory Report\n\nCBC: Within normal limits.\nCMP: Within normal limits.\nTSH: Within normal limits.\n\nNo acute abnormalities. Patient continues to report headaches that affect daily life; symptoms significant. Several treatments tried; has done exercises.\n\nReviewed by: Dr. Elena Vasquez, MD"
+  },
+  {
+   "id": "d3-billing-sheet",
+   "title": "Billing sheet, Ines Moreau",
+   "text": "BAYVIEW NEUROLOGY ASSOCIATES\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel: (415) 555-0142 | Fax: (415) 555-0143\n\nDate: November 3, 2026\nPatient: Ines Moreau\n\nBilling Sheet\n\nOffice visit: Established patient, level 4.\nDiagnosis: Migraine.\nNotes: Headaches affect daily life; symptoms significant. Several treatments tried; has done exercises. Discussed Botox for migraine; prior authorization pending.\n\nInsurance: Blue Shield of California.\n\nAmount due: $0.00 (copay paid)."
+  },
+  {
+   "id": "d3-prior-authorization-form",
+   "title": "Prior authorization form, Ines Moreau",
+   "text": "BAYVIEW NEUROLOGY ASSOCIATES\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel: (415) 555-0142 | Fax: (415) 555-0143\n\nDate: November 3, 2026\nPatient: Ines Moreau\n\nPrior Authorization Request\n\nMedication: Botox (onabotulinumtoxinA) for migraine.\nDiagnosis: Migraine.\nClinical summary: Patient reports headaches that affect daily life; symptoms significant. Several treatments have been tried, and she has done exercises. She reports interference with work and family activities. Requesting approval for Botox for migraine.\n\nRequesting provider: Dr. Elena Vasquez, MD\n\nSignature: E. Vasquez, MD"
+  },
+  {
+   "id": "d3-consent-form",
+   "title": "Consent form, Ines Moreau",
+   "text": "BAYVIEW NEUROLOGY ASSOCIATES\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel: (415) 555-0142 | Fax: (415) 555-0143\n\nDate: November 3, 2026\nPatient: Ines Moreau\n\nConsent for Treatment\n\nI consent to treatment for migraine, including discussion of Botox for migraine. I understand the risks and benefits. I have had the opportunity to ask questions. My headaches affect daily life and symptoms are significant. Several treatments have been tried, and I have done exercises.\n\nPatient signature: Ines Moreau\nDate: November 3, 2026\nWitness: KL"
+  },
+  {
+   "id": "d3-appointment-history",
+   "title": "Appointment history, Ines Moreau",
+   "text": "BAYVIEW NEUROLOGY ASSOCIATES\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel: (415) 555-0142 | Fax: (415) 555-0143\n\nDate: November 3, 2026\nPatient: Ines Moreau\n\nAppointment History\n\n- July 28, 2026: New patient visit.\n- August 12, 2026: Follow-up.\n- September 5, 2026: Laboratory visit.\n- October 20, 2026: Phone call.\n- November 3, 2026: Follow-up.\n\nNotes: Patient reports headaches affect daily life; symptoms significant. Several treatments tried; has done exercises. Discussed Botox for migraine.\n\nStaff initials: KL"
+  },
+  {
+   "id": "d3-letter-to-another-doctor",
+   "title": "Letter to another doctor, Ines Moreau",
+   "text": "BAYVIEW NEUROLOGY ASSOCIATES\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel: (415) 555-0142 | Fax: (415) 555-0143\n\nDate: November 10, 2026\nTo: Dr. Marcus Chen, Primary Care\nFrom: Dr. Elena Vasquez, Bayview Neurology Associates\n\nRe: Ines Moreau, 27\n\nDear Dr. Chen,\n\nThank you for referring Ms. Moreau. She continues to report migraine headaches that affect daily life; symptoms are significant. Several treatments have been tried, and she has done exercises. We discussed Botox for migraine and are initiating prior authorization. I will keep you updated on her progress.\n\nSincerely,\nElena Vasquez, MD"
+  },
+  {
+   "id": "d3-specialist-consultation",
+   "title": "Specialist consultation, Ines Moreau",
+   "text": "BAYVIEW NEUROLOGY ASSOCIATES\n2450 Mission Street, Suite 300, San Francisco, CA 94110\nTel: (415) 555-0142 | Fax: (415) 555-0143\n\nDate: November 3, 2026\nPatient: Ines Moreau\n\nSpecialist Consultation\n\nConsultant: Dr. Elena Vasquez, MD\n\nReason for consultation: Migraine.\n\nHistory: Patient reports headaches that affect daily life; symptoms significant. Several treatments have been tried, and she has done exercises. She reports difficulty with work and family activities.\n\nAssessment: Migraine.\n\nRecommendation: Consider Botox for migraine. Prior authorization to be submitted.\n\nE. Vasquez, MD"
   }
  ]
 }
