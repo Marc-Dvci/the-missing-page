@@ -270,9 +270,9 @@ test.describe('your own denial', () => {
     );
     await page.getByLabel('What was refused?').fill('repatha');
     await page.getByRole('button', { name: /Evolocumab/ }).click();
-    await expect(page.locator('.lead')).toContainText('proof of the diagnosis');
-    await page.getByText('Your file shows more than these pages?').click();
-    await page.getByLabel('Proof of the diagnosis').check();
     await expect(page.locator('.lead')).toContainText('treatments already tried');
+    await page.getByText('Your file shows more than these pages?').click();
+    await page.getByLabel('Treatments already tried').check();
+    await expect(page.locator('.lead')).toContainText('proof of the diagnosis');
   });
 });
