@@ -4,8 +4,9 @@
  */
 import { type Archive, buildArchive } from './archive.ts';
 import { type Decision, type EvidenceKind, MEDICINE_KINDS } from './evidence.ts';
-import { missingPages, PRIOR } from './gap.ts';
+import { missingPages, PRIOR, type Readings, settle } from './gap.ts';
 import { topicOf } from './topics.ts';
+import { adjustments, type Weights, weigh } from './weigh.ts';
 
 export interface Case {
   decision: Decision;
@@ -60,6 +61,21 @@ export function archiveUntil(decisions: readonly Decision[], year: number): Arch
 export function byCounting(archive: Archive, prior: number = PRIOR): (test: Case) => EvidenceKind[] {
   return ({ decision, shown }) =>
     missingPages(archive, topicOf(archive.map, decision), shown, prior).map((suggestion) => suggestion.kind);
+}
+
+/** The answer as the agents give it: the count, fitted to the patient, with the model's readings beside it. */
+export function byAgents(
+  archive: Archive,
+  weights: Weights,
+  readings?: (test: Case) => Readings,
+): (test: Case) => EvidenceKind[] {
+  return (test) => {
+    const { decision, shown } = test;
+    const topic = topicOf(archive.map, decision);
+    const { treatment, condition } = decision;
+    const added = adjustments(weights, { topic, treatment, condition, shown });
+    return settle(weigh(missingPages(archive, topic, shown), added), readings?.(test)).map((row) => row.kind);
+  };
 }
 
 /** The simplest possible advice: always name what is missing most often in the whole archive. */

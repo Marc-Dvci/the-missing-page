@@ -1,10 +1,14 @@
-/** Counts the evidence into the files the app reads: `web/public/data/archive.json` and one summary per topic. */
+/**
+ * Counts the evidence into the files the app reads: `web/public/data/archive.json`, one summary per topic, and in
+ * `weights.json` what the lost appeals teach about fitting a count to a patient.
+ */
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { buildArchive } from '../src/core/archive.ts';
 import { groupByTopic, summarise } from '../src/core/card.ts';
 import { type Decision, type Fix, type Gap, MEDICINE_KINDS } from '../src/core/evidence.ts';
 import { packArchive, packIndex } from '../src/core/store.ts';
+import { learnWeights, rowsUntil } from '../src/core/train.ts';
 import type { Settled } from './steps.ts';
 
 const EVIDENCE = 'data/evidence.jsonl.gz';
@@ -80,6 +84,8 @@ if (import.meta.main) {
   };
   writeFileSync('web/public/data/archive.json', JSON.stringify(packArchive(archive, source)));
   writeFileSync('web/public/data/names.json', JSON.stringify(packIndex(archive)));
+  const weights = learnWeights(rowsUntil(decisions, source.years[1]), archive);
+  writeFileSync('web/public/data/weights.json', JSON.stringify(weights));
   rmSync('web/public/data/topics', { recursive: true, force: true });
   mkdirSync('web/public/data/topics', { recursive: true });
   const grouped = groupByTopic(archive, decisions);

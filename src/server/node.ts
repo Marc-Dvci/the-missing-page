@@ -4,6 +4,7 @@ import { createServer, type IncomingMessage, type ServerResponse } from 'node:ht
 import { extname, join, resolve } from 'node:path';
 import type { TopicSummary } from '../core/card.ts';
 import { type PackedArchive, packIndex, unpackArchive, unpackIndex } from '../core/store.ts';
+import type { Weights } from '../core/weigh.ts';
 import { pooled } from '../db/open.ts';
 import { Budget, Meko } from '../meko/client.ts';
 import { type Counter, createApp, type Limit, liveLimits, spendAll } from './app.ts';
@@ -36,9 +37,11 @@ export function memoryCounter(): Counter {
 const { MODEL_API_KEY, MEKO_API_KEY, MEKO_DECISIONS, DATABASE_URL, PORT = '8080', HOST = '127.0.0.1' } = process.env;
 const archive = unpackArchive(JSON.parse(readFileSync(join(ROOT, 'data/archive.json'), 'utf8')) as PackedArchive);
 const index = unpackIndex(packIndex(archive));
+const weights = JSON.parse(readFileSync(join(ROOT, 'data/weights.json'), 'utf8')) as Weights;
 const app = createApp({
   index: async () => index,
   archive: async () => archive,
+  weights: async () => weights,
   topic: async (id) => JSON.parse(readFileSync(join(ROOT, `data/topics/${id}.json`), 'utf8')) as TopicSummary,
   counter: memoryCounter(),
   ...(DATABASE_URL ? { database: pooled(DATABASE_URL) } : {}),

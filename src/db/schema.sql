@@ -29,5 +29,12 @@ CREATE TABLE IF NOT EXISTS finding (
   PRIMARY KEY (decision, place)
 );
 
+CREATE TABLE IF NOT EXISTS weight (
+  feature    text    NOT NULL,            -- 'treatment evolocumab', 'shows lab' or 'word statin'
+  kind       text    NOT NULL,            -- the kind of evidence it makes likelier to be missing, or less likely
+  hundredths integer NOT NULL,
+  PRIMARY KEY (feature, kind)
+);
+
 CREATE INDEX IF NOT EXISTS decision_treatment ON decision (treatment);
 CREATE INDEX IF NOT EXISTS finding_gap ON finding (gap, kind);

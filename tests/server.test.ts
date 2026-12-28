@@ -4,6 +4,7 @@ import { storedLesson } from '../src/agents/lessons.ts';
 import { buildArchive } from '../src/core/archive.ts';
 import { cardTitle, groupByTopic, summarise, type TopicSummary, writeCard } from '../src/core/card.ts';
 import { packIndex, unpackIndex } from '../src/core/store.ts';
+import type { Weights } from '../src/core/weigh.ts';
 import type { Database } from '../src/db/open.ts';
 import {
   ALLOWANCE,
@@ -43,6 +44,8 @@ function counter(start = 0, only = /./): Counter {
   return { spend: (limits) => spendAll(limits, add) };
 }
 
+const NOTHING_LEARNED: Weights = { kinds: [], topics: {}, shows: {}, words: {} };
+
 const models = (change: Partial<Models> = {}): Models => ({
   read: async () => ({}),
   write: async () => ({ letter: [], refused: [] }),
@@ -63,6 +66,7 @@ function open({ change = {}, counts = counter(), memory = {}, database }: Setup 
   const app = createApp({
     index: async () => index,
     archive: archived,
+    weights: async () => NOTHING_LEARNED,
     topic: async (id) => summary(id),
     counter: counts,
     today: () => '2027-01-10',
@@ -251,7 +255,11 @@ describe('POST /api/decide, the live run', () => {
       const { live, meko } = open({ database });
       const lines = await live(request);
       expect(step(lines, 'decided').decided).toMatchObject({ kind: 'tried_failed', term: 'submitted', named: 30 });
-      expect(purposes(lines)).toEqual(['count what lost files lacked', 'count the reviewers who named “submitted”']);
+      expect(purposes(lines)).toEqual([
+        'count what lost files lacked',
+        'fit the count to this patient',
+        'count the reviewers who named “submitted”',
+      ]);
       const { sql } = JSON.parse(String(meko.calls.at(-1)?.args.metadata));
       expect(sql[0].text).toContain('FROM finding');
       expect(close).toHaveBeenCalledOnce();
@@ -290,7 +298,12 @@ describe('POST /api/decide, the live run', () => {
     it.each([
       ['it cannot be opened', async () => ({ database: async () => Promise.reject(new Error('no route')) }), []],
       ['the first count fails', () => opened(/FROM finding/), []],
-      ['a later count fails', () => opened(/AS times/), ['count what lost files lacked']],
+      ['the second count fails', () => opened(/AS added/), ['count what lost files lacked']],
+      [
+        'a later count fails',
+        () => opened(/AS times/),
+        ['count what lost files lacked', 'fit the count to this patient'],
+      ],
     ])('counts in the archive file when %s', async (_why, setup, ran) => {
       const lines = await open({ database: (await setup()).database }).live(request);
       expect(step(lines, 'decided').decided).toMatchObject({ kind: 'tried_failed', term: 'submitted', named: 30 });

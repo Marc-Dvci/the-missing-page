@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildArchive, levels, undocumented } from '../src/core/archive.ts';
-import { EVIDENCE_KINDS, MEDICINE_KINDS } from '../src/core/evidence.ts';
-import { combine, missingPages } from '../src/core/gap.ts';
+import { EVIDENCE_KINDS, type EvidenceKind, MEDICINE_KINDS } from '../src/core/evidence.ts';
+import { missingPages, settle } from '../src/core/gap.ts';
 import { packArchive, packIndex, unpackArchive, unpackIndex } from '../src/core/store.ts';
 import { topicOf } from '../src/core/topics.ts';
 import { decision, many } from './helpers.ts';
@@ -67,23 +67,32 @@ describe('missingPages', () => {
   });
 });
 
-describe('combine', () => {
-  const counts = [
-    { kind: 'lab', share: 0.4 },
-    { kind: 'plan', share: 0.3 },
-    { kind: 'dose', share: 0.01 },
-  ] as const;
+describe('settle', () => {
+  const row = (kind: EvidenceKind, score: number, lostWithout = 5) => ({ kind, share: 0.1, score, lostWithout });
+  const weighed = [row('lab', -1), row('plan', -1.4), row('dose', -4), row('imaging', -4.2)];
+  const order = (rows: { kind: EvidenceKind }[]) => rows.map(({ kind }) => kind);
 
-  it('lets the reader’s first answer stand when the count allows it', () => {
-    expect(combine(counts, ['plan'])).toEqual(['plan', 'lab', 'dose']);
+  it('keeps the order of the count when nobody reads', () => {
+    expect(order(settle(weighed))).toEqual(['lab', 'plan', 'dose', 'imaging']);
   });
 
-  it('overrules it when reviewers missed something else far more often', () => {
-    expect(combine(counts, ['dose'])[0]).toBe('lab');
+  it('lets a reading change the first answer when the count allows it', () => {
+    expect(order(settle(weighed, { card: ['plan'], alone: [] }))[0]).toBe('plan');
+    expect(order(settle(weighed, { card: ['imaging'], alone: [] }))[0]).toBe('lab');
   });
 
-  it('is the plain count when the reader has nothing to say', () => {
-    expect(combine(counts, [])).toEqual(['lab', 'plan', 'dose']);
+  it('hears the reading with the card louder than the one without it', () => {
+    expect(order(settle(weighed, { card: ['plan'], alone: ['lab'] }))[0]).toBe('plan');
+  });
+
+  it('brings a kind into the three when both readings name it', () => {
+    expect(order(settle(weighed, { card: ['imaging'], alone: ['imaging'] })).slice(0, 3)).toContain('imaging');
+  });
+
+  it('puts first only what a reviewer of this treatment has missed', () => {
+    expect(order(settle([row('dose', 0, 0), row('lab', -1), row('plan', -2)]))).toEqual(['lab', 'dose', 'plan']);
+    expect(order(settle([row('dose', 0, 0), row('lab', -1, 0)]))).toEqual(['dose', 'lab']);
+    expect(settle([])).toEqual([]);
   });
 });
 

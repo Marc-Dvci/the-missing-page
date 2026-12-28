@@ -202,6 +202,7 @@ describe('a whole case', () => {
     const { sql } = JSON.parse(String(turn?.args.metadata)) as { sql: { purpose: string; text: string }[] };
     expect(sql.map((item) => item.purpose)).toEqual([
       'count what lost files lacked',
+      'fit the count to this patient',
       'count the reviewers who named “submitted”',
       'find lost files with the same hole',
       'find won files that had the page',

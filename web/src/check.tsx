@@ -3,8 +3,9 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { CaseRun } from '../../src/agents/run-log.ts';
 import { closest } from '../../src/core/card.ts';
 import { EVIDENCE, EVIDENCE_KINDS, type EvidenceKind, MEDICINE_KINDS } from '../../src/core/evidence.ts';
-import { missingPages } from '../../src/core/gap.ts';
+import { missingPages, settle } from '../../src/core/gap.ts';
 import { type Topic, treatmentNames } from '../../src/core/topics.ts';
+import { adjustments, type Weights, weigh } from '../../src/core/weigh.ts';
 import { type ArchiveFile, load, useArchive, useFile, useTopic } from './data.ts';
 import { TeachNext } from './lesson.tsx';
 import { Letter } from './letter.tsx';
@@ -101,6 +102,7 @@ export function CheckScreen({ file: caseId }: { file: string | null }) {
   const picker = useRef<HTMLInputElement>(null);
   const topicId = chosen ?? pages.find((page) => page.topic)?.topic ?? null;
   const topic = useTopic(topicId);
+  const weights = useFile<Weights>('weights.json');
   const run = useAgents(topicId, pages, reading === 0 && asked === null && ticked.size === 0);
 
   /** Reads several pages at once and adds them in the order they were given. */
@@ -161,7 +163,11 @@ export function CheckScreen({ file: caseId }: { file: string | null }) {
   };
 
   const shown = new Set([...ticked, ...pages.flatMap((page) => page.proves.map((item) => item.kind))]);
-  const counted = topicId ? missingPages(file.archive, topicId, shown) : [];
+  const condition = pages.find((page) => page.condition)?.condition ?? '';
+  const refusedName = pages.find((page) => page.treatment)?.treatment;
+  const plain = topicId ? missingPages(file.archive, topicId, shown) : [];
+  const patient = { topic: topicId ?? '', treatment: refusedName ?? topic.value?.name ?? '', condition, shown };
+  const counted = weights.value ? settle(weigh(plain, adjustments(weights.value, patient))) : plain;
   // The agents' answer, unless the visitor ticked boxes or the agents are away. Then the count decides.
   const decided = ticked.size === 0 && run.decided && !shown.has(run.decided.kind) ? run.decided : null;
   const thinking = run.state === 'running' && !run.decided && !asked;
@@ -184,12 +190,10 @@ export function CheckScreen({ file: caseId }: { file: string | null }) {
   const answered = asked ? pages.findIndex((page) => page.proves.some((item) => item.kind === asked.kind)) : -1;
   const complete = answered >= 0;
   const total = pages.length + (complete ? 0 : 1);
-  const condition = pages.find((page) => page.condition)?.condition ?? '';
   const term = asked?.term ?? decided?.term ?? '';
   const [lostOne] = closest(facts?.gaps ?? [], condition, term);
   const [wonOne] = closest(facts?.wins ?? [], condition, term);
   const unknown = pages.length > 0 && !topicId && reading === 0;
-  const refusedName = pages.find((page) => page.treatment)?.treatment;
   const others = counted.filter((row) => row.kind !== kind);
   const instead = topic.value?.kinds.find((item) => item.kind === 'cannot_take');
 

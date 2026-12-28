@@ -8,11 +8,6 @@
    "visit_notes",
    "imaging"
   ],
-  "withMemory": [
-   "diagnosis",
-   "visit_notes",
-   "imaging"
-  ],
   "alone": [
    "imaging",
    "diagnosis",
@@ -24,11 +19,6 @@
   "rare": false,
   "ms": 4363,
   "read": [
-   "conservative",
-   "tried_failed",
-   "imaging"
-  ],
-  "withMemory": [
    "conservative",
    "tried_failed",
    "imaging"
@@ -48,11 +38,6 @@
    "specialist",
    "severity"
   ],
-  "withMemory": [
-   "visit_notes",
-   "severity",
-   "conservative"
-  ],
   "alone": [
    "conservative",
    "specialist",
@@ -67,11 +52,6 @@
    "plan",
    "alternatives"
   ],
-  "withMemory": [
-   "plan",
-   "alternatives",
-   "lab"
-  ],
   "alone": [
    "tried_failed",
    "specialist",
@@ -83,11 +63,6 @@
   "rare": true,
   "ms": 4914,
   "read": [
-   "function",
-   "alternatives",
-   "visit_notes"
-  ],
-  "withMemory": [
    "function",
    "alternatives",
    "visit_notes"
@@ -107,11 +82,6 @@
    "imaging",
    "visit_notes"
   ],
-  "withMemory": [
-   "diagnosis",
-   "imaging",
-   "visit_notes"
-  ],
   "alone": [
    "diagnosis",
    "imaging",
@@ -123,11 +93,6 @@
   "rare": true,
   "ms": 5813,
   "read": [
-   "plan",
-   "severity",
-   "alternatives"
-  ],
-  "withMemory": [
    "plan",
    "severity",
    "alternatives"
@@ -146,11 +111,6 @@
    "lab",
    "alternatives"
   ],
-  "withMemory": [
-   "lab",
-   "alternatives",
-   "conservative"
-  ],
   "alone": [
    "lab",
    "tried_failed",
@@ -162,11 +122,6 @@
   "rare": true,
   "ms": 3690,
   "read": [
-   "diagnosis",
-   "visit_notes",
-   "severity"
-  ],
-  "withMemory": [
    "diagnosis",
    "visit_notes",
    "severity"
@@ -186,11 +141,6 @@
    "imaging",
    "tried_failed"
   ],
-  "withMemory": [
-   "conservative",
-   "imaging",
-   "tried_failed"
-  ],
   "alone": [
    "diagnosis",
    "imaging",
@@ -202,11 +152,6 @@
   "rare": true,
   "ms": 3916,
   "read": [
-   "plan",
-   "lab",
-   "alternatives"
-  ],
-  "withMemory": [
    "plan",
    "lab",
    "alternatives"
@@ -226,11 +171,6 @@
    "imaging",
    "visit_notes"
   ],
-  "withMemory": [
-   "diagnosis",
-   "imaging",
-   "visit_notes"
-  ],
   "alone": [
    "imaging",
    "conservative",
@@ -242,11 +182,6 @@
   "rare": true,
   "ms": 4352,
   "read": [
-   "alternatives",
-   "tried_failed",
-   "severity"
-  ],
-  "withMemory": [
    "alternatives",
    "tried_failed",
    "severity"
@@ -266,11 +201,6 @@
    "diagnosis",
    "alternatives"
   ],
-  "withMemory": [
-   "plan",
-   "diagnosis",
-   "alternatives"
-  ],
   "alone": [
    "lab",
    "specialist",
@@ -286,11 +216,6 @@
    "function",
    "specialist"
   ],
-  "withMemory": [
-   "tried_failed",
-   "lab",
-   "function"
-  ],
   "alone": [
    "conservative",
    "specialist",
@@ -302,11 +227,6 @@
   "rare": true,
   "ms": 4468,
   "read": [
-   "alternatives",
-   "tried_failed",
-   "severity"
-  ],
-  "withMemory": [
    "alternatives",
    "tried_failed",
    "severity"
@@ -326,11 +246,6 @@
    "imaging",
    "diagnosis"
   ],
-  "withMemory": [
-   "conservative",
-   "imaging",
-   "diagnosis"
-  ],
   "alone": [
    "conservative",
    "imaging",
@@ -342,11 +257,6 @@
   "rare": true,
   "ms": 2557,
   "read": [
-   "alternatives",
-   "tried_failed",
-   "diagnosis"
-  ],
-  "withMemory": [
    "alternatives",
    "tried_failed",
    "diagnosis"
@@ -366,11 +276,6 @@
    "visit_notes",
    "imaging"
   ],
-  "withMemory": [
-   "diagnosis",
-   "visit_notes",
-   "imaging"
-  ],
   "alone": [
    "conservative",
    "imaging",
@@ -382,11 +287,6 @@
   "rare": false,
   "ms": 3364,
   "read": [
-   "diagnosis",
-   "imaging",
-   "visit_notes"
-  ],
-  "withMemory": [
    "diagnosis",
    "imaging",
    "visit_notes"
@@ -406,11 +306,6 @@
    "tried_failed",
    "severity"
   ],
-  "withMemory": [
-   "alternatives",
-   "tried_failed",
-   "severity"
-  ],
   "alone": [
    "diagnosis",
    "conservative",
@@ -422,11 +317,6 @@
   "rare": true,
   "ms": 5017,
   "read": [
-   "alternatives",
-   "tried_failed",
-   "severity"
-  ],
-  "withMemory": [
    "alternatives",
    "tried_failed",
    "severity"
@@ -446,11 +336,6 @@
    "history",
    "comorbidity"
   ],
-  "withMemory": [
-   "tried_failed",
-   "history",
-   "comorbidity"
-  ],
   "alone": [
    "tried_failed",
    "severity",
@@ -465,11 +350,6 @@
    "imaging",
    "function"
   ],
-  "withMemory": [
-   "imaging",
-   "function",
-   "plan"
-  ],
   "alone": [
    "lab",
    "tried_failed",
@@ -481,11 +361,6 @@
   "rare": true,
   "ms": 2284,
   "read": [
-   "tried_failed",
-   "severity",
-   "alternatives"
-  ],
-  "withMemory": [
    "tried_failed",
    "severity",
    "alternatives"
@@ -505,11 +380,6 @@
    "function",
    "benefit"
   ],
-  "withMemory": [
-   "severity",
-   "function",
-   "benefit"
-  ],
   "alone": [
    "conservative",
    "specialist",
@@ -521,11 +391,6 @@
   "rare": false,
   "ms": 2414,
   "read": [
-   "conservative",
-   "function",
-   "visit_notes"
-  ],
-  "withMemory": [
    "conservative",
    "function",
    "visit_notes"
@@ -545,11 +410,6 @@
    "severity",
    "alternatives"
   ],
-  "withMemory": [
-   "tried_failed",
-   "severity",
-   "alternatives"
-  ],
   "alone": [
    "tried_failed",
    "severity",
@@ -561,11 +421,6 @@
   "rare": true,
   "ms": 4266,
   "read": [
-   "tried_failed",
-   "severity",
-   "alternatives"
-  ],
-  "withMemory": [
    "tried_failed",
    "severity",
    "alternatives"
@@ -585,11 +440,6 @@
    "alternatives",
    "specialist"
   ],
-  "withMemory": [
-   "tried_failed",
-   "alternatives",
-   "diagnosis"
-  ],
   "alone": [
    "tried_failed",
    "cannot_take",
@@ -604,11 +454,6 @@
    "severity",
    "plan"
   ],
-  "withMemory": [
-   "severity",
-   "plan",
-   "specialist"
-  ],
   "alone": [
    "severity",
    "specialist",
@@ -620,11 +465,6 @@
   "rare": true,
   "ms": 4495,
   "read": [
-   "diagnosis",
-   "tried_failed",
-   "lab"
-  ],
-  "withMemory": [
    "diagnosis",
    "tried_failed",
    "lab"
@@ -644,11 +484,6 @@
    "function",
    "visit_notes"
   ],
-  "withMemory": [
-   "conservative",
-   "function",
-   "visit_notes"
-  ],
   "alone": [
    "conservative",
    "function",
@@ -660,11 +495,6 @@
   "rare": false,
   "ms": 4484,
   "read": [
-   "conservative",
-   "visit_notes",
-   "diagnosis"
-  ],
-  "withMemory": [
    "conservative",
    "visit_notes",
    "diagnosis"
@@ -684,11 +514,6 @@
    "diagnosis",
    "severity"
   ],
-  "withMemory": [
-   "tried_failed",
-   "diagnosis",
-   "severity"
-  ],
   "alone": [
    "tried_failed",
    "specialist",
@@ -700,11 +525,6 @@
   "rare": true,
   "ms": 3308,
   "read": [
-   "tried_failed",
-   "cannot_take",
-   "alternatives"
-  ],
-  "withMemory": [
    "tried_failed",
    "cannot_take",
    "alternatives"
@@ -724,11 +544,6 @@
    "plan",
    "lower_level"
   ],
-  "withMemory": [
-   "specialist",
-   "plan",
-   "conservative"
-  ],
   "alone": [
    "plan",
    "tried_failed",
@@ -740,11 +555,6 @@
   "rare": false,
   "ms": 1711,
   "read": [
-   "alternatives",
-   "conservative",
-   "diagnosis"
-  ],
-  "withMemory": [
    "alternatives",
    "conservative",
    "diagnosis"
@@ -763,11 +573,6 @@
    "visit_notes",
    "plan"
   ],
-  "withMemory": [
-   "visit_notes",
-   "plan",
-   "severity"
-  ],
   "alone": [
    "conservative",
    "specialist",
@@ -782,11 +587,6 @@
    "diagnosis",
    "conservative"
   ],
-  "withMemory": [
-   "diagnosis",
-   "conservative",
-   "plan"
-  ],
   "alone": [
    "conservative",
    "tried_failed",
@@ -798,11 +598,6 @@
   "rare": true,
   "ms": 1885,
   "read": [
-   "diagnosis",
-   "lab",
-   "tried_failed"
-  ],
-  "withMemory": [
    "diagnosis",
    "lab",
    "tried_failed"
@@ -822,11 +617,6 @@
    "diagnosis",
    "alternatives"
   ],
-  "withMemory": [
-   "conservative",
-   "diagnosis",
-   "alternatives"
-  ],
   "alone": [
    "conservative",
    "specialist",
@@ -838,11 +628,6 @@
   "rare": true,
   "ms": 3329,
   "read": [
-   "function",
-   "diagnosis",
-   "conservative"
-  ],
-  "withMemory": [
    "function",
    "diagnosis",
    "conservative"
@@ -862,11 +647,6 @@
    "imaging",
    "severity"
   ],
-  "withMemory": [
-   "conservative",
-   "imaging",
-   "severity"
-  ],
   "alone": [
    "imaging",
    "conservative",
@@ -880,11 +660,6 @@
   "read": [
    "cannot_take",
    "alternatives"
-  ],
-  "withMemory": [
-   "cannot_take",
-   "alternatives",
-   "severity"
   ],
   "alone": [
    "cannot_take",
@@ -901,11 +676,6 @@
    "visit_notes",
    "plan"
   ],
-  "withMemory": [
-   "conservative",
-   "visit_notes",
-   "imaging"
-  ],
   "alone": [
    "conservative",
    "function",
@@ -920,11 +690,6 @@
    "tried_failed",
    "alternatives"
   ],
-  "withMemory": [
-   "tried_failed",
-   "alternatives",
-   "conservative"
-  ],
   "alone": [
    "specialist",
    "plan"
@@ -938,11 +703,6 @@
    "function",
    "conservative"
   ],
-  "withMemory": [
-   "function",
-   "conservative",
-   "baseline"
-  ],
   "alone": [
    "diagnosis",
    "conservative",
@@ -954,11 +714,6 @@
   "rare": false,
   "ms": 3267,
   "read": [
-   "conservative",
-   "diagnosis",
-   "severity"
-  ],
-  "withMemory": [
    "conservative",
    "diagnosis",
    "severity"
@@ -978,11 +733,6 @@
    "diagnosis",
    "severity"
   ],
-  "withMemory": [
-   "tried_failed",
-   "diagnosis",
-   "severity"
-  ],
   "alone": [
    "diagnosis",
    "conservative",
@@ -998,11 +748,6 @@
    "comorbidity",
    "tried_failed"
   ],
-  "withMemory": [
-   "conservative",
-   "tried_failed",
-   "comorbidity"
-  ],
   "alone": [
    "conservative",
    "tried_failed",
@@ -1014,11 +759,6 @@
   "rare": false,
   "ms": 3666,
   "read": [
-   "conservative",
-   "visit_notes",
-   "imaging"
-  ],
-  "withMemory": [
    "conservative",
    "visit_notes",
    "imaging"
@@ -1038,11 +778,6 @@
    "safety",
    "history"
   ],
-  "withMemory": [
-   "comorbidity",
-   "history",
-   "visit_notes"
-  ],
   "alone": [
    "tried_failed",
    "cannot_take",
@@ -1054,11 +789,6 @@
   "rare": false,
   "ms": 2913,
   "read": [
-   "comorbidity",
-   "history",
-   "visit_notes"
-  ],
-  "withMemory": [
    "comorbidity",
    "history",
    "visit_notes"
@@ -1078,11 +808,6 @@
    "diagnosis",
    "tried_failed"
   ],
-  "withMemory": [
-   "conservative",
-   "diagnosis",
-   "tried_failed"
-  ],
   "alone": [
    "conservative",
    "severity",
@@ -1097,11 +822,6 @@
    "conservative",
    "imaging"
   ],
-  "withMemory": [
-   "conservative",
-   "imaging",
-   "severity"
-  ],
   "alone": [
    "conservative",
    "tried_failed",
@@ -1113,11 +833,6 @@
   "rare": true,
   "ms": 1978,
   "read": [
-   "conservative",
-   "visit_notes",
-   "imaging"
-  ],
-  "withMemory": [
    "conservative",
    "visit_notes",
    "imaging"
@@ -1137,11 +852,6 @@
    "imaging",
    "specialist"
   ],
-  "withMemory": [
-   "diagnosis",
-   "imaging",
-   "visit_notes"
-  ],
   "alone": [
    "diagnosis",
    "cannot_take",
@@ -1153,11 +863,6 @@
   "rare": true,
   "ms": 1516,
   "read": [
-   "conservative",
-   "imaging",
-   "function"
-  ],
-  "withMemory": [
    "conservative",
    "imaging",
    "function"
@@ -1177,11 +882,6 @@
    "conservative",
    "comorbidity"
   ],
-  "withMemory": [
-   "alternatives",
-   "conservative",
-   "diagnosis"
-  ],
   "alone": [
    "conservative",
    "tried_failed",
@@ -1197,11 +897,6 @@
    "conservative",
    "specialist"
   ],
-  "withMemory": [
-   "diagnosis",
-   "conservative",
-   "tried_failed"
-  ],
   "alone": [
    "conservative",
    "specialist",
@@ -1216,11 +911,6 @@
    "conservative",
    "imaging"
   ],
-  "withMemory": [
-   "conservative",
-   "imaging",
-   "severity"
-  ],
   "alone": [
    "imaging",
    "conservative",
@@ -1232,11 +922,6 @@
   "rare": true,
   "ms": 3248,
   "read": [
-   "tried_failed",
-   "conservative",
-   "alternatives"
-  ],
-  "withMemory": [
    "tried_failed",
    "conservative",
    "alternatives"
@@ -1256,11 +941,6 @@
    "visit_notes",
    "tried_failed"
   ],
-  "withMemory": [
-   "conservative",
-   "visit_notes",
-   "tried_failed"
-  ],
   "alone": [
    "conservative",
    "imaging",
@@ -1276,11 +956,6 @@
    "visit_notes",
    "plan"
   ],
-  "withMemory": [
-   "conservative",
-   "visit_notes",
-   "severity"
-  ],
   "alone": [
    "conservative",
    "specialist",
@@ -1292,11 +967,6 @@
   "rare": false,
   "ms": 5220,
   "read": [
-   "conservative",
-   "visit_notes",
-   "imaging"
-  ],
-  "withMemory": [
    "conservative",
    "visit_notes",
    "imaging"
@@ -1316,11 +986,6 @@
    "diagnosis",
    "tried_failed"
   ],
-  "withMemory": [
-   "conservative",
-   "diagnosis",
-   "tried_failed"
-  ],
   "alone": [
    "conservative",
    "plan",
@@ -1336,11 +1001,6 @@
    "severity",
    "function"
   ],
-  "withMemory": [
-   "conservative",
-   "function",
-   "severity"
-  ],
   "alone": [
    "conservative",
    "specialist",
@@ -1354,11 +1014,6 @@
   "read": [
    "conservative",
    "diagnosis"
-  ],
-  "withMemory": [
-   "conservative",
-   "diagnosis",
-   "visit_notes"
   ],
   "alone": [
    "conservative",
@@ -1375,11 +1030,6 @@
    "visit_notes",
    "plan"
   ],
-  "withMemory": [
-   "conservative",
-   "visit_notes",
-   "severity"
-  ],
   "alone": [
    "specialist",
    "conservative",
@@ -1395,11 +1045,6 @@
    "safety",
    "conservative"
   ],
-  "withMemory": [
-   "tried_failed",
-   "conservative",
-   "severity"
-  ],
   "alone": [
    "tried_failed",
    "conservative",
@@ -1411,11 +1056,6 @@
   "rare": false,
   "ms": 3395,
   "read": [
-   "severity",
-   "safety",
-   "function"
-  ],
-  "withMemory": [
    "severity",
    "safety",
    "function"
@@ -1435,11 +1075,6 @@
    "alternatives",
    "function"
   ],
-  "withMemory": [
-   "tried_failed",
-   "alternatives",
-   "function"
-  ],
   "alone": [
    "tried_failed",
    "cannot_take",
@@ -1451,11 +1086,6 @@
   "rare": true,
   "ms": 4219,
   "read": [
-   "tried_failed",
-   "lab",
-   "conservative"
-  ],
-  "withMemory": [
    "tried_failed",
    "lab",
    "conservative"
@@ -1475,11 +1105,6 @@
    "comorbidity",
    "tried_failed"
   ],
-  "withMemory": [
-   "conservative",
-   "tried_failed",
-   "diagnosis"
-  ],
   "alone": [
    "conservative",
    "diagnosis",
@@ -1491,11 +1116,6 @@
   "rare": true,
   "ms": 4810,
   "read": [
-   "tried_failed",
-   "lab",
-   "plan"
-  ],
-  "withMemory": [
    "tried_failed",
    "lab",
    "plan"
@@ -1514,11 +1134,6 @@
    "visit_notes",
    "benefit"
   ],
-  "withMemory": [
-   "visit_notes",
-   "benefit",
-   "severity"
-  ],
   "alone": [
    "specialist",
    "function"
@@ -1529,11 +1144,6 @@
   "rare": false,
   "ms": 4198,
   "read": [
-   "conservative",
-   "function",
-   "severity"
-  ],
-  "withMemory": [
    "conservative",
    "function",
    "severity"
@@ -1553,11 +1163,6 @@
    "visit_notes",
    "alternatives"
   ],
-  "withMemory": [
-   "conservative",
-   "visit_notes",
-   "alternatives"
-  ],
   "alone": [
    "conservative",
    "imaging",
@@ -1572,11 +1177,6 @@
    "function",
    "comorbidity"
   ],
-  "withMemory": [
-   "function",
-   "safety",
-   "comorbidity"
-  ],
   "alone": [
    "lab",
    "specialist",
@@ -1588,11 +1188,6 @@
   "rare": false,
   "ms": 2286,
   "read": [
-   "diagnosis",
-   "tried_failed",
-   "lab"
-  ],
-  "withMemory": [
    "diagnosis",
    "tried_failed",
    "lab"
@@ -1612,11 +1207,6 @@
    "lab",
    "alternatives"
   ],
-  "withMemory": [
-   "tried_failed",
-   "lab",
-   "alternatives"
-  ],
   "alone": [
    "diagnosis",
    "lab",
@@ -1630,11 +1220,6 @@
   "read": [
    "alternatives"
   ],
-  "withMemory": [
-   "alternatives",
-   "tried_failed",
-   "severity"
-  ],
   "alone": [
    "alternatives",
    "tried_failed",
@@ -1646,11 +1231,6 @@
   "rare": true,
   "ms": 3771,
   "read": [
-   "function",
-   "plan",
-   "benefit"
-  ],
-  "withMemory": [
    "function",
    "plan",
    "benefit"
@@ -1669,11 +1249,6 @@
    "function",
    "conservative"
   ],
-  "withMemory": [
-   "function",
-   "conservative",
-   "visit_notes"
-  ],
   "alone": [
    "conservative",
    "severity",
@@ -1687,11 +1262,6 @@
   "read": [
    "plan",
    "severity"
-  ],
-  "withMemory": [
-   "plan",
-   "severity",
-   "conservative"
   ],
   "alone": [
    "conservative",
@@ -1708,11 +1278,6 @@
    "severity",
    "alternatives"
   ],
-  "withMemory": [
-   "tried_failed",
-   "severity",
-   "benefit"
-  ],
   "alone": [
    "conservative",
    "tried_failed",
@@ -1728,11 +1293,6 @@
    "tried_failed",
    "alternatives"
   ],
-  "withMemory": [
-   "diagnosis",
-   "tried_failed",
-   "lab"
-  ],
   "alone": [
    "conservative",
    "severity",
@@ -1744,11 +1304,6 @@
   "rare": true,
   "ms": 3661,
   "read": [
-   "tried_failed",
-   "visit_notes",
-   "conservative"
-  ],
-  "withMemory": [
    "tried_failed",
    "visit_notes",
    "conservative"
@@ -1768,11 +1323,6 @@
    "severity",
    "alternatives"
   ],
-  "withMemory": [
-   "tried_failed",
-   "severity",
-   "diagnosis"
-  ],
   "alone": [
    "severity",
    "tried_failed",
@@ -1784,11 +1334,6 @@
   "rare": true,
   "ms": 1802,
   "read": [
-   "conservative",
-   "diagnosis",
-   "imaging"
-  ],
-  "withMemory": [
    "conservative",
    "diagnosis",
    "imaging"
@@ -1807,11 +1352,6 @@
    "conservative",
    "diagnosis"
   ],
-  "withMemory": [
-   "conservative",
-   "diagnosis",
-   "severity"
-  ],
   "alone": [
    "conservative",
    "tried_failed",
@@ -1823,11 +1363,6 @@
   "rare": true,
   "ms": 1776,
   "read": [
-   "conservative",
-   "specialist",
-   "plan"
-  ],
-  "withMemory": [
    "conservative",
    "specialist",
    "plan"
@@ -1846,11 +1381,6 @@
    "severity",
    "safety"
   ],
-  "withMemory": [
-   "severity",
-   "safety",
-   "lower_level"
-  ],
   "alone": [
    "tried_failed",
    "severity",
@@ -1862,11 +1392,6 @@
   "rare": true,
   "ms": 2514,
   "read": [
-   "lab",
-   "tried_failed",
-   "plan"
-  ],
-  "withMemory": [
    "lab",
    "tried_failed",
    "plan"
@@ -1886,11 +1411,6 @@
    "severity",
    "plan"
   ],
-  "withMemory": [
-   "safety",
-   "severity",
-   "plan"
-  ],
   "alone": [
    "specialist",
    "plan",
@@ -1902,11 +1422,6 @@
   "rare": false,
   "ms": 1856,
   "read": [
-   "conservative",
-   "severity",
-   "diagnosis"
-  ],
-  "withMemory": [
    "conservative",
    "severity",
    "diagnosis"
@@ -1926,11 +1441,6 @@
    "tried_failed",
    "severity"
   ],
-  "withMemory": [
-   "alternatives",
-   "tried_failed",
-   "severity"
-  ],
   "alone": [
    "tried_failed",
    "baseline",
@@ -1942,11 +1452,6 @@
   "rare": true,
   "ms": 5016,
   "read": [
-   "lab",
-   "tried_failed",
-   "function"
-  ],
-  "withMemory": [
    "lab",
    "tried_failed",
    "function"
@@ -1966,11 +1471,6 @@
    "visit_notes",
    "diagnosis"
   ],
-  "withMemory": [
-   "conservative",
-   "visit_notes",
-   "diagnosis"
-  ],
   "alone": [
    "conservative",
    "imaging",
@@ -1984,11 +1484,6 @@
   "read": [
    "conservative",
    "diagnosis"
-  ],
-  "withMemory": [
-   "conservative",
-   "diagnosis",
-   "alternatives"
   ],
   "alone": [
    "conservative",
@@ -2005,11 +1500,6 @@
    "conservative",
    "comorbidity"
   ],
-  "withMemory": [
-   "alternatives",
-   "conservative",
-   "diagnosis"
-  ],
   "alone": [
    "conservative",
    "comorbidity",
@@ -2021,11 +1511,6 @@
   "rare": true,
   "ms": 2120,
   "read": [
-   "diagnosis",
-   "plan",
-   "specialist"
-  ],
-  "withMemory": [
    "diagnosis",
    "plan",
    "specialist"
@@ -2045,11 +1530,6 @@
    "conservative",
    "comorbidity"
   ],
-  "withMemory": [
-   "alternatives",
-   "conservative",
-   "diagnosis"
-  ],
   "alone": [
    "diagnosis",
    "specialist",
@@ -2065,11 +1545,6 @@
    "cannot_take",
    "function"
   ],
-  "withMemory": [
-   "tried_failed",
-   "cannot_take",
-   "alternatives"
-  ],
   "alone": [
    "tried_failed",
    "cannot_take",
@@ -2081,11 +1556,6 @@
   "rare": false,
   "ms": 3117,
   "read": [
-   "diagnosis",
-   "tried_failed",
-   "lab"
-  ],
-  "withMemory": [
    "diagnosis",
    "tried_failed",
    "lab"
@@ -2105,11 +1575,6 @@
    "conservative",
    "severity"
   ],
-  "withMemory": [
-   "conservative",
-   "imaging",
-   "severity"
-  ],
   "alone": [
    "conservative",
    "imaging",
@@ -2125,11 +1590,6 @@
    "imaging",
    "plan"
   ],
-  "withMemory": [
-   "conservative",
-   "imaging",
-   "severity"
-  ],
   "alone": [
    "imaging",
    "conservative",
@@ -2141,11 +1601,6 @@
   "rare": false,
   "ms": 2499,
   "read": [
-   "function",
-   "conservative",
-   "imaging"
-  ],
-  "withMemory": [
    "function",
    "conservative",
    "imaging"
@@ -2165,11 +1620,6 @@
    "visit_notes",
    "imaging"
   ],
-  "withMemory": [
-   "conservative",
-   "visit_notes",
-   "imaging"
-  ],
   "alone": [
    "conservative",
    "function",
@@ -2184,11 +1634,6 @@
    "conservative",
    "lab",
    "severity"
-  ],
-  "withMemory": [
-   "conservative",
-   "severity",
-   "lab"
   ],
   "alone": [
    "conservative",
@@ -2205,11 +1650,6 @@
    "diagnosis",
    "alternatives"
   ],
-  "withMemory": [
-   "tried_failed",
-   "diagnosis",
-   "history"
-  ],
   "alone": [
    "diagnosis",
    "conservative",
@@ -2221,11 +1661,6 @@
   "rare": true,
   "ms": 2984,
   "read": [
-   "conservative",
-   "imaging",
-   "visit_notes"
-  ],
-  "withMemory": [
    "conservative",
    "imaging",
    "visit_notes"
@@ -2245,11 +1680,6 @@
    "lab",
    "tried_failed"
   ],
-  "withMemory": [
-   "diagnosis",
-   "tried_failed",
-   "lab"
-  ],
   "alone": [
    "diagnosis",
    "specialist",
@@ -2261,11 +1691,6 @@
   "rare": true,
   "ms": 5639,
   "read": [
-   "diagnosis",
-   "severity",
-   "plan"
-  ],
-  "withMemory": [
    "diagnosis",
    "severity",
    "plan"
@@ -2285,11 +1710,6 @@
    "tried_failed",
    "alternatives"
   ],
-  "withMemory": [
-   "conservative",
-   "tried_failed",
-   "alternatives"
-  ],
   "alone": [
    "conservative",
    "alternatives",
@@ -2301,11 +1721,6 @@
   "rare": true,
   "ms": 3304,
   "read": [
-   "conservative",
-   "specialist",
-   "severity"
-  ],
-  "withMemory": [
    "conservative",
    "specialist",
    "severity"
@@ -2324,11 +1739,6 @@
    "dose",
    "plan"
   ],
-  "withMemory": [
-   "dose",
-   "plan",
-   "tried_failed"
-  ],
   "alone": [
    "tried_failed",
    "alternatives",
@@ -2344,11 +1754,6 @@
    "lab",
    "diagnosis"
   ],
-  "withMemory": [
-   "plan",
-   "diagnosis",
-   "lab"
-  ],
   "alone": [
    "alternatives",
    "specialist",
@@ -2360,11 +1765,6 @@
   "rare": false,
   "ms": 2976,
   "read": [
-   "tried_failed",
-   "cannot_take",
-   "lab"
-  ],
-  "withMemory": [
    "tried_failed",
    "cannot_take",
    "lab"
@@ -2384,11 +1784,6 @@
    "diagnosis",
    "comorbidity"
   ],
-  "withMemory": [
-   "conservative",
-   "diagnosis",
-   "severity"
-  ],
   "alone": [
    "conservative",
    "diagnosis",
@@ -2403,11 +1798,6 @@
    "conservative",
    "comorbidity"
   ],
-  "withMemory": [
-   "conservative",
-   "diagnosis",
-   "comorbidity"
-  ],
   "alone": [
    "tried_failed",
    "cannot_take",
@@ -2419,11 +1809,6 @@
   "rare": true,
   "ms": 3354,
   "read": [
-   "conservative",
-   "tried_failed",
-   "plan"
-  ],
-  "withMemory": [
    "conservative",
    "tried_failed",
    "plan"
@@ -2442,11 +1827,6 @@
    "diagnosis",
    "tried_failed"
   ],
-  "withMemory": [
-   "diagnosis",
-   "tried_failed",
-   "plan"
-  ],
   "alone": [
    "severity",
    "conservative",
@@ -2458,11 +1838,6 @@
   "rare": false,
   "ms": 3100,
   "read": [
-   "alternatives",
-   "conservative",
-   "comorbidity"
-  ],
-  "withMemory": [
    "alternatives",
    "conservative",
    "comorbidity"
@@ -2482,11 +1857,6 @@
    "conservative",
    "severity"
   ],
-  "withMemory": [
-   "function",
-   "conservative",
-   "severity"
-  ],
   "alone": [
    "conservative",
    "function",
@@ -2498,11 +1868,6 @@
   "rare": true,
   "ms": 2338,
   "read": [
-   "tried_failed",
-   "severity",
-   "cannot_take"
-  ],
-  "withMemory": [
    "tried_failed",
    "severity",
    "cannot_take"
@@ -2522,11 +1887,6 @@
    "diagnosis",
    "baseline"
   ],
-  "withMemory": [
-   "lab",
-   "diagnosis",
-   "baseline"
-  ],
   "alone": [
    "diagnosis",
    "baseline",
@@ -2541,11 +1901,6 @@
    "visit_notes",
    "alternatives"
   ],
-  "withMemory": [
-   "visit_notes",
-   "alternatives",
-   "severity"
-  ],
   "alone": [
    "tried_failed",
    "specialist",
@@ -2557,11 +1912,6 @@
   "rare": true,
   "ms": 3288,
   "read": [
-   "conservative",
-   "visit_notes",
-   "severity"
-  ],
-  "withMemory": [
    "conservative",
    "visit_notes",
    "severity"
@@ -2581,11 +1931,6 @@
    "tried_failed",
    "plan"
   ],
-  "withMemory": [
-   "conservative",
-   "tried_failed",
-   "plan"
-  ],
   "alone": [
    "benefit",
    "specialist",
@@ -2597,11 +1942,6 @@
   "rare": true,
   "ms": 2185,
   "read": [
-   "conservative",
-   "imaging",
-   "alternatives"
-  ],
-  "withMemory": [
    "conservative",
    "imaging",
    "alternatives"
@@ -2621,11 +1961,6 @@
    "safety",
    "comorbidity"
   ],
-  "withMemory": [
-   "severity",
-   "safety",
-   "plan"
-  ],
   "alone": [
    "conservative",
    "imaging",
@@ -2637,11 +1972,6 @@
   "rare": true,
   "ms": 4224,
   "read": [
-   "function",
-   "conservative",
-   "severity"
-  ],
-  "withMemory": [
    "function",
    "conservative",
    "severity"
@@ -2661,11 +1991,6 @@
    "tried_failed",
    "cannot_take"
   ],
-  "withMemory": [
-   "conservative",
-   "tried_failed",
-   "cannot_take"
-  ],
   "alone": [
    "conservative",
    "benefit",
@@ -2679,11 +2004,6 @@
   "read": [
    "function",
    "severity"
-  ],
-  "withMemory": [
-   "function",
-   "severity",
-   "plan"
   ],
   "alone": [
    "conservative",
@@ -2700,11 +2020,6 @@
    "tried_failed",
    "plan"
   ],
-  "withMemory": [
-   "tried_failed",
-   "conservative",
-   "lab"
-  ],
   "alone": [
    "tried_failed",
    "specialist",
@@ -2719,11 +2034,6 @@
    "function",
    "conservative"
   ],
-  "withMemory": [
-   "function",
-   "conservative",
-   "baseline"
-  ],
   "alone": [
    "conservative",
    "plan",
@@ -2735,11 +2045,6 @@
   "rare": false,
   "ms": 2353,
   "read": [
-   "conservative",
-   "diagnosis",
-   "tried_failed"
-  ],
-  "withMemory": [
    "conservative",
    "diagnosis",
    "tried_failed"
@@ -2759,11 +2064,6 @@
    "tried_failed",
    "lab"
   ],
-  "withMemory": [
-   "diagnosis",
-   "tried_failed",
-   "lab"
-  ],
   "alone": [
    "tried_failed",
    "cannot_take",
@@ -2775,11 +2075,6 @@
   "rare": false,
   "ms": 2123,
   "read": [
-   "plan",
-   "dose",
-   "diagnosis"
-  ],
-  "withMemory": [
    "plan",
    "dose",
    "diagnosis"
@@ -2799,11 +2094,6 @@
    "diagnosis",
    "severity"
   ],
-  "withMemory": [
-   "conservative",
-   "diagnosis",
-   "severity"
-  ],
   "alone": [
    "diagnosis",
    "conservative",
@@ -2815,11 +2105,6 @@
   "rare": false,
   "ms": 2215,
   "read": [
-   "alternatives",
-   "conservative",
-   "lab"
-  ],
-  "withMemory": [
    "alternatives",
    "conservative",
    "lab"
@@ -2838,11 +2123,6 @@
    "history",
    "visit_notes"
   ],
-  "withMemory": [
-   "history",
-   "visit_notes",
-   "severity"
-  ],
   "alone": [
    "conservative",
    "cannot_take",
@@ -2854,11 +2134,6 @@
   "rare": false,
   "ms": 6622,
   "read": [
-   "diagnosis",
-   "tried_failed",
-   "lab"
-  ],
-  "withMemory": [
    "diagnosis",
    "tried_failed",
    "lab"
@@ -2878,11 +2153,6 @@
    "visit_notes",
    "tried_failed"
   ],
-  "withMemory": [
-   "conservative",
-   "visit_notes",
-   "tried_failed"
-  ],
   "alone": [
    "conservative",
    "imaging",
@@ -2894,11 +2164,6 @@
   "rare": true,
   "ms": 2796,
   "read": [
-   "function",
-   "visit_notes",
-   "plan"
-  ],
-  "withMemory": [
    "function",
    "visit_notes",
    "plan"
@@ -2918,11 +2183,6 @@
    "tried_failed",
    "alternatives"
   ],
-  "withMemory": [
-   "lab",
-   "tried_failed",
-   "severity"
-  ],
   "alone": [
    "conservative",
    "cannot_take",
@@ -2938,11 +2198,6 @@
    "alternatives",
    "benefit"
   ],
-  "withMemory": [
-   "tried_failed",
-   "alternatives",
-   "benefit"
-  ],
   "alone": [
    "tried_failed",
    "cannot_take"
@@ -2953,11 +2208,6 @@
   "rare": false,
   "ms": 1923,
   "read": [
-   "comorbidity",
-   "history",
-   "visit_notes"
-  ],
-  "withMemory": [
    "comorbidity",
    "history",
    "visit_notes"
@@ -2977,11 +2227,6 @@
    "alternatives",
    "comorbidity"
   ],
-  "withMemory": [
-   "conservative",
-   "alternatives",
-   "comorbidity"
-  ],
   "alone": [
    "conservative",
    "baseline",
@@ -2993,11 +2238,6 @@
   "rare": false,
   "ms": 2030,
   "read": [
-   "diagnosis",
-   "tried_failed",
-   "lab"
-  ],
-  "withMemory": [
    "diagnosis",
    "tried_failed",
    "lab"
@@ -3017,11 +2257,6 @@
    "tried_failed",
    "lab"
   ],
-  "withMemory": [
-   "diagnosis",
-   "tried_failed",
-   "lab"
-  ],
   "alone": [
    "tried_failed",
    "cannot_take",
@@ -3036,11 +2271,6 @@
    "conservative",
    "function"
   ],
-  "withMemory": [
-   "conservative",
-   "function",
-   "visit_notes"
-  ],
   "alone": [
    "conservative",
    "function",
@@ -3052,11 +2282,6 @@
   "rare": false,
   "ms": 3753,
   "read": [
-   "conservative",
-   "dose",
-   "plan"
-  ],
-  "withMemory": [
    "conservative",
    "dose",
    "plan"
@@ -3076,11 +2301,6 @@
    "diagnosis",
    "tried_failed"
   ],
-  "withMemory": [
-   "lab",
-   "diagnosis",
-   "tried_failed"
-  ],
   "alone": [
    "tried_failed",
    "lab",
@@ -3096,11 +2316,6 @@
    "imaging",
    "severity"
   ],
-  "withMemory": [
-   "severity",
-   "conservative",
-   "emergency"
-  ],
   "alone": [
    "imaging",
    "conservative",
@@ -3112,11 +2327,6 @@
   "rare": true,
   "ms": 3608,
   "read": [
-   "function",
-   "conservative",
-   "severity"
-  ],
-  "withMemory": [
    "function",
    "conservative",
    "severity"
@@ -3136,11 +2346,6 @@
    "tried_failed",
    "severity"
   ],
-  "withMemory": [
-   "alternatives",
-   "tried_failed",
-   "severity"
-  ],
   "alone": [
    "conservative",
    "diagnosis",
@@ -3152,11 +2357,6 @@
   "rare": true,
   "ms": 1958,
   "read": [
-   "tried_failed",
-   "conservative",
-   "diagnosis"
-  ],
-  "withMemory": [
    "tried_failed",
    "conservative",
    "diagnosis"
@@ -3176,11 +2376,6 @@
    "plan",
    "specialist"
   ],
-  "withMemory": [
-   "alternatives",
-   "plan",
-   "specialist"
-  ],
   "alone": [
    "specialist",
    "alternatives",
@@ -3196,11 +2391,6 @@
    "diagnosis",
    "severity"
   ],
-  "withMemory": [
-   "diagnosis",
-   "alternatives",
-   "conservative"
-  ],
   "alone": [
    "diagnosis",
    "tried_failed",
@@ -3212,11 +2402,6 @@
   "rare": true,
   "ms": 4347,
   "read": [
-   "conservative",
-   "diagnosis",
-   "visit_notes"
-  ],
-  "withMemory": [
    "conservative",
    "diagnosis",
    "visit_notes"
@@ -3236,11 +2421,6 @@
    "diagnosis",
    "alternatives"
   ],
-  "withMemory": [
-   "tried_failed",
-   "diagnosis",
-   "conservative"
-  ],
   "alone": [
    "diagnosis",
    "imaging",
@@ -3252,11 +2432,6 @@
   "rare": true,
   "ms": 4271,
   "read": [
-   "function",
-   "visit_notes",
-   "severity"
-  ],
-  "withMemory": [
    "function",
    "visit_notes",
    "severity"
@@ -3276,11 +2451,6 @@
    "imaging",
    "visit_notes"
   ],
-  "withMemory": [
-   "diagnosis",
-   "imaging",
-   "visit_notes"
-  ],
   "alone": [
    "conservative",
    "imaging",
@@ -3292,11 +2462,6 @@
   "rare": true,
   "ms": 1894,
   "read": [
-   "lab",
-   "diagnosis",
-   "tried_failed"
-  ],
-  "withMemory": [
    "lab",
    "diagnosis",
    "tried_failed"
@@ -3316,11 +2481,6 @@
    "diagnosis",
    "severity"
   ],
-  "withMemory": [
-   "tried_failed",
-   "diagnosis",
-   "severity"
-  ],
   "alone": [
    "conservative",
    "diagnosis",
@@ -3332,11 +2492,6 @@
   "rare": true,
   "ms": 2674,
   "read": [
-   "diagnosis",
-   "lab",
-   "alternatives"
-  ],
-  "withMemory": [
    "diagnosis",
    "lab",
    "alternatives"
@@ -3356,11 +2511,6 @@
    "lab",
    "benefit"
   ],
-  "withMemory": [
-   "plan",
-   "lab",
-   "benefit"
-  ],
   "alone": [
    "tried_failed",
    "baseline",
@@ -3376,11 +2526,6 @@
    "comorbidity",
    "tried_failed"
   ],
-  "withMemory": [
-   "conservative",
-   "tried_failed",
-   "diagnosis"
-  ],
   "alone": [
    "conservative",
    "comorbidity",
@@ -3395,11 +2540,6 @@
    "visit_notes",
    "alternatives"
   ],
-  "withMemory": [
-   "visit_notes",
-   "alternatives",
-   "plan"
-  ],
   "alone": [
    "tried_failed",
    "specialist",
@@ -3411,11 +2551,6 @@
   "rare": false,
   "ms": 4174,
   "read": [
-   "conservative",
-   "tried_failed",
-   "diagnosis"
-  ],
-  "withMemory": [
    "conservative",
    "tried_failed",
    "diagnosis"
@@ -3435,11 +2570,6 @@
    "tried_failed",
    "lab"
   ],
-  "withMemory": [
-   "diagnosis",
-   "tried_failed",
-   "lab"
-  ],
   "alone": [
    "tried_failed",
    "cannot_take",
@@ -3451,11 +2581,6 @@
   "rare": true,
   "ms": 3274,
   "read": [
-   "diagnosis",
-   "visit_notes",
-   "severity"
-  ],
-  "withMemory": [
    "diagnosis",
    "visit_notes",
    "severity"
@@ -3475,11 +2600,6 @@
    "tried_failed",
    "lab"
   ],
-  "withMemory": [
-   "diagnosis",
-   "tried_failed",
-   "lab"
-  ],
   "alone": [
    "tried_failed",
    "cannot_take",
@@ -3491,11 +2611,6 @@
   "rare": true,
   "ms": 2440,
   "read": [
-   "conservative",
-   "imaging",
-   "diagnosis"
-  ],
-  "withMemory": [
    "conservative",
    "imaging",
    "diagnosis"
@@ -3514,11 +2629,6 @@
    "visit_notes",
    "severity"
   ],
-  "withMemory": [
-   "visit_notes",
-   "severity",
-   "conservative"
-  ],
   "alone": [
    "conservative",
    "severity",
@@ -3530,11 +2640,6 @@
   "rare": true,
   "ms": 1924,
   "read": [
-   "conservative",
-   "lab",
-   "imaging"
-  ],
-  "withMemory": [
    "conservative",
    "lab",
    "imaging"
@@ -3554,11 +2659,6 @@
    "diagnosis",
    "comorbidity"
   ],
-  "withMemory": [
-   "conservative",
-   "diagnosis",
-   "severity"
-  ],
   "alone": [
    "tried_failed",
    "cannot_take",
@@ -3570,11 +2670,6 @@
   "rare": false,
   "ms": 3755,
   "read": [
-   "tried_failed",
-   "severity",
-   "diagnosis"
-  ],
-  "withMemory": [
    "tried_failed",
    "severity",
    "diagnosis"
@@ -3594,11 +2689,6 @@
    "benefit",
    "alternatives"
   ],
-  "withMemory": [
-   "specialist",
-   "benefit",
-   "alternatives"
-  ],
   "alone": [
    "benefit",
    "specialist",
@@ -3610,11 +2700,6 @@
   "rare": false,
   "ms": 5125,
   "read": [
-   "alternatives",
-   "conservative",
-   "diagnosis"
-  ],
-  "withMemory": [
    "alternatives",
    "conservative",
    "diagnosis"
@@ -3634,11 +2719,6 @@
    "severity",
    "alternatives"
   ],
-  "withMemory": [
-   "diagnosis",
-   "severity",
-   "alternatives"
-  ],
   "alone": [
    "conservative",
    "cannot_take",
@@ -3653,11 +2733,6 @@
    "alternatives",
    "visit_notes"
   ],
-  "withMemory": [
-   "alternatives",
-   "visit_notes",
-   "severity"
-  ],
   "alone": [
    "tried_failed",
    "benefit",
@@ -3669,11 +2744,6 @@
   "rare": true,
   "ms": 4183,
   "read": [
-   "lab",
-   "alternatives",
-   "tried_failed"
-  ],
-  "withMemory": [
    "lab",
    "alternatives",
    "tried_failed"
@@ -3693,11 +2763,6 @@
    "tried_failed",
    "lab"
   ],
-  "withMemory": [
-   "diagnosis",
-   "tried_failed",
-   "lab"
-  ],
   "alone": [
    "tried_failed",
    "lab",
@@ -3709,11 +2774,6 @@
   "rare": false,
   "ms": 2356,
   "read": [
-   "lower_level",
-   "diagnosis",
-   "plan"
-  ],
-  "withMemory": [
    "lower_level",
    "diagnosis",
    "plan"
@@ -3733,11 +2793,6 @@
    "alternatives",
    "diagnosis"
   ],
-  "withMemory": [
-   "tried_failed",
-   "alternatives",
-   "diagnosis"
-  ],
   "alone": [
    "conservative",
    "specialist",
@@ -3749,11 +2804,6 @@
   "rare": false,
   "ms": 3428,
   "read": [
-   "conservative",
-   "diagnosis",
-   "alternatives"
-  ],
-  "withMemory": [
    "conservative",
    "diagnosis",
    "alternatives"
@@ -3773,11 +2823,6 @@
    "function",
    "severity"
   ],
-  "withMemory": [
-   "plan",
-   "function",
-   "severity"
-  ],
   "alone": [
    "conservative",
    "specialist",
@@ -3793,11 +2838,6 @@
    "conservative",
    "imaging"
   ],
-  "withMemory": [
-   "function",
-   "conservative",
-   "lab"
-  ],
   "alone": [
    "conservative",
    "imaging",
@@ -3809,11 +2849,6 @@
   "rare": true,
   "ms": 2495,
   "read": [
-   "conservative",
-   "severity",
-   "visit_notes"
-  ],
-  "withMemory": [
    "conservative",
    "severity",
    "visit_notes"
@@ -3833,11 +2868,6 @@
    "diagnosis",
    "visit_notes"
   ],
-  "withMemory": [
-   "conservative",
-   "diagnosis",
-   "visit_notes"
-  ],
   "alone": [
    "specialist",
    "imaging",
@@ -3853,11 +2883,6 @@
    "tried_failed",
    "visit_notes"
   ],
-  "withMemory": [
-   "visit_notes",
-   "alternatives",
-   "tried_failed"
-  ],
   "alone": [
    "conservative",
    "tried_failed",
@@ -3869,11 +2894,6 @@
   "rare": false,
   "ms": 3351,
   "read": [
-   "alternatives",
-   "conservative",
-   "diagnosis"
-  ],
-  "withMemory": [
    "alternatives",
    "conservative",
    "diagnosis"
@@ -3893,11 +2913,6 @@
    "function",
    "severity"
   ],
-  "withMemory": [
-   "conservative",
-   "function",
-   "severity"
-  ],
   "alone": [
    "conservative",
    "severity",
@@ -3909,11 +2924,6 @@
   "rare": false,
   "ms": 2806,
   "read": [
-   "conservative",
-   "visit_notes",
-   "diagnosis"
-  ],
-  "withMemory": [
    "conservative",
    "visit_notes",
    "diagnosis"
@@ -3933,11 +2943,6 @@
    "specialist",
    "conservative"
   ],
-  "withMemory": [
-   "diagnosis",
-   "specialist",
-   "conservative"
-  ],
   "alone": [
    "diagnosis",
    "imaging",
@@ -3949,11 +2954,6 @@
   "rare": false,
   "ms": 4652,
   "read": [
-   "conservative",
-   "visit_notes",
-   "diagnosis"
-  ],
-  "withMemory": [
    "conservative",
    "visit_notes",
    "diagnosis"
@@ -3973,11 +2973,6 @@
    "imaging",
    "alternatives"
   ],
-  "withMemory": [
-   "conservative",
-   "imaging",
-   "alternatives"
-  ],
   "alone": [
    "conservative",
    "imaging",
@@ -3989,11 +2984,6 @@
   "rare": true,
   "ms": 5428,
   "read": [
-   "alternatives",
-   "function",
-   "severity"
-  ],
-  "withMemory": [
    "alternatives",
    "function",
    "severity"
@@ -4013,11 +3003,6 @@
    "severity",
    "diagnosis"
   ],
-  "withMemory": [
-   "function",
-   "severity",
-   "diagnosis"
-  ],
   "alone": [
    "tried_failed",
    "diagnosis",
@@ -4029,11 +3014,6 @@
   "rare": false,
   "ms": 3266,
   "read": [
-   "severity",
-   "plan",
-   "function"
-  ],
-  "withMemory": [
    "severity",
    "plan",
    "function"
@@ -4053,11 +3033,6 @@
    "imaging",
    "alternatives"
   ],
-  "withMemory": [
-   "conservative",
-   "imaging",
-   "alternatives"
-  ],
   "alone": [
    "conservative",
    "specialist",
@@ -4069,11 +3044,6 @@
   "rare": false,
   "ms": 3001,
   "read": [
-   "function",
-   "visit_notes",
-   "alternatives"
-  ],
-  "withMemory": [
    "function",
    "visit_notes",
    "alternatives"
@@ -4093,11 +3063,6 @@
    "alternatives",
    "lab"
   ],
-  "withMemory": [
-   "tried_failed",
-   "alternatives",
-   "lab"
-  ],
   "alone": [
    "tried_failed",
    "severity",
@@ -4109,11 +3074,6 @@
   "rare": false,
   "ms": 2029,
   "read": [
-   "diagnosis",
-   "tried_failed",
-   "lab"
-  ],
-  "withMemory": [
    "diagnosis",
    "tried_failed",
    "lab"
@@ -4132,11 +3092,6 @@
    "function",
    "conservative"
   ],
-  "withMemory": [
-   "function",
-   "conservative",
-   "severity"
-  ],
   "alone": [
    "conservative",
    "function",
@@ -4148,11 +3103,6 @@
   "rare": true,
   "ms": 3545,
   "read": [
-   "lab",
-   "diagnosis",
-   "tried_failed"
-  ],
-  "withMemory": [
    "lab",
    "diagnosis",
    "tried_failed"
@@ -4172,11 +3122,6 @@
    "alternatives",
    "comorbidity"
   ],
-  "withMemory": [
-   "conservative",
-   "alternatives",
-   "comorbidity"
-  ],
   "alone": [
    "conservative",
    "benefit",
@@ -4188,11 +3133,6 @@
   "rare": false,
   "ms": 1696,
   "read": [
-   "conservative",
-   "visit_notes",
-   "diagnosis"
-  ],
-  "withMemory": [
    "conservative",
    "visit_notes",
    "diagnosis"
@@ -4212,11 +3152,6 @@
    "conservative",
    "plan"
   ],
-  "withMemory": [
-   "diagnosis",
-   "conservative",
-   "tried_failed"
-  ],
   "alone": [
    "conservative",
    "specialist",
@@ -4228,11 +3163,6 @@
   "rare": false,
   "ms": 4382,
   "read": [
-   "conservative",
-   "visit_notes",
-   "diagnosis"
-  ],
-  "withMemory": [
    "conservative",
    "visit_notes",
    "diagnosis"
@@ -4252,11 +3182,6 @@
    "severity",
    "plan"
   ],
-  "withMemory": [
-   "diagnosis",
-   "severity",
-   "function"
-  ],
   "alone": [
    "diagnosis",
    "specialist",
@@ -4272,11 +3197,6 @@
    "plan",
    "function"
   ],
-  "withMemory": [
-   "severity",
-   "function",
-   "plan"
-  ],
   "alone": [
    "conservative",
    "specialist",
@@ -4288,11 +3208,6 @@
   "rare": false,
   "ms": 3475,
   "read": [
-   "conservative",
-   "diagnosis",
-   "severity"
-  ],
-  "withMemory": [
    "conservative",
    "diagnosis",
    "severity"
@@ -4312,11 +3227,6 @@
    "visit_notes",
    "function"
   ],
-  "withMemory": [
-   "conservative",
-   "visit_notes",
-   "function"
-  ],
   "alone": [
    "conservative",
    "function",
@@ -4328,11 +3238,6 @@
   "rare": true,
   "ms": 4123,
   "read": [
-   "conservative",
-   "visit_notes",
-   "imaging"
-  ],
-  "withMemory": [
    "conservative",
    "visit_notes",
    "imaging"
@@ -4352,11 +3257,6 @@
    "lab",
    "diagnosis"
   ],
-  "withMemory": [
-   "tried_failed",
-   "diagnosis",
-   "lab"
-  ],
   "alone": [
    "tried_failed",
    "severity",
@@ -4371,11 +3271,6 @@
    "function",
    "benefit"
   ],
-  "withMemory": [
-   "function",
-   "benefit",
-   "plan"
-  ],
   "alone": [
    "benefit",
    "alternatives",
@@ -4387,11 +3282,6 @@
   "rare": false,
   "ms": 4502,
   "read": [
-   "conservative",
-   "visit_notes",
-   "diagnosis"
-  ],
-  "withMemory": [
    "conservative",
    "visit_notes",
    "diagnosis"
@@ -4411,11 +3301,6 @@
    "dose",
    "specialist"
   ],
-  "withMemory": [
-   "diagnosis",
-   "conservative",
-   "tried_failed"
-  ],
   "alone": [
    "diagnosis",
    "lab",
@@ -4429,11 +3314,6 @@
   "read": [
    "tried_failed",
    "severity"
-  ],
-  "withMemory": [
-   "tried_failed",
-   "severity",
-   "alternatives"
   ],
   "alone": [
    "conservative",
@@ -4449,11 +3329,6 @@
    "conservative",
    "imaging"
   ],
-  "withMemory": [
-   "conservative",
-   "imaging",
-   "diagnosis"
-  ],
   "alone": [
    "imaging",
    "specialist",
@@ -4465,11 +3340,6 @@
   "rare": false,
   "ms": 5408,
   "read": [
-   "diagnosis",
-   "visit_notes",
-   "tried_failed"
-  ],
-  "withMemory": [
    "diagnosis",
    "visit_notes",
    "tried_failed"
@@ -4489,11 +3359,6 @@
    "diagnosis",
    "lab"
   ],
-  "withMemory": [
-   "tried_failed",
-   "diagnosis",
-   "lab"
-  ],
   "alone": [
    "tried_failed",
    "severity",
@@ -4505,11 +3370,6 @@
   "rare": true,
   "ms": 1805,
   "read": [
-   "conservative",
-   "imaging",
-   "visit_notes"
-  ],
-  "withMemory": [
    "conservative",
    "imaging",
    "visit_notes"
@@ -4528,11 +3388,6 @@
    "tried_failed",
    "severity"
   ],
-  "withMemory": [
-   "tried_failed",
-   "severity",
-   "lab"
-  ],
   "alone": [
    "tried_failed",
    "severity",
@@ -4544,11 +3399,6 @@
   "rare": true,
   "ms": 2195,
   "read": [
-   "visit_notes",
-   "imaging",
-   "alternatives"
-  ],
-  "withMemory": [
    "visit_notes",
    "imaging",
    "alternatives"
@@ -4568,11 +3418,6 @@
    "severity",
    "function"
   ],
-  "withMemory": [
-   "conservative",
-   "severity",
-   "function"
-  ],
   "alone": [
    "conservative",
    "benefit",
@@ -4588,11 +3433,6 @@
    "severity",
    "diagnosis"
   ],
-  "withMemory": [
-   "baseline",
-   "diagnosis",
-   "severity"
-  ],
   "alone": [
    "alternatives",
    "baseline",
@@ -4604,11 +3444,6 @@
   "rare": false,
   "ms": 1845,
   "read": [
-   "comorbidity",
-   "history",
-   "visit_notes"
-  ],
-  "withMemory": [
    "comorbidity",
    "history",
    "visit_notes"
@@ -4628,11 +3463,6 @@
    "conservative",
    "function"
   ],
-  "withMemory": [
-   "imaging",
-   "conservative",
-   "visit_notes"
-  ],
   "alone": [
    "conservative",
    "imaging",
@@ -4644,11 +3474,6 @@
   "rare": false,
   "ms": 2442,
   "read": [
-   "diagnosis",
-   "tried_failed",
-   "lab"
-  ],
-  "withMemory": [
    "diagnosis",
    "tried_failed",
    "lab"
@@ -4668,11 +3493,6 @@
    "tried_failed",
    "plan"
   ],
-  "withMemory": [
-   "severity",
-   "tried_failed",
-   "plan"
-  ],
   "alone": [
    "tried_failed",
    "cannot_take",
@@ -4684,11 +3504,6 @@
   "rare": true,
   "ms": 2284,
   "read": [
-   "diagnosis",
-   "alternatives",
-   "severity"
-  ],
-  "withMemory": [
    "diagnosis",
    "alternatives",
    "severity"
@@ -4707,11 +3522,6 @@
    "visit_notes",
    "tried_failed"
   ],
-  "withMemory": [
-   "visit_notes",
-   "tried_failed",
-   "conservative"
-  ],
   "alone": [
    "conservative",
    "specialist"
@@ -4722,11 +3532,6 @@
   "rare": false,
   "ms": 2587,
   "read": [
-   "function",
-   "plan",
-   "benefit"
-  ],
-  "withMemory": [
    "function",
    "plan",
    "benefit"
@@ -4746,11 +3551,6 @@
    "visit_notes",
    "imaging"
   ],
-  "withMemory": [
-   "conservative",
-   "visit_notes",
-   "imaging"
-  ],
   "alone": [
    "conservative",
    "cannot_take",
@@ -4766,11 +3566,6 @@
    "diagnosis",
    "benefit"
   ],
-  "withMemory": [
-   "lab",
-   "diagnosis",
-   "alternatives"
-  ],
   "alone": [
    "lab",
    "diagnosis",
@@ -4782,11 +3577,6 @@
   "rare": true,
   "ms": 4373,
   "read": [
-   "diagnosis",
-   "imaging",
-   "conservative"
-  ],
-  "withMemory": [
    "diagnosis",
    "imaging",
    "conservative"
@@ -4805,11 +3595,6 @@
    "conservative",
    "function"
   ],
-  "withMemory": [
-   "conservative",
-   "function",
-   "visit_notes"
-  ],
   "alone": [
    "function",
    "conservative",
@@ -4821,11 +3606,6 @@
   "rare": true,
   "ms": 9333,
   "read": [
-   "conservative",
-   "severity",
-   "imaging"
-  ],
-  "withMemory": [
    "conservative",
    "severity",
    "imaging"
@@ -4845,11 +3625,6 @@
    "function",
    "plan"
   ],
-  "withMemory": [
-   "conservative",
-   "function",
-   "visit_notes"
-  ],
   "alone": [
    "conservative",
    "imaging",
@@ -4861,11 +3636,6 @@
   "rare": false,
   "ms": 5535,
   "read": [
-   "conservative",
-   "visit_notes",
-   "diagnosis"
-  ],
-  "withMemory": [
    "conservative",
    "visit_notes",
    "diagnosis"
@@ -4885,11 +3655,6 @@
    "diagnosis",
    "tried_failed"
   ],
-  "withMemory": [
-   "lab",
-   "diagnosis",
-   "tried_failed"
-  ],
   "alone": [
    "lab",
    "diagnosis",
@@ -4901,11 +3666,6 @@
   "rare": true,
   "ms": 4202,
   "read": [
-   "conservative",
-   "imaging",
-   "visit_notes"
-  ],
-  "withMemory": [
    "conservative",
    "imaging",
    "visit_notes"
@@ -4925,11 +3685,6 @@
    "tried_failed",
    "alternatives"
   ],
-  "withMemory": [
-   "lab",
-   "tried_failed",
-   "alternatives"
-  ],
   "alone": [
    "lab",
    "tried_failed",
@@ -4941,11 +3696,6 @@
   "rare": true,
   "ms": 4577,
   "read": [
-   "diagnosis",
-   "visit_notes",
-   "tried_failed"
-  ],
-  "withMemory": [
    "diagnosis",
    "visit_notes",
    "tried_failed"
@@ -4965,11 +3715,6 @@
    "function",
    "diagnosis"
   ],
-  "withMemory": [
-   "conservative",
-   "function",
-   "diagnosis"
-  ],
   "alone": [
    "function",
    "conservative",
@@ -4981,11 +3726,6 @@
   "rare": false,
   "ms": 2031,
   "read": [
-   "conservative",
-   "visit_notes",
-   "diagnosis"
-  ],
-  "withMemory": [
    "conservative",
    "visit_notes",
    "diagnosis"
@@ -5005,11 +3745,6 @@
    "diagnosis",
    "visit_notes"
   ],
-  "withMemory": [
-   "conservative",
-   "diagnosis",
-   "visit_notes"
-  ],
   "alone": [
    "conservative",
    "tried_failed",
@@ -5021,11 +3756,6 @@
   "rare": true,
   "ms": 5252,
   "read": [
-   "plan",
-   "diagnosis",
-   "alternatives"
-  ],
-  "withMemory": [
    "plan",
    "diagnosis",
    "alternatives"
@@ -5045,11 +3775,6 @@
    "diagnosis",
    "severity"
   ],
-  "withMemory": [
-   "tried_failed",
-   "diagnosis",
-   "severity"
-  ],
   "alone": [
    "severity",
    "conservative",
@@ -5064,11 +3789,6 @@
    "diagnosis",
    "lab",
    "tried_failed"
-  ],
-  "withMemory": [
-   "diagnosis",
-   "tried_failed",
-   "lab"
   ],
   "alone": [
    "diagnosis",
@@ -5085,11 +3805,6 @@
    "conservative",
    "safety"
   ],
-  "withMemory": [
-   "tried_failed",
-   "conservative",
-   "diagnosis"
-  ],
   "alone": [
    "conservative",
    "cannot_take",
@@ -5101,11 +3816,6 @@
   "rare": true,
   "ms": 2617,
   "read": [
-   "tried_failed",
-   "lab",
-   "severity"
-  ],
-  "withMemory": [
    "tried_failed",
    "lab",
    "severity"
@@ -5125,11 +3835,6 @@
    "diagnosis",
    "conservative"
   ],
-  "withMemory": [
-   "function",
-   "diagnosis",
-   "conservative"
-  ],
   "alone": [
    "conservative",
    "diagnosis",
@@ -5144,11 +3849,6 @@
    "imaging",
    "severity"
   ],
-  "withMemory": [
-   "imaging",
-   "severity",
-   "alternatives"
-  ],
   "alone": [
    "imaging",
    "specialist"
@@ -5159,11 +3859,6 @@
   "rare": true,
   "ms": 6934,
   "read": [
-   "function",
-   "conservative",
-   "diagnosis"
-  ],
-  "withMemory": [
    "function",
    "conservative",
    "diagnosis"
@@ -5183,11 +3878,6 @@
    "visit_notes",
    "diagnosis"
   ],
-  "withMemory": [
-   "conservative",
-   "visit_notes",
-   "diagnosis"
-  ],
   "alone": [
    "tried_failed",
    "specialist",
@@ -5199,11 +3889,6 @@
   "rare": true,
   "ms": 4799,
   "read": [
-   "function",
-   "visit_notes",
-   "alternatives"
-  ],
-  "withMemory": [
    "function",
    "visit_notes",
    "alternatives"
@@ -5223,11 +3908,6 @@
    "imaging",
    "specialist"
   ],
-  "withMemory": [
-   "diagnosis",
-   "imaging",
-   "conservative"
-  ],
   "alone": [
    "alternatives",
    "specialist",
@@ -5243,11 +3923,6 @@
    "lab",
    "imaging"
   ],
-  "withMemory": [
-   "tried_failed",
-   "lab",
-   "visit_notes"
-  ],
   "alone": [
    "lab",
    "imaging",
@@ -5259,11 +3934,6 @@
   "rare": false,
   "ms": 3957,
   "read": [
-   "conservative",
-   "plan",
-   "tried_failed"
-  ],
-  "withMemory": [
    "conservative",
    "plan",
    "tried_failed"
@@ -5283,11 +3953,6 @@
    "visit_notes",
    "severity"
   ],
-  "withMemory": [
-   "conservative",
-   "visit_notes",
-   "severity"
-  ],
   "alone": [
    "conservative",
    "imaging",
@@ -5299,11 +3964,6 @@
   "rare": false,
   "ms": 2155,
   "read": [
-   "diagnosis",
-   "tried_failed",
-   "severity"
-  ],
-  "withMemory": [
    "diagnosis",
    "tried_failed",
    "severity"
@@ -5323,11 +3983,6 @@
    "cannot_take",
    "alternatives"
   ],
-  "withMemory": [
-   "tried_failed",
-   "cannot_take",
-   "alternatives"
-  ],
   "alone": [
    "diagnosis",
    "severity",
@@ -5342,11 +3997,6 @@
    "conservative",
    "imaging"
   ],
-  "withMemory": [
-   "conservative",
-   "imaging",
-   "visit_notes"
-  ],
   "alone": [
    "conservative",
    "imaging",
@@ -5358,11 +4008,6 @@
   "rare": true,
   "ms": 3101,
   "read": [
-   "tried_failed",
-   "cannot_take",
-   "conservative"
-  ],
-  "withMemory": [
    "tried_failed",
    "cannot_take",
    "conservative"
@@ -5382,11 +4027,6 @@
    "benefit",
    "alternatives"
   ],
-  "withMemory": [
-   "tried_failed",
-   "alternatives",
-   "function"
-  ],
   "alone": [
    "tried_failed",
    "specialist",
@@ -5398,11 +4038,6 @@
   "rare": false,
   "ms": 5413,
   "read": [
-   "lab",
-   "diagnosis",
-   "baseline"
-  ],
-  "withMemory": [
    "lab",
    "diagnosis",
    "baseline"
@@ -5422,11 +4057,6 @@
    "diagnosis",
    "alternatives"
   ],
-  "withMemory": [
-   "imaging",
-   "diagnosis",
-   "conservative"
-  ],
   "alone": [
    "conservative",
    "imaging",
@@ -5442,11 +4072,6 @@
    "alternatives",
    "specialist"
   ],
-  "withMemory": [
-   "diagnosis",
-   "alternatives",
-   "conservative"
-  ],
   "alone": [
    "diagnosis",
    "specialist",
@@ -5458,11 +4083,6 @@
   "rare": false,
   "ms": 4316,
   "read": [
-   "tried_failed",
-   "diagnosis",
-   "severity"
-  ],
-  "withMemory": [
    "tried_failed",
    "diagnosis",
    "severity"
@@ -5482,11 +4102,6 @@
    "visit_notes",
    "diagnosis"
   ],
-  "withMemory": [
-   "conservative",
-   "visit_notes",
-   "diagnosis"
-  ],
   "alone": [
    "conservative",
    "imaging",
@@ -5501,11 +4116,6 @@
    "function",
    "visit_notes"
   ],
-  "withMemory": [
-   "function",
-   "visit_notes",
-   "tried_failed"
-  ],
   "alone": [
    "function",
    "specialist",
@@ -5517,11 +4127,6 @@
   "rare": false,
   "ms": 4865,
   "read": [
-   "diagnosis",
-   "imaging",
-   "conservative"
-  ],
-  "withMemory": [
    "diagnosis",
    "imaging",
    "conservative"
@@ -5541,11 +4146,6 @@
    "visit_notes",
    "diagnosis"
   ],
-  "withMemory": [
-   "conservative",
-   "diagnosis",
-   "visit_notes"
-  ],
   "alone": [
    "diagnosis",
    "conservative",
@@ -5557,11 +4157,6 @@
   "rare": false,
   "ms": 3128,
   "read": [
-   "plan",
-   "dose",
-   "diagnosis"
-  ],
-  "withMemory": [
    "plan",
    "dose",
    "diagnosis"
@@ -5581,11 +4176,6 @@
    "imaging",
    "severity"
   ],
-  "withMemory": [
-   "conservative",
-   "severity",
-   "imaging"
-  ],
   "alone": [
    "conservative",
    "imaging",
@@ -5597,11 +4187,6 @@
   "rare": true,
   "ms": 2569,
   "read": [
-   "tried_failed",
-   "alternatives",
-   "function"
-  ],
-  "withMemory": [
    "tried_failed",
    "alternatives",
    "function"
@@ -5619,11 +4204,6 @@
   "read": [
    "tried_failed"
   ],
-  "withMemory": [
-   "tried_failed",
-   "visit_notes",
-   "severity"
-  ],
   "alone": [
    "conservative",
    "benefit",
@@ -5638,11 +4218,6 @@
    "tried_failed",
    "specialist",
    "plan"
-  ],
-  "withMemory": [
-   "tried_failed",
-   "plan",
-   "conservative"
   ],
   "alone": [
    "diagnosis",
@@ -5659,11 +4234,6 @@
    "alternatives",
    "diagnosis"
   ],
-  "withMemory": [
-   "conservative",
-   "diagnosis",
-   "alternatives"
-  ],
   "alone": [
    "conservative",
    "benefit",
@@ -5675,11 +4245,6 @@
   "rare": false,
   "ms": 2370,
   "read": [
-   "tried_failed",
-   "cannot_take",
-   "alternatives"
-  ],
-  "withMemory": [
    "tried_failed",
    "cannot_take",
    "alternatives"
@@ -5699,11 +4264,6 @@
    "conservative",
    "diagnosis"
   ],
-  "withMemory": [
-   "alternatives",
-   "conservative",
-   "diagnosis"
-  ],
   "alone": [
    "diagnosis",
    "lab",
@@ -5717,11 +4277,6 @@
   "read": [
    "imaging",
    "conservative",
-   "severity"
-  ],
-  "withMemory": [
-   "conservative",
-   "imaging",
    "severity"
   ],
   "alone": [
@@ -5738,11 +4293,6 @@
    "plan",
    "specialist"
   ],
-  "withMemory": [
-   "plan",
-   "specialist",
-   "benefit"
-  ],
   "alone": [
    "lower_level",
    "plan",
@@ -5757,11 +4307,6 @@
    "conservative",
    "function"
   ],
-  "withMemory": [
-   "conservative",
-   "function",
-   "tried_failed"
-  ],
   "alone": [
    "conservative",
    "function",
@@ -5775,11 +4320,6 @@
   "read": [
    "conservative",
    "benefit"
-  ],
-  "withMemory": [
-   "conservative",
-   "benefit",
-   "tried_failed"
   ],
   "alone": [
    "tried_failed",
@@ -5796,11 +4336,6 @@
    "severity",
    "alternatives"
   ],
-  "withMemory": [
-   "tried_failed",
-   "alternatives",
-   "severity"
-  ],
   "alone": [
    "tried_failed",
    "cannot_take",
@@ -5812,11 +4347,6 @@
   "rare": false,
   "ms": 3719,
   "read": [
-   "plan",
-   "diagnosis",
-   "function"
-  ],
-  "withMemory": [
    "plan",
    "diagnosis",
    "function"
@@ -5836,11 +4366,6 @@
    "dose",
    "diagnosis"
   ],
-  "withMemory": [
-   "plan",
-   "dose",
-   "diagnosis"
-  ],
   "alone": [
    "benefit",
    "specialist",
@@ -5852,11 +4377,6 @@
   "rare": false,
   "ms": 4557,
   "read": [
-   "function",
-   "severity",
-   "plan"
-  ],
-  "withMemory": [
    "function",
    "severity",
    "plan"
@@ -5875,11 +4395,6 @@
    "conservative",
    "comorbidity"
   ],
-  "withMemory": [
-   "alternatives",
-   "conservative",
-   "diagnosis"
-  ],
   "alone": [
    "conservative",
    "baseline",
@@ -5891,11 +4406,6 @@
   "rare": true,
   "ms": 4552,
   "read": [
-   "tried_failed",
-   "alternatives",
-   "lab"
-  ],
-  "withMemory": [
    "tried_failed",
    "alternatives",
    "lab"
@@ -5915,11 +4425,6 @@
    "dose",
    "diagnosis"
   ],
-  "withMemory": [
-   "plan",
-   "dose",
-   "diagnosis"
-  ],
   "alone": [
    "benefit",
    "plan",
@@ -5931,11 +4436,6 @@
   "rare": false,
   "ms": 5537,
   "read": [
-   "alternatives",
-   "conservative",
-   "comorbidity"
-  ],
-  "withMemory": [
    "alternatives",
    "conservative",
    "comorbidity"

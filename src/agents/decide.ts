@@ -1,15 +1,14 @@
 /**
- * The last word belongs to plain code. It sets the Examiner's reading beside the count, puts first what the plan's own
- * letter asks for, and counts in the archive how many reviewers named the thing before anyone repeats it.
+ * The last word belongs to plain code. It sets two readings beside the count, puts first what the plan's own letter asks
+ * for, and counts in the archive how many reviewers named the thing before anyone repeats it.
  */
 import { EVIDENCE, type EvidenceKind } from '../core/evidence.ts';
-import { combine } from '../core/gap.ts';
-import { type Examination, examine } from './examine.ts';
+import { type Suggestion, settle } from '../core/gap.ts';
+import { type Choice, type Examination, examine } from './examine.ts';
 
-export interface Count {
-  kind: EvidenceKind;
-  share: number;
-  lostWithout: number;
+export interface Count extends Suggestion {
+  /** The share, fitted to this patient (`weigh.ts`). */
+  score: number;
 }
 
 export interface Decided {
@@ -28,7 +27,7 @@ export interface Decided {
 }
 
 export interface Decision extends Examination {
-  /** Every kind the file lacks, by how often it was missing in lost appeals. */
+  /** Every kind the file lacks, by how likely this patient is to need it. */
   counts: readonly Count[];
   /** Counts the reviewers of lost appeals who named this very thing. */
   naming: (kind: EvidenceKind, term: string) => Promise<number>;
@@ -71,17 +70,18 @@ async function mostNamed(term: string, condition: string, naming: (name: string)
 const withoutStop = (text: string): string => text.replace(/[.;\s]+$/, '');
 
 export async function decide({ counts, naming, ...asked }: Decision): Promise<Decided> {
-  const choices = await examine(asked);
+  // The same model answers twice, once without the card, so that a card that misleads can be outvoted.
+  const [choices, second] = await Promise.all([
+    examine(asked),
+    asked.card ? examine({ ...asked, card: '' }).catch(() => []) : [],
+  ]);
   const shown = new Set(asked.facts.map((fact) => fact.kind));
-  // What the plan's own letter names comes first. The rest is the Examiner's reading set beside the count.
+  // What the plan's own letter names comes first.
   const letter = (asked.asks ?? []).map((item) => item.kind).filter((kind) => !shown.has(kind));
-  const possible = counts.filter((row) => row.lostWithout > 0);
-  const ranked = combine(
-    possible.length > 0 ? possible : counts,
-    choices.map((choice) => choice.kind),
-  );
+  const kindsOf = (found: Choice[]) => found.map((item) => item.kind);
+  const ranked = settle(counts, { card: kindsOf(choices), alone: kindsOf(second) }).map((row) => row.kind);
   const [kind, ...next] = [...new Set([...letter, ...ranked])];
-  const choice = choices.find((item) => item.kind === kind && item.document !== '');
+  const choice = [...choices, ...second].find((item) => item.kind === kind && item.document !== '');
   const { term, named } = await mostNamed(choice?.term ?? '', asked.condition, (name) => naming(kind, name));
   return {
     kind,

@@ -34,10 +34,21 @@ steps, from the whole archive to similar treatments, then to this one:
 $$share = \frac{lost\ without\ it + 30 \times share\ one\ level\ above}{lost + 30}$$
 
 The 30 was chosen on appeals lost from 2021 to 2023. The formula exists twice, in SQL ([`ledger.ts`](../src/db/ledger.ts)) for the agents and in TypeScript ([`gap.ts`](../src/core/gap.ts)) for the
-browser. [`agree.ts`](../pipeline/agree.ts) asks both the same 960 questions on 160 treatments, 320 rankings and 640 counts of a name, and CI fails on a single different answer.
+browser. [`agree.ts`](../pipeline/agree.ts) asks both the same 1,120 questions on 160 treatments: 320 rankings, 640 counts of a name and 160 fits to a patient. CI fails on a single different answer.
 
-The Examiner, a language model, reads the card and the file and gives its own three kinds, each with the exact document. [`combine`](../src/core/gap.ts) sets that reading beside the count: the Examiner's first answer
-stands unless reviewers missed another kind much more often. Its weights were chosen on 2021 to 2023 too.
+**Fitted to the patient.** Two people refused the same treatment rarely lack the same page. [`weigh.ts`](../src/core/weigh.ts) moves each share up or down with what is known before the appeal: the treatment, what the file already
+shows, and the words of the request. Botox refused for migraine most often lacks proof of the medicines tried before. Botox refused for spasticity
+most often lacks proof of simpler care, such as therapy.
+
+$$score = \ln(share) + treatment + \sum_{shown} weight + \frac{1}{\sqrt{n}} \sum_{n\ words} weight$$
+
+[`train.ts`](../src/core/train.ts) learns the weights from lost appeals since 2004, each seen beside the archive of the years before it, as it would have been that day. The appeals since 2021 also teach which gaps a document can
+close. The result is a table of 2,102 words and 684 treatments and families, in whole hundredths. YugabyteDB holds it next to the decisions, and [`FIT`](../src/db/ledger.ts) adds it up in one statement.
+
+**Two readings.** The Examiner, a language model, reads the card and the file and gives its own three kinds, each with the exact document. The same model also answers without the card. [`settle`](../src/core/gap.ts) adds both
+readings to the score, the one with the card louder, and the first answer has to be something a reviewer of this very treatment has missed before.
+
+The strength of every part was chosen on appeals from 2021 to 2023, with an archive that stops in 2020.
 
 ## Naming the missing document
 
@@ -50,28 +61,30 @@ back. [`past.ts`](../pipeline/past.ts) runs this, and [`data/eval/meko.json`](..
 
 | | Right first | In the first three |
 |---|---|---|
-| **deepseek-v4.1-flash with the memory** | **42.7%** | **63.3%** |
-| The same model alone | 36.3% | 53.7% |
-| Counting the archive, no model | 42.3% | 63.3% |
+| **The agents with the memory** | **45.7%** | **68.3%** |
+| The same model alone, deepseek-v4.1-flash | 36.3% | 53.7% |
+| The count fitted to the patient, no model | 45.7% | 68.3% |
+| The count, no model | 42.3% | 63.3% |
 | Always the three most common gaps | 19.3% | 54.0% |
 
-With the memory, the same model is right within three answers on 62 appeals where it is wrong alone, and wrong on 33 where it is right alone (McNemar's exact test, p = 0.004). The right card came back for 270 of the 300 questions:
+That is 205 appeals of 300 against 161 for the model alone. The agents are right within three answers on 62 appeals where the model alone is wrong, and wrong on 18 where it is right (McNemar's exact test, p < 0.0001). The archive
+finds the kind of document; the model names the page itself, such as ezetimibe for Ruth, and says why. The right card came back for 270 of the 300 questions:
 130 of the 141 about a treatment with its own card, and 140 of the 159 about a rare one that shares a card with its family.
 
-The model answers in about 150 words. qwen4-max, a much larger model, reasoned at length on 199 of the same appeals without the memory and reached 43.7% and 66.8%; on those, the small one with the memory reaches 46.2% and
-66.8%.
+The model answers in about 150 words. qwen4-max, a much larger model, reasoned at length on 199 of the same appeals without the memory and reached 43.7% and 66.8%; on those, the small one with the memory reaches 49.2% and
+70.4%.
 
-**The learning curve.** The same 300 appeals, counted with the archive cut at earlier years:
+**The learning curve.** The same 300 appeals, ranked by the archive alone, with its counts and its weights cut at earlier years:
 
 | Archive up to | Decisions | Right first | In the first three |
 |---|---|---|---|
-| 2003 | 1,461 | 17.0% | 42.7% |
-| 2007 | 5,630 | 25.7% | 46.3% |
-| 2011 | 11,471 | 25.7% | 54.3% |
-| 2015 | 17,383 | 34.0% | 56.3% |
-| 2019 | 28,406 | 39.0% | 61.7% |
-| 2021 | 32,736 | 40.3% | 64.3% |
-| 2023 | 36,758 | 42.3% | 63.3% |
+| 2003 | 1,461 | 15.3% | 45.3% |
+| 2007 | 5,630 | 20.7% | 47.3% |
+| 2011 | 11,471 | 28.7% | 62.0% |
+| 2015 | 17,383 | 32.7% | 65.0% |
+| 2019 | 28,406 | 37.0% | 65.7% |
+| 2021 | 32,736 | 40.7% | 70.3% |
+| 2023 | 36,758 | 45.7% | 68.3% |
 
 ## A second reader
 
@@ -83,8 +96,8 @@ file did not show ([`second-reader.json`](../data/eval/second-reader.json)).
 | Decisions where both readers name at least one kind in common | 148 of 200 |
 | Kinds of ours that the second reader names too | 186 of 267 |
 | Same answer to "could a document have answered?" | 144 of 186 |
-| Counting, in the first three, scored on our labels | 62.0% |
-| Counting, in the first three, scored on the second reader's | 64.3% |
+| The archive, in the first three, scored on our labels | 67.2% |
+| The archive, in the first three, scored on the second reader's | 68.1% |
 
 The two disagree most often on which of two close kinds a remark belongs to, and the score doesn't depend on whose labels are used.
 
@@ -123,4 +136,4 @@ fewer searches with the lessons and four needed more, which makes 13 fewer in al
 On one YugabyteDB 2025.2 node in Docker on a desktop PC (Ryzen 5 7600), ranking what is missing for a treatment over 42,749 decisions and 193,685 findings takes a median of 123 ms, and 427 ms at most, with
 four questions at a time. Loading the whole archive takes about 16 seconds. CI asks the same questions on GitHub's smaller shared machines, where the median is around 430 ms.
 
-The public site counts on YugabyteDB AMP, Yugabyte's serverless Postgres, with 1 vCPU. Asked the 960 questions of `agree.ts`, it gave the same 960 answers.
+The public site counts on YugabyteDB AMP, Yugabyte's serverless Postgres, with 1 vCPU. Asked the 1,120 questions of `agree.ts`, it gave the same 1,120 answers.

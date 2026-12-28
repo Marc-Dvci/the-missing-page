@@ -1,8 +1,10 @@
 /** Asks YugabyteDB and the browser's counting the same questions about every treatment. One difference fails the run. */
+import { readFileSync } from 'node:fs';
 import { buildArchive } from '../src/core/archive.ts';
 import { groupByTopic, namedIn, summarise } from '../src/core/card.ts';
 import type { EvidenceKind } from '../src/core/evidence.ts';
 import { missingPages } from '../src/core/gap.ts';
+import { adjustments, type Weights } from '../src/core/weigh.ts';
 import { Ledger } from '../src/db/ledger.ts';
 import { loadDecisions } from './build.ts';
 import { openDatabase } from './database.ts';
@@ -44,9 +46,22 @@ for (const id of treatments) {
   names += counted.length;
   if (counted.some((times, index) => times !== namedIn(summary, most.kind, NAMES[index]))) different.push(id);
 }
+// What the learned weights add, for the words of real requests.
+const weights = JSON.parse(readFileSync('web/public/data/weights.json', 'utf8')) as Weights;
+let fits = 0;
+for (const id of treatments) {
+  const [found] = grouped.get(id) ?? [];
+  if (!found) continue;
+  const { treatment, condition } = found;
+  const patient = { topic: id, treatment, condition, shown: FILES[fits % 2] };
+  const { added } = await ledger.fit(patient);
+  fits += 1;
+  if ([...adjustments(weights, patient)].some(([kind, value]) => Math.abs((added.get(kind) ?? 0) - value) > 1e-9))
+    different.push(id);
+}
 await close();
 times.sort((a, b) => a - b);
 console.log(
-  `${asked} rankings and ${names} counts of a name on ${treatments.length} treatments, ${different.length} different answers, median ${times[times.length >> 1]} ms, slowest ${times.at(-1)} ms`,
+  `${asked} rankings, ${names} counts of a name and ${fits} fits to a patient on ${treatments.length} treatments, ${different.length} different answers, median ${times[times.length >> 1]} ms, slowest ${times.at(-1)} ms`,
 );
 if (different.length > 0) throw new Error(`different answers for ${different.join(', ')}`);

@@ -5,6 +5,7 @@ import type { Archive } from '../src/core/archive.ts';
 import type { TopicSummary } from '../src/core/card.ts';
 import { type PackedArchive, type PackedIndex, unpackArchive, unpackIndex } from '../src/core/store.ts';
 import type { TopicIndex } from '../src/core/topics.ts';
+import type { Weights } from '../src/core/weigh.ts';
 import { Ledger } from '../src/db/ledger.ts';
 import { connecting } from '../src/db/open.ts';
 import { Budget, Meko } from '../src/meko/client.ts';
@@ -67,6 +68,7 @@ function open(env: Env): Hono {
       archive ??= file<PackedArchive>('archive.json').then(unpackArchive);
       return archive;
     },
+    weights: () => file<Weights>('weights.json'),
     topic: (id) => file<TopicSummary>(`topics/${id}.json`),
     ...(database ? { database: connecting(database) } : {}),
     ...(env.MODEL_API_KEY ? { models: modelsFrom({ ...env }) } : {}),

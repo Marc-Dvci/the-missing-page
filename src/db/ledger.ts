@@ -4,6 +4,7 @@
  */
 import { type EvidenceKind, isEvidenceKind, MEDICINE_KINDS } from '../core/evidence.ts';
 import { PRIOR, type Suggestion } from '../core/gap.ts';
+import { type Patient, wordsIn } from '../core/weigh.ts';
 
 export type Row = Record<string, unknown>;
 export type Query = (text: string, values: unknown[]) => Promise<Row[]>;
@@ -18,9 +19,7 @@ export interface Statement {
 }
 
 export interface Ranked extends Suggestion {
-  /** Lost appeals for this treatment where the reviewer said the file did not show it. */
-  lostWithout: number;
-  /** Of those, the ones where the step had never been taken. */
+  /** Of the lost appeals without it, the ones where the step had never been taken. */
   never: number;
 }
 
@@ -68,6 +67,18 @@ SELECT kind,
             ELSE (named.here + $3::float8 * nearby.share) / (lost.here + $3::float8) END AS share
 FROM named JOIN nearby USING (kind) CROSS JOIN lost CROSS JOIN asked
 ORDER BY share DESC, kind`;
+
+/** What the learned weights add for this patient: the treatment, each thing the file shows, and the words of the request. */
+export const FIT = `
+WITH heard AS (
+  SELECT sqrt(greatest(count(DISTINCT feature), 1)) AS voices FROM weight WHERE feature = ANY ($2::text[])
+)
+SELECT kind,
+       (coalesce(sum(hundredths) FILTER (WHERE feature = ANY ($1::text[])), 0)
+        + coalesce(sum(hundredths) FILTER (WHERE feature = ANY ($2::text[])), 0) / voices)::float8 / 100 AS added
+FROM weight CROSS JOIN heard
+WHERE feature = ANY ($1::text[]) OR feature = ANY ($2::text[])
+GROUP BY kind, voices`;
 
 /**
  * Lost files with the same hole, where a document could have helped, or won files that had the page. When the missing
@@ -135,6 +146,18 @@ export class Ledger {
         : [],
     );
     return { ranked, lost: Number(rows[0]?.lost ?? 0), statement };
+  }
+
+  /** What to add to each kind's score for this patient. Empty when nothing was learned about the request. */
+  async fit({ topic, treatment, condition, shown }: Patient): Promise<{
+    added: Map<string, number>;
+    statement: Statement;
+  }> {
+    const { rows, statement } = await this.ask('fit the count to this patient', FIT, [
+      [`treatment ${topic}`, ...[...new Set(shown)].map((kind) => `shows ${kind}`)],
+      wordsIn(treatment, condition).map((word) => `word ${word}`),
+    ]);
+    return { added: new Map(rows.map((row) => [String(row.kind), Number(row.added)])), statement };
   }
 
   /** Real decisions close to this file: `lost` ones with the same hole, or `won` ones that had the page. */

@@ -30,7 +30,7 @@ beats a patient's memory in December.
 | **Challenge** | ContextCon: Remember Everything, theme 6, medical record management |
 | **Built with** | [Meko](https://mekodata.ai) for memory, knowledge, artifacts, traces and self-learning; [YugabyteDB](https://www.yugabyte.com) for the archive; TypeScript on Node 24 |
 | **Measured on** | 300 appeals lost since 2024 that a document could have answered, with a memory that stops at the end of 2023 |
-| **Result** | the kind of document the reviewer missed is among the first three answers in 190 of them with the memory, and in 161 with the same model alone (p = 0.004) |
+| **Result** | the kind of document the reviewer missed is among the first three answers in 205 of them with the memory, and in 161 with the same model alone (p < 0.0001) |
 
 ## For judges
 
@@ -38,7 +38,7 @@ beats a patient's memory in December.
 |---|---|
 | Use of Meko | [How it uses Meko](#how-it-uses-meko): agents hand each other nothing except through Meko. [`recall`](src/agents/learn.ts#L67-L99) is the self-learning loop, [`Access`](src/meko/client.ts#L240-L298) the datapacks each agent may open. The calls, step by step, in [docs/MEKO.md](docs/MEKO.md) |
 | Impact and usefulness | Your own denial, live: paste it, photograph it or open the PDF, and get the document to ask for |
-| Technical execution | [`decide`](src/agents/decide.ts#L73-L95) (code has the last word), [`RANK`](src/db/ledger.ts#L39-L70) (SQL on YugabyteDB), [`checkSentence`](src/core/letter.ts#L87-L115) (the check on every sentence), [tests](#tests), [CI](.github/workflows/tests.yml) |
+| Technical execution | [`decide`](src/agents/decide.ts#L72-L95) (code has the last word), [`RANK`](src/db/ledger.ts#L38-L69) and [`FIT`](src/db/ledger.ts#L72-L81) (SQL on YugabyteDB), [`learnWeights`](src/core/train.ts#L94-L197) (what past appeals teach), [`checkSentence`](src/core/letter.ts#L87-L115) (the check on every sentence), [tests](#tests), [CI](.github/workflows/tests.yml) |
 | Innovation | Patients who never meet teach each other's agents, confirm each other's lessons, and nothing about them travels: [`readLessons`](src/agents/lessons.ts#L24-L36), [`findLeaks`](src/core/lesson.ts#L44-L64) |
 | Presentation | This page, [docs/EVALUATION.md](docs/EVALUATION.md), and a decision trace behind every step on the site |
 
@@ -73,8 +73,8 @@ letters are one click away, and so are Ruth's and Daniel's files.
 1. **Reader** goes through each page. A fact is kept only when the page contains the quoted words, and it is saved in Meko as a private memory of this patient. So is anything the denial letter itself asks for.
 2. **Librarian** asks the shared memory how appeals for this treatment were decided, in the words of the letter. The memory holds one card per treatment, a page that sums up its decisions with the reviewers' own
    words. If the card doesn't come back, the Librarian writes it from the archive and has Meko replay the same search.
-3. **Examiner** reads the facts and the card back from Meko and names the documents this file lacks. Plain code has the last word: it puts the plan's own request first, sets the Examiner's reading beside a count of
-   the lost appeals, and counts in SQL how many reviewers named the same thing.
+3. **Examiner** reads the facts and the card back from Meko and names the documents this file lacks. Plain code has the last word. It puts the plan's own request first. Then it counts in SQL what the lost
+   files for this treatment lacked, fits that count to this patient with weights learned from past appeals, and gives the Examiner's reading a say in the order.
 4. **Clinic** receives one request and the lessons of earlier patients, and knows nothing else about the case. It searches its own chart until it sees a page that proves the point, and sends that page.
 5. **Writer** reads the pages back and drafts the letter. Each sentence has to quote its source. Plain code refuses it when the quote or a number isn't there, or when it presents another patient's appeal as this
    patient's own. A second reader, who sees only the sentence and its source, then refuses what the source doesn't say.
@@ -104,14 +104,15 @@ The test takes appeals that were lost although a document could have answered th
 
 | 300 appeals lost since 2024 | Right first | In the first three |
 |---|---|---|
-| **deepseek-v4.1-flash with the shared memory** | **42.7%** | **63.3%** |
-| The same model alone | 36.3% | 53.7% |
+| **The agents with the shared memory** | **45.7%** | **68.3%** |
+| The same model alone, deepseek-v4.1-flash | 36.3% | 53.7% |
 | Counting the archive, no model | 42.3% | 63.3% |
 | Always the three most common gaps | 19.3% | 54.0% |
 
-The count and the Examiner do different jobs. The count ranks 21 kinds of evidence and never changes its mind; the Examiner says which medicine, which test, and why it matters for this patient.
+The archive and the Examiner do different jobs. The archive knows that a refused MRI most often lacks the simpler care tried first, and that Botox refused for migraine lacks the earlier medicines, while Botox
+refused for stiff muscles lacks the therapy. The Examiner says which medicine, which test, and why it matters for this patient.
 
-It improves as it reads. With only the decisions up to 2003, counting puts the right kind of document among the first three in 43% of the appeals, and with everything up to 2023, in 63%. A second reader from another model
+It improves as it reads. With only the decisions up to 2003, the archive puts the right kind of document among the first three in 45% of the appeals, and with everything up to 2023, in 68%. A second reader from another model
 family labelled 200 decisions without seeing ours; scored against that reader's answers, the figures hold.
 
 `npm run evaluate` gives these numbers again without a key. The method, the learning round and what lessons change are in [docs/EVALUATION.md](docs/EVALUATION.md).
@@ -150,8 +151,8 @@ node --env-file=.env pipeline/run.ts daniel       # starts with Ruth's lesson
 
 ## Tests
 
-`npm test` runs 266 tests in a few seconds, with no key and no network. They cover 99% of the lines and 86% of the branches. Meko is replaced by a small working memory, so the agents still have to hand over through it. The SQL runs on real Postgres inside the
-tests, and again on YugabyteDB in CI, where 960 questions on 160 treatments have to get the same answer as the browser's own counting. `npm run e2e` drives every screen in a real browser at five window sizes,
+`npm test` runs 284 tests in a few seconds, with no key and no network. They cover 99% of the lines and 86% of the branches. Meko is replaced by a small working memory, so the agents still have to hand over through it. The SQL runs on real Postgres inside the
+tests, and again on YugabyteDB in CI, where 1,120 questions on 160 treatments have to get the same answer as the browser's own counting. `npm run e2e` drives every screen in a real browser at five window sizes,
 with the axe accessibility rules.
 
 | What the page says | Code | Test |
@@ -168,7 +169,7 @@ with the axe accessibility rules.
 
 | Folder | What is in it |
 |---|---|
-| `src/core` | The counting, the cards, the letter check and the privacy rule. No network |
+| `src/core` | The counting, the learned weights, the cards, the letter check and the privacy rule. No network |
 | `src/db` | The archive in SQL |
 | `src/meko` | The Meko client, the access lists and the budget |
 | `src/agents` | The six agents, the learning loop and the traces |

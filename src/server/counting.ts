@@ -8,6 +8,7 @@ import type { Archive } from '../core/archive.ts';
 import { namedIn, type TopicSummary } from '../core/card.ts';
 import type { EvidenceKind } from '../core/evidence.ts';
 import { missingPages } from '../core/gap.ts';
+import { adjustments, type Patient, type Weights, weigh } from '../core/weigh.ts';
 import { Ledger, type Statement } from '../db/ledger.ts';
 import type { Database } from '../db/open.ts';
 
@@ -23,8 +24,9 @@ export interface Counting {
 
 export async function countingFor(
   summary: TopicSummary,
-  shown: ReadonlySet<EvidenceKind>,
+  patient: Patient,
   archive: () => Promise<Archive>,
+  weights: () => Promise<Weights>,
   database: Database | null,
 ): Promise<Counting> {
   const statements: Asked[] = [];
@@ -42,16 +44,14 @@ export async function countingFor(
       return null;
     }
   };
-  const ranked = (await sql((it) => it.rank(summary.id, shown)))?.ranked ?? [];
-  const lostWithout = (kind: EvidenceKind) => summary.kinds.find((item) => item.kind === kind)?.lostWithout ?? 0;
+  const ranked = (await sql((it) => it.rank(summary.id, patient.shown)))?.ranked ?? [];
+  const fitted = ranked.length > 0 ? await sql((it) => it.fit(patient)) : null;
+  const counts =
+    ranked.length > 0
+      ? ranked
+      : missingPages(await archive(), summary.id, patient.shown).filter((row) => row.share > 0);
   return {
-    counts:
-      ranked.length > 0
-        ? ranked
-        : missingPages(await archive(), summary.id, shown).map((row) => ({
-            ...row,
-            lostWithout: lostWithout(row.kind),
-          })),
+    counts: weigh(counts, fitted?.added ?? adjustments(await weights(), patient)),
     naming: async (kind, term) =>
       (await sql((it) => it.naming(summary.id, kind, term)))?.times ?? namedIn(summary, kind, term),
     asked: () => statements,

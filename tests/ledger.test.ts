@@ -2,6 +2,9 @@
 import { describe, expect, it } from 'vitest';
 import type { EvidenceKind } from '../src/core/evidence.ts';
 import { missingPages } from '../src/core/gap.ts';
+import { learnWeights, rowsUntil } from '../src/core/train.ts';
+import { adjustments, type Patient } from '../src/core/weigh.ts';
+import { loadWeights } from '../src/db/load.ts';
 import { decision, ledgerOf, many } from './helpers.ts';
 
 const decisions = [
@@ -43,6 +46,32 @@ describe('rank', () => {
     const { ranked } = await ledger.rank('mri', ['conservative']);
     expect(ranked.map((item) => item.kind)).not.toContain('conservative');
     expect(ranked.map((item) => item.kind)).not.toContain('guideline');
+  });
+});
+
+describe('fit', () => {
+  const weights = learnWeights(rowsUntil(decisions, 2026), archive);
+  const patients: Patient[] = topics.flatMap((topic) => [
+    { topic, treatment: 'evolocumab [Repatha]', condition: 'high cholesterol', shown: [] },
+    { topic, treatment: 'mri', condition: 'a word nobody wrote', shown: ['diagnosis', 'lab'] },
+    { topic: 'moon-dust', treatment: '', condition: '', shown: [] },
+  ]);
+
+  it('adds the same to every kind as the browser, for any patient', async () => {
+    await loadWeights(query, weights);
+    for (const patient of patients) {
+      const { added } = await ledger.fit(patient);
+      for (const [kind, value] of adjustments(weights, patient)) expect(added.get(kind) ?? 0).toBeCloseTo(value, 9);
+    }
+  });
+
+  it('replaces what was learned before', async () => {
+    const count = async () => Number((await query('SELECT count(*) FROM weight', []))[0].count);
+    const before = await count();
+    await loadWeights(query, weights);
+    expect(await count()).toBe(before);
+    await loadWeights(query, { ...weights, words: {}, shows: {}, topics: {} });
+    expect(await count()).toBe(0);
   });
 });
 

@@ -15,8 +15,7 @@ export interface Answer {
   ms: number;
   /** Whether the treatment is too rare for a card of its own and shares one with its family. */
   rare: boolean;
-  /** The Examiner's reading of the card, and that reading set beside the count, as in the product. */
+  /** The Examiner's reading of the card, and what the same model says without any memory. */
   read: EvidenceKind[];
-  withMemory: EvidenceKind[];
   alone: EvidenceKind[];
 }

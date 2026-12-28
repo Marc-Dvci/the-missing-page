@@ -7,6 +7,7 @@ import { cardName, memoryQuestion, type TopicSummary } from '../core/card.ts';
 import { EVIDENCE, type EvidenceKind } from '../core/evidence.ts';
 import type { CheckedSentence, Source } from '../core/letter.ts';
 import { topicOf } from '../core/topics.ts';
+import { weigh } from '../core/weigh.ts';
 import type { Ledger, Ranked } from '../db/ledger.ts';
 import { chatJson } from '../llm/client.ts';
 import type { Meko, PackName } from '../meko/client.ts';
@@ -156,6 +157,7 @@ export async function runCase(file: CaseFile, options: RunOptions): Promise<Case
     asks = readAsks(memories);
     const shown = new Set(facts.map((fact) => fact.kind));
     const counted = await tools.count(ledger.rank(topicId, shown));
+    const fitted = await tools.count(ledger.fit({ topic: topicId, treatment, condition, shown }));
     before = counted.ranked;
     lost = counted.lost;
     const choice = await decide({
@@ -165,7 +167,7 @@ export async function runCase(file: CaseFile, options: RunOptions): Promise<Case
       asks,
       card: known.card,
       model,
-      counts: before,
+      counts: weigh(before, fitted.added),
       naming: async (kind, term) => (await tools.count(ledger.naming(topicId, kind, term))).times,
     });
     const { kind, term } = choice;
@@ -188,7 +190,8 @@ export async function runCase(file: CaseFile, options: RunOptions): Promise<Case
       plan: [
         'read the facts of this file and the card',
         'choose the document that fits this patient',
-        'count in SQL how many reviewers asked for it',
+        'fit the count to this patient, in SQL',
+        'count how many reviewers asked for it',
         'find the decisions most like this one',
       ],
       sources: [cardName(summary), ...[...gap.lostLikeThis, ...gap.wonLikeThis].map((item) => item.id)],

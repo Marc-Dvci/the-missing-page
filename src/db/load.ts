@@ -1,6 +1,7 @@
 /** Writes the archive into Postgres, in batches. */
 import { type Archive, topicOfDecision } from '../core/archive.ts';
 import type { Decision } from '../core/evidence.ts';
+import { features, type Weights } from '../core/weigh.ts';
 import type { Query } from './ledger.ts';
 
 const BATCH = 2000;
@@ -15,6 +16,23 @@ async function insert(query: Query, table: string, columns: [name: string, type:
       columns.map((_, index) => batch.map((row) => row[index])),
     );
   }
+}
+
+/** Writes what was learned from the archive, in place of what was learned before. */
+export async function loadWeights(query: Query, weights: Weights): Promise<void> {
+  await query('DELETE FROM weight', []);
+  await insert(
+    query,
+    'weight',
+    [
+      ['feature', 'text'],
+      ['kind', 'text'],
+      ['hundredths', 'int'],
+    ],
+    features(weights).flatMap(([feature, row]) =>
+      row.flatMap((value, index) => (value === 0 ? [] : [[feature, weights.kinds[index], value]])),
+    ),
+  );
 }
 
 export async function loadArchive(query: Query, archive: Archive, decisions: readonly Decision[]): Promise<void> {

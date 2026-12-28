@@ -19,6 +19,7 @@ import { cardName, closest, memoryQuestion, type TopicSummary, writeCard } from 
 import { type EvidenceKind, isEvidenceKind } from '../core/evidence.ts';
 import type { CheckedSentence, Source } from '../core/letter.ts';
 import { findTopic, type TopicIndex } from '../core/topics.ts';
+import type { Weights } from '../core/weigh.ts';
 import type { Database } from '../db/open.ts';
 import type { ModelConfig } from '../llm/client.ts';
 import { Access, type Meko, type Meter } from '../meko/client.ts';
@@ -81,6 +82,8 @@ export interface ServerOptions {
   /** Absent when no key is set. */
   models?: Models;
   meko?: { client: Meko; decisions: string; secret: string };
+  /** What was learned from the archive, for a server without a database. */
+  weights: () => Promise<Weights>;
   /** The archive in YugabyteDB, opened for one live run. Without it the counts come from the archive file. */
   database?: () => Promise<Database>;
   today?: () => string;
@@ -149,7 +152,7 @@ const list = (value: unknown): Record<string, unknown>[] =>
   Array.isArray(value) ? value.slice(0, 40).map(object) : [];
 
 export function createApp(options: ServerOptions): Hono {
-  const { index, archive, topic, counter, models, meko, database } = options;
+  const { index, archive, weights, topic, counter, models, meko, database } = options;
   const today = options.today ?? (() => new Date().toISOString().slice(0, 10));
   const app = new Hono();
 
@@ -305,7 +308,13 @@ export function createApp(options: ServerOptions): Hono {
         await say({ step: 'examiner' });
         const started = Date.now();
         const shown = new Set(facts.map((fact) => fact.kind));
-        const { counts, naming, asked } = await countingFor(summary, shown, archive, opened);
+        const { counts, naming, asked } = await countingFor(
+          summary,
+          { topic: known.id, treatment, condition, shown },
+          archive,
+          weights,
+          opened,
+        );
         const decided = await decide({
           request: treatment,
           condition,

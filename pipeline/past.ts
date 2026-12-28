@@ -13,7 +13,6 @@ import { fromCard } from '../src/agents/learn.ts';
 import { AgentTools } from '../src/agents/recorder.ts';
 import { cardName, groupByTopic, memoryQuestion, summarise, writeCard } from '../src/core/card.ts';
 import { archiveUntil, type Case, casesFrom } from '../src/core/evaluate.ts';
-import { combine, missingPages } from '../src/core/gap.ts';
 import { topicOf } from '../src/core/topics.ts';
 import { usage } from '../src/llm/client.ts';
 import { Access } from '../src/meko/client.ts';
@@ -82,7 +81,6 @@ if (args.cards) {
         facts: decision.present,
         model: TEST.model,
       };
-      const counts = missingPages(archive, topicIn(test), test.shown);
       const [read, alone] = await Promise.all([examine({ ...asked, card: card || found[0] }), examine(asked)]);
       const kinds = (choices: Choice[]) => choices.map((choice) => choice.kind);
       answers[decision.key] = {
@@ -90,7 +88,6 @@ if (args.cards) {
         rare: family !== '',
         ms,
         read: kinds(read),
-        withMemory: combine(counts, kinds(read)).slice(0, 3),
         alone: kinds(alone),
       };
       writeFileSync(TEST.file, `${JSON.stringify(answers, null, 1)}\n`);

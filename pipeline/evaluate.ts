@@ -5,8 +5,18 @@
  *   npm run evaluate      scores the recorded answers and counts the rest again. No key, no network
  */
 import { readFileSync, writeFileSync } from 'node:fs';
-import { archiveUntil, byCounting, byHabit, type Case, casesFrom, type Score, score } from '../src/core/evaluate.ts';
+import {
+  archiveUntil,
+  byAgents,
+  byCounting,
+  byHabit,
+  type Case,
+  casesFrom,
+  type Score,
+  score,
+} from '../src/core/evaluate.ts';
 import { type EvidenceKind, isEvidenceKind } from '../src/core/evidence.ts';
+import { FIRST, learnWeights, rowsUntil } from '../src/core/train.ts';
 import { loadDecisions } from './build.ts';
 import { type Answer, TEST } from './test.ts';
 
@@ -24,25 +34,34 @@ const decisions = loadDecisions();
 const recorded = open<Record<string, Answer>>(TEST.file);
 const test = casesFrom(decisions, { from: TEST.from, fixable: true }).filter((item) => recorded[item.decision.key]);
 const archive = archiveUntil(decisions, TEST.until);
+const rows = rowsUntil(decisions, TEST.until);
+const weights = learnWeights(rows, archive);
 const key = ({ decision }: Case) => decision.key;
+const agents = byAgents(archive, weights, (item) => ({
+  card: recorded[key(item)].read,
+  alone: recorded[key(item)].alone,
+}));
+const fitting = byAgents(archive, weights);
 
-const withMemory = keep(
-  `${TEST.model} with the memory`,
-  score(test, (item) => recorded[key(item)]?.withMemory ?? []),
-);
+const withMemory = keep(`${TEST.model} with the memory`, score(test, agents));
 const alone = keep(
   `${TEST.model} alone`,
   score(test, (item) => recorded[key(item)]?.alone ?? []),
 );
+const fitted = keep('the count fitted to the patient, no model', score(test, fitting));
 const counting = keep('counting', score(test, byCounting(archive)));
 const habit = keep('always the most common gap', score(test, byHabit(archive)));
+
+/** An appeal is learned from beside the archive of its own time, so the rows don't depend on where the archive stops. */
+const rowsBefore = (year: number) =>
+  year < FIRST ? rowsUntil(decisions, year) : rows.filter((row) => row.year <= year);
 
 const curve = [2003, 2005, 2007, 2009, 2011, 2013, 2015, 2017, 2019, 2021, 2023].map((year) => {
   const past = archiveUntil(decisions, year);
   return {
     year,
     decisions: past.all.won + past.all.lost,
-    ...keep(`counting up to ${year}`, score(test, byCounting(past))),
+    ...keep(`fitted count, archive up to ${year}`, score(test, byAgents(past, learnWeights(rowsBefore(year), past)))),
   };
 });
 
@@ -55,10 +74,7 @@ const larger = {
     'qwen4-max alone',
     score(both, (item) => large[key(item)]),
   ),
-  withMemory: keep(
-    `${TEST.model} with the memory, same appeals`,
-    score(both, (item) => recorded[key(item)].withMemory),
-  ),
+  withMemory: keep(`${TEST.model} with the memory, same appeals`, score(both, agents)),
 };
 
 // A second reader, from another model family, named what was missing in 200 of the appeals without seeing our labels.
@@ -91,8 +107,8 @@ const reader = {
   kindsShared: shared.length,
   judged: judged.length,
   judgedAlike: judged.filter(({ gap, same }) => gap.fix === same?.fix).length,
-  ours: keep('counting, our labels on the second reader’s part', score(others, byCounting(archive))),
-  theirs: keep('counting, the second reader’s labels', score(theirs, byCounting(archive))),
+  ours: keep('fitted count, our labels on the second reader’s part', score(others, fitting)),
+  theirs: keep('fitted count, the second reader’s labels', score(theirs, fitting)),
 };
 
 const all = Object.values(recorded);
@@ -103,6 +119,7 @@ const results = {
   model: TEST.model,
   withMemory,
   alone,
+  fitted,
   counting,
   habit,
   cardFound: all.filter((answer) => answer.found).length,

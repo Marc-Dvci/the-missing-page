@@ -94,7 +94,7 @@ own ticket, so one visitor's yes counts once, however often it is sent.
 ## The live run
 
 On the site, `POST /api/decide` ([`app.ts`](../src/server/app.ts)) runs the Librarian and the Examiner on Meko for a visitor's own denial and sends each step to the page as it happens. The memory is asked about a
-treatment and a condition; nothing else of the visitor's file reaches it. Its counts are the same SQL as in Ruth's case, on YugabyteDB AMP for the public site and
+treatment and a condition; nothing else of the visitor's file reaches it. The Examiner answers with the card and once more without it, so a card that misleads can be outvoted. Its counts are SQL, as in Ruth's case, and fitted to this patient, on YugabyteDB AMP for the public site and
 on whatever `DATABASE_URL` points to elsewhere ([`counting.ts`](../src/server/counting.ts)). The page shows each statement. The run ends with a turn in Meko, which stores how the answer was reached: the card, the calls and the statements, without their values. What the
 visitor's file shows or lacks stays out of it. The page shows the trace number.
 
