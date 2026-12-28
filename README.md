@@ -9,7 +9,7 @@
   <a href="https://codespaces.new/Marc-Dvci/the-missing-page?quickstart=1"><img src="https://img.shields.io/badge/open%20in-Codespaces-24292f?logo=github" alt="Open in GitHub Codespaces"></a>
 </p>
 
-<p align="center"><a href="#see-it-work">See it work</a> · <a href="#how-it-works">How it works</a> · <a href="#how-it-uses-meko">Meko</a> · <a href="#evidence">Evidence</a> · <a href="#run-it">Run it</a></p>
+<p align="center"><a href="https://the-missing-page.chatisthisreal.workers.dev/#/ruth"><b>Open it</b></a> · <a href="#see-it-work">See it work</a> · <a href="#how-it-works">How it works</a> · <a href="#how-it-uses-meko">Meko</a> · <a href="#evidence">Evidence</a> · <a href="#run-it">Run it</a></p>
 
 ![Ruth's file as seven small pages. The seventh is a yellow hole: treatments already tried, and how they failed.](docs/ruth.png)
 
@@ -27,6 +27,7 @@ beats a patient's memory in December.
 
 | | |
 |---|---|
+| **Live** | [the-missing-page.chatisthisreal.workers.dev](https://the-missing-page.chatisthisreal.workers.dev/#/ruth), no login |
 | **Challenge** | ContextCon: Remember Everything, theme 6, medical record management |
 | **Built with** | [Meko](https://mekodata.ai) for memory, knowledge, artifacts, traces and self-learning; [YugabyteDB](https://www.yugabyte.com) for the archive; TypeScript on Node 24 |
 | **Measured on** | 300 appeals lost since 2024 that a document could have answered, with a memory that stops at the end of 2023 |
