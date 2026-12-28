@@ -6,6 +6,7 @@
   <a href="https://github.com/Marc-Dvci/the-missing-page/actions/workflows/tests.yml"><img src="https://github.com/Marc-Dvci/the-missing-page/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-blue" alt="MIT licence"></a>
   <img src="https://img.shields.io/badge/node-24-3c873a" alt="Node 24">
+  <a href="https://codespaces.new/Marc-Dvci/the-missing-page?quickstart=1"><img src="https://img.shields.io/badge/open%20in-Codespaces-24292f?logo=github" alt="Open in GitHub Codespaces"></a>
 </p>
 
 <p align="center"><a href="#see-it-work">See it work</a> · <a href="#how-it-works">How it works</a> · <a href="#how-it-uses-meko">Meko</a> · <a href="#evidence">Evidence</a> · <a href="#run-it">Run it</a></p>
@@ -35,10 +36,10 @@ beats a patient's memory in December.
 
 | Criterion | Where to look |
 |---|---|
-| Use of Meko | [How it uses Meko](#how-it-uses-meko): agents hand each other nothing except through Meko. The calls, step by step, in [docs/MEKO.md](docs/MEKO.md) |
+| Use of Meko | [How it uses Meko](#how-it-uses-meko): agents hand each other nothing except through Meko. [`recall`](src/agents/learn.ts#L67-L99) is the self-learning loop, [`Access`](src/meko/client.ts#L240-L298) the datapacks each agent may open. The calls, step by step, in [docs/MEKO.md](docs/MEKO.md) |
 | Impact and usefulness | Your own denial, live: paste it, photograph it or open the PDF, and get the document to ask for |
-| Technical execution | [`decide.ts`](src/agents/decide.ts) (code has the last word), [`ledger.ts`](src/db/ledger.ts) (SQL on YugabyteDB), [`letter.ts`](src/core/letter.ts) (the check on every sentence), [tests](#tests), [CI](.github/workflows/tests.yml) |
-| Innovation | Patients who never meet teach each other's agents, confirm each other's lessons, and nothing about them travels: [`lessons.ts`](src/agents/lessons.ts), [`lesson.ts`](src/core/lesson.ts) |
+| Technical execution | [`decide`](src/agents/decide.ts#L73-L95) (code has the last word), [`RANK`](src/db/ledger.ts#L39-L70) (SQL on YugabyteDB), [`checkSentence`](src/core/letter.ts#L87-L115) (the check on every sentence), [tests](#tests), [CI](.github/workflows/tests.yml) |
+| Innovation | Patients who never meet teach each other's agents, confirm each other's lessons, and nothing about them travels: [`readLessons`](src/agents/lessons.ts#L24-L36), [`findLeaks`](src/core/lesson.ts#L44-L64) |
 | Presentation | This page, [docs/EVALUATION.md](docs/EVALUATION.md), and a decision trace behind every step on the site |
 
 ## See it work
@@ -92,7 +93,7 @@ letters are one click away, and so are Ruth's and Daniel's files.
 | Conversations and decision traces | One turn per agent step with its plan, its reason, its sources, its tokens and the SQL it ran. The site reads each trace back from Meko and shows it |
 | Artifacts | Every page of the file, stored exactly and read back by its hash when the letter is written, and the finished packet |
 
-Meko finds by meaning. **YugabyteDB** answers what needs an exact count: 42,749 decisions and 193,685 findings, a median of 123 ms per question on one node. The SQL, its values and its
+Meko finds by meaning. **YugabyteDB** answers what needs an exact count: 42,749 decisions and 193,685 findings, a median of 123 ms per question on one node of a desktop PC. The SQL, its values and its
 row count go into the decision trace of the agent that asked. [docs/MEKO.md](docs/MEKO.md) has the details.
 
 ## Evidence
@@ -148,7 +149,7 @@ node --env-file=.env pipeline/run.ts daniel       # starts with Ruth's lesson
 
 ## Tests
 
-`npm test` runs 257 tests in a few seconds, with no key and no network. Meko is replaced by a small working memory, so the agents still have to hand over through it. The SQL runs on real Postgres inside the
+`npm test` runs 263 tests in a few seconds, with no key and no network. They cover 99% of the lines and 86% of the branches. Meko is replaced by a small working memory, so the agents still have to hand over through it. The SQL runs on real Postgres inside the
 tests, and again on YugabyteDB in CI, where 960 questions on 160 treatments have to get the same answer as the browser's own counting. `npm run e2e` drives every screen in a real browser at five window sizes,
 with the axe accessibility rules.
 

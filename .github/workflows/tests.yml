@@ -58,13 +58,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -t the-missing-page .
-      - run: docker run -d --name site -p 127.0.0.1:8080:8080 the-missing-page
+      # As the README says, with the example settings copied to .env.
+      - run: cp .env.example .env
+      - run: docker compose up -d --build --wait site
       - name: The API and the page answer
         run: |
-          for i in $(seq 1 30); do curl -fs http://127.0.0.1:8080/api/health > /dev/null && break; sleep 1; done
           curl -fs http://127.0.0.1:8080/api/health | grep -q '"ok":true'
           curl -fs http://127.0.0.1:8080/ | grep -q '<title>The Missing Page'
           curl -fs http://127.0.0.1:8080/data/runs/ruth.json | grep -q '"person"'
       - if: failure()
-        run: docker logs site
+        run: docker compose logs site

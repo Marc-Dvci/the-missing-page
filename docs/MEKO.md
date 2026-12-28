@@ -43,14 +43,20 @@ A card is what an agent reads instead of the decisions. It gives the counts for 
 ```text
 # Appeals for Evolocumab (Repatha)
 
-Evolocumab (Repatha) was refused and appealed 117 times between 2016 and 2026. Patients won 47 and lost 70. In 57 of the lost appeals, the reviewer named something the file did not show.
+Evolocumab (Repatha) (also written repatha injector, repatha pushtronex) was refused and appealed 117 times between 2016 and 2026. Patients won 47 and lost 70. In 57 of the lost appeals, the reviewer named something the file did not show.
 What the lost files did not show:
+- Proof of the diagnosis [diagnosis]: missing in 31 of 70 lost appeals (44%).
+  Decision MN24-41870 (2024): "the records do not reflect that the patient meets the criteria for a diagnosis of heterozygous familial hypercholesterolemia"
+  Other reviewers: ...
 - Treatments already tried, and how they failed [tried_failed]: missing in 31 of 70 lost appeals (44%).
   Decision MN25-43459 (2025): "the records lack documentation of an adequate trial with bempedoic acid"
-  Other reviewers: No trial of bempedoic acid or ezetimibe documented (MN25-43575); No trial or intolerance to Zetia documented (MN25-44612); ...
+  Other reviewers: No trial of bempedoic acid or ezetimibe documented (MN25-43575); ...
+...
 What the winning files showed:
 - Why the usual treatment is unsafe for this patient [cannot_take]: cited in 66% of the 47 appeals that won and 16% of those that lost.
 ```
+
+Ruth's file already proves her diagnosis, so the second line is the one that matters to her.
 
 Meko cuts a document at every heading. With a heading per kind of evidence, a search brought back a third of a card, and the Examiner decided from a third of the evidence. With a single heading the card comes back
 whole, so that is how [`writeCard`](../src/core/card.ts) writes it.
@@ -82,14 +88,15 @@ A lesson has to pass three gates before another patient's agent can read it:
 The next patient's agents read the lessons about the kind of document they lack, the most confirmed first. When a later case teaches the same thing, the Learner promotes a confirmation that points to the first lesson,
 so the memory gains weight and not length. That is what Daniel's case did with Ruth's.
 
-Visitors of the site can leave a lesson as well. The server drafts it from the page they found, seals the text, and shares only a sealed text, so nobody can write into the memory by hand.
+Visitors of the site can leave a lesson as well. The server drafts it from the page they found, seals the text, and shares only a sealed text, so nobody can write into the memory by hand. Each draft carries its
+own ticket, so one visitor's yes counts once, however often it is sent.
 
 ## The live run
 
 On the site, `POST /api/decide` ([`app.ts`](../src/server/app.ts)) runs the Librarian and the Examiner on Meko for a visitor's own denial and sends each step to the page as it happens. The memory is asked about a
 treatment and a condition; nothing else of the visitor's file reaches it. With `DATABASE_URL` set, on Node or on a Cloudflare worker, its counts are the same SQL on YugabyteDB
-([`counting.ts`](../src/server/counting.ts)). The page shows each statement, and the turn in Meko stores it without its values, which would say what the visitor's file shows. The run ends with that turn, and the page
-shows its trace number.
+([`counting.ts`](../src/server/counting.ts)). The page shows each statement. The run ends with a turn in Meko, which stores how the answer was reached: the card, the calls and the statements, without their values. What the
+visitor's file shows or lacks stays out of it. The page shows the trace number.
 
 ## Staying inside the plan
 

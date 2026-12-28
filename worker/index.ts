@@ -4,6 +4,7 @@ import type { Hono } from 'hono';
 import type { Archive } from '../src/core/archive.ts';
 import type { TopicSummary } from '../src/core/card.ts';
 import { type PackedArchive, unpackArchive } from '../src/core/store.ts';
+import { Ledger } from '../src/db/ledger.ts';
 import { connecting } from '../src/db/open.ts';
 import { Budget, Meko } from '../src/meko/client.ts';
 import { createApp, liveLimits } from '../src/server/app.ts';
@@ -75,5 +76,12 @@ export default {
   fetch(request, env) {
     app ??= open(env);
     return app.fetch(request);
+  },
+
+  /** One count a day: a free database that nobody asks anything is put to sleep. */
+  async scheduled(_event, env) {
+    if (!env.DATABASE_URL) return;
+    const { query, close } = await connecting(env.DATABASE_URL)();
+    await new Ledger(query).rank('evolocumab', []).finally(close);
   },
 } satisfies ExportedHandler<Env>;

@@ -276,6 +276,22 @@ describe('POST /api/decide, the live run', () => {
     });
   });
 
+  it('saves how it was reached, and nothing of what the file shows or lacks', async () => {
+    const { live, meko } = open();
+    expect(step(await live(request), 'decided').decided.term).toBe('submitted');
+    const { output, reasoning } = meko.calls.at(-1)?.args ?? {};
+    expect(output).toBe('Named one document to add, from 35 decisions.');
+    expect(`${output} ${reasoning}`).not.toMatch(/submitted|tried/i);
+  });
+
+  it.each([
+    ['Meko refuses the turn', { memory: { broken: ['conversation_add_message'] } }],
+    ['the turns are spent', { counts: counter(ALLOWANCE.trace.ever, /^trace$/) }],
+  ])('keeps its answer when %s', async (_why, setup) => {
+    const lines = await open(setup).live(request);
+    expect(lines.map((line) => line.step)).toEqual(['librarian', 'found', 'examiner', 'decided']);
+  });
+
   it('says so when the Examiner does not finish', async () => {
     vi.stubGlobal('fetch', async () => new Response('no', { status: 401 }));
     expect(step(await open().live(request), 'failed').error).toContain('The count on this page still works');
@@ -391,38 +407,58 @@ describe('a visitor’s lesson', () => {
 
   it('is drafted, sealed, and shared only when the visitor says so', async () => {
     const { post, meko } = open();
-    const { lesson, seal: mark } = (await (await post('/api/lesson', draft)).json()) as {
-      lesson: string;
-      seal: string;
-    };
-    expect(lesson).toBe(LESSON);
+    const drafted = (await (await post('/api/lesson', draft)).json()) as Record<string, string>;
+    expect(drafted.lesson).toBe(LESSON);
     expect(meko.shelf('D').memories).toEqual([]);
-    const shared = await (
-      await post('/api/lesson/share', { kind: 'tried_failed', lesson, same: '', seal: mark })
-    ).json();
+    const shared = await (await post('/api/lesson/share', { ...drafted, kind: 'tried_failed' })).json();
     expect(shared).toMatchObject({ shared: true, lessons: [{ text: LESSON, confirmed: 0 }] });
   });
 
   it('cannot be written by the visitor', async () => {
     const { post, meko } = open();
-    const { seal: mark } = (await (await post('/api/lesson', draft)).json()) as { seal: string };
-    const changed = { kind: 'tried_failed', lesson: 'Buy my cure.', same: '', seal: mark };
-    expect((await post('/api/lesson/share', changed)).status).toBe(403);
+    const drafted = (await (await post('/api/lesson', draft)).json()) as Record<string, string>;
+    for (const change of [{ lesson: 'Buy my cure.' }, { ticket: 'another' }, { same: 'memory-9' }])
+      expect((await post('/api/lesson/share', { ...drafted, kind: 'tried_failed', ...change })).status).toBe(403);
     expect(meko.shelf('D').memories).toEqual([]);
   });
 
-  it('confirms an earlier one instead of repeating it, and is not stored twice', async () => {
-    const { post, meko } = open({
-      change: { teach: async (_kind, _page, known) => ({ drafts: [], text: '', same: known[0] }) },
+  describe('that somebody already left', () => {
+    const setup = (counts = counter()) => {
+      const { post, meko } = open({
+        counts,
+        change: { teach: async (_kind, _page, known) => ({ drafts: [], text: '', same: known[0] }) },
+      });
+      const id = meko.promote('D', storedLesson('tried_failed', LESSON));
+      const agree = async () => {
+        const drafted = (await (await post('/api/lesson', draft)).json()) as { same: { id: string } };
+        return { ...drafted, kind: 'tried_failed', same: drafted.same.id };
+      };
+      const share = async (yes: unknown) => (await post('/api/lesson/share', yes)).json();
+      return { post, meko, id, agree, share };
+    };
+
+    it('is confirmed instead of repeated, once per visitor', async () => {
+      const { id, agree, share } = setup();
+      expect(await share(await agree())).toMatchObject({ lessons: [{ id, confirmed: 1 }] });
+      expect(await share(await agree())).toMatchObject({ lessons: [{ id, confirmed: 2 }] });
     });
-    const id = meko.promote('D', storedLesson('tried_failed', LESSON));
-    const drafted = (await (await post('/api/lesson', draft)).json()) as { same: { id: string }; seal: string };
-    const body = { kind: 'tried_failed', lesson: '', same: drafted.same.id, seal: drafted.seal };
-    expect(await (await post('/api/lesson/share', body)).json()).toMatchObject({ lessons: [{ id, confirmed: 1 }] });
-    const twice = { kind: 'tried_failed', lesson: LESSON, same: '' };
-    const mark = await seal('secret', ['tried_failed', LESSON, '']);
-    await post('/api/lesson/share', { ...twice, seal: mark });
-    expect(meko.shelf('D').memories).toHaveLength(2);
+
+    it('counts one yes once, one after the other or all at the same time', async () => {
+      const { meko, agree, share } = setup();
+      const yes = await agree();
+      await share(yes);
+      await share(yes);
+      expect(meko.shelf('D').memories).toHaveLength(2);
+      const other = await agree();
+      await Promise.all([share(other), share(other), share(other)]);
+      expect(await share(other)).toMatchObject({ lessons: [{ confirmed: 2 }] });
+    });
+
+    it('stops at the allowance for sharing', async () => {
+      const { post, agree, meko } = setup(counter(ALLOWANCE.share.ever, /^share$/));
+      expect((await post('/api/lesson/share', await agree())).status).toBe(429);
+      expect(meko.shelf('D').memories).toHaveLength(1);
+    });
   });
 
   it('answers plainly when there is nothing to teach from, or nothing passed', async () => {
@@ -440,6 +476,16 @@ describe('a visitor’s lesson', () => {
     expect(answer).toMatchObject({ lesson: '', seal: '', refused: [{ text: 'Ask Ann.' }] });
     const broken = { teach: async () => Promise.reject(new Error('down')) };
     expect((await open({ change: broken }).post('/api/lesson', draft)).status).toBe(502);
+  });
+});
+
+describe('the allowance', () => {
+  it('lets several people behind one address try everything, and never more than a day holds', () => {
+    for (const { visitor, day, ever } of Object.values(ALLOWANCE)) {
+      expect(visitor).toBeGreaterThanOrEqual(8);
+      expect(visitor).toBeLessThanOrEqual(day);
+      expect(day).toBeLessThanOrEqual(ever);
+    }
   });
 });
 

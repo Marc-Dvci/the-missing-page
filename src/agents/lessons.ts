@@ -13,24 +13,24 @@ export interface SharedLesson {
 }
 
 const opening = (kind: EvidenceKind): string => `Lesson: how to prove ${EVIDENCE[kind].label.toLowerCase()}. `;
-const CONFIRMS = 'Confirmed by another patient: lesson ';
+const CONFIRMS = /^Confirmed by another patient: lesson (\S+?)(?:, ticket (\S+))?$/;
 
 export const storedLesson = (kind: EvidenceKind, text: string): string => `${opening(kind)}${text}`;
-export const storedConfirmation = (id: string): string => `${CONFIRMS}${id}`;
+/** `ticket` tells one visitor's yes from another's, so that the same yes sent twice counts once. */
+export const storedConfirmation = (id: string, ticket = ''): string =>
+  `Confirmed by another patient: lesson ${id}${ticket === '' ? '' : `, ticket ${ticket}`}`;
 
 /** Reads the promoted memories of the shared datapack back into lessons, the most confirmed first. */
 export function readLessons(memories: readonly { id?: string; data?: string }[]): SharedLesson[] {
-  const times = new Map<string, number>();
-  for (const { data = '' } of memories) {
-    if (data.startsWith(CONFIRMS)) {
-      const id = data.slice(CONFIRMS.length).trim();
-      times.set(id, (times.get(id) ?? 0) + 1);
-    }
+  const yes = new Map<string, Set<string>>();
+  for (const { id: own = '', data = '' } of memories) {
+    const [, lesson, ticket = own] = CONFIRMS.exec(data.trim()) ?? [];
+    if (lesson) yes.set(lesson, (yes.get(lesson) ?? new Set()).add(ticket));
   }
   return memories
     .flatMap(({ id = '', data = '' }) => {
       const kind = EVIDENCE_KINDS.find((candidate) => data.startsWith(opening(candidate)));
-      return kind ? [{ id, kind, text: data.slice(opening(kind).length), confirmed: times.get(id) ?? 0 }] : [];
+      return kind ? [{ id, kind, text: data.slice(opening(kind).length), confirmed: yes.get(id)?.size ?? 0 }] : [];
     })
     .sort((a, b) => b.confirmed - a.confirmed);
 }

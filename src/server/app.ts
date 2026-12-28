@@ -16,7 +16,7 @@ import { AgentTools } from '../agents/recorder.ts';
 import type { Call } from '../agents/run-log.ts';
 import type { Archive } from '../core/archive.ts';
 import { cardName, closest, memoryQuestion, type TopicSummary, writeCard } from '../core/card.ts';
-import { EVIDENCE, type EvidenceKind, isEvidenceKind } from '../core/evidence.ts';
+import { type EvidenceKind, isEvidenceKind } from '../core/evidence.ts';
 import type { CheckedSentence, Source } from '../core/letter.ts';
 import { findTopic, type Topic } from '../core/topics.ts';
 import type { Database } from '../db/open.ts';
@@ -69,24 +69,29 @@ export interface ServerOptions {
 
 /** What a public page may spend: per visitor and day, per day, and in all. */
 export const ALLOWANCE = {
-  read: { visitor: 40, day: 400, ever: 3000 },
-  decide: { visitor: 30, day: 200, ever: 1500 },
-  letter: { visitor: 4, day: 40, ever: 300 },
-  ask: { visitor: 12, day: 80, ever: 300 },
-  learn: { visitor: 3, day: 15, ever: 40 },
-  lesson: { visitor: 3, day: 20, ever: 80 },
+  read: { visitor: 160, day: 400, ever: 3000 },
+  decide: { visitor: 80, day: 200, ever: 1500 },
+  letter: { visitor: 20, day: 40, ever: 300 },
+  ask: { visitor: 40, day: 80, ever: 300 },
+  learn: { visitor: 8, day: 15, ever: 40 },
+  lesson: { visitor: 10, day: 20, ever: 80 },
+  share: { visitor: 12, day: 30, ever: 120 },
+  /** Turns saved in Meko. The plan gives a thousand for life, and an answer is worth more than its record. */
+  trace: { visitor: 80, day: 200, ever: 700 },
 } as const;
 
 /** The same limits in Meko's own meters, as a second lock. Learning takes a search, its replay and a few looks. */
 export const liveLimits: Record<Meter, number> = {
-  turns: ALLOWANCE.ask.ever,
-  memoryAdds: ALLOWANCE.lesson.ever,
+  turns: ALLOWANCE.trace.ever,
+  memoryAdds: ALLOWANCE.share.ever,
   contextSearches: ALLOWANCE.ask.ever + 5 * ALLOWANCE.learn.ever,
   memorySearches: 0,
   knowledgeSearches: 0,
 };
 
 type Spending = keyof typeof ALLOWANCE;
+/** What a visitor asks for. A trace is saved for them, and nobody has to hear when it is not. */
+type Refusable = Exclude<Spending, 'trace'>;
 
 const MAX_TEXT = 12_000;
 const MAX_IMAGE = 2_000_000;
@@ -96,13 +101,14 @@ const DAY = 86_400;
 const FRESH = 10 * 60_000;
 const BRIEFLY = 30_000;
 
-const SPENT: Record<Spending, string> = {
+const SPENT: Record<Refusable, string> = {
   read: 'That is enough pages for today. Choose the treatment from the list and tick what your file shows.',
   decide: 'The agents have answered enough for today. The count on this page still works.',
   letter: 'That is enough letters for today.',
   ask: 'The live memory has answered enough for today.',
   learn: 'The memory has learned enough for today.',
   lesson: 'That is enough lessons for today.',
+  share: 'That is enough lessons for today.',
 };
 
 const NO_MODEL = 'Reading pages is off here. Choose the treatment from the list and tick what your file shows.';
@@ -174,13 +180,13 @@ export function createApp(options: ServerOptions): Hono {
     });
   });
 
-  const librarian = async (calls: Call[]): Promise<{ tools: AgentTools; access: Access; conversation: string }> => {
+  const librarian = async (calls: Call[] = []) => {
     const { client, decisions } = meko as NonNullable<typeof meko>;
     const access = new Access('librarian', ['decisions'], client, { decisions, patient: '', clinic: '' });
     const conversation = String(
       (await access.tool('decisions', 'conversation_create', { title: 'A visitor’s question' })).id,
     );
-    return { tools: new AgentTools(access, conversation, calls), access, conversation };
+    return { tools: new AgentTools(access, conversation, calls), access, conversation, calls };
   };
 
   const cards = new Map<string, { at: number; found: Recall }>();
@@ -189,7 +195,7 @@ export function createApp(options: ServerOptions): Hono {
   const lessonsNow = async (tools?: AgentTools): Promise<SharedLesson[]> => {
     if (!meko) return [];
     if (!lessonsKept || Date.now() - lessonsKept.at > BRIEFLY) {
-      const from = tools ?? (await librarian([])).tools;
+      const from = tools ?? (await librarian()).tools;
       lessonsKept = { at: Date.now(), lessons: readLessons(await from.memories('decisions', true)) };
     }
     return lessonsKept.lessons;
@@ -222,6 +228,35 @@ export function createApp(options: ServerOptions): Hono {
   };
 
   /**
+   * Saves the live run as a turn in Meko. It says how the answer was reached and nothing of what the visitor's file
+   * shows or lacks. The visitor has the answer by now, so a turn that cannot be saved is simply not shown.
+   */
+  const keepTurn = async (
+    { access, conversation, calls }: Awaited<ReturnType<typeof librarian>>,
+    summary: TopicSummary,
+    from: 'meko' | 'archive',
+    statements: readonly Asked[],
+  ): Promise<{ conversation: string; message: string } | null> => {
+    try {
+      const turn = await access.tool('decisions', 'conversation_add_message', {
+        conversation_id: conversation,
+        input: `Which document does a file for ${summary.name} lack?`,
+        output: `Named one document to add, from ${summary.won + summary.lost} decisions.`,
+        reasoning: from === 'meko' ? 'Decided from the card this search brought back.' : 'Decided from the archive.',
+        plan: ['search the shared memory', 'choose the document that fits', 'count who asked for it'],
+        metadata: JSON.stringify({
+          sources: [cardName(summary)],
+          calls: calls.map((call) => call.tool),
+          sql: forTrace(statements),
+        }),
+      });
+      return { conversation, message: String(turn.message_id ?? turn.id ?? '') };
+    } catch {
+      return null;
+    }
+  };
+
+  /**
    * The live run: the Librarian asks the shared memory, the Examiner decides, and the page hears about each step as it
    * happens. The memory is asked about a treatment and a condition. Nothing else of the visitor's file reaches it.
    */
@@ -245,8 +280,7 @@ export function createApp(options: ServerOptions): Hono {
         const summary = await topic(known.id);
         const query = memoryQuestion(treatment, condition, known.parent === null ? known.name : '');
         await say({ step: 'librarian', query });
-        const calls: Call[] = [];
-        const agent = meko ? await librarian(calls).catch(() => null) : null;
+        const agent = meko ? await librarian().catch(() => null) : null;
         const { found, from } = await cardFor(c, summary, query, agent?.tools ?? null);
         const { card } = found;
         await say({ step: 'found', from, ...found });
@@ -268,27 +302,8 @@ export function createApp(options: ServerOptions): Hono {
           ? (await lessonsNow(agent.tools).catch(() => [])).filter((lesson) => lesson.kind === decided.kind)
           : [];
         await say({ step: 'decided', decided, lessons, statements: asked(), ms: Date.now() - started });
-        if (agent) {
-          const { kind, term, named } = decided;
-          const turn = await agent.access.tool('decisions', 'conversation_add_message', {
-            conversation_id: agent.conversation,
-            input: `Which document does a file for ${known.name} lack?`,
-            output: `${EVIDENCE[kind].label}${term ? `, above all ${term}, which ${named} reviewers named` : ''}.`,
-            reasoning:
-              from === 'meko' ? 'Decided from the card this search brought back.' : 'Decided from the archive.',
-            plan: ['search the shared memory', 'choose the document that fits', 'count who asked for it'],
-            metadata: JSON.stringify({
-              sources: [cardName(summary)],
-              calls: calls.map((call) => call.tool),
-              sql: forTrace(asked()),
-            }),
-          });
-          await say({
-            step: 'trace',
-            conversation: agent.conversation,
-            message: String(turn.message_id ?? turn.id ?? ''),
-          });
-        }
+        const saved = agent && (await allowed(c, 'trace')) ? await keepTurn(agent, summary, from, asked()) : null;
+        if (saved) await say({ step: 'trace', ...saved });
       } catch {
         await say({ step: 'failed', error: 'The agents did not finish. The count on this page still works.' });
       } finally {
@@ -362,7 +377,7 @@ export function createApp(options: ServerOptions): Hono {
     if (!(await allowed(c, 'ask'))) return c.json({ error: SPENT.ask }, 429);
     try {
       const started = Date.now();
-      const { tools } = await librarian([]);
+      const { tools } = await librarian();
       const summary = await topic(found.id);
       const answer = await recall(tools, memoryQuestion(found.name), summary, () => allowed(c, 'learn'));
       cardsThere = null;
@@ -387,8 +402,11 @@ export function createApp(options: ServerOptions): Hono {
         drafts,
       } = await models.teach(kind, { title: text(body.title, 80), text: page }, await lessonsNow());
       const refused = drafts.filter((draft) => draft.leaks.length > 0);
-      if (!same && lesson === '') return c.json({ lesson: '', same: null, refused, seal: '' });
-      return c.json({ lesson, same, refused, seal: await seal(meko.secret, [kind, lesson, same?.id ?? '']) });
+      if (!same && lesson === '') return c.json({ lesson: '', same: null, refused, ticket: '', seal: '' });
+      // One draft is one yes, however often it is sent.
+      const ticket = crypto.randomUUID();
+      const mark = await seal(meko.secret, [kind, lesson, same?.id ?? '', ticket]);
+      return c.json({ lesson, same, refused, ticket, seal: mark });
     } catch {
       return c.json({ error: 'No lesson could be written. Try again in a minute.' }, 502);
     }
@@ -397,15 +415,17 @@ export function createApp(options: ServerOptions): Hono {
   app.post('/api/lesson/share', async (c) => {
     if (!meko) return c.json({ error: NO_MEMORY }, 503);
     const body = object(await c.req.json().catch(() => null));
-    const [kind, lesson, same] = [body.kind, body.lesson, body.same].map((value) => String(value ?? ''));
-    if (!isEvidenceKind(kind) || !(await sealed(meko.secret, [kind, lesson, same], String(body.seal ?? ''))))
+    const parts = [body.kind, body.lesson, body.same, body.ticket].map((value) => String(value ?? ''));
+    const [kind, lesson, same, ticket] = parts;
+    if (!isEvidenceKind(kind) || !(await sealed(meko.secret, parts, String(body.seal ?? ''))))
       return c.json({ error: 'This lesson was not written here.' }, 403);
+    if (!(await allowed(c, 'share'))) return c.json({ error: SPENT.share }, 429);
     try {
-      const { tools } = await librarian([]);
-      const known = readLessons(await tools.memories('decisions', true));
-      const repeated = known.some((item) => item.kind === kind && item.text === lesson);
-      if (!repeated) {
-        const memory = await tools.remember('decisions', same ? storedConfirmation(same) : storedLesson(kind, lesson));
+      const { tools } = await librarian();
+      const text = same ? storedConfirmation(same, ticket) : storedLesson(kind, lesson);
+      const there = await tools.memories('decisions', true);
+      if (!there.some((item) => item.data?.trim() === text)) {
+        const memory = await tools.remember('decisions', text);
         await tools.call('decisions', 'memory_promote', { memory_ids: [memory] });
       }
       lessonsKept = null;

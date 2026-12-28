@@ -9,6 +9,8 @@ interface Drafted {
   lesson: string;
   same: SharedLesson | null;
   refused: Draft[];
+  /** Makes this visitor's yes count once. */
+  ticket: string;
   seal: string;
 }
 
@@ -40,8 +42,8 @@ export function TeachNext({ kind, page }: { kind: EvidenceKind; page: ReadPage }
     attempt(
       'sharing',
       async () => {
-        const { lesson, same, seal } = drafted as Drafted;
-        await ask('/api/lesson/share', { kind, lesson, same: same?.id ?? '', seal });
+        const { lesson, same, ticket, seal } = drafted as Drafted;
+        await ask('/api/lesson/share', { kind, lesson, same: same?.id ?? '', ticket, seal });
         return 'shared';
       },
       'drafted',
