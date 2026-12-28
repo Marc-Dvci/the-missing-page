@@ -9,9 +9,9 @@
   <a href="https://codespaces.new/Marc-Dvci/the-missing-page?quickstart=1"><img src="https://img.shields.io/badge/open%20in-Codespaces-24292f?logo=github" alt="Open in GitHub Codespaces"></a>
 </p>
 
-<p align="center"><a href="https://the-missing-page.chatisthisreal.workers.dev/#/ruth"><b>Open it</b></a> · <a href="#see-it-work">See it work</a> · <a href="#how-it-works">How it works</a> · <a href="#how-it-uses-meko">Meko</a> · <a href="#evidence">Evidence</a> · <a href="#run-it">Run it</a></p>
+<p align="center"><a href="https://the-missing-page.chatisthisreal.workers.dev/#/ruth"><b>Open it</b></a> · <a href="https://youtu.be/U5OjyPiac9w"><b>Watch the film</b></a> · <a href="#see-it-work">See it work</a> · <a href="#how-it-works">How it works</a> · <a href="#how-it-uses-meko">Meko</a> · <a href="#evidence">Evidence</a> · <a href="#run-it">Run it</a></p>
 
-![Ruth's file as seven small pages. The seventh is a yellow hole: treatments already tried, and how they failed.](docs/ruth.png)
+<p align="center"><a href="https://youtu.be/U5OjyPiac9w"><img src="docs/film.png" width="850" alt="Watch the film: The Missing Page finds the one document your health insurance appeal is missing."></a></p>
 
 In California, a patient whose health plan refuses a treatment can ask an independent doctor to decide, and the state publishes every decision. Patients lost 4,208 of these appeals since 2021. In 1,622 of
 them the reviewer wrote that the file did not show something it needed, and in 1,185 of those a document could have answered: a record the patient may already have, or a statement the doctor can write.
@@ -28,6 +28,7 @@ beats a patient's memory in December.
 | | |
 |---|---|
 | **Live** | [the-missing-page.chatisthisreal.workers.dev](https://the-missing-page.chatisthisreal.workers.dev/#/ruth), no login |
+| **Film** | [Three and a half minutes on YouTube](https://youtu.be/U5OjyPiac9w) |
 | **Challenge** | ContextCon: Remember Everything, theme 6, medical record management |
 | **Built with** | [Meko](https://mekodata.ai) for memory, knowledge, artifacts, traces and self-learning; [YugabyteDB](https://www.yugabyte.com) for the archive; TypeScript on Node 24 |
 | **Measured on** | 300 appeals lost since 2024 that a document could have answered, with a memory that stops at the end of 2023 |
@@ -44,6 +45,8 @@ beats a patient's memory in December.
 | Presentation | This page, [docs/EVALUATION.md](docs/EVALUATION.md), and a decision trace behind every step on the site |
 
 ## See it work
+
+![Ruth's file as seven small pages. The seventh is a yellow hole: treatments already tried, and how they failed.](docs/ruth.png)
 
 **Ruth, 61, was refused Repatha after a heart attack.** Her plan only says that its criteria are not met. Her file proves the heart attack, the stent and the cholesterol, and says nothing about the cheaper
 drugs reviewers expect to see first. In 31 of the 70 lost Repatha appeals that was the hole, and 8 reviewers named the same drug: ezetimibe. Her agent asks the clinic for that record, the clinic's own agent
