@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { buildArchive, levels, undocumented } from '../src/core/archive.ts';
 import { EVIDENCE_KINDS, MEDICINE_KINDS } from '../src/core/evidence.ts';
 import { combine, missingPages } from '../src/core/gap.ts';
-import { packArchive, unpackArchive } from '../src/core/store.ts';
+import { packArchive, packIndex, unpackArchive, unpackIndex } from '../src/core/store.ts';
 import { topicOf } from '../src/core/topics.ts';
 import { decision, many } from './helpers.ts';
 
@@ -101,4 +101,15 @@ describe('the packed archive', () => {
     expect(missingPages(back, topic, ['lab'])).toEqual(missingPages(archive, topic, ['lab']));
     expect(topicOf(back.map, { treatment: 'repatha', group: '' })).toBe(topic);
   });
+});
+
+it('the light index finds every treatment the archive knows, by every name, with the same number of appeals', () => {
+  const index = unpackIndex(JSON.parse(JSON.stringify(packIndex(archive))));
+  expect([...index.lookup]).toEqual([...archive.map.lookup]);
+  expect([...index.topics.keys()]).toEqual([...archive.map.topics.keys()]);
+  for (const { id, decided, parent } of index.topics.values()) {
+    const count = archive.counts.get(id);
+    expect(decided).toBe((count?.won ?? 0) + (count?.lost ?? 0));
+    expect(parent).toBe(archive.map.topics.get(id)?.parent);
+  }
 });

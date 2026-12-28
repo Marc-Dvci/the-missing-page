@@ -121,3 +121,5 @@ fewer searches with the lessons and four needed more, which makes 13 fewer in al
 
 On one YugabyteDB 2025.2 node in Docker on a desktop PC (Ryzen 5 7600), ranking what is missing for a treatment over 42,749 decisions and 193,685 findings takes a median of 123 ms, and 427 ms at most, with
 four questions at a time. Loading the whole archive takes about 16 seconds. CI asks the same questions on GitHub's smaller shared machines, where the median is around 430 ms.
+
+The public site counts on YugabyteDB AMP, Yugabyte's serverless Postgres, with 1 vCPU. Asked the 960 questions of `agree.ts`, it gave the same 960 answers.

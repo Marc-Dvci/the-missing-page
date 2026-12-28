@@ -93,7 +93,8 @@ letters are one click away, and so are Ruth's and Daniel's files.
 | Conversations and decision traces | One turn per agent step with its plan, its reason, its sources, its tokens and the SQL it ran. The site reads each trace back from Meko and shows it |
 | Artifacts | Every page of the file, stored exactly and read back by its hash when the letter is written, and the finished packet |
 
-Meko finds by meaning. **YugabyteDB** answers what needs an exact count: 42,749 decisions and 193,685 findings, a median of 123 ms per question on one node of a desktop PC. The SQL, its values and its
+Meko finds by meaning. **YugabyteDB** answers what needs an exact count: 42,749 decisions and 193,685 findings, a median of 123 ms per question on one node of a desktop PC. The public site asks
+the same SQL on YugabyteDB AMP, Yugabyte's serverless Postgres, and shows each statement. The SQL, its values and its
 row count go into the decision trace of the agent that asked. [docs/MEKO.md](docs/MEKO.md) has the details.
 
 ## Evidence
@@ -149,7 +150,7 @@ node --env-file=.env pipeline/run.ts daniel       # starts with Ruth's lesson
 
 ## Tests
 
-`npm test` runs 263 tests in a few seconds, with no key and no network. They cover 99% of the lines and 86% of the branches. Meko is replaced by a small working memory, so the agents still have to hand over through it. The SQL runs on real Postgres inside the
+`npm test` runs 266 tests in a few seconds, with no key and no network. They cover 99% of the lines and 86% of the branches. Meko is replaced by a small working memory, so the agents still have to hand over through it. The SQL runs on real Postgres inside the
 tests, and again on YugabyteDB in CI, where 960 questions on 160 treatments have to get the same answer as the browser's own counting. `npm run e2e` drives every screen in a real browser at five window sizes,
 with the axe accessibility rules.
 

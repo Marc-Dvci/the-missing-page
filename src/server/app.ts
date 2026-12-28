@@ -18,17 +18,33 @@ import type { Archive } from '../core/archive.ts';
 import { cardName, closest, memoryQuestion, type TopicSummary, writeCard } from '../core/card.ts';
 import { type EvidenceKind, isEvidenceKind } from '../core/evidence.ts';
 import type { CheckedSentence, Source } from '../core/letter.ts';
-import { findTopic, type Topic } from '../core/topics.ts';
+import { findTopic, type TopicIndex } from '../core/topics.ts';
 import type { Database } from '../db/open.ts';
 import type { ModelConfig } from '../llm/client.ts';
 import { Access, type Meko, type Meter } from '../meko/client.ts';
 import { type Asked, countingFor, forTrace } from './counting.ts';
 import { seal, sealed } from './seal.ts';
 
+/** One count and what it may reach. It starts again after `seconds`, or never. */
+export interface Limit {
+  name: string;
+  most: number;
+  seconds?: number;
+}
+
 /** Counts that survive between requests: one number per name. */
 export interface Counter {
-  /** Adds one and returns the new total. */
-  add(name: string, seconds?: number): Promise<number>;
+  /** Adds one to each count, in order, and stops with `false` at the first that goes over. */
+  spend(limits: Limit[]): Promise<boolean>;
+}
+
+/** The rule every counter follows, wherever it keeps its numbers. */
+export async function spendAll(
+  limits: readonly Limit[],
+  add: (limit: Limit) => number | Promise<number>,
+): Promise<boolean> {
+  for (const limit of limits) if ((await add(limit)) > limit.most) return false;
+  return true;
 }
 
 export interface Reading {
@@ -56,6 +72,9 @@ export interface Models {
 }
 
 export interface ServerOptions {
+  /** The names of every treatment. */
+  index: () => Promise<TopicIndex>;
+  /** Every count, for a server without a database. */
   archive: () => Promise<Archive>;
   topic: (id: string) => Promise<TopicSummary>;
   counter: Counter;
@@ -130,20 +149,20 @@ const list = (value: unknown): Record<string, unknown>[] =>
   Array.isArray(value) ? value.slice(0, 40).map(object) : [];
 
 export function createApp(options: ServerOptions): Hono {
-  const { archive, topic, counter, models, meko, database } = options;
+  const { index, archive, topic, counter, models, meko, database } = options;
   const today = options.today ?? (() => new Date().toISOString().slice(0, 10));
   const app = new Hono();
 
   /** Counts one use. Every limit has to hold: this visitor today, everyone today, everyone ever. */
-  const allowed = async (c: Context, what: Spending): Promise<boolean> => {
+  const allowed = (c: Context, what: Spending): Promise<boolean> => {
     const limit = ALLOWANCE[what];
     const day = today();
     const visitor = c.req.header('cf-connecting-ip') ?? 'local';
-    return (
-      (await counter.add(`${what}:${day}:${visitor}`, DAY)) <= limit.visitor &&
-      (await counter.add(`${what}:${day}`, DAY)) <= limit.day &&
-      (await counter.add(what)) <= limit.ever
-    );
+    return counter.spend([
+      { name: `${what}:${day}:${visitor}`, most: limit.visitor, seconds: DAY },
+      { name: `${what}:${day}`, most: limit.day, seconds: DAY },
+      { name: what, most: limit.ever },
+    ]);
   };
 
   app.get('/api/health', (c) =>
@@ -169,12 +188,11 @@ export function createApp(options: ServerOptions): Hono {
     if (!answer || words.length < 20) {
       return c.json({ error: 'This page could not be read. Try a sharper photo, or paste the text.' }, 502);
     }
-    const { map } = await archive();
     return c.json({
       text: words,
       treatment: answer.treatment ?? '',
       condition: answer.condition ?? '',
-      topic: answer.treatment ? findTopic(map, answer.treatment) : null,
+      topic: answer.treatment ? findTopic(await index(), answer.treatment) : null,
       proves: proven(answer.proves, words),
       asks: requested(answer.asks, words),
     });
@@ -263,7 +281,7 @@ export function createApp(options: ServerOptions): Hono {
   app.post('/api/decide', async (c) => {
     if (!models) return c.json({ error: NO_MODEL }, 503);
     const body = object(await c.req.json().catch(() => null));
-    const known = typeof body.topic === 'string' ? (await archive()).map.topics.get(body.topic) : undefined;
+    const known = typeof body.topic === 'string' ? (await index()).topics.get(body.topic) : undefined;
     if (!known) return c.json({ error: 'Unknown treatment.' }, 404);
     if (!(await allowed(c, 'decide'))) return c.json({ error: SPENT.decide }, 429);
     const kinds = (items: unknown) =>
@@ -320,13 +338,8 @@ export function createApp(options: ServerOptions): Hono {
       .map((page: unknown) => text(object(page).text, 3 * MAX_TEXT))
       .filter((page) => page !== '')
       .slice(0, MAX_PAGES);
-    const { map } = await archive();
-    if (
-      typeof body.topic !== 'string' ||
-      !map.topics.has(body.topic) ||
-      !isEvidenceKind(body.kind) ||
-      pages.length === 0
-    )
+    const { topics } = await index();
+    if (typeof body.topic !== 'string' || !topics.has(body.topic) || !isEvidenceKind(body.kind) || pages.length === 0)
       return c.json({ error: 'Add the denial letter and at least one page of the file first.' }, 400);
     if (pages.join('').length > 3 * MAX_TEXT) return c.json({ error: 'That is too much text for one letter.' }, 413);
     if (!(await allowed(c, 'letter'))) return c.json({ error: SPENT.letter }, 429);
@@ -356,13 +369,12 @@ export function createApp(options: ServerOptions): Hono {
         const there = await meko.client.documents(meko.decisions);
         cardsThere = { at: Date.now(), ids: new Set([...there.keys()].map((name) => name.replace(/\.md$/, ''))) };
       }
-      const { map, counts } = await archive();
-      const decided = ({ id }: Topic) => (counts.get(id)?.won ?? 0) + (counts.get(id)?.lost ?? 0);
-      const treatments = [...map.topics.values()].filter((item) => item.parent !== null);
+      const { topics } = await index();
+      const treatments = [...topics.values()].filter((item) => item.parent !== null);
       const unknown = treatments
         .filter((item) => !cardsThere?.ids.has(item.id))
-        .sort((a, b) => decided(b) - decided(a))
-        .map((item) => ({ id: item.id, name: item.name, decided: decided(item) }));
+        .sort((a, b) => b.decided - a.decided)
+        .map(({ id, name, decided }) => ({ id, name, decided }));
       return c.json({ lessons: await lessonsNow(), known: treatments.length - unknown.length, unknown });
     } catch {
       return c.json({ error: 'The live memory did not answer.' }, 502);
@@ -372,7 +384,7 @@ export function createApp(options: ServerOptions): Hono {
   /** Asks the memory about a treatment it has no card for, and lets the page watch it learn. */
   app.post('/api/memory/:topic', async (c) => {
     if (!meko) return c.json({ error: NO_MEMORY }, 503);
-    const found = (await archive()).map.topics.get(c.req.param('topic'));
+    const found = (await index()).topics.get(c.req.param('topic'));
     if (!found) return c.json({ error: 'Unknown treatment.' }, 404);
     if (!(await allowed(c, 'ask'))) return c.json({ error: SPENT.ask }, 429);
     try {

@@ -4,7 +4,7 @@ import { gunzipSync, gzipSync } from 'node:zlib';
 import { buildArchive } from '../src/core/archive.ts';
 import { groupByTopic, summarise } from '../src/core/card.ts';
 import { type Decision, type Fix, type Gap, MEDICINE_KINDS } from '../src/core/evidence.ts';
-import { packArchive } from '../src/core/store.ts';
+import { packArchive, packIndex } from '../src/core/store.ts';
 import type { Settled } from './steps.ts';
 
 const EVIDENCE = 'data/evidence.jsonl.gz';
@@ -79,6 +79,7 @@ if (import.meta.main) {
     years: [Math.min(...years), Math.max(...years)] as [number, number],
   };
   writeFileSync('web/public/data/archive.json', JSON.stringify(packArchive(archive, source)));
+  writeFileSync('web/public/data/names.json', JSON.stringify(packIndex(archive)));
   rmSync('web/public/data/topics', { recursive: true, force: true });
   mkdirSync('web/public/data/topics', { recursive: true });
   const grouped = groupByTopic(archive, decisions);

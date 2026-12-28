@@ -1,7 +1,7 @@
 /** The counted archive as one small JSON file, used by the agents, the tests and the browser. */
 import { type Archive, emptyCount, type TopicCount } from './archive.ts';
 import { EVIDENCE_KINDS } from './evidence.ts';
-import type { Topic } from './topics.ts';
+import type { Topic, TopicIndex } from './topics.ts';
 
 type PackedCount = [won: number, lost: number, unproven: number, ...kinds: number[]];
 
@@ -67,4 +67,25 @@ export function unpackArchive(packed: PackedArchive): Archive {
     for (const name of topic.names) lookup.set(name, topic.id);
   }
   return { map: { topics, lookup }, counts, all: unpack(packed.all, packed.kinds) };
+}
+
+/**
+ * The names alone, in a file a fifth as long. A server that only has to recognise a treatment opens this one: on a small
+ * worker, unpacking every count takes longer than the rest of the answer.
+ */
+export type PackedIndex = [id: string, name: string, parent: string | null, decided: number, ...names: string[]][];
+
+export const packIndex = ({ map, counts }: Archive): PackedIndex =>
+  [...map.topics.values()].flatMap(({ id, name, parent, names }) => {
+    const count = counts.get(id);
+    return count ? [[id, name, parent, count.won + count.lost, ...names] satisfies PackedIndex[number]] : [];
+  });
+
+export function unpackIndex(packed: PackedIndex): TopicIndex {
+  const index: TopicIndex = { topics: new Map(), lookup: new Map() };
+  for (const [id, name, parent, decided, ...names] of packed) {
+    index.topics.set(id, { id, name, parent, decided });
+    for (const spelling of names) index.lookup.set(spelling, id);
+  }
+  return index;
 }

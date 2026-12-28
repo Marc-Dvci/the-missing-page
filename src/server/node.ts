@@ -3,10 +3,10 @@ import { createReadStream, readFileSync } from 'node:fs';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { extname, join, resolve } from 'node:path';
 import type { TopicSummary } from '../core/card.ts';
-import { type PackedArchive, unpackArchive } from '../core/store.ts';
+import { type PackedArchive, packIndex, unpackArchive, unpackIndex } from '../core/store.ts';
 import { pooled } from '../db/open.ts';
 import { Budget, Meko } from '../meko/client.ts';
-import { type Counter, createApp, liveLimits } from './app.ts';
+import { type Counter, createApp, type Limit, liveLimits, spendAll } from './app.ts';
 import { fileFor } from './files.ts';
 import { modelsFrom } from './model.ts';
 
@@ -25,17 +25,19 @@ const TYPES: Record<string, string> = {
 
 export function memoryCounter(): Counter {
   const totals = new Map<string, number>();
-  return {
-    add: async (name) => {
-      totals.set(name, (totals.get(name) ?? 0) + 1);
-      return totals.get(name) ?? 0;
-    },
+  const add = ({ name }: Limit): number => {
+    const total = (totals.get(name) ?? 0) + 1;
+    totals.set(name, total);
+    return total;
   };
+  return { spend: (limits) => spendAll(limits, add) };
 }
 
 const { MODEL_API_KEY, MEKO_API_KEY, MEKO_DECISIONS, DATABASE_URL, PORT = '8080', HOST = '127.0.0.1' } = process.env;
 const archive = unpackArchive(JSON.parse(readFileSync(join(ROOT, 'data/archive.json'), 'utf8')) as PackedArchive);
+const index = unpackIndex(packIndex(archive));
 const app = createApp({
+  index: async () => index,
   archive: async () => archive,
   topic: async (id) => JSON.parse(readFileSync(join(ROOT, `data/topics/${id}.json`), 'utf8')) as TopicSummary,
   counter: memoryCounter(),

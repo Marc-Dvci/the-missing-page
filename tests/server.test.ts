@@ -3,8 +3,18 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { storedLesson } from '../src/agents/lessons.ts';
 import { buildArchive } from '../src/core/archive.ts';
 import { cardTitle, groupByTopic, summarise, type TopicSummary, writeCard } from '../src/core/card.ts';
+import { packIndex, unpackIndex } from '../src/core/store.ts';
 import type { Database } from '../src/db/open.ts';
-import { ALLOWANCE, type Counter, createApp, type Live, type Models, type Reading } from '../src/server/app.ts';
+import {
+  ALLOWANCE,
+  type Counter,
+  createApp,
+  type Limit,
+  type Live,
+  type Models,
+  type Reading,
+  spendAll,
+} from '../src/server/app.ts';
 import { seal, sealed } from '../src/server/seal.ts';
 import { decision, ledgerOf, many } from './helpers.ts';
 import { type MekoScript, MekoStandIn, modelAnswer } from './stand-in.ts';
@@ -15,6 +25,8 @@ const decisions = [
 ];
 const archive = buildArchive(decisions);
 const topic = [...archive.map.topics.values()].find((item) => item.parent)?.id ?? '';
+const index = unpackIndex(packIndex(archive));
+const archived = vi.fn(async () => archive);
 const grouped = groupByTopic(archive, decisions);
 const summary = (id: string): TopicSummary => summarise(archive, id, grouped.get(id) ?? []);
 const LETTER = 'We have denied Repatha (evolocumab). LDL cholesterol was 128 mg/dL on the last test.';
@@ -24,12 +36,11 @@ const LESSON = 'A pharmacy record proves it.';
 /** Starts every count at `start`, except the names that match `only`. */
 function counter(start = 0, only = /./): Counter {
   const totals = new Map<string, number>();
-  return {
-    add: async (name) => {
-      totals.set(name, (totals.get(name) ?? (only.test(name) ? start : 0)) + 1);
-      return totals.get(name) ?? 0;
-    },
+  const add = ({ name }: Limit): number => {
+    totals.set(name, (totals.get(name) ?? (only.test(name) ? start : 0)) + 1);
+    return totals.get(name) ?? 0;
   };
+  return { spend: (limits) => spendAll(limits, add) };
 }
 
 const models = (change: Partial<Models> = {}): Models => ({
@@ -50,7 +61,8 @@ interface Setup {
 function open({ change = {}, counts = counter(), memory = {}, database }: Setup = {}) {
   const meko = new MekoStandIn(memory ?? {});
   const app = createApp({
-    archive: async () => archive,
+    index: async () => index,
+    archive: archived,
     topic: async (id) => summary(id),
     counter: counts,
     today: () => '2027-01-10',
@@ -127,7 +139,10 @@ describe('POST /api/read', () => {
 
   it('keeps nothing of the page: only counts are stored, and Meko is not told', async () => {
     const stored: string[] = [];
-    const { post, meko } = open({ change: { read }, counts: { add: async (name) => stored.push(name) && 1 } });
+    const { post, meko } = open({
+      change: { read },
+      counts: { spend: async (limits) => stored.push(...limits.map(({ name }) => name)) > 0 },
+    });
     await post('/api/read', { text: LETTER });
     expect(stored).toEqual(['read:2027-01-10:local', 'read:2027-01-10', 'read']);
     expect(meko.calls).toEqual([]);
@@ -240,6 +255,13 @@ describe('POST /api/decide, the live run', () => {
       const { sql } = JSON.parse(String(meko.calls.at(-1)?.args.metadata));
       expect(sql[0].text).toContain('FROM finding');
       expect(close).toHaveBeenCalledOnce();
+    });
+
+    it('never opens the archive file, which a small worker has no time for', async () => {
+      const { database } = await opened();
+      archived.mockClear();
+      await open({ database }).live(request);
+      expect(archived).not.toHaveBeenCalled();
     });
 
     it('gives the same answer as the archive file', async () => {
@@ -480,6 +502,18 @@ describe('a visitor’s lesson', () => {
 });
 
 describe('the allowance', () => {
+  it('stops at the first count that is full, and leaves the wider ones alone', async () => {
+    const used = new Map([['visitor', 2]]);
+    const add = ({ name }: Limit) => {
+      used.set(name, (used.get(name) ?? 0) + 1);
+      return used.get(name) ?? 0;
+    };
+    const limits = ['visitor', 'day', 'ever'].map((name) => ({ name, most: 3 }));
+    expect(await spendAll(limits, add)).toBe(true);
+    expect(await spendAll(limits, add)).toBe(false);
+    expect([...used.values()]).toEqual([4, 1, 1]);
+  });
+
   it('lets several people behind one address try everything, and never more than a day holds', () => {
     for (const { visitor, day, ever } of Object.values(ALLOWANCE)) {
       expect(visitor).toBeGreaterThanOrEqual(8);

@@ -44,6 +44,20 @@ export interface TopicMap {
   lookup: Map<string, string>;
 }
 
+/** A treatment without its counts: enough to find it by any of its names. */
+export interface TopicEntry {
+  id: string;
+  name: string;
+  parent: string | null;
+  /** How many appeals were decided. */
+  decided: number;
+}
+
+export interface TopicIndex {
+  topics: Map<string, TopicEntry>;
+  lookup: Map<string, string>;
+}
+
 const slug = (value: string): string =>
   value
     .toLowerCase()
@@ -148,7 +162,7 @@ export function topicOf(map: TopicMap, { treatment, group }: Named): string {
  * The topic of a treatment written in anyone's words, such as "MRI of the lumbar spine without contrast": an exact
  * spelling first, then the longest known spelling inside it. Null when nothing matches.
  */
-export function findTopic(map: TopicMap, treatment: string): string | null {
+export function findTopic(map: Pick<TopicMap, 'lookup'>, treatment: string): string | null {
   const names = treatmentNames(treatment);
   for (const name of names) {
     const id = map.lookup.get(name);

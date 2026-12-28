@@ -3,11 +3,12 @@ import { DurableObject } from 'cloudflare:workers';
 import type { Hono } from 'hono';
 import type { Archive } from '../src/core/archive.ts';
 import type { TopicSummary } from '../src/core/card.ts';
-import { type PackedArchive, unpackArchive } from '../src/core/store.ts';
+import { type PackedArchive, type PackedIndex, unpackArchive, unpackIndex } from '../src/core/store.ts';
+import type { TopicIndex } from '../src/core/topics.ts';
 import { Ledger } from '../src/db/ledger.ts';
 import { connecting } from '../src/db/open.ts';
 import { Budget, Meko } from '../src/meko/client.ts';
-import { createApp, liveLimits } from '../src/server/app.ts';
+import { createApp, type Limit, liveLimits, spendAll } from '../src/server/app.ts';
 import { type ModelEnv, modelsFrom } from '../src/server/model.ts';
 
 interface Env extends ModelEnv {
@@ -15,22 +16,28 @@ interface Env extends ModelEnv {
   COUNTS: DurableObjectNamespace<Counts>;
   MEKO_API_KEY?: string;
   MEKO_DECISIONS?: string;
-  /** The archive in YugabyteDB. */
+  /** The archive in YugabyteDB, through Cloudflare's connection pool or by its own address. */
+  HYPERDRIVE?: Hyperdrive;
   DATABASE_URL?: string;
 }
 
+const databaseOf = (env: Env): string | undefined => env.HYPERDRIVE?.connectionString ?? env.DATABASE_URL;
+
 export class Counts extends DurableObject<Env> {
-  async add(name: string, seconds?: number): Promise<number> {
+  /** One call for all the limits of a request, so that nothing else can be counted in between. */
+  async spend(limits: Limit[]): Promise<boolean> {
     const now = Date.now();
-    const found = await this.ctx.storage.get<{ total: number; until: number }>(name);
-    const live =
-      found && found.until > now
-        ? found
-        : { total: 0, until: seconds ? now + seconds * 1000 : Number.MAX_SAFE_INTEGER };
-    live.total += 1;
-    await this.ctx.storage.put(name, live);
     if ((await this.ctx.storage.getAlarm()) === null) await this.ctx.storage.setAlarm(now + 86_400_000);
-    return live.total;
+    return spendAll(limits, async ({ name, seconds }) => {
+      const found = await this.ctx.storage.get<{ total: number; until: number }>(name);
+      const live =
+        found && found.until > now
+          ? found
+          : { total: 0, until: seconds ? now + seconds * 1000 : Number.MAX_SAFE_INTEGER };
+      live.total += 1;
+      await this.ctx.storage.put(name, live);
+      return live.total;
+    });
   }
 
   /** Forgets visitors once their day is over. */
@@ -46,16 +53,22 @@ export class Counts extends DurableObject<Env> {
 const FILES = 'https://files.invalid/data';
 
 function open(env: Env): Hono {
+  const database = databaseOf(env);
+  let index: Promise<TopicIndex> | null = null;
   let archive: Promise<Archive> | null = null;
   const file = async <T>(path: string) => (await env.ASSETS.fetch(`${FILES}/${path}`)).json<T>();
   return createApp({
-    counter: { add: (name, seconds) => env.COUNTS.get(env.COUNTS.idFromName('all')).add(name, seconds) },
+    counter: { spend: (limits) => env.COUNTS.get(env.COUNTS.idFromName('all')).spend(limits) },
+    index: () => {
+      index ??= file<PackedIndex>('names.json').then(unpackIndex);
+      return index;
+    },
     archive: () => {
       archive ??= file<PackedArchive>('archive.json').then(unpackArchive);
       return archive;
     },
     topic: (id) => file<TopicSummary>(`topics/${id}.json`),
-    ...(env.DATABASE_URL ? { database: connecting(env.DATABASE_URL) } : {}),
+    ...(database ? { database: connecting(database) } : {}),
     ...(env.MODEL_API_KEY ? { models: modelsFrom({ ...env }) } : {}),
     ...(env.MEKO_API_KEY && env.MEKO_DECISIONS
       ? {
@@ -80,8 +93,9 @@ export default {
 
   /** One count a day: a free database that nobody asks anything is put to sleep. */
   async scheduled(_event, env) {
-    if (!env.DATABASE_URL) return;
-    const { query, close } = await connecting(env.DATABASE_URL)();
+    const database = databaseOf(env);
+    if (!database) return;
+    const { query, close } = await connecting(database)();
     await new Ledger(query).rank('evolocumab', []).finally(close);
   },
 } satisfies ExportedHandler<Env>;
