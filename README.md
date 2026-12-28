@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/Marc-Dvci/the-missing-page/actions/workflows/tests.yml"><img src="https://github.com/Marc-Dvci/the-missing-page/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
+  <a href="https://github.com/Marc-Dvci/the-missing-page/actions/workflows/codeql.yml"><img src="https://github.com/Marc-Dvci/the-missing-page/actions/workflows/codeql.yml/badge.svg" alt="codeql"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-blue" alt="MIT licence"></a>
   <img src="https://img.shields.io/badge/node-24-3c873a" alt="Node 24">
   <a href="https://codespaces.new/Marc-Dvci/the-missing-page?quickstart=1"><img src="https://img.shields.io/badge/open%20in-Codespaces-24292f?logo=github" alt="Open in GitHub Codespaces"></a>
