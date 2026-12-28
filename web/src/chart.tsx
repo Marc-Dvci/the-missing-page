@@ -5,7 +5,7 @@ import { count } from './parts.tsx';
 
 const show = (value: number) => `${Math.round(value * 100)}%`;
 
-/** One small page per appeal, dark when the right document was among the first three. Real counts, not a scale. */
+/** One small page per appeal, dark when the right kind of document was among the first three. Real counts, not a scale. */
 function Appeals({ label, score, strong }: { label: string; score: Score; strong?: boolean }) {
   const right = Math.round(score.firstThree * score.cases);
   return (
@@ -128,8 +128,8 @@ export function LearningChart({ evaluation }: { evaluation: Evaluation }) {
         ))}
       </svg>
       <figcaption class="soft small">
-        Share of the {count(evaluation.cases)} appeals where the document the reviewer missed is among the first three
-        counted, by the last year the archive had read.
+        Share of the {count(evaluation.cases)} appeals where the kind of document the reviewer missed is among the first
+        three counted, by the last year the archive had read.
       </figcaption>
     </figure>
   );

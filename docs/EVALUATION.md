@@ -42,7 +42,8 @@ stands unless reviewers missed another kind much more often. Its weights were ch
 ## Naming the missing document
 
 **The test.** Take appeals lost since 2024 where a document could have answered the reviewer: 300 of them, spread evenly over the years and the treatments. Hide the reviewer's reasons. Give the agent the treatment, the
-condition and what the file did show, and ask what was missing. An answer is right when the reviewer named it.
+condition and what the file did show, and ask what was missing. An answer is one of 21 kinds of document, and it is right when the
+reviewer named that kind.
 
 **The memory.** A Meko datapack holds 241 cards written from the decisions up to the end of 2023. The agent searches it with the reviewer's own words for the treatment and the condition, and reads the card that comes
 back. [`past.ts`](../pipeline/past.ts) runs this, and [`data/eval/meko.json`](../data/eval/meko.json) keeps every answer.
@@ -54,7 +55,7 @@ back. [`past.ts`](../pipeline/past.ts) runs this, and [`data/eval/meko.json`](..
 | Counting the archive, no model | 42.3% | 63.3% |
 | Always the three most common gaps | 19.3% | 54.0% |
 
-With the memory, the same model finds 62 documents within three answers that it misses alone, and misses 33 that it finds alone (McNemar's exact test, p = 0.004). The right card came back for 270 of the 300 questions:
+With the memory, the same model is right within three answers on 62 appeals where it is wrong alone, and wrong on 33 where it is right alone (McNemar's exact test, p = 0.004). The right card came back for 270 of the 300 questions:
 130 of the 141 about a treatment with its own card, and 140 of the 159 about a rare one that shares a card with its family.
 
 The model answers in about 150 words. qwen4-max, a much larger model, reasoned at length on 199 of the same appeals without the memory and reached 43.7% and 66.8%; on those, the small one with the memory reaches 46.2% and

@@ -155,11 +155,11 @@ export function MemoryScreen() {
   const lessons = learning.value ?? [];
   return (
     <>
-      <h1>The same model finds more missing documents with the memory.</h1>
+      <h1>The same model is right more often with the memory.</h1>
       <p class="lead">
         The test: {count(evaluation.cases)} appeals lost since {evaluation.testFrom} that a document could have
         answered. The reviewer’s reasons are hidden, and the memory stops at the end of {evaluation.archiveUntil}. Was
-        the document the reviewer missed among the first three answers?
+        the kind of document the reviewer missed among the first three answers?
       </p>
       <SameModel evaluation={evaluation} />
 

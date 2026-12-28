@@ -30,7 +30,7 @@ beats a patient's memory in December.
 | **Challenge** | ContextCon: Remember Everything, theme 6, medical record management |
 | **Built with** | [Meko](https://mekodata.ai) for memory, knowledge, artifacts, traces and self-learning; [YugabyteDB](https://www.yugabyte.com) for the archive; TypeScript on Node 24 |
 | **Measured on** | 300 appeals lost since 2024 that a document could have answered, with a memory that stops at the end of 2023 |
-| **Result** | the document the reviewer missed is among the first three answers in 190 of them with the memory, and in 161 with the same model alone (p = 0.004) |
+| **Result** | the kind of document the reviewer missed is among the first three answers in 190 of them with the memory, and in 161 with the same model alone (p = 0.004) |
 
 ## For judges
 
@@ -99,7 +99,7 @@ row count go into the decision trace of the agent that asked. [docs/MEKO.md](doc
 
 ## Evidence
 
-The test takes appeals that were lost although a document could have answered the reviewer, hides the reviewer's reasons, and asks what was missing. A Meko datapack holds the memory as it stood at the end of
+The test takes appeals that were lost although a document could have answered the reviewer, hides the reviewer's reasons, and asks which of 21 kinds of document was missing. A Meko datapack holds the memory as it stood at the end of
 2023, and each question uses the reviewer's own words for the treatment and the condition.
 
 | 300 appeals lost since 2024 | Right first | In the first three |
@@ -111,7 +111,7 @@ The test takes appeals that were lost although a document could have answered th
 
 The count and the Examiner do different jobs. The count ranks 21 kinds of evidence and never changes its mind; the Examiner says which medicine, which test, and why it matters for this patient.
 
-It improves as it reads. With only the decisions up to 2003, counting puts the right document among the first three in 43% of the appeals, and with everything up to 2023, in 63%. A second reader from another model
+It improves as it reads. With only the decisions up to 2003, counting puts the right kind of document among the first three in 43% of the appeals, and with everything up to 2023, in 63%. A second reader from another model
 family labelled 200 decisions without seeing ours; scored against that reader's answers, the figures hold.
 
 `npm run evaluate` gives these numbers again without a key. The method, the learning round and what lessons change are in [docs/EVALUATION.md](docs/EVALUATION.md).
